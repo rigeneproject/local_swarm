@@ -1,14 +1,8 @@
 {
  "version": 1,
- "queue": [
-  "orari",
-  "romani",
-  "rubrica",
-  "saldo",
-  "stat_complessita"
- ],
- "running": "matrice",
+ "queue": [],
+ "running": null,
  "session": "session_20261220_124815.json",
  "autonomia": true,
- "ts": 1797779843.6
+ "ts": 1797787644.5
 }

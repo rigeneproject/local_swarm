@@ -19,14 +19,17 @@ def aggiungi(percorso, evento):
     if not verifica_file[0]:
         raise ValueError("Il registro è rovinato")
     
-    # Leggi le righe esistenti
+    # Leggi le righe esistenti per calcolare il numero della nuova riga
     righe = []
     if os.path.exists(percorso):
         with open(percorso, 'r', encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
                 if line:
-                    righe.append(json.loads(line))
+                    try:
+                        righe.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        raise ValueError("Il registro è rovinato")
     
     # Calcola il numero della nuova riga
     n = len(righe) + 1
@@ -65,11 +68,13 @@ def leggi(percorso):
             line = line.strip()
             if line:
                 try:
-                    righe.append(json.loads(line))
+                    riga = json.loads(line)
+                    # Verifica che la riga sia un dizionario
+                    if not isinstance(riga, dict):
+                        raise ValueError("Il registro è rovinato")
+                    righe.append(riga)
                 except json.JSONDecodeError:
-                    # Se una riga non è JSON valido, ignoriamola o potremmo gestirla diversamente
-                    # Ma secondo i test sembra che venga gestita come errore in verifica
-                    pass
+                    raise ValueError("Il registro è rovinato")
     
     return righe
 
@@ -84,7 +89,11 @@ def verifica(percorso):
             line = line.strip()
             if line:
                 try:
-                    righe.append(json.loads(line))
+                    riga = json.loads(line)
+                    # Verifica che la riga sia un dizionario
+                    if not isinstance(riga, dict):
+                        return (False, len(righe) + 1)
+                    righe.append(riga)
                 except json.JSONDecodeError:
                     return (False, len(righe) + 1)
     

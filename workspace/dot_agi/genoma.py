@@ -32,20 +32,23 @@ def valida(g):
         # Controlla che siano presenti entrambe le chiavi G0 e G1
         if 'G0' not in obiettivi:
             errors.append("G0")
+        elif not isinstance(obiettivi['G0'], list) or len(obiettivi['G0']) == 0:
+            errors.append("G0")
+        else:
+            # Controlla che tutti gli elementi di G0 siano stringhe non vuote
+            for item in obiettivi['G0']:
+                if not isinstance(item, str) or not item.strip():
+                    errors.append("G0")
+            
         if 'G1' not in obiettivi:
             errors.append("G1")
+        elif not isinstance(obiettivi['G1'], list) or len(obiettivi['G1']) == 0:
+            errors.append("G1")
         else:
-            for key, value in obiettivi.items():
-                if key not in ['G0', 'G1']:
-                    errors.append(key)
-                elif not isinstance(value, list) or type(value) is bool:
-                    errors.append(key)
-                else:
-                    if len(value) == 0:
-                        errors.append(key)
-                    for item in value:
-                        if not isinstance(item, str) or not item.strip():
-                            errors.append(key)
+            # Controlla che tutti gli elementi di G1 siano stringhe non vuote
+            for item in obiettivi['G1']:
+                if not isinstance(item, str) or not item.strip():
+                    errors.append("G1")
     
     # Verifica limiti
     if 'limiti' not in g:
@@ -54,16 +57,18 @@ def valida(g):
         errors.append("limiti")
     else:
         limiti = g['limiti']
-        for key, value in limiti.items():
-            if key not in ['max_profondita', 'max_tentativi', 'max_passi']:
-                errors.append("limiti")
-            elif not isinstance(value, int) or type(value) is bool:
-                errors.append(key)
-            elif key == 'max_profondita' and (value < 1 or value > 10):
+        # I limiti devono essere tutti presenti e validi
+        required_limits = ['max_profondita', 'max_tentativi', 'max_passi']
+        for limit in required_limits:
+            if limit not in limiti:
+                errors.append(limit)
+            elif not isinstance(limiti[limit], int) or type(limiti[limit]) is bool:
+                errors.append(limit)
+            elif limit == 'max_profondita' and (limiti[limit] < 1 or limiti[limit] > 10):
                 errors.append("max_profondita")
-            elif key == 'max_tentativi' and (value < 1 or value > 10):
+            elif limit == 'max_tentativi' and (limiti[limit] < 1 or limiti[limit] > 10):
                 errors.append("max_tentativi")
-            elif key == 'max_passi' and (value < 1 or value > 1000):
+            elif limit == 'max_passi' and (limiti[limit] < 1 or limiti[limit] > 1000):
                 errors.append("max_passi")
     
     # Verifica permessi
@@ -113,8 +118,15 @@ def carica(percorso):
     try:
         with open(percorso, 'r', encoding='utf-8') as f:
             g = json.load(f)
+    except FileNotFoundError:
+        # Lascia passare FileNotFoundError come richiesto
+        raise
     except Exception as e:
         raise ValueError("File JSON non valido")
+    
+    # Verifica che il contenuto sia un dizionario (non una lista, stringa, ecc.)
+    if not isinstance(g, dict):
+        raise ValueError("File JSON non valido: il contenuto non è un dizionario")
     
     errors = valida(g)
     if errors:

@@ -1,0 +1,10 @@
+{
+ "id": "20261220_174726_912",
+ "ts": 1797785246.9684768,
+ "label": "prima di: cd dot_agi; if ($?) { python -m unittest test_acc_registro -v }",
+ "trace_id": "34cff14d1f7c",
+ "files": 59,
+ "bytes": 117508,
+ "skipped_large": [],
+ "signature": "b175ad8b4e77b3b7b7cdea2ea4bcc3e7e61a1c8c"
+}

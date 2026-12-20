@@ -2,19 +2,14 @@
  "dot_agi": {
   "fatte": {
    "DA-10": {
-    "ts": 1797770015.8,
+    "ts": 1797785103.4,
     "tentativi": 1,
-    "trace": "0e6354c68973"
+    "trace": "793eb9400d49"
    },
    "DA-11": {
-    "ts": 1797770487.6,
+    "ts": 1797785313.0,
     "tentativi": 1,
-    "trace": "e9e07f5d39b1"
-   },
-   "DA-12": {
-    "ts": 1797779010.3,
-    "tentativi": 2,
-    "trace": "3b7bbce504e5"
+    "trace": "34cff14d1f7c"
    }
   },
   "tentativi": {
@@ -22,6 +17,40 @@
    "DA-11": 1,
    "DA-12": 2
   },
-  "ultimo": {}
+  "ultimo": {
+   "DA-12": "il controllo dei test del compito non e' passato"
+  },
+  "riaperte": [
+   {
+    "id": "DA-10",
+    "chiusura": {
+     "ts": 1797770015.8,
+     "tentativi": 1,
+     "trace": "0e6354c68973"
+    },
+    "ts": 1797784406.2,
+    "nota": "Tappa riaperta dal Moderatore il 2026-12-20. I test di accettazione sono stati rinforzati dopo un controllo del codice: ora provano casi che la consegna chiede e che prima nessun test provava. La consegna qui sopra e' stata precisata negli stessi punti.\nI file di questa tappa (genoma.py) sono gia' nella cartella: leggili e correggili, non riscriverli da capo.\nCon i test di accettazione di oggi: accettazione non superata: 22 passati, 5 falliti, 1 errori su 28 test.\nTest non superati: test_file_assente, test_genoma_senza_un_limite, test_non_si_possono_togliere_i_limiti, test_limite_mancante_nominato, test_limiti_vuoti_non_sono_validi, test_un_errore_non_nasconde_l_altro."
+   },
+   {
+    "id": "DA-11",
+    "chiusura": {
+     "ts": 1797770487.6,
+     "tentativi": 1,
+     "trace": "e9e07f5d39b1"
+    },
+    "ts": 1797784406.5,
+    "nota": "Tappa riaperta dal Moderatore il 2026-12-20. I test di accettazione sono stati rinforzati dopo un controllo del codice: ora provano casi che la consegna chiede e che prima nessun test provava. La consegna qui sopra e' stata precisata negli stessi punti.\nI file di questa tappa (registro_eventi.py) sono gia' nella cartella: leggili e correggili, non riscriverli da capo.\nCon i test di accettazione di oggi: accettazione non superata: 17 passati, 1 falliti, 2 errori su 20 test.\nTest non superati: test_non_aggiunge_dopo_una_riga_che_non_e_un_oggetto, test_riga_json_che_non_e_un_oggetto, test_leggi_non_nasconde_le_righe_rovinate."
+   },
+   {
+    "id": "DA-12",
+    "chiusura": {
+     "ts": 1797779010.3,
+     "tentativi": 2,
+     "trace": "3b7bbce504e5"
+    },
+    "ts": 1797784406.7,
+    "nota": "Tappa riaperta dal Moderatore il 2026-12-20. I test di accettazione sono stati rinforzati dopo un controllo del codice: ora provano casi che la consegna chiede e che prima nessun test provava. La consegna qui sopra e' stata precisata negli stessi punti.\nI file di questa tappa (validatore.py) sono gia' nella cartella: leggili e correggili, non riscriverli da capo.\nCon i test di accettazione di oggi: accettazione non superata: 15 passati, 4 falliti, 1 errori su 20 test.\nTest non superati: test_fonti_richieste_malformate, test_fallimento_senza_prova_con_lacuna_dichiarata, test_lacuna_e_fonte_scoperta_insieme, test_lacune_presente_ma_non_lista, test_spazi_attorno_al_nome_della_fonte_richiesta."
+   }
+  ]
  }
 }

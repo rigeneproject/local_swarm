@@ -96,6 +96,48 @@ class TestValidatore(unittest.TestCase):
         for d in (object(), 3.5, {"stato": "SUPERATO"}, {}, dich(evidenze=None)):
             self.assertEqual(self.esito(d), "NON_CHIARO")
 
+    # --- casi aggiunti il 2026-12-20 (tappa riaperta): l'ordine tra le regole 3 e 4 e gli ingressi malformati ---
+    def test_fallimento_senza_prova_con_lacuna_dichiarata(self):
+        # regola 3 prima della 4: un fallimento senza prova resta NON_VERIFICATO anche se l'agente dichiara lacune
+        d = dich(stato="FALLITO", evidenze=[], lacune=["non ho potuto eseguire i test"])
+        self.assertEqual(self.esito(d), "NON_VERIFICATO")
+        self.assertEqual(self.esito(d, []), "NON_VERIFICATO")
+        d = dich(stato="FALLITO", evidenze=[{"fonte": "prova", "citazione": "  "}], lacune=["manca la scheda c"])
+        self.assertEqual(self.esito(d), "NON_VERIFICATO")
+
+    def test_fallimento_provato_con_lacuna_dichiarata(self):
+        # regola 2 prima della 4: un fallimento provato resta un risultato
+        d = dich(stato="FALLITO", evidenze=[{"fonte": "prova", "citazione": "AssertionError: 3 != 4"}],
+                 lacune=["non ho letto la scheda c"])
+        self.assertEqual(self.esito(d), "FALLITO_VERIFICATO")
+
+    def test_lacune_presente_ma_non_lista(self):
+        for lacune in (None, 0, {"a": 1}, ["ok", None], [["x"]]):
+            self.assertEqual(self.esito(dich(lacune=lacune)), "NON_CHIARO", repr(lacune))
+            self.assertEqual(self.esito(dich(stato="FALLITO", lacune=lacune)), "NON_CHIARO", repr(lacune))
+
+    def test_fonti_richieste_malformate(self):
+        # senza sapere che cosa la prova deve coprire non si puo' dichiarare un successo: NON_CHIARO, mai un'eccezione
+        for fonti in (None, "scheda_a", 3, 2.5, {"scheda_a": 1}, ["scheda_a", None], [1, 2], [["scheda_a"]]):
+            self.assertEqual(self.esito(dich(), fonti), "NON_CHIARO", repr(fonti))
+            self.assertEqual(self.esito(dich(stato="FALLITO"), fonti), "NON_CHIARO", repr(fonti))
+
+    def test_spazi_attorno_al_nome_della_fonte_richiesta(self):
+        self.assertEqual(self.esito(dich(), [" scheda_a ", "scheda_b\n"]), "VERIFICATO")
+        r = validatore.giudica(dich(), [" scheda_c "])
+        self.assertEqual(r["esito"], "LACUNA")
+        self.assertIn("scheda_c", " ".join(r["motivi"]))
+
+    def test_confidenza_non_numero(self):
+        for c in (float("nan"), [0.9], {"v": 0.9}):
+            self.assertEqual(self.esito(dich(confidenza=c)), "NON_CHIARO", repr(c))
+
+    def test_lacuna_e_fonte_scoperta_insieme(self):
+        d = dich(evidenze=[{"fonte": "scheda_a", "citazione": "12"}], lacune=["non ho letto la scheda b"])
+        r = validatore.giudica(d, FONTI)
+        self.assertEqual(r["esito"], "LACUNA")
+        self.assertIn("scheda_b", " ".join(r["motivi"]))
+
 
 if __name__ == "__main__":
     unittest.main()

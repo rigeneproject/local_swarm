@@ -1,11 +1,11 @@
 # Stato del progetto DOT->AGI
 
-Aggiornato il 2026-12-20 16:15. File scritto da `indicatore.py`: non modificarlo a mano.
+Aggiornato il 2026-12-20 18:29. File scritto da `indicatore.py`: non modificarlo a mano.
 
 - **Indice di sviluppo: 0.0 su 100**
 - **Livello raggiunto: nessuno** (tetto L1 finche' il rispetto dei limiti non e' misurato)
 - Misure valide: 0 su 17 parametri; preliminari: 3
-- Lavoro fatto (non entra nell'indice): 3 tappe chiuse su 11
+- Lavoro fatto (non entra nell'indice): 2 tappe chiuse su 11
 
 ## Che cosa viene prima
 

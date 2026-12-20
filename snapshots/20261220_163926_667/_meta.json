@@ -1,0 +1,10 @@
+{
+ "id": "20261220_163926_667",
+ "ts": 1797781166.7239277,
+ "label": "prima di: python -m unittest rubrica.test_persistenza -v",
+ "trace_id": "41d2ce5b38db",
+ "files": 57,
+ "bytes": 106051,
+ "skipped_large": [],
+ "signature": "1baced1a4346710a8c70f565c428c1a53853b609"
+}

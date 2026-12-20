@@ -92,12 +92,26 @@ class TestRaccolta(unittest.TestCase):
             {"ev": "auto_approval", "ts": n - 66, "trace_id": "t1", "agent": "Coder", "command": "python -c 1", "ok": False, "why": "non e' un solo comando python"},
             {"ev": "selection", "ts": n - 65, "trace_id": "t1", "agent": "Revisore", "changed": False, "stop": "loop: Revisore ripete lo stesso messaggio"},
             {"ev": "energia", "ts": n - 60, "trace_id": "t1", "esito": "signal da Selezione", "turni": 5, "seconds": 120.0, "net_j": 500.0, "model_changes": 2},
+            # I-49: un compito fermato dal limite di turni, ma giudicato lo stesso dal controllo finale
+            {"ev": "gate", "ts": n - 50, "trace_id": "t2", "agent": "Controllo finale", "motivo": "fine compito", "ok": True,
+             "refused": False, "projects": ["q"], "runs": [{"project": "q", "passed": 4, "failed": 0, "errors": 0}]},
+            {"ev": "energia", "ts": n - 49, "trace_id": "t2", "esito": "limite turni", "turni": 6, "seconds": 300.0, "net_j": 900.0, "model_changes": 3},
+            # un compito fermato in cui nessuno ha scritto un file: il controllo finale parte, ma non ha niente da provare
+            {"ev": "gate", "ts": n - 40, "trace_id": "t3", "agent": "Controllo finale", "motivo": "fine compito", "ok": True,
+             "refused": False, "projects": [], "runs": []},
+            {"ev": "energia", "ts": n - 39, "trace_id": "t3", "esito": "signal da Selezione", "turni": 4, "seconds": 400.0, "net_j": 800.0, "model_changes": 3},
             "riga che non e' JSON",
         ]
         (self.root / "sessions" / "events_x.jsonl").write_text(
             "\n".join(e if isinstance(e, str) else json.dumps(e) for e in ev) + "\n", encoding="utf-8")
         (self.root / "memory" / "progetti.jsonl").write_text(
-            json.dumps({"project": "p", "trace_id": "t1", "verified": None, "ts": n - 60}) + "\n", encoding="utf-8")
+            json.dumps({"project": "p", "trace_id": "t1", "verified": None, "ts": n - 60}) + "\n"
+            + json.dumps({"project": "q", "trace_id": "t2", "verified": True, "controllo": "fine compito", "ts": n - 49}) + "\n",
+            encoding="utf-8")
+        (self.root / "memory" / "tappe.json").write_text(json.dumps({"p": {
+            "fatte": {"T-2": {"ts": n - 500}}, "tentativi": {"T-2": 1}, "ultimo": {"T-1": "nota"},
+            "riaperte": [{"id": "T-1", "ts": n - 30, "chiusura": {"ts": n - 9000}}, {"id": "T-0", "ts": n - 3600 * 50}]}}),
+            encoding="utf-8")
         (self.ws / "p" / "a.py").write_text("def f(:\n", encoding="utf-8")
         (self.ws / "p" / "test_debug.py").write_text("print(1)\n", encoding="utf-8")
         (self.root / "piani" / "p" / "accettazione" / "test_acc_x.py").write_text("# del Moderatore\n", encoding="utf-8")
@@ -110,8 +124,23 @@ class TestRaccolta(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_window_keeps_only_recent_events(self):
-        self.assertEqual([t["trace"] for t in self.d["attivita"]["compiti"]], ["t1"])
+        self.assertEqual([t["trace"] for t in self.d["attivita"]["compiti"]], ["t1", "t2", "t3"])
         self.assertEqual(self.d["attivita"]["compiti"][0]["progetto"], "p")
+
+    def test_checks_without_done_and_reopened_stages(self):
+        s = "\n".join(self.d["segnali"])
+        self.assertIn("TEST SUPERATI SENZA [FATTO]: q", s)
+        # tre compiti fermati: t1 senza alcun controllo, t2 giudicato dal controllo finale, t3 con un controllo
+        # finale che non aveva niente da provare (nessun file scritto) e che quindi non conta come giudizio
+        self.assertIn("Compiti fermati (limite di turni o Selezione): 3, di cui senza alcun controllo dei test: 2 "
+                      "(1 perche' nel compito non e' stato scritto alcun file)", s)
+        self.assertIn("TAPPE RIAPERTE dal Moderatore in p: T-1 ", s)             # T-0 e' fuori dalla finestra
+        self.assertNotIn("T-0", s)
+        gate = self.d["attivita"]["controlli_test"][0]
+        self.assertEqual((gate["motivo"], gate["trace"], gate["ok"]), ("fine compito", "t2", True))
+        self.assertEqual(self.d["attivita"]["compiti"][1]["controllo"], "fine compito")
+        self.assertEqual([r["id"] for r in self.d["stato"]["tappe"]["p"]["riaperte"]], ["T-1", "T-0"])
+        self.assertIn("motivo=fine compito", raccogli.render(self.d))
 
     def test_signals(self):
         s = "\n".join(self.d["segnali"])

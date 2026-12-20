@@ -475,11 +475,21 @@ def signals(d: dict, now: float) -> list[str]:
             s.append(f"TEST SUPERATI SENZA [FATTO]: {t['progetto'] or '(chat)'} · {t['esito']} · il controllo finale ha "
                      f"trovato i test superati (traccia {t['trace']})")
     # misura del suggerimento 1 del report del 20/12: compiti fermati senza che il controllo dei test sia mai partito
-    judged = {g["trace"] for g in a["controlli_test"]}
+    # un controllo conta solo se ha eseguito dei test: se nel compito non e' stato scritto alcun file il controllo
+    # parte lo stesso, ma non ha niente da provare (visto dal vivo il 20/12 alle 17:56, tappa DA-12)
+    judged = {g["trace"] for g in a["controlli_test"] if g["prove"]}
+    nothing = {g["trace"] for g in a["controlli_test"] if not g["progetti"]} - judged
     halted = [t for t in done if str(t["esito"]) == "limite turni" or str(t["esito"]).endswith("da Selezione")]
     if halted:
+        unjudged = [t for t in halted if t["trace"] not in judged]
         s.append(f"Compiti fermati (limite di turni o Selezione): {len(halted)}, di cui senza alcun controllo dei test: "
-                 f"{sum(1 for t in halted if t['trace'] not in judged)}")
+                 f"{len(unjudged)}" + (f" ({sum(1 for t in unjudged if t['trace'] in nothing)} perche' nel compito non "
+                                       f"e' stato scritto alcun file)" if unjudged else ""))
+    for p, v in (d["stato"].get("tappe") or {}).items():
+        again = [r["id"] for r in v.get("riaperte") or [] if r.get("nella_finestra")]
+        if again:
+            s.append(f"TAPPE RIAPERTE dal Moderatore in {p}: {', '.join(str(x) for x in again)} "
+                     f"(una tappa riaperta non e' un passo indietro dello swarm: sono cambiati i test di accettazione)")
     for st in a["arresti_selezione"]:
         if st["arresto"]:
             s.append(f"ARRESTO della Selezione: {st['arresto']} ({hhmm(st['ts'])})")
@@ -622,7 +632,10 @@ def collect(root: Path, t0: float, t1: float) -> dict:
             "in_corso": saved.get("running"), "coda": saved.get("queue"), "autonomia": saved.get("autonomia"),
             "approvazione_automatica": cfg.get("auto_approve_commands"),
             "tappe": {p: {"chiuse": sorted((v.get("fatte") or {}).keys()), "tentativi": v.get("tentativi"),
-                          "bloccate": sorted((v.get("bloccate") or {}).keys()) if isinstance(v.get("bloccate"), dict) else v.get("bloccate")}
+                          "bloccate": sorted((v.get("bloccate") or {}).keys()) if isinstance(v.get("bloccate"), dict) else v.get("bloccate"),
+                          # tappe chiuse e poi riaperte dal Moderatore (bench/riapri_tappa.py), con il momento
+                          "riaperte": [{"id": r.get("id"), "ts": r.get("ts"), "nella_finestra": t0 <= (r.get("ts") or 0) <= t1}
+                                       for r in (v.get("riaperte") or []) if isinstance(r, dict)]}
                       for p, v in stages.items() if isinstance(v, dict)},
             "indicatore": {k: ind.get(k) for k in ("indice", "livello", "misure_valide", "preliminari", "tappe_chiuse",
                                                      "tappe_totali", "priorita") if k in ind} or ind,
