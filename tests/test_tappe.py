@@ -198,6 +198,17 @@ class TestPiano(unittest.TestCase):
         self.assertIn("test_somma", r["tail"])
         self.assertIn("non superata", r["why"])
 
+    def test_acceptance_names_the_failing_tests_under_a_coloured_environment(self):
+        """Dal vivo il server aveva FORCE_COLOR nell'ambiente: unittest colorava l'uscita e i nomi non si leggevano."""
+        (self.ws / "demo" / "calc.py").write_text(BAD, encoding="utf-8")
+        import os
+        with mock.patch.dict(os.environ, {"FORCE_COLOR": "1"}):
+            for k in ("NO_COLOR", "PYTHON_COLORS"):          # la shell dei test puo' averle: nasconderebbero il difetto
+                os.environ.pop(k, None)
+            r = stages.acceptance(self.plan, self.plan["tappe"][0], self.ws)
+        self.assertEqual((r["ok"], r["failed"], r["bad"]), (False, 1, ["test_somma"]))
+        self.assertNotIn("\x1b", r["tail"])
+
     def test_acceptance_uses_the_moderators_tests_not_the_workspace_copy(self):
         t = self.plan["tappe"][0]
         folder = self.ws / "demo"

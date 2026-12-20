@@ -9,6 +9,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from core.testgate import plain, plain_env
+
 MAX_OUT = 6000  # caratteri restituiti al modello per ogni risultato
 
 TOOL_SPECS = [
@@ -238,7 +240,7 @@ class Tools:
         timeout = self.cfg.get("command_timeout_s", 120)
 
         def _run():
-            env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+            env = plain_env()          # niente colori: il modello leggerebbe le sequenze come testo
             proc = subprocess.Popen(
                 ["powershell", "-NoProfile", "-NonInteractive", "-Command",
                  "[Console]::OutputEncoding=[Text.Encoding]::UTF8; " + command],
@@ -247,12 +249,12 @@ class Tools:
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             try:
                 out, err = proc.communicate(timeout=timeout)
-                return f"exit code {proc.returncode}\n--- stdout ---\n{out}\n--- stderr ---\n{err}"
+                return plain(f"exit code {proc.returncode}\n--- stdout ---\n{out}\n--- stderr ---\n{err}")
             except subprocess.TimeoutExpired:
                 # uccide l'intero albero di processi (powershell + figli)
                 subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
                 out, err = proc.communicate()
-                return f"TIMEOUT dopo {timeout}s (processo terminato). Output parziale:\n{out}\n{err}"
+                return plain(f"TIMEOUT dopo {timeout}s (processo terminato). Output parziale:\n{out}\n{err}")
 
         out = await asyncio.to_thread(_run)
         return (f"[nota moderatore: {note}]\n" if note else "") + out

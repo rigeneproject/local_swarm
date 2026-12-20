@@ -41,6 +41,21 @@ BAD = "def somma(a, b):\n    return a - b\n"
 TEST = ("import unittest\nfrom calc import somma\n\n\nclass T(unittest.TestCase):\n"
         "    def test_somma_piccola(self):\n        self.assertEqual(somma(2, 3), 5)\n")
 TEST2 = TEST + "\n    def test_somma_grande(self):\n        self.assertEqual(somma(10, 20), 30)\n"
+
+
+class coloured:
+    """L'ambiente in cui girava il server dal vivo: FORCE_COLOR si', NO_COLOR no. La shell dei test puo' avere
+    NO_COLOR, che nasconderebbe il difetto: qui si toglie, e all'uscita torna tutto com'era."""
+
+    def __enter__(self):
+        import os
+        self.patch = mock.patch.dict(os.environ, {"FORCE_COLOR": "1"})
+        self.patch.start()
+        for k in ("NO_COLOR", "PYTHON_COLORS"):
+            os.environ.pop(k, None)
+
+    def __exit__(self, *exc):
+        self.patch.stop()
 OK = {"ok": True, "projects": ["demo"], "message": "Controllo test superato: demo: 7 test passati."}
 KO = {"ok": False, "projects": ["demo"], "message": "Controllo automatico dei test non superato:\n- 1 fallito"}
 
@@ -192,6 +207,49 @@ class TestNomiDeiTestFalliti(unittest.TestCase):
         self.assertIn("Test non superati: " + ", ".join(names), v["message"])
         self.assertNotIn("test_f0", runs[0]["tail"])       # le ultime righe da sole non lo nominavano
         self.assertNotIn("bad", v["runs"][0])              # negli eventi i nomi stanno una volta sola, in "bad"
+
+    def test_coloured_output_still_gives_the_names(self):
+        """Visto dal vivo (20/12, 19:35): sotto il server l'uscita di unittest era colorata, 9 test falliti e
+        nessun nome riconosciuto. I processi figli partono senza colori e l'uscita viene ripulita comunque."""
+        self.assertEqual(testgate.failing(testgate.plain("\x1b[1;31mFAIL\x1b[0m: \x1b[1mtest_a\x1b[0m (t.T.test_a)\n")),
+                         ["test_a"])
+        with coloured():
+            env = testgate.plain_env(X="1")
+            self.assertEqual((env.get("FORCE_COLOR"), env["NO_COLOR"], env["PYTHON_COLORS"], env["X"]), (None, "1", "0", "1"))
+            with tempfile.TemporaryDirectory() as tmp:
+                ws = Path(tmp)
+                gate = testgate.TestGate(ws)
+                gate.begin()
+                (ws / "demo").mkdir()
+                (ws / "demo" / "calc.py").write_text(BAD, encoding="utf-8")
+                (ws / "demo" / "test_calc.py").write_text(TEST2, encoding="utf-8")
+                plan = gate.plan()
+                runs = [gate.run(pr, plan["tests"][pr]) for pr in plan["projects"]]
+                v = gate.verdict(plan, runs)
+        self.assertEqual(sorted(v["bad"]), ["test_somma_grande", "test_somma_piccola"])
+        self.assertNotIn("\x1b", v["message"])
+
+    def test_commands_run_by_agents_come_back_without_colour_codes(self):
+        from tools import Tools
+
+        async def go():
+            with tempfile.TemporaryDirectory() as tmp:
+                ws = Path(tmp)
+                (ws / "t.py").write_text(      # un colore scritto a mano e un test fallito, che unittest colorerebbe
+                    "import os, unittest\nprint('\\x1b[31mrosso\\x1b[0m', os.environ.get('FORCE_COLOR'), "
+                    "os.environ.get('NO_COLOR'))\n\n\nclass T(unittest.TestCase):\n    def test_a(self):\n"
+                    "        self.assertEqual(1, 2)\n\n\nunittest.main()\n", encoding="utf-8")
+
+                async def yes(agent, command, cwd):
+                    return True, ""
+                tools = Tools({"workspace": str(ws), "read_roots": [str(ws)], "write_roots": [str(ws)],
+                               "blocked_patterns": []}, yes)
+                with coloured():
+                    return await tools.t_run_command("Coder", "python t.py")
+        out = asyncio.run(go())
+        self.assertIn("rosso None 1", out)
+        self.assertIn("FAIL: test_a", out)
+        self.assertNotIn("\x1b", out)
 
 
 # ------------------------------------------------------------------ il server, con il controllo vero

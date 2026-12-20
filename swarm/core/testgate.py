@@ -26,6 +26,21 @@ TEST_FILE = re.compile(r"^test.*\.py$")  # come il modello predefinito di unitte
 TEST_DEF = re.compile(r"^\s*(?:async\s+)?def\s+test\w*\s*\(", re.M)
 SUMMARY = re.compile(r"(\d+) (passed|failed|errors?|skipped)")
 RAN = re.compile(r"Ran (\d+) tests?")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")   # sequenze di colore del terminale
+
+
+def plain_env(**extra: str) -> dict:
+    """Ambiente dei processi figli, senza colori. Da Python 3.13 unittest e i traceback si colorano anche quando
+    l'uscita e' catturata, se chi ha avviato il server ha FORCE_COLOR nell'ambiente e non ha NO_COLOR: visto dal
+    vivo il 20/12, i nomi dei test falliti non si leggevano piu' e gli agenti ricevevano le sequenze di colore."""
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", NO_COLOR="1", PYTHON_COLORS="0", **extra)
+    env.pop("FORCE_COLOR", None)
+    return env
+
+
+def plain(text: str) -> str:
+    """Toglie le sequenze di colore rimaste (programmi che non rispettano NO_COLOR)."""
+    return ANSI.sub("", text)
 # nomi dei test non superati: "FAIL: test_x (modulo.Classe.test_x)" di unittest, "FAILED file::test_x" di pytest
 BAD = re.compile(r"^(?:FAIL|ERROR): (\w+)|^(?:FAILED|ERROR) (\S+::\S+)", re.M)   # non "FAILED (failures=2)"
 MAX_BAD = 30
@@ -143,17 +158,17 @@ class TestGate:
         return "python " + " ".join(argv) + where
 
     def _run_once(self, argv: list[str], cwd: Path) -> tuple[str, int]:
-        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+        env = plain_env(PYTHONDONTWRITEBYTECODE="1")
         proc = subprocess.Popen([self.python, *argv], cwd=cwd, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8",
                                 errors="replace", env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         try:
             out, _ = proc.communicate(timeout=self.timeout)
-            return out, proc.returncode
+            return plain(out), proc.returncode
         except subprocess.TimeoutExpired:
             subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
             out, _ = proc.communicate()
-            return f"TIMEOUT dopo {self.timeout}s\n{out}", -1
+            return f"TIMEOUT dopo {self.timeout}s\n{plain(out)}", -1
 
     def run(self, project: str, tests: list[str]) -> dict:
         t0 = time.time()
