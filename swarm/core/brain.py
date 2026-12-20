@@ -33,6 +33,13 @@ RunAgent = Callable[[dict, dict], Awaitable[str]]
 KINDS = ("llm", "deterministic", "inactive", "background")
 WHEN = ("moderatore", "done", "default")
 DONE_MARK = "[FATTO]"
+# I-49: motivo per cui parte il controllo dei test. Solo il primo e' una dichiarazione del Revisore.
+GATE_DONE, GATE_REVIEW, GATE_END = "fatto", "revisione", "fine compito"
+VERDICT_ASK = ("CONTROLLO AUTOMATICO DEI TEST: {tests}\nNel tuo ultimo messaggio non c'e' [FATTO], quindi il compito "
+               "non e' chiuso. Scegli una delle due strade, senza rifare il lavoro gia' fatto:\n"
+               "- se il lavoro rispetta la consegna, rispondi con [FATTO] e un riepilogo breve per il Moderatore;\n"
+               "- se chiedi modifiche, elencale (file, riga, correzione) e non scrivere [FATTO]: andranno al Coder.\n"
+               "I test che passano non bastano da soli: se il codice non fa quello che la consegna chiede, dillo.")
 
 
 class ConfigError(ValueError):
@@ -96,7 +103,9 @@ def check_config(cfg: dict, profiles: list[dict]):
 class Brain:
     """services (tutti facoltativi): llm(profilo, messaggi, opzioni) -> testo; ws_signature() -> impronta del
     workspace; loaded_model() -> nome; memory (Memory); amigdala(comando) -> parere; stats() -> misure;
-    unload() -> scarica i modelli."""
+    unload() -> scarica i modelli; test_gate(trace_id, agente[, motivo]) -> verdetto del controllo dei test;
+    tell(trace_id, testo) -> mette il testo dove gli agenti lo leggono al turno successivo (I-49: il contenuto
+    delle buste serve all'instradamento, non e' cio' che il modello vede)."""
 
     def __init__(self, cfg: dict, profiles: list[dict], log: EventLog, run_agent: RunAgent,
                  notify: Callable[[str, str], Awaitable[None]] | None = None, services: dict | None = None):
@@ -116,6 +125,7 @@ class Brain:
         self.reserve = 1           # F2-11: turni tenuti per la verifica
         self.unverified = False    # lavoro prodotto dopo l'ultima verifica
         self.reserve_used = False
+        self.asked_verdict = False  # I-49: al Revisore il verdetto esplicito si chiede una volta per compito
         self.verifier = next((a["name"] for a in cfg["areas"] if a["kind"] == "llm"
                               and any(r["when"] == "done" for r in a["routes"])), None)
         self.stopped = False
@@ -149,6 +159,12 @@ class Brain:
     async def _ws_sig(self) -> str | None:
         fn = self.services.get("ws_signature")
         return await asyncio.to_thread(fn) if fn else None
+
+    async def _tell(self, env: dict, text: str):
+        """Testo del sistema che gli agenti devono leggere al prossimo turno (nella chat, non solo nella busta)."""
+        fn = self.services.get("tell")
+        if fn:
+            await fn(env["trace_id"], text)
 
     async def _select_stop(self, env: dict, reason: str):
         """La Selezione ferma il compito: segnale al Moderatore."""
@@ -222,10 +238,11 @@ class Brain:
                 if self.notify:
                     await self.notify(f"Turni quasi finiti: il prossimo va al {self.verifier} per verificare lo "
                                       f"stato attuale invece che all'area {area['name']}.", "info")
-                msg = (f"TURNO DI RISERVA: restano {left} turni automatici (limite {self.max_turns}) e l'area "
-                       f"{area['name']} non ne ha altri. Verifica lo stato attuale dei file ed esegui i test: se "
-                       "passano scrivi [FATTO]; altrimenti riassumi per il Moderatore cosa manca e cosa correggere."
-                       f"\n\nMessaggio che era diretto a {area['name']}:\n{env['content']}")
+                head = (f"TURNO DI RISERVA: restano {left} turni automatici (limite {self.max_turns}) e l'area "
+                        f"{area['name']} non ne ha altri. Verifica lo stato attuale dei file ed esegui i test: se "
+                        "passano scrivi [FATTO]; altrimenti riassumi per il Moderatore cosa manca e cosa correggere.")
+                await self._tell(env, head)
+                msg = f"{head}\n\nMessaggio che era diretto a {area['name']}:\n{env['content']}"
                 self.bus.publish(envelope.reply(env, area["name"], self.verifier, "result", msg))
                 return
             agent = self.agent_for(area)
@@ -266,6 +283,18 @@ class Brain:
                     want = "moderatore" if v.get("refused") else "default"
                     r = next((x for x in area["routes"] if x["when"] == want),
                              next(x for x in area["routes"] if x["when"] == "default"))
+            elif gate and area["name"] == self.verifier and r["when"] == "default" and not self.asked_verdict:
+                # I-49: il Revisore non ha scritto [FATTO]. Il controllo dei test parte lo stesso. Se i test passano
+                # tutti, la revisione non va al Coder, che riscriverebbe codice gia' giusto: torna una volta al
+                # Revisore, che deve scegliere tra [FATTO] e modifiche precise. A chiudere resta il Revisore.
+                v = await gate(env["trace_id"], agent["name"], GATE_REVIEW)
+                if v["ok"] and v.get("projects"):
+                    self.asked_verdict = True
+                    ask = VERDICT_ASK.format(tests=v["message"])
+                    await self._tell(env, ask)
+                    self.log.emit("note", env["trace_id"], text="verdetto chiesto al Revisore", agent=agent["name"])
+                    self.bus.publish(envelope.reply(env, agent["address"], area["name"], "review", f"{text}\n\n{ask}"))
+                    return
             self.bus.publish(envelope.reply(env, agent["address"], r["to"], r["type"], text or "(nessun messaggio)"))
         return handle
 
@@ -277,7 +306,7 @@ class Brain:
     def start(self, text: str) -> dict:
         """Nuovo compito: un percept dal Moderatore all'area d'ingresso, con un trace_id nuovo."""
         self.outcome, self.turns, self.stopped, self.last_label, self.last_hint = None, 0, False, None, None
-        self.unverified = self.reserve_used = False
+        self.unverified = self.reserve_used = self.asked_verdict = False
         if self.selection:
             self.selection.reset()
         env = envelope.make(MODERATORE, self.cfg["entry"], "percept", text)

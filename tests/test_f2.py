@@ -191,7 +191,7 @@ class TestCompletamento(unittest.TestCase):
             sent.append(env["content"])
             return script[agent["name"]].pop(0)
 
-        async def gate(trace_id, agent):
+        async def gate(trace_id, agent, why="fatto"):
             return verdicts.pop(0)
         b = Brain(copy.deepcopy(BRAIN), PROFILES, log, run_agent, services={"test_gate": gate})
         b.max_turns = 20
@@ -220,14 +220,19 @@ class TestCompletamento(unittest.TestCase):
         self.assertEqual(b.outcome["type"], "signal")
         self.assertEqual(calls, ["Architetto", "Coder", "Revisore"])
 
-    def test_gate_only_on_done(self):
+    def test_gate_also_after_a_review_without_done(self):
+        # fino a I-48 il controllo partiva solo al [FATTO]; da I-49 parte anche dopo una revisione che non lo contiene
+        # (i casi sono in tests/test_chiusura.py). Qui: con test non superati il flusso resta quello di prima.
         script = {"Architetto": ["piano"], "Coder": ["scritto", "corretto"],
                   "Revisore": ["bug alla riga 2", "[FATTO]"]}
-        verdicts = [{"ok": True, "message": "Controllo test superato."}]
-        b, calls, _ = self.make(script, verdicts)
+        verdicts = [{"ok": False, "projects": ["todo_cli"], "message": "Controllo automatico dei test non superato:\n- 1 fallito"},
+                    {"ok": True, "message": "Controllo test superato."}]
+        b, calls, sent = self.make(script, verdicts)
         b.start("x")
         asyncio.run(b.bus.run_until_idle())
-        self.assertEqual(verdicts, [])  # chiamato una sola volta, al [FATTO]
+        self.assertEqual(verdicts, [])  # chiamato due volte: dopo la revisione senza [FATTO] e al [FATTO]
+        self.assertEqual(calls, ["Architetto", "Coder", "Revisore", "Coder", "Revisore"])
+        self.assertEqual(sent[3], "bug alla riga 2")
         self.assertEqual(b.outcome["type"], "result")
 
 

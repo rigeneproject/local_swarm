@@ -150,10 +150,15 @@ class BrainView:
 
     def _ev_gate(self, rec):
         ok = bool(rec.get("ok"))
-        self.gate["ok" if ok else "ko"] += 1
+        why = rec.get("motivo") or "fatto"       # I-49: il controllo parte anche senza [FATTO]
         where = ", ".join(rec.get("projects") or []) or "nessun progetto con codice modificato"
-        return {"k": "gate", "ok": ok, "area": "Cervelletto",
-                "text": ("Controllo test superato" if ok else "Controllo test respinto") + f": {where}"}
+        if why == "fatto":                       # il contatore resta quello dei [FATTO] confermati e respinti
+            self.gate["ok" if ok else "ko"] += 1
+            head = "Controllo test superato" if ok else "Controllo test respinto"
+        else:
+            head = (("Controllo finale senza [FATTO]" if why == "fine compito" else "Controllo dopo la revisione")
+                    + (": test superati" if ok else ": test non superati"))
+        return {"k": "gate", "ok": ok, "area": "Cervelletto", "text": f"{head}: {where}"}
 
     def _ev_amigdala(self, rec):
         final = rec.get("final") or "?"

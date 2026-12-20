@@ -162,6 +162,27 @@ class TestPiano(unittest.TestCase):
         self.assertIn("tentativo 2 di 2", text)
         self.assertIn("FAIL: test_somma", text)
 
+    def test_reopen_puts_a_closed_stage_back(self):
+        self.assertFalse(self.store.reopen("demo", "T-1", "x"))                          # non chiusa: nulla da riaprire
+        self.store.record("demo", "T-1", False, "accettazione non superata")
+        self.store.record("demo", "T-1", True, trace="tr-1")
+        self.store.record("demo", "T-2", True, trace="tr-2")
+        self.assertTrue(self.store.reopen("demo", "T-1", "Test rinforzati: mancava il caso dei numeri negativi."))
+        pos = stages.position(self.plan, self.store)
+        self.assertEqual((pos["stato"], pos["stage"]["id"], pos["tentativi"], pos["done"]), ("aperta", "T-1", 0, 1))
+        self.assertTrue(self.store.done("demo", "T-2"))                                  # le altre restano chiuse
+        brief = stages.stage_brief("Regole.", self.plan, pos, self.store.last("demo", "T-1"))
+        self.assertIn("Nota del Moderatore su questa tappa:\nTest rinforzati", brief)
+        self.assertNotIn("tentativo", brief)                                             # non e' un secondo tentativo
+        again = stages.StageStore(self.base / "memory" / "tappe.json")                   # su disco, con la storia
+        old = again.data["demo"]["riaperte"]
+        self.assertEqual((len(old), old[0]["id"], old[0]["chiusura"]["trace"], old[0]["chiusura"]["tentativi"]),
+                         (1, "T-1", "tr-1", 2))
+        again.record("demo", "T-1", True, trace="tr-3")                                  # richiusa: la nota non serve piu'
+        self.assertEqual(again.last("demo", "T-1"), "")
+        self.assertEqual(stages.position(self.plan, again)["stage"]["id"], "T-3")
+        self.assertEqual(len(again.data["demo"]["riaperte"]), 1)
+
     def test_acceptance(self):
         t = self.plan["tappe"][0]
         folder = self.ws / "demo"
@@ -169,11 +190,11 @@ class TestPiano(unittest.TestCase):
         self.assertEqual((r["ok"], r["missing"]), (False, ["calc.py"]))
         (folder / "calc.py").write_text(GOOD, encoding="utf-8")
         r = stages.acceptance(self.plan, t, self.ws)
-        self.assertEqual((r["ok"], r["passed"], r["expected"]), (True, 2, 2))
+        self.assertEqual((r["ok"], r["passed"], r["expected"], r["bad"]), (True, 2, 2, []))
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ["calc.py"])            # lavora su una copia
         (folder / "calc.py").write_text(BAD, encoding="utf-8")
         r = stages.acceptance(self.plan, t, self.ws)
-        self.assertEqual((r["ok"], r["failed"]), (False, 1))
+        self.assertEqual((r["ok"], r["failed"], r["bad"]), (False, 1, ["test_somma"]))
         self.assertIn("test_somma", r["tail"])
         self.assertIn("non superata", r["why"])
 
@@ -198,6 +219,80 @@ class TestPiano(unittest.TestCase):
         self.assertLess(r["seconds"], 20)
 
 
+class TestRiapri(unittest.TestCase):
+    """bench/riapri_tappa.py: una tappa chiusa torna da fare solo se il lavoro non supera i test di oggi."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        ws = self.root / "workspace"
+        (ws / "demo").mkdir(parents=True)
+        (self.root / "swarm").mkdir()
+        (self.root / "swarm" / "config.json").write_text(json.dumps({"workspace": str(ws)}), encoding="utf-8")
+        make_plan(self.root / "piani")
+        (ws / "demo" / "calc.py").write_text(GOOD, encoding="utf-8")
+        (ws / "demo" / "testo.py").write_text("def grida(s):\n    return s.upper()\n", encoding="utf-8")
+        self.state = self.root / "memory" / "tappe.json"
+        store = stages.StageStore(self.state)
+        store.record("demo", "T-1", True, trace="tr-1")
+        store.record("demo", "T-2", True, trace="tr-2")
+        sp = importlib.util.spec_from_file_location("riapri_tappa", ROOT / "bench" / "riapri_tappa.py")
+        self.tool = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(self.tool)
+
+    def stronger(self):
+        """Il Moderatore aggiunge due casi: uno il lavoro lo supera gia', l'altro no."""
+        (self.root / "piani" / "demo" / "accettazione" / "test_acc_calc.py").write_text(
+            ACC + "\n    def test_testo(self):\n        with self.assertRaises(TypeError):\n            calc.somma('a', 1)\n"
+                  "\n    def test_booleano(self):\n        with self.assertRaises(TypeError):\n            calc.somma(True, 1)\n",
+            encoding="utf-8")
+
+    def test_work_that_passes_todays_tests_stays_closed(self):
+        out = self.tool.riapri(self.root, "demo", ["T-1"], "Controllo.")
+        self.assertIn("T-1: il lavoro nella cartella supera i test di oggi (2 su 2): resta chiusa.", out[0])
+        self.assertTrue(stages.StageStore(self.state).done("demo", "T-1"))
+
+    def test_stronger_tests_reopen_the_stage_and_name_what_fails(self):
+        self.stronger()
+        out = self.tool.riapri(self.root, "demo", ["T-1", "T-2"], "Aggiunto il caso dei booleani.")
+        store = stages.StageStore(self.state)
+        self.assertFalse(store.done("demo", "T-1"))
+        self.assertTrue(store.done("demo", "T-2"))                                       # supera ancora i suoi test
+        note = store.last("demo", "T-1")
+        for piece in ("Tappa riaperta dal Moderatore", "Aggiunto il caso dei booleani.", "calc.py",
+                      "non riscriverli da capo", "3 passati, 1 falliti", "Test non superati: test_booleano."):
+            self.assertIn(piece, note)
+        self.assertNotIn("test_testo", note)
+        self.assertIn("T-1: riaperta.", out[0])
+        self.assertIn("T-2: il lavoro nella cartella supera", out[1])
+        self.assertEqual(out[-1], "Progetto demo: 1 tappe chiuse su 3; prossima: T-1 (aperta).")
+        self.assertEqual(store.data["demo"]["riaperte"][0]["chiusura"]["trace"], "tr-1")
+
+    def test_a_wrong_request_changes_nothing(self):
+        self.stronger()
+        before = self.state.read_text(encoding="utf-8")
+        for project, sids in (("demo", ["T-9"]), ("demo", ["T-3"]), ("demo", ["T-1", "T-9"]), ("altro", ["T-1"])):
+            with self.assertRaises(SystemExit):
+                self.tool.riapri(self.root, project, sids, "x")
+        self.assertEqual(self.state.read_text(encoding="utf-8"), before)
+
+    def test_force_reopens_work_that_still_passes(self):
+        self.tool.riapri(self.root, "demo", ["T-2"], "Da rifare con un altro metodo.", forza=True)
+        store = stages.StageStore(self.state)
+        self.assertFalse(store.done("demo", "T-2"))
+        self.assertIn("riaperta lo stesso dal Moderatore", store.last("demo", "T-2"))
+
+    def test_the_tool_refuses_to_run_beside_a_live_server(self):
+        import socket
+        with socket.socket() as srv:
+            srv.bind(("127.0.0.1", 0))
+            srv.listen(1)
+            self.assertTrue(self.tool.server_acceso(srv.getsockname()[1]))
+            port = srv.getsockname()[1]
+        self.assertFalse(self.tool.server_acceso(port))
+
+
 class TestPianoDotAgi(unittest.TestCase):
     """Il piano vero: le tappe pronte hanno test di accettazione che le soluzioni di riferimento superano."""
 
@@ -214,8 +309,11 @@ class TestPianoDotAgi(unittest.TestCase):
 
     def test_plan_is_valid(self):
         ready = [t["id"] for t in self.plan["tappe"] if t["pronta"]]
-        self.assertEqual(ready, ["DA-10", "DA-11", "DA-12"])
+        self.assertEqual(ready, ["DA-10", "DA-11", "DA-12", "DA-13"])
         self.assertEqual(len(self.plan["tappe"]), 11)
+        raw = json.loads((PIANI / "dot_agi" / "piano.json").read_text(encoding="utf-8"))
+        for t in raw["tappe"]:                                                           # nessuna consegna viene troncata
+            self.assertLessEqual(len(t["consegna"].strip()), stages.MAX_BRIEF, t["id"])
         par = {p["id"] for p in ind.carica_parametri(PIANI / "dot_agi" / "parametri.json")["parametri"]} | {"V1"}
         for t in self.plan["tappe"]:
             self.assertTrue(t["parametri"] and set(t["parametri"]) <= par, t["id"])      # ogni tappa dice a che cosa serve
@@ -225,7 +323,7 @@ class TestPianoDotAgi(unittest.TestCase):
 
     def test_reference_solutions_pass_and_empty_ones_fail(self):
         ref = PIANI / "dot_agi" / "riferimento"
-        for t in self.plan["tappe"][:3]:
+        for t in [t for t in self.plan["tappe"] if t["pronta"]]:
             mod = t["file"][0]
             target = self.ws / "dot_agi" / mod
             target.write_text("", encoding="utf-8")

@@ -31,7 +31,7 @@ from fastapi.responses import FileResponse
 
 import monitor
 from core import amigdala, homeostasis
-from core.brain import Brain, load_config
+from core.brain import GATE_DONE, GATE_END, GATE_REVIEW, Brain, load_config
 from core.events import EventLog
 from core.memory import Memory
 from core.selection import STOP, WARN
@@ -111,6 +111,8 @@ class Swarm:
         self.task_res = {"ram_min_gb": None, "swap_max_pct": None}
         self.gate = TestGate(Path(self.cfg["workspace"]))
         self.task_gate: bool | None = None   # ultimo verdetto del controllo dei test nel compito
+        self.task_gate_why: str | None = None  # I-49: da dove viene quel verdetto ([FATTO], revisione, fine compito)
+        self.gate_refused = False            # il Moderatore ha rifiutato il controllo in questo compito
         self.advisor: Advisor | None = None  # F2-07, creato al primo compito (servono le dimensioni dei modelli)
         self.turn_tokens = 0
         # F2-04: vista del cervello, chat diretta e coda dei progetti
@@ -454,7 +456,7 @@ class Swarm:
         self.metrics_file = SESS_DIR / f"metrics_{stem}.json"
         services = {"llm": self.llm_call, "ws_signature": lambda: self.snaps.signature(),
                     "loaded_model": lambda: self.loaded_model, "memory": self.memory, "stats": self.stats_now,
-                    "unload": self.unload, "amigdala": self.assess_command}
+                    "unload": self.unload, "amigdala": self.assess_command, "tell": self.tell}
         if self.cfg.get("test_gate", True):
             services["test_gate"] = self.test_gate
         if (self.cfg.get("cpm01") or {}).get("enabled", True):
@@ -525,6 +527,15 @@ class Swarm:
 
     async def notice(self, text: str, level: str = "info"):
         await self.add_entry({"kind": "system", "text": text, "level": level})
+
+    async def tell(self, trace_id: str | None, text: str, level: str = "info", shown: str | None = None):
+        """I-49: messaggio del sistema che anche gli agenti leggono, al loro prossimo turno nel compito. Un avviso
+        normale (notice) lo vede solo il Moderatore: gli agenti ricevono la chat del compito, non le buste del bus.
+        `shown` e' il testo breve per la chat, quando quello per gli agenti e' lungo."""
+        entry = {"kind": "system", "text": shown or text, "level": level, "per_agenti": text}
+        if trace_id:
+            entry["trace_id"] = trace_id
+        await self.add_entry(entry)
 
     async def add_entry(self, entry: dict):
         entry.setdefault("id", uuid.uuid4().hex[:10])
@@ -632,8 +643,11 @@ class Swarm:
             await self.take_snapshot(f"prima di: {command[:100]}")
         return ok, note
 
-    async def test_gate(self, trace_id: str, agent: str) -> dict:
-        """F2-02: al [FATTO] il codice esegue tutti i test dei progetti toccati (dopo l'approvazione del Moderatore)."""
+    async def test_gate(self, trace_id: str, agent: str, why: str = GATE_DONE) -> dict:
+        """F2-02: al [FATTO] il codice esegue tutti i test dei progetti toccati (dopo l'approvazione del Moderatore).
+        I-49: lo stesso controllo parte anche senza [FATTO]: dopo una revisione che non lo contiene (why =
+        revisione) e a fine compito, se il compito si ferma per limite di turni o per la Selezione (why = fine
+        compito). Cosi' il verdetto viene dalla prova e non dipende da una parola scritta da un modello."""
         gate = self.gate
         plan = await asyncio.to_thread(gate.plan)
         runs, refused = [], False
@@ -650,14 +664,31 @@ class Swarm:
                     break
                 runs.append(await asyncio.to_thread(gate.run, pr, tests))
         v = gate.verdict(plan, runs, refused)
-        self.events.emit("gate", trace_id, agent=agent, ok=v["ok"], refused=refused, projects=v["projects"],
-                         runs=v["runs"], missing=v["missing"], shrunk=v["shrunk"])
-        self.events.add_metric("Cervelletto", gate_ok=int(v["ok"]), gate_ko=int(not v["ok"]))
+        if not v["ok"] and why != GATE_DONE:      # nessuno ha scritto [FATTO]: non c'e' niente da respingere
+            v["message"] = v["message"].replace("[FATTO] respinto dal controllo automatico dei test:",
+                                                "Controllo automatico dei test non superato:", 1)
+        self.events.emit("gate", trace_id, agent=agent, motivo=why, ok=v["ok"], refused=refused,
+                         projects=v["projects"], runs=v["runs"], missing=v["missing"], shrunk=v["shrunk"])
+        if why == GATE_DONE:                      # la misura del Cervelletto conta i [FATTO] giusti e sbagliati
+            self.events.add_metric("Cervelletto", gate_ok=int(v["ok"]), gate_ko=int(not v["ok"]))
         self.task_res["test_gate"] = [r for r in v["runs"]] if v["ok"] else "respinto"
-        if v["projects"] or refused:
-            self.task_gate = v["ok"]
-        await self.notice(v["message"].split("\n")[0] if not v["ok"] else v["message"],
-                          "ok" if v["ok"] else "warn")
+        self.gate_refused = self.gate_refused or refused
+        judged = bool(v["projects"]) or refused
+        if judged:
+            self.task_gate, self.task_gate_why = v["ok"], why
+        lines = v["message"].split("\n")
+        short = (lines[0] + (" " + lines[1].lstrip("- ").strip() if len(lines) > 1 else ""))[:400]
+        if why == GATE_DONE:
+            if v["ok"]:
+                await self.notice(v["message"], "ok")
+            else:     # I-49: chi riceve il [FATTO] respinto deve leggerne il motivo, altrimenti ripete se stesso
+                await self.tell(trace_id, v["message"], "warn", shown=short)
+        elif why == GATE_END:
+            if judged:
+                await self.notice("Controllo finale (compito fermato senza [FATTO]). " + (v["message"] if v["ok"] else short),
+                                  "ok" if v["ok"] else "warn")
+        elif judged and not v["ok"]:              # revisione senza [FATTO] e test non superati: tutto prosegue
+            await self.notice("Dopo la revisione, senza [FATTO]. " + short, "info")
         return v
 
     async def make_advisor(self):
@@ -818,6 +849,8 @@ Regole:
                     role, text = "assistant", body
                 else:
                     role, text = "user", f"[{e['agent']}]: {body}"
+            elif e["kind"] == "system" and e.get("per_agenti"):
+                role, text = "user", f"[Sistema]: {e['per_agenti']}"    # I-49: es. perche' un [FATTO] e' respinto
             else:
                 continue
             if msgs and msgs[-1]["role"] == role:
@@ -1055,6 +1088,7 @@ File nel workspace (indice della Memoria):
         if not name:
             return
         rec = {"project": name, "trace_id": trace_id, "esito": esito, "verified": self.task_gate,
+               "controllo": self.task_gate_why if self.task_gate is not None else None,   # I-49: origine del verdetto
                "secondi": round(seconds), "turni": self.brain.turns, "ts": round(time.time(), 1),
                "session": self.session_file.name}
         self.project_last[name] = rec
@@ -1181,7 +1215,7 @@ File nel workspace (indice della Memoria):
             self.brain.reserve = int(self.cfg.get("verify_reserve_turns", 1))
             self.gate = TestGate(Path(self.cfg["workspace"]), timeout=self.cfg.get("command_timeout_s", 120))
             await asyncio.to_thread(self.gate.begin)
-            self.task_gate = None
+            self.task_gate, self.task_gate_why, self.gate_refused = None, None, False
             await self.make_advisor()
             if self.advisor:
                 self.advisor.begin()
@@ -1198,6 +1232,13 @@ File nel workspace (indice della Memoria):
                     break
             out = self.brain.outcome
             frm = out["from"].split("/")[0] if out else None
+            # I-49: compito fermato senza [FATTO], per limite di turni o dalla Selezione. Il controllo dei test parte
+            # lo stesso sullo stato lasciato nella cartella: non riparte nessun agente, cambia solo il verdetto
+            # registrato (e, per un progetto a tappe, se i test di accettazione vengono eseguiti).
+            halted = (out is None and self.brain.stopped) or (
+                out is not None and out["type"] == "signal" and frm == "Selezione")
+            if halted and "test_gate" in self.brain.services and not self.gate_refused:
+                await self.test_gate(env["trace_id"], "Controllo finale", GATE_END)
             if out and out["type"] == "result" and frm in ("Memoria", "Amigdala", "Omeostasi"):
                 await self.add_entry({"kind": "system", "text": out["content"], "level": "info",
                                       "trace_id": env["trace_id"], "area": frm})

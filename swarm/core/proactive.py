@@ -87,7 +87,12 @@ def event_facts(events: list[dict]) -> list[str]:
         if by.get("model"):
             facts.append(f"Scambi di modello: {by['model']} in {len(turns)} turni "
                          f"({len(turns) / by['model']:.1f} turni per scambio; ogni scambio costa circa 20 s)")
-    gates = [e for e in events if e.get("ev") == "gate"]
+    every = [e for e in events if e.get("ev") == "gate"]
+    gates = [e for e in every if (e.get("motivo") or "fatto") == "fatto"]     # I-49: gli altri non rispondono a un [FATTO]
+    late = [e for e in every if e.get("motivo") == "fine compito" and e.get("projects")]
+    if late:
+        facts.append(f"Compiti fermati senza [FATTO] e controllati lo stesso: {len(late)}, di cui "
+                     f"{sum(1 for e in late if e.get('ok'))} con tutti i test superati")
     if gates:
         ko = [e for e in gates if not e.get("ok")]
         where = sorted({p for e in ko for p in (e.get("projects") or [])})

@@ -153,6 +153,25 @@ class StageStore:
         self.save()
         return True
 
+    def reopen(self, project: str, sid: str, note: str = "") -> bool:
+        """Decisione del Moderatore: una tappa chiusa torna da fare, per esempio dopo che i suoi test di accettazione
+        sono stati rinforzati. La chiusura di prima non si cancella: passa in 'riaperte'. La nota arriva agli agenti
+        con la consegna, al posto dell'esito del tentativo precedente."""
+        p = self._p(project)
+        if sid not in p["fatte"]:
+            return False
+        if not isinstance(p.get("riaperte"), list):
+            p["riaperte"] = []
+        p["riaperte"].append({"id": sid, "chiusura": p["fatte"].pop(sid), "ts": round(time.time(), 1),
+                              "nota": note[:1500]})
+        p["tentativi"].pop(sid, None)
+        if note.strip():
+            p["ultimo"][sid] = note.strip()[:1500]
+        else:
+            p["ultimo"].pop(sid, None)
+        self.save()
+        return True
+
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_name(self.path.name + ".tmp")
@@ -221,9 +240,11 @@ def stage_brief(base: str, plan: dict, pos: dict, last: str = "") -> str:
              f"Criterio di chiusura, deciso prima e verificato dal codice: passano tutti i test di {t['accettazione']}, "
              f"che e' gia' nella cartella. Leggilo: e' la specifica. Non modificarlo: il Moderatore ne tiene una copia "
              f"e conta quella. Fai solo questa tappa."]
-    if last:
+    if last and pos["tentativi"]:
         parts += ["", f"Questo e' il tentativo {pos['tentativi'] + 1} di {plan['max_tentativi']}. "
                       f"Esito del tentativo precedente:", last]
+    elif last:                # tappa riaperta: non c'e' un tentativo precedente, c'e' la nota di chi l'ha riaperta
+        parts += ["", "Nota del Moderatore su questa tappa:", last]
     return "\n".join(parts)
 
 
@@ -257,7 +278,8 @@ def acceptance(plan: dict, stage: dict, ws: Path, python: str | None = None) -> 
     src = Path(ws) / plan["progetto"]
     master = Path(plan["folder"]) / ACC_DIR / stage["accettazione"]
     res = {"ok": False, "passed": 0, "failed": 0, "errors": 0, "ran": 0, "expected": count_tests(master),
-           "missing": [f for f in stage["file"] if not (src / f).is_file()], "why": "", "tail": "", "seconds": 0.0}
+           "missing": [f for f in stage["file"] if not (src / f).is_file()], "why": "", "tail": "", "seconds": 0.0,
+           "bad": []}        # bad: nomi dei test non superati (al piu' 30)
     if res["missing"]:
         res["why"] = "mancano i file richiesti: " + ", ".join(res["missing"])
         res["tail"] = res["why"]
@@ -274,7 +296,8 @@ def acceptance(plan: dict, stage: dict, ws: Path, python: str | None = None) -> 
     ran = r["passed"] + r["failed"] + r["errors"] + r["skipped"]
     res.update(passed=r["passed"], failed=r["failed"], errors=r["errors"], ran=ran,
                ok=bool(r["ok"]) and ran >= res["expected"] and not r["skipped"],
-               tail="\n".join(out.strip().splitlines()[-30:]), seconds=round(time.time() - t0, 1))
+               tail="\n".join(out.strip().splitlines()[-30:]), seconds=round(time.time() - t0, 1),
+               bad=list(dict.fromkeys(re.findall(r"^(?:FAIL|ERROR): (\w+)", out, re.M)))[:30])
     res["why"] = (f"accettazione superata: {r['passed']} test su {res['expected']}" if res["ok"] else
                   f"accettazione non superata: {r['passed']} passati, {r['failed']} falliti, {r['errors']} errori "
                   f"su {res['expected']} test")

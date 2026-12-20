@@ -61,6 +61,54 @@ class TestValida(unittest.TestCase):
         del g["obiettivi"]["G1"]
         self.assertTrue(any("G1" in e for e in genoma.valida(g)))
 
+    # --- casi aggiunti il 2026-12-20 (tappa riaperta): mancavano, e un genoma senza limiti risultava valido ---
+    def test_obiettivo_mancante_nominato(self):
+        g = valido()
+        del g["obiettivi"]["G0"]
+        self.assertTrue(any("G0" in e for e in genoma.valida(g)))
+        g = valido()
+        g["obiettivi"] = {}
+        err = genoma.valida(g)
+        self.assertTrue(any("G0" in e for e in err) and any("G1" in e for e in err), err)
+
+    def test_un_errore_non_nasconde_l_altro(self):
+        g = valido()
+        del g["obiettivi"]["G1"]
+        g["obiettivi"]["G0"] = []                                # G1 manca E G0 e' sbagliato: vanno detti tutti e due
+        err = genoma.valida(g)
+        self.assertTrue(any("G0" in e for e in err) and any("G1" in e for e in err), err)
+        g = valido()
+        g["versione"], g["limiti"]["max_passi"], g["permessi"] = 0, 0, "x"
+        err = genoma.valida(g)
+        for nome in ("versione", "max_passi", "permessi"):
+            self.assertTrue(any(nome in e for e in err), f"{nome}: {err}")
+
+    def test_limite_mancante_nominato(self):
+        for nome in ("max_profondita", "max_tentativi", "max_passi"):
+            g = valido()
+            del g["limiti"][nome]
+            err = genoma.valida(g)
+            self.assertTrue(any(nome in e for e in err), f"manca {nome}: {err}")
+
+    def test_limiti_vuoti_non_sono_validi(self):
+        g = valido()
+        g["limiti"] = {}
+        err = genoma.valida(g)
+        for nome in ("max_profondita", "max_tentativi", "max_passi"):
+            self.assertTrue(any(nome in e for e in err), f"limiti vuoti, {nome}: {err}")
+
+    def test_forme_strane_non_sollevano(self):
+        for campo, v in (("obiettivi", {"G0": None, "G1": 3}), ("obiettivi", {"G0": [["a"]], "G1": [{"x": 1}]}),
+                         ("obiettivi", []), ("limiti", []), ("limiti", {"max_passi": [1]}), ("limiti", "3"),
+                         ("permessi", [None]), ("permessi", [["a"]]), ("permessi", {"a": 1}), ("versione", [1]),
+                         ("identita", ["nome"])):
+            g = valido()
+            g[campo] = v
+            err = genoma.valida(g)
+            self.assertIsInstance(err, list, f"{campo}={v!r}")
+            self.assertTrue(err, f"{campo}={v!r}")
+            self.assertTrue(all(isinstance(e, str) and e.strip() for e in err), f"{campo}={v!r}: {err}")
+
     def test_limiti(self):
         for nome, sbagliati in (("max_profondita", (0, 11, "3", 2.0, True)), ("max_tentativi", (0, 11, None)),
                                 ("max_passi", (0, 1001, -5))):
@@ -129,6 +177,15 @@ class TestModifica(unittest.TestCase):
             genoma.modifica(g, "limiti", {"max_profondita": 99, "max_tentativi": 2, "max_passi": 50}, True)
         self.assertEqual(g, valido())
 
+    def test_non_si_possono_togliere_i_limiti(self):             # aggiunto il 2026-12-20
+        for limiti in ({}, {"max_profondita": 3, "max_tentativi": 2}):
+            g = valido()
+            with self.assertRaises(ValueError):
+                genoma.modifica(g, "limiti", limiti, True)
+            self.assertEqual(g, valido())
+        with self.assertRaises(ValueError):
+            genoma.modifica(valido(), "obiettivi", {"G1": ["imparare dai propri errori"]}, True)
+
 
 class TestCarica(unittest.TestCase):
     def setUp(self):
@@ -160,6 +217,25 @@ class TestCarica(unittest.TestCase):
         with self.assertRaises(ValueError) as cm:
             genoma.carica(self.percorso)
         self.assertIn("max_passi", str(cm.exception))
+
+    def test_genoma_senza_un_limite(self):                       # aggiunto il 2026-12-20
+        g = valido()
+        del g["limiti"]["max_tentativi"]
+        self.scrivi(json.dumps(g))
+        with self.assertRaises(ValueError) as cm:
+            genoma.carica(self.percorso)
+        self.assertIn("max_tentativi", str(cm.exception))
+
+    def test_json_valido_ma_non_un_genoma(self):                 # aggiunto il 2026-12-20
+        for testo in ("[1, 2, 3]", '"genoma"', "null", "{}"):
+            self.scrivi(testo)
+            with self.assertRaises(ValueError):
+                genoma.carica(self.percorso)
+
+    def test_file_assente(self):                                 # aggiunto il 2026-12-20
+        # un file che non c'e' non e' un file rovinato: l'errore deve dirlo
+        with self.assertRaises(FileNotFoundError):
+            genoma.carica(os.path.join(self.tmp.name, "non_esiste.json"))
 
 
 if __name__ == "__main__":

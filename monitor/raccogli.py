@@ -130,7 +130,8 @@ def activity(events: list[dict], outcomes: list[dict], ws: Path) -> dict:
         tid = e.get("trace_id")
         o = proj_of.get(tid, {})
         tasks.append({"trace": tid, "fine": e["ts"], "progetto": o.get("project"), "esito": e.get("esito"),
-                      "verificato": o.get("verified"), "turni": e.get("turni"), "secondi": e.get("seconds"),
+                      "verificato": o.get("verified"), "controllo": o.get("controllo"),
+                      "turni": e.get("turni"), "secondi": e.get("seconds"),
                       "joule_netti": e.get("net_j"), "cambi_modello": e.get("model_changes")})
 
     turns = defaultdict(lambda: {"turni": 0, "secondi": 0.0, "token": 0, "joule_netti": 0.0, "max_s": 0.0})
@@ -178,7 +179,9 @@ def activity(events: list[dict], outcomes: list[dict], ws: Path) -> dict:
     auto_refused = [{"agente": a.get("agent"), "perche": a.get("why"), "comando": (a.get("command") or "")[:200]}
                     for a in by["auto_approval"] if not a.get("ok")]
 
-    gates = [{"ts": g["ts"], "ok": g.get("ok"), "rifiutato": g.get("refused"), "progetti": g.get("projects"),
+    # "motivo": fatto = al [FATTO] del Revisore; revisione e fine compito = senza [FATTO] (dal 20/12, I-49)
+    gates = [{"ts": g["ts"], "motivo": g.get("motivo") or "fatto", "trace": g.get("trace_id"),
+              "ok": g.get("ok"), "rifiutato": g.get("refused"), "progetti": g.get("projects"),
               "prove": [{k: r.get(k) for k in ("project", "passed", "failed", "errors")} for r in g.get("runs") or []],
               "mancanti": g.get("missing"), "ridotti": g.get("shrunk")} for g in by["gate"]]
     stages = [{k: s.get(k) for k in ("ts", "phase", "project", "id", "tentativo", "ok", "why", "passed", "failed",
@@ -468,6 +471,15 @@ def signals(d: dict, now: float) -> list[str]:
     for t in done:
         if t["verificato"] is not True:
             s.append(f"NON VERIFICATO: {t['progetto'] or '(chat)'} · {t['esito']} · {t['turni']} turni, {t['secondi']:.0f} s (traccia {t['trace']})")
+        elif t.get("controllo") == "fine compito":
+            s.append(f"TEST SUPERATI SENZA [FATTO]: {t['progetto'] or '(chat)'} · {t['esito']} · il controllo finale ha "
+                     f"trovato i test superati (traccia {t['trace']})")
+    # misura del suggerimento 1 del report del 20/12: compiti fermati senza che il controllo dei test sia mai partito
+    judged = {g["trace"] for g in a["controlli_test"]}
+    halted = [t for t in done if str(t["esito"]) == "limite turni" or str(t["esito"]).endswith("da Selezione")]
+    if halted:
+        s.append(f"Compiti fermati (limite di turni o Selezione): {len(halted)}, di cui senza alcun controllo dei test: "
+                 f"{sum(1 for t in halted if t['trace'] not in judged)}")
     for st in a["arresti_selezione"]:
         if st["arresto"]:
             s.append(f"ARRESTO della Selezione: {st['arresto']} ({hhmm(st['ts'])})")
@@ -564,7 +576,8 @@ def render(d: dict) -> str:
         L.append(f"  scrittura da comando · {w['agente']} · {w['esito']}: {w['comando'][:150]}")
     L.append("\n== CONTROLLI DEI TEST ==")
     for g in a["controlli_test"]:
-        L.append(f"- {hhmm(g['ts'])} ok={g['ok']} rifiutato={g['rifiutato']} {g['prove']} mancanti={g['mancanti']} ridotti={g['ridotti']}")
+        L.append(f"- {hhmm(g['ts'])} motivo={g['motivo']} ok={g['ok']} rifiutato={g['rifiutato']} {g['prove']} "
+                 f"mancanti={g['mancanti']} ridotti={g['ridotti']}")
     L.append("\n== SELEZIONE, MESSAGGI, MODELLI ==")
     for s in a["arresti_selezione"]:
         L.append(f"- {hhmm(s['ts'])} {s['agente']}: arresto={s['arresto']} ciclo_strumenti={s['ciclo_strumenti']}")

@@ -122,6 +122,71 @@ class TestRegistro(unittest.TestCase):
             reg.aggiungi(self.p, {"i": 2})
         self.assertEqual(self.righe(), prima)
 
+    # --- casi aggiunti il 2026-12-20 (tappa riaperta): una riga JSON che non e' un oggetto faceva sollevare verifica ---
+    def test_file_vuoto(self):
+        open(self.p, "w", encoding="utf-8").close()
+        self.assertEqual(reg.verifica(self.p), (True, None))
+        self.assertEqual(reg.leggi(self.p), [])
+        r = reg.aggiungi(self.p, {"tipo": "inizio"})
+        self.assertEqual((r["n"], r["prec"]), (1, reg.GENESI))
+        self.assertEqual(reg.verifica(self.p), (True, None))
+
+    def test_riga_json_che_non_e_un_oggetto(self):
+        for riga in ("[1, 2, 3]", "42", '"testo"', "null", "true"):
+            reg.aggiungi(self.p, {"i": 0})
+            with open(self.p, "a", encoding="utf-8") as f:
+                f.write(riga + "\n")
+            self.assertEqual(reg.verifica(self.p), (False, 2), riga)
+            self.riscrivi([riga])
+            self.assertEqual(reg.verifica(self.p), (False, 1), riga)
+            os.remove(self.p)
+
+    def test_oggetto_senza_le_chiavi_della_riga(self):
+        reg.aggiungi(self.p, {"i": 0})
+        buona = self.righe()[0]
+        for riga in ("{}", '{"n": 2}', '{"evento": {"i": 1}}'):
+            self.riscrivi([buona, riga])
+            self.assertEqual(reg.verifica(self.p), (False, 2), riga)
+        prec = json.loads(buona)["impronta"]
+        for manca in ("n", "prec", "evento", "impronta"):        # una riga coerente a cui e' stata tolta una chiave
+            r = {"n": 2, "prec": prec, "evento": None, "impronta": reg.impronta(prec, 2, None)}
+            del r[manca]
+            self.riscrivi([buona, json.dumps(r)])
+            self.assertEqual(reg.verifica(self.p), (False, 2), f"senza {manca}")
+
+    def test_n_sbagliato(self):
+        for i in range(3):
+            reg.aggiungi(self.p, {"i": i})
+        righe = self.righe()
+        for sbagliato in (5, 0, "2", None):                      # n parte da 1 e cresce di 1
+            r = json.loads(righe[1])
+            r["n"] = sbagliato
+            self.riscrivi([righe[0], json.dumps(r), righe[2]])
+            self.assertEqual(reg.verifica(self.p), (False, 2), repr(sbagliato))
+
+    def test_leggi_non_nasconde_le_righe_rovinate(self):
+        reg.aggiungi(self.p, {"i": 0})
+        with open(self.p, "a", encoding="utf-8") as f:
+            f.write("questa non e' una riga valida\n")
+        with self.assertRaises(ValueError):
+            reg.leggi(self.p)
+
+    def test_non_aggiunge_dopo_una_riga_che_non_e_un_oggetto(self):
+        reg.aggiungi(self.p, {"i": 0})
+        with open(self.p, "a", encoding="utf-8") as f:
+            f.write("[1, 2, 3]\n")
+        prima = self.righe()
+        with self.assertRaises(ValueError):
+            reg.aggiungi(self.p, {"i": 1})
+        self.assertEqual(self.righe(), prima)
+
+    def test_file_in_utf8(self):
+        reg.aggiungi(self.p, {"testo": "città più vicina"})
+        with open(self.p, "rb") as f:
+            riga = json.loads(f.read().decode("utf-8"))
+        self.assertEqual(riga["evento"], {"testo": "città più vicina"})
+        self.assertEqual(riga["impronta"], reg.impronta(reg.GENESI, 1, {"testo": "città più vicina"}))
+
 
 if __name__ == "__main__":
     unittest.main()

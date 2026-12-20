@@ -4,6 +4,7 @@ import json
 import os
 
 GENESI = "0" * 64
+CHIAVI = ("n", "prec", "evento", "impronta")
 
 
 def impronta(prec, n, evento) -> str:
@@ -27,8 +28,8 @@ def verifica(percorso):
     for k, riga in enumerate(_righe(percorso), 1):
         try:
             r = json.loads(riga)
-            ok = (isinstance(r, dict) and r.get("n") == k and r.get("prec") == prec
-                  and r.get("impronta") == impronta(prec, k, r.get("evento")))
+            ok = (isinstance(r, dict) and all(c in r for c in CHIAVI) and r["n"] == k and r["prec"] == prec
+                  and r["impronta"] == impronta(prec, k, r["evento"]))
         except ValueError:
             ok = False
         if not ok:
