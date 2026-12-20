@@ -1,0 +1,6 @@
+This is a sample text file for testing word statistics.
+The text contains various words, some repeated multiple times.
+This file is used to test the word counting functionality.
+Words like "the", "is", and "file" appear more than once.
+The quick brown fox jumps over the lazy dog.
+Testing word frequency counting with different words.

@@ -1,0 +1,10 @@
+{
+ "id": "20261220_155056_455",
+ "ts": 1797778256.4973812,
+ "label": "prima di: python -m unittest -v test_acc_validatore",
+ "trace_id": "39a11a49c78c",
+ "files": 52,
+ "bytes": 102424,
+ "skipped_large": [],
+ "signature": "41650cc363fba90cd48143c36a894a2c87a7c29e"
+}

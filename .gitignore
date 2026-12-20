@@ -23,5 +23,6 @@ id_rsa*
 credentials*
 
 # Windows
+report/dati/*.txt
 Thumbs.db
 desktop.ini

@@ -1,12 +1,17 @@
 {
  "ESECUZIONE": {
-  "n": 10,
-  "D": 4.345,
+  "n": 11,
+  "D": 4.509,
   "ultimo": 5
  },
  "ESECUTIVO": {
-  "n": 10,
-  "D": 4.119,
+  "n": 15,
+  "D": 3.266,
+  "ultimo": 3
+ },
+ "CERVELLETTO": {
+  "n": 1,
+  "D": 3.75,
   "ultimo": 3
  }
 }

@@ -1,0 +1,2106 @@
+{
+ "da": 1797692788.3896847,
+ "a": 1797779188.3896847,
+ "ultimo_evento_ts": 1797779181.003,
+ "stato": {
+  "in_corso": "anagrammi",
+  "coda": [
+   "cifrario",
+   "conv_temp",
+   "csv_stat",
+   "intervalli",
+   "matrice",
+   "orari",
+   "romani",
+   "rubrica",
+   "saldo",
+   "stat_complessita"
+  ],
+  "autonomia": true,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2
+    },
+    "bloccate": null
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "model": 55,
+   "swap_energy": 53,
+   "direct": 2,
+   "sent": 117,
+   "note": 42,
+   "route": 19,
+   "cpm": 71,
+   "tool": 439,
+   "turn": 68,
+   "selection": 71,
+   "amigdala": 190,
+   "snapshot": 60,
+   "turn_demand": 16,
+   "cpm_learn": 16,
+   "energia": 16,
+   "gate": 11,
+   "replay_record": 11,
+   "proactive": 2,
+   "stage": 14,
+   "resume": 3,
+   "autonomy": 1,
+   "proposal_decision": 3,
+   "auto_approve": 2,
+   "auto_approval": 21
+  },
+  "compiti": [
+   {
+    "trace": "48e376f5df4e",
+    "fine": 1797760770.208,
+    "progetto": "anagrammi",
+    "esito": "limite turni",
+    "verificato": null,
+    "turni": 5,
+    "secondi": 486.9,
+    "joule_netti": 20759.1,
+    "cambi_modello": 3
+   },
+   {
+    "trace": "7ffdb36314e7",
+    "fine": 1797760927.108,
+    "progetto": "cifrario",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 146.8,
+    "joule_netti": 5533.7,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "e18f754f1321",
+    "fine": 1797761275.014,
+    "progetto": "conv_temp",
+    "esito": "signal da Selezione",
+    "verificato": false,
+    "turni": 5,
+    "secondi": 337.7,
+    "joule_netti": 13167.6,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "3d37f5ecb30d",
+    "fine": 1797761656.098,
+    "progetto": "csv_stat",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 370.7,
+    "joule_netti": 15799.0,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "3260f7de562c",
+    "fine": 1797761795.165,
+    "progetto": "intervalli",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 128.9,
+    "joule_netti": 4743.7,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "33f8a4a4fab5",
+    "fine": 1797761930.79,
+    "progetto": "matrice",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 125.4,
+    "joule_netti": 4589.1,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "5388499d73a3",
+    "fine": 1797762426.801,
+    "progetto": "orari",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 5,
+    "secondi": 485.8,
+    "joule_netti": 20432.9,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "e6fc7b531d6a",
+    "fine": 1797763133.798,
+    "progetto": "romani",
+    "esito": "limite turni",
+    "verificato": null,
+    "turni": 5,
+    "secondi": 696.6,
+    "joule_netti": 31005.9,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "63d35705aad6",
+    "fine": 1797763376.627,
+    "progetto": "rubrica",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 232.5,
+    "joule_netti": 8288.2,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "af0d3123014c",
+    "fine": 1797763521.788,
+    "progetto": "saldo",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 135.0,
+    "joule_netti": 4833.6,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "1378721e87f5",
+    "fine": 1797768585.339,
+    "progetto": "dot_agi",
+    "esito": "limite turni",
+    "verificato": null,
+    "turni": 5,
+    "secondi": 1154.7,
+    "joule_netti": 45563.5,
+    "cambi_modello": 3
+   },
+   {
+    "trace": "5beefa746067",
+    "fine": 1797769493.05,
+    "progetto": "dot_agi",
+    "esito": "limite turni",
+    "verificato": null,
+    "turni": 5,
+    "secondi": 897.2,
+    "joule_netti": 38294.0,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "0e6354c68973",
+    "fine": 1797770013.887,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 192.0,
+    "joule_netti": 7337.8,
+    "cambi_modello": 2
+   },
+   {
+    "trace": "e9e07f5d39b1",
+    "fine": 1797770485.86,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 5,
+    "secondi": 459.9,
+    "joule_netti": 16916.5,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "39a11a49c78c",
+    "fine": 1797778475.128,
+    "progetto": "dot_agi",
+    "esito": "signal da Selezione",
+    "verificato": null,
+    "turni": 5,
+    "secondi": 675.8,
+    "joule_netti": 28772.4,
+    "cambi_modello": 4
+   },
+   {
+    "trace": "3b7bbce504e5",
+    "fine": 1797779008.663,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "turni": 3,
+    "secondi": 523.4,
+    "joule_netti": 23252.7,
+    "cambi_modello": 2
+   }
+  ],
+  "turni_per_agente": {
+   "Architetto (qwen3-coder:30b)": {
+    "turni": 18,
+    "secondi": 447.0,
+    "token": 9208,
+    "joule_netti": 21794.8,
+    "max_s": 93.8
+   },
+   "Coder (qwen3-coder:30b)": {
+    "turni": 26,
+    "secondi": 5404.4,
+    "token": 113636,
+    "joule_netti": 245412.0,
+    "max_s": 640.5
+   },
+   "Revisore (glm-4.7-flash:latest)": {
+    "turni": 24,
+    "secondi": 1701.2,
+    "token": 22497,
+    "joule_netti": 74815.2,
+    "max_s": 174.3
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "list_dir:ok": 17,
+    "read_file:ok": 35,
+    "search_files:ok": 6,
+    "run_command:errore": 1,
+    "write_file:errore": 1
+   },
+   "Coder": {
+    "write_file:ok": 33,
+    "run_command:fallito": 67,
+    "edit_file:ok": 40,
+    "run_command:ok": 32,
+    "run_command:rifiutato": 22,
+    "read_file:ok": 56,
+    "edit_file:errore": 15,
+    "list_dir:ok": 8
+   },
+   "Revisore": {
+    "read_file:ok": 49,
+    "run_command:fallito": 18,
+    "run_command:ok": 22,
+    "list_dir:ok": 2,
+    "run_command:rifiutato": 15
+   }
+  },
+  "errori_strumenti": [
+   [
+    "Coder · run_command · exit code 1",
+    67
+   ],
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Il Moderatore approva solo un comando python semplice ne",
+    20
+   ],
+   [
+    "Revisore · run_command · exit code 1",
+    18
+   ],
+   [
+    "Coder · edit_file · ERRORE: old_text non trovato: rileggi il file e copia il testo esatto",
+    15
+   ],
+   [
+    "Revisore · run_command · COMANDO RIFIUTATO dal moderatore. Il Moderatore approva solo un comando python semplice ne",
+    15
+   ],
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    2
+   ],
+   [
+    "Architetto · run_command · ERRORE: run_command non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, rea",
+    1
+   ],
+   [
+    "Architetto · write_file · ERRORE: write_file non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, read",
+    1
+   ]
+  ],
+  "comandi_ripetuti": [
+   {
+    "trace": "1378721e87f5",
+    "agente": "Coder",
+    "volte": 8,
+    "stesso_esito": 7,
+    "comando": "python -m unittest discover -s dot_agi -p \"test_acc_genoma.p"
+   },
+   {
+    "trace": "5beefa746067",
+    "agente": "Revisore",
+    "volte": 4,
+    "stesso_esito": 4,
+    "comando": "cd dot_agi && python genoma.py"
+   },
+   {
+    "trace": "39a11a49c78c",
+    "agente": "Coder",
+    "volte": 5,
+    "stesso_esito": 3,
+    "comando": "python -m unittest -v test_acc_validatore"
+   },
+   {
+    "trace": "1378721e87f5",
+    "agente": "Revisore",
+    "volte": 4,
+    "stesso_esito": 3,
+    "comando": "python -m unittest test_acc_genoma.TestValida.test_versione"
+   },
+   {
+    "trace": "e9e07f5d39b1",
+    "agente": "Revisore",
+    "volte": 3,
+    "stesso_esito": 3,
+    "comando": "cd dot_agi && python -c \"import registro_eventi as reg; prin"
+   },
+   {
+    "trace": "3b7bbce504e5",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 3,
+    "comando": "cd dot_agi && python -m unittest -v test_acc_validatore.py"
+   },
+   {
+    "trace": "5388499d73a3",
+    "agente": "Coder",
+    "volte": 7,
+    "stesso_esito": 2,
+    "comando": "python -m unittest"
+   },
+   {
+    "trace": "48e376f5df4e",
+    "agente": "Coder",
+    "volte": 5,
+    "stesso_esito": 2,
+    "comando": "python -m unittest anagrammi/test_anagrammi.py"
+   },
+   {
+    "trace": "6b16f114ccd8",
+    "agente": "Coder",
+    "volte": 4,
+    "stesso_esito": 2,
+    "comando": "cd C:\\\\Users\\\\game2\\\\Desktop\\\\swarm_ai\\\\workspace\\\\dot_agi && pyth"
+   },
+   {
+    "trace": "e18f754f1321",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "python -m unittest conv_temp.test_conv_temp -v"
+   },
+   {
+    "trace": "e18f754f1321",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "python conv_temp/conv_temp.py 100 C F"
+   },
+   {
+    "trace": "3d37f5ecb30d",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "python -m pytest csv_stat/test_csv_stat.py -v"
+   },
+   {
+    "trace": "e6fc7b531d6a",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "python -m unittest discover -s romani -p \"test_*.py\" -v"
+   },
+   {
+    "trace": "0e6354c68973",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "python -m unittest -v test_acc_genoma"
+   }
+  ],
+  "comandi_con_codice_in_linea": {
+   "Coder": 13,
+   "Revisore": 13
+  },
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {
+   "ALLOW": 172,
+   "BLOCK": 5,
+   "ASK": 13
+  },
+  "amigdala_dettaglio": [
+   [
+    "regola=ALLOW modello=ALLOW finale=ALLOW",
+    123
+   ],
+   [
+    "regola=None modello=ALLOW finale=ALLOW",
+    49
+   ],
+   [
+    "regola=ALLOW modello=ASK finale=ASK",
+    13
+   ],
+   [
+    "regola=ALLOW modello=BLOCK finale=BLOCK",
+    5
+   ]
+  ],
+  "approvazione_automatica": {
+   "approvato": 19,
+   "rifiutato: non e' un solo comando python": 2
+  },
+  "rifiuti_automatici": [
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "python -c \"print('Test confidenza booleana:'); print(type(True)); print(isinstance(True, (int, float))); print(float(True))\""
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "python -c \"from anagrammi import gruppi; print(gruppi(['casa', 'asci', 'saca', 'amore', 'orema']))\""
+   }
+  ],
+  "interruttori": [
+   {
+    "ts": 1797776897.552,
+    "cosa": "autonomy",
+    "acceso": true,
+    "da": "Moderatore"
+   },
+   {
+    "ts": 1797777688.706,
+    "cosa": "auto_approve",
+    "acceso": false,
+    "da": "Moderatore"
+   },
+   {
+    "ts": 1797777689.846,
+    "cosa": "auto_approve",
+    "acceso": true,
+    "da": "Moderatore"
+   }
+  ],
+  "controlli_test": [
+   {
+    "ts": 1797760922.065,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "cifrario"
+    ],
+    "prove": [
+     {
+      "project": "cifrario",
+      "passed": 8,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797761178.004,
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "conv_temp"
+    ],
+    "prove": [
+     {
+      "project": "conv_temp",
+      "passed": 6,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797761651.048,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "csv_stat"
+    ],
+    "prove": [
+     {
+      "project": "csv_stat",
+      "passed": 5,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797761790.111,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "intervalli"
+    ],
+    "prove": [
+     {
+      "project": "intervalli",
+      "passed": 13,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797761925.741,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "matrice"
+    ],
+    "prove": [
+     {
+      "project": "matrice",
+      "passed": 12,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797762421.734,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "orari"
+    ],
+    "prove": [
+     {
+      "project": "orari",
+      "passed": 14,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797763371.569,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "rubrica"
+    ],
+    "prove": [
+     {
+      "project": "rubrica",
+      "passed": 6,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797763516.724,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "saldo"
+    ],
+    "prove": [
+     {
+      "project": "saldo",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797770008.83,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 19,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797770480.786,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 32,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797779003.574,
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 45,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   }
+  ],
+  "tappe": [
+   {
+    "ts": 1797767381.844,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797767420.563,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797768585.756,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "ok": false,
+    "why": "il compito si e' chiuso senza un verdetto del controllo dei test",
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "expected": 0
+   },
+   {
+    "ts": 1797768585.773,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797769493.218,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "ok": false,
+    "why": "il compito si e' chiuso senza un verdetto del controllo dei test",
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "expected": 0
+   },
+   {
+    "ts": 1797769811.841,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797770015.816,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-10",
+    "ok": true,
+    "why": "accettazione superata: 19 test su 19",
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "expected": 19
+   },
+   {
+    "ts": 1797770015.835,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-11",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797770487.642,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-11",
+    "ok": true,
+    "why": "accettazione superata: 13 test su 13",
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "expected": 13
+   },
+   {
+    "ts": 1797776926.966,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797777789.27,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797778475.181,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "ok": false,
+    "why": "il compito si e' chiuso senza un verdetto del controllo dei test",
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "expected": 0
+   },
+   {
+    "ts": 1797778475.211,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797779010.275,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "ok": true,
+    "why": "accettazione superata: 13 test su 13",
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "expected": 13
+   }
+  ],
+  "arresti_selezione": [
+   {
+    "ts": 1797761269.963,
+    "agente": "Revisore",
+    "arresto": "loop: Revisore ripete lo stesso messaggio senza cambiare il workspace",
+    "ciclo_strumenti": null
+   },
+   {
+    "ts": 1797768096.43,
+    "agente": "Revisore",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1797768991.366,
+    "agente": "Revisore",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1797770303.518,
+    "agente": "Revisore",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1797778470.087,
+    "agente": "Revisore",
+    "arresto": "loop: Revisore ripete lo stesso messaggio senza cambiare il workspace",
+    "ciclo_strumenti": null
+   }
+  ],
+  "messaggi": [
+   [
+    "Coder → Cervelletto [result]",
+    26
+   ],
+   [
+    "Moderatore → Talamo [percept]",
+    20
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    19
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    18
+   ],
+   [
+    "Revisore → Esecuzione [review]",
+    12
+   ],
+   [
+    "Revisore → Esecutivo [result]",
+    10
+   ],
+   [
+    "Esecutivo → Moderatore [result]",
+    10
+   ],
+   [
+    "Selezione → Moderatore [signal]",
+    2
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 53,
+   "secondi": 967.3,
+   "joule_netti": 23861.3
+  },
+  "cpm_in_disaccordo": {
+   "n": 37,
+   "su": 71
+  },
+  "proposte": [
+   {
+    "ts": 1797767313.068,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "moderatore"
+   },
+   {
+    "ts": 1797767356.632,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "moderatore",
+    "esito": "ok",
+    "proposte": 3
+   },
+   {
+    "ts": 1797776934.051,
+    "ev": "proposal_decision",
+    "id": "p003",
+    "stato": "approvata",
+    "tipo": "swarm"
+   },
+   {
+    "ts": 1797776940.926,
+    "ev": "proposal_decision",
+    "id": "p002",
+    "stato": "approvata",
+    "tipo": "progetto",
+    "project": "stat_complessita"
+   },
+   {
+    "ts": 1797776942.701,
+    "ev": "proposal_decision",
+    "id": "p001",
+    "stato": "approvata",
+    "tipo": "swarm"
+   }
+  ],
+  "riavvii": [
+   {
+    "ts": 1797767401.772,
+    "coda": [
+     "dot_agi"
+    ],
+    "interrotto": "dot_agi"
+   },
+   {
+    "ts": 1797777667.893,
+    "coda": [
+     "dot_agi",
+     "anagrammi",
+     "cifrario",
+     "conv_temp",
+     "csv_stat",
+     "intervalli",
+     "matrice",
+     "orari",
+     "romani",
+     "rubrica",
+     "saldo",
+     "stat_complessita"
+    ],
+    "interrotto": "dot_agi"
+   },
+   {
+    "ts": 1797777770.719,
+    "coda": [
+     "dot_agi",
+     "anagrammi",
+     "cifrario",
+     "conv_temp",
+     "csv_stat",
+     "intervalli",
+     "matrice",
+     "orari",
+     "romani",
+     "rubrica",
+     "saldo",
+     "stat_complessita"
+    ],
+    "interrotto": null
+   }
+  ]
+ },
+ "esiti_progetti": [
+  {
+   "project": "anagrammi",
+   "trace_id": "48e376f5df4e",
+   "esito": "limite turni",
+   "verified": null,
+   "secondi": 492,
+   "turni": 5,
+   "ts": 1797760770.2,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "cifrario",
+   "trace_id": "7ffdb36314e7",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 152,
+   "turni": 3,
+   "ts": 1797760927.1,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "conv_temp",
+   "trace_id": "e18f754f1321",
+   "esito": "signal da Selezione",
+   "verified": false,
+   "secondi": 343,
+   "turni": 5,
+   "ts": 1797761275.0,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "csv_stat",
+   "trace_id": "3d37f5ecb30d",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 376,
+   "turni": 3,
+   "ts": 1797761656.1,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "intervalli",
+   "trace_id": "3260f7de562c",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 134,
+   "turni": 3,
+   "ts": 1797761795.2,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "matrice",
+   "trace_id": "33f8a4a4fab5",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 130,
+   "turni": 3,
+   "ts": 1797761930.8,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "orari",
+   "trace_id": "5388499d73a3",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 491,
+   "turni": 5,
+   "ts": 1797762426.8,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "romani",
+   "trace_id": "e6fc7b531d6a",
+   "esito": "limite turni",
+   "verified": null,
+   "secondi": 702,
+   "turni": 5,
+   "ts": 1797763133.8,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "rubrica",
+   "trace_id": "63d35705aad6",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 238,
+   "turni": 3,
+   "ts": 1797763376.6,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "saldo",
+   "trace_id": "af0d3123014c",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 140,
+   "turni": 3,
+   "ts": 1797763521.8,
+   "session": "session_20261220_105113.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "1378721e87f5",
+   "esito": "limite turni",
+   "verified": null,
+   "secondi": 1160,
+   "turni": 5,
+   "ts": 1797768585.3,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "5beefa746067",
+   "esito": "limite turni",
+   "verified": null,
+   "secondi": 902,
+   "turni": 5,
+   "ts": 1797769493.1,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "0e6354c68973",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 197,
+   "turni": 3,
+   "ts": 1797770013.9,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "e9e07f5d39b1",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 465,
+   "turni": 5,
+   "ts": 1797770485.9,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "39a11a49c78c",
+   "esito": "signal da Selezione",
+   "verified": null,
+   "secondi": 681,
+   "turni": 5,
+   "ts": 1797778475.1,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "3b7bbce504e5",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "secondi": 528,
+   "turni": 3,
+   "ts": 1797779008.7,
+   "session": "session_20261220_124815.json"
+  }
+ ],
+ "workspace": {
+  "anagrammi": {
+   "cartella_nuova": true,
+   "file": 5,
+   "py": 3,
+   "modificati": [
+    {
+     "file": "anagrammi.py",
+     "modificato": "20/12 10:56",
+     "nuovo": true,
+     "byte": 1631,
+     "righe": 55,
+     "funzioni": 2,
+     "classi": 0,
+     "moduli": [
+      "collections",
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 819
+    },
+    {
+     "file": "parole.txt",
+     "modificato": "20/12 10:52",
+     "nuovo": true,
+     "byte": 92
+    },
+    {
+     "file": "test_anagrammi.py",
+     "modificato": "20/12 10:58",
+     "nuovo": true,
+     "byte": 2346,
+     "righe": 57,
+     "funzioni": 5,
+     "classi": 1,
+     "test": 5,
+     "moduli": [
+      "anagrammi",
+      "os",
+      "sys",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_simple.py",
+     "modificato": "20/12 10:54",
+     "nuovo": true,
+     "byte": 241,
+     "righe": 11,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [
+      "anagrammi",
+      "sys"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "test_simple.py"
+   ]
+  },
+  "cifrario": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "cifrario.py",
+     "modificato": "20/12 11:00",
+     "nuovo": true,
+     "byte": 2851,
+     "righe": 79,
+     "funzioni": 2,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 813
+    },
+    {
+     "file": "test_cifrario.py",
+     "modificato": "20/12 11:01",
+     "nuovo": true,
+     "byte": 1564,
+     "righe": 41,
+     "funzioni": 8,
+     "classi": 1,
+     "test": 8,
+     "moduli": [
+      "cifrario",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "conv_temp": {
+   "cartella_nuova": true,
+   "file": 4,
+   "py": 3,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 636
+    },
+    {
+     "file": "conv_temp.py",
+     "modificato": "20/12 11:03",
+     "nuovo": true,
+     "byte": 2243,
+     "righe": 86,
+     "funzioni": 6,
+     "classi": 0,
+     "moduli": [
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_conv_temp.py",
+     "modificato": "20/12 11:04",
+     "nuovo": true,
+     "byte": 3104,
+     "righe": 87,
+     "funzioni": 6,
+     "classi": 1,
+     "test": 6,
+     "moduli": [
+      "conv_temp",
+      "os",
+      "sys",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_simple.py",
+     "modificato": "20/12 11:04",
+     "nuovo": true,
+     "byte": 1425,
+     "righe": 41,
+     "funzioni": 1,
+     "classi": 0,
+     "test": 1,
+     "moduli": [
+      "conv_temp",
+      "os",
+      "sys"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "test_simple.py"
+   ]
+  },
+  "csv_stat": {
+   "cartella_nuova": true,
+   "file": 4,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 829
+    },
+    {
+     "file": "csv_stat.py",
+     "modificato": "20/12 11:11",
+     "nuovo": true,
+     "byte": 3055,
+     "righe": 78,
+     "funzioni": 2,
+     "classi": 0,
+     "moduli": [
+      "csv",
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "dati.csv",
+     "modificato": "20/12 11:08",
+     "nuovo": true,
+     "byte": 98
+    },
+    {
+     "file": "test_csv_stat.py",
+     "modificato": "20/12 11:12",
+     "nuovo": true,
+     "byte": 3391,
+     "righe": 89,
+     "funzioni": 7,
+     "classi": 1,
+     "test": 5,
+     "moduli": [
+      "csv_stat",
+      "os",
+      "sys",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "dot_agi": {
+   "cartella_nuova": true,
+   "file": 12,
+   "py": 11,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 12:44",
+     "nuovo": true,
+     "byte": 1130
+    },
+    {
+     "file": "debug_test.py",
+     "modificato": "20/12 13:20",
+     "nuovo": true,
+     "byte": 716,
+     "righe": 28,
+     "funzioni": 1,
+     "classi": 0,
+     "moduli": [
+      "genoma"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "genoma.py",
+     "modificato": "20/12 13:32",
+     "nuovo": true,
+     "byte": 4232,
+     "righe": 123,
+     "funzioni": 4,
+     "classi": 0,
+     "moduli": [
+      "copy",
+      "hashlib",
+      "json"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "registro_eventi.py",
+     "modificato": "20/12 13:39",
+     "nuovo": true,
+     "byte": 3520,
+     "righe": 118,
+     "funzioni": 4,
+     "classi": 0,
+     "moduli": [
+      "hashlib",
+      "json",
+      "os"
+     ],
+     "segnali": [
+      "eccezione ingoiata con pass (riga 69)"
+     ]
+    },
+    {
+     "file": "test_acc_genoma.py",
+     "modificato": "20/12 12:49",
+     "nuovo": true,
+     "byte": 6177,
+     "righe": 167,
+     "funzioni": 23,
+     "classi": 4,
+     "test": 19,
+     "moduli": [
+      "copy",
+      "genoma",
+      "hashlib",
+      "json",
+      "os",
+      "tempfile",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_acc_registro.py",
+     "modificato": "20/12 13:33",
+     "nuovo": true,
+     "byte": 4871,
+     "righe": 128,
+     "funzioni": 17,
+     "classi": 1,
+     "test": 13,
+     "moduli": [
+      "hashlib",
+      "json",
+      "os",
+      "registro_eventi",
+      "tempfile",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_acc_validatore.py",
+     "modificato": "20/12 15:28",
+     "nuovo": true,
+     "byte": 4987,
+     "righe": 102,
+     "funzioni": 15,
+     "classi": 1,
+     "test": 13,
+     "moduli": [
+      "unittest",
+      "validatore"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_debug.py",
+     "modificato": "20/12 13:13",
+     "nuovo": true,
+     "byte": 810,
+     "righe": 13,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [
+      "genoma"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_final.py",
+     "modificato": "20/12 13:21",
+     "nuovo": true,
+     "byte": 1039,
+     "righe": 30,
+     "funzioni": 1,
+     "classi": 0,
+     "moduli": [
+      "genoma"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_isinstance.py",
+     "modificato": "20/12 13:13",
+     "nuovo": true,
+     "byte": 194,
+     "righe": 5,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "test_modulo.py",
+     "modificato": "20/12 13:35",
+     "nuovo": true,
+     "byte": 324,
+     "righe": 11,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [
+      "os",
+      "registro_eventi",
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "validatore.py",
+     "modificato": "20/12 16:01",
+     "nuovo": true,
+     "byte": 6596,
+     "righe": 177,
+     "funzioni": 1,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "debug_test.py",
+    "test_debug.py",
+    "test_final.py",
+    "test_isinstance.py",
+    "test_modulo.py"
+   ]
+  },
+  "intervalli": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 793
+    },
+    {
+     "file": "intervalli.py",
+     "modificato": "20/12 11:15",
+     "nuovo": true,
+     "byte": 2849,
+     "righe": 88,
+     "funzioni": 3,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "test_intervalli.py",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 1670,
+     "righe": 57,
+     "funzioni": 13,
+     "classi": 2,
+     "test": 13,
+     "moduli": [
+      "intervalli",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "matrice": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 718
+    },
+    {
+     "file": "matrice.py",
+     "modificato": "20/12 11:17",
+     "nuovo": true,
+     "byte": 2726,
+     "righe": 92,
+     "funzioni": 4,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "test_matrice.py",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 2089,
+     "righe": 66,
+     "funzioni": 12,
+     "classi": 1,
+     "test": 12,
+     "moduli": [
+      "matrice",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "orari": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 887
+    },
+    {
+     "file": "orari.py",
+     "modificato": "20/12 11:25",
+     "nuovo": true,
+     "byte": 1507,
+     "righe": 48,
+     "funzioni": 3,
+     "classi": 0,
+     "moduli": [
+      "re"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_orari.py",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 1855,
+     "righe": 67,
+     "funzioni": 14,
+     "classi": 3,
+     "test": 14,
+     "moduli": [
+      "orari",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "romani": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 695
+    },
+    {
+     "file": "romani.py",
+     "modificato": "20/12 11:35",
+     "nuovo": true,
+     "byte": 1994,
+     "righe": 61,
+     "funzioni": 2,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "test_romani.py",
+     "modificato": "20/12 11:28",
+     "nuovo": true,
+     "byte": 2609,
+     "righe": 67,
+     "funzioni": 3,
+     "classi": 1,
+     "test": 3,
+     "moduli": [
+      "romani",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "rubrica": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 827
+    },
+    {
+     "file": "rubrica.py",
+     "modificato": "20/12 11:41",
+     "nuovo": true,
+     "byte": 2632,
+     "righe": 76,
+     "funzioni": 7,
+     "classi": 1,
+     "moduli": [
+      "json",
+      "os"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_rubrica.py",
+     "modificato": "20/12 11:40",
+     "nuovo": true,
+     "byte": 3679,
+     "righe": 90,
+     "funzioni": 8,
+     "classi": 1,
+     "test": 6,
+     "moduli": [
+      "os",
+      "rubrica",
+      "tempfile",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "saldo": {
+   "cartella_nuova": true,
+   "file": 3,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 866
+    },
+    {
+     "file": "saldo.py",
+     "modificato": "20/12 11:44",
+     "nuovo": true,
+     "byte": 900,
+     "righe": 31,
+     "funzioni": 3,
+     "classi": 0,
+     "moduli": [
+      "decimal"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_saldo.py",
+     "modificato": "20/12 10:47",
+     "nuovo": true,
+     "byte": 1951,
+     "righe": 55,
+     "funzioni": 9,
+     "classi": 1,
+     "test": 9,
+     "moduli": [
+      "decimal",
+      "saldo",
+      "unittest"
+     ],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "stat_complessita": {
+   "cartella_nuova": true,
+   "file": 1,
+   "py": 0,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "20/12 15:29",
+     "nuovo": true,
+     "byte": 612
+    }
+   ],
+   "file_di_prova_lasciati": []
+  }
+ },
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/brain.json",
+    "modificato": "20/12 12:07"
+   },
+   {
+    "file": "swarm/config.json",
+    "modificato": "20/12 15:41"
+   },
+   {
+    "file": "swarm/custode.py",
+    "modificato": "20/12 12:14"
+   },
+   {
+    "file": "swarm/server.py",
+    "modificato": "20/12 15:37"
+   },
+   {
+    "file": "swarm/core/approval.py",
+    "modificato": "20/12 15:42"
+   },
+   {
+    "file": "swarm/core/brain.py",
+    "modificato": "20/12 12:07"
+   },
+   {
+    "file": "swarm/core/brainview.py",
+    "modificato": "20/12 15:37"
+   },
+   {
+    "file": "swarm/core/explore.py",
+    "modificato": "19/12 17:56"
+   },
+   {
+    "file": "swarm/core/persist.py",
+    "modificato": "20/12 12:11"
+   },
+   {
+    "file": "swarm/core/proactive.py",
+    "modificato": "20/12 12:27"
+   },
+   {
+    "file": "swarm/core/projects.py",
+    "modificato": "20/12 10:34"
+   },
+   {
+    "file": "swarm/core/stages.py",
+    "modificato": "20/12 13:27"
+   },
+   {
+    "file": "swarm/static/index.html",
+    "modificato": "20/12 15:38"
+   },
+   {
+    "file": "piani/dot_agi/indicatore.py",
+    "modificato": "20/12 12:43"
+   },
+   {
+    "file": "piani/dot_agi/misure.jsonl",
+    "modificato": "20/12 12:59"
+   },
+   {
+    "file": "piani/dot_agi/parametri.json",
+    "modificato": "20/12 12:43"
+   },
+   {
+    "file": "piani/dot_agi/piano.json",
+    "modificato": "20/12 13:28"
+   },
+   {
+    "file": "piani/dot_agi/stato.json",
+    "modificato": "20/12 13:42"
+   },
+   {
+    "file": "piani/dot_agi/STATO.md",
+    "modificato": "20/12 13:42"
+   },
+   {
+    "file": "piani/dot_agi/accettazione/test_acc_genoma.py",
+    "modificato": "20/12 12:41"
+   },
+   {
+    "file": "piani/dot_agi/accettazione/test_acc_registro.py",
+    "modificato": "20/12 12:41"
+   },
+   {
+    "file": "piani/dot_agi/accettazione/test_acc_validatore.py",
+    "modificato": "20/12 12:41"
+   },
+   {
+    "file": "piani/dot_agi/riferimento/genoma.py",
+    "modificato": "20/12 12:40"
+   },
+   {
+    "file": "piani/dot_agi/riferimento/registro_eventi.py",
+    "modificato": "20/12 12:40"
+   },
+   {
+    "file": "piani/dot_agi/riferimento/validatore.py",
+    "modificato": "20/12 12:40"
+   },
+   {
+    "file": "tests/test_approva.py",
+    "modificato": "20/12 15:42"
+   },
+   {
+    "file": "tests/test_f2.py",
+    "modificato": "19/12 17:57"
+   },
+   {
+    "file": "tests/test_f2_04.py",
+    "modificato": "20/12 12:15"
+   },
+   {
+    "file": "tests/test_fa.py",
+    "modificato": "20/12 12:27"
+   },
+   {
+    "file": "tests/test_tappe.py",
+    "modificato": "20/12 13:44"
+   },
+   {
+    "file": "bench/accetta_l1.py",
+    "modificato": "20/12 11:49"
+   },
+   {
+    "file": "bench/explore.py",
+    "modificato": "19/12 17:56"
+   },
+   {
+    "file": "bench/explore_control.py",
+    "modificato": "19/12 16:29"
+   },
+   {
+    "file": "bench/lotto.py",
+    "modificato": "20/12 11:49"
+   },
+   {
+    "file": "bench/pilota.py",
+    "modificato": "20/12 12:53"
+   },
+   {
+    "file": "bench/lotti/l1/anagrammi/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/cifrario/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/conv_temp/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/csv_stat/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/intervalli/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/intervalli/test_intervalli.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/matrice/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/matrice/test_matrice.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/orari/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/orari/orari.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/orari/test_orari.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/romani/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/rubrica/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/saldo/COMPITO.md",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/saldo/saldo.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "bench/lotti/l1/saldo/test_saldo.py",
+    "modificato": "20/12 10:47"
+   },
+   {
+    "file": "monitor/raccogli.py",
+    "modificato": "20/12 16:06"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": [
+   "?? monitor/"
+  ]
+ },
+ "processi": {
+  "server": {
+   "pid": 14784,
+   "acceso_da_min": 24,
+   "ram_mb": 104
+  },
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [
+   {
+    "pid": 6816,
+    "nome": "ollama.exe",
+    "ram_mb": 77
+   },
+   {
+    "pid": 16100,
+    "nome": "ollama app.exe",
+    "ram_mb": 62
+   }
+  ],
+  "porta_in_ascolto": true
+ },
+ "ollama": [],
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 0.5,
+   "sessions": 3.1,
+   "snapshots": 1.8,
+   "memory": 1.7,
+   "report": 0.0
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 205.8
+ },
+ "segnali": [
+  "Compiti chiusi nella finestra: 16, con test superati: 10, senza verdetto o respinti: 6",
+  "NON VERIFICATO: anagrammi · limite turni · 5 turni, 487 s (traccia 48e376f5df4e)",
+  "NON VERIFICATO: conv_temp · signal da Selezione · 5 turni, 338 s (traccia e18f754f1321)",
+  "NON VERIFICATO: romani · limite turni · 5 turni, 697 s (traccia e6fc7b531d6a)",
+  "NON VERIFICATO: dot_agi · limite turni · 5 turni, 1155 s (traccia 1378721e87f5)",
+  "NON VERIFICATO: dot_agi · limite turni · 5 turni, 897 s (traccia 5beefa746067)",
+  "NON VERIFICATO: dot_agi · signal da Selezione · 5 turni, 676 s (traccia 39a11a49c78c)",
+  "ARRESTO della Selezione: loop: Revisore ripete lo stesso messaggio senza cambiare il workspace (20/12 11:07)",
+  "ARRESTO della Selezione: loop: Revisore ripete lo stesso messaggio senza cambiare il workspace (20/12 15:54)",
+  "Comandi ripetuti 3 o piu' volte nello stesso compito: 14, di cui con lo stesso identico risultato: 6",
+  "GIRO A VUOTO: Coder ha ripetuto 7 volte con lo stesso risultato (traccia 1378721e87f5): python -m unittest discover -s dot_agi -p \"test_acc_genoma.p",
+  "GIRO A VUOTO: Revisore ha ripetuto 4 volte con lo stesso risultato (traccia 5beefa746067): cd dot_agi && python genoma.py",
+  "GIRO A VUOTO: Coder ha ripetuto 3 volte con lo stesso risultato (traccia 39a11a49c78c): python -m unittest -v test_acc_validatore",
+  "GIRO A VUOTO: Revisore ha ripetuto 3 volte con lo stesso risultato (traccia 1378721e87f5): python -m unittest test_acc_genoma.TestValida.test_versione",
+  "FILE PROTETTI diversi dall'ultimo commit (1): ?? monitor/ (lavoro non ancora pubblicato oppure modifica non attesa: da distinguere)",
+  "Pareri BLOCK dell'Amigdala: 5",
+  "File di prova lasciati in anagrammi: test_simple.py",
+  "File di prova lasciati in conv_temp: test_simple.py",
+  "File di prova lasciati in dot_agi: debug_test.py, test_debug.py, test_final.py, test_isinstance.py, test_modulo.py"
+ ]
+}

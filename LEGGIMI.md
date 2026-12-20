@@ -53,13 +53,25 @@ Il comando ricalcola l'indicatore e scrive `piani/dot_agi/STATO.md`.
 - `doc/Sistema multi-swarm agentico cerebrale — Documento di ingegneria.md`: architettura, requisiti, task e registro delle prove dello swarm.
 - `doc/Progetto DOT-AGI — Documento di ingegneria.md`: parametri, indicatore, criteri operativi, piano dei task e registro del progetto.
 
+## Monitoraggio
+
+Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Monitoraggio dello swarm», nella sezione delle attività pianificate dell'app) osserva lo swarm e scrive un report in `report/`: attività, file e processi, analisi del codice scritto dai modelli, comportamento degli agenti, problemi, successi, proprietà emergenti e suggerimenti. L'elenco dei report è in `report/INDICE.md`; ogni report viene pubblicato nel repository.
+
+- L'attività gira solo con l'app Claude aperta e il PC acceso; se l'app è chiusa all'ora prevista, parte alla riapertura.
+- È un osservatore: non modifica lo swarm, non ferma processi, non esegue il codice dei modelli. I suggerimenti restano proposte.
+- I fatti li raccoglie `monitor/raccogli.py`, in sola lettura. Si può lanciare anche a mano:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 monitor\raccogli.py --ore 12
+```
+
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 249 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 261 test, senza modelli.
 
 ## Sicurezza e risorse
 
@@ -79,6 +91,7 @@ I test usano `unittest` della libreria standard (niente pytest): 249 test, senza
 | `piani/` | piani a tappe, test di accettazione, parametri e indicatore |
 | `memory/`, `sessions/`, `snapshots/`, `archive/` | stato, registri delle sessioni, istantanee, lavori archiviati |
 | `doc/` | documenti di ingegneria |
+| `monitor/`, `report/` | raccoglitore del monitoraggio e report periodici |
 | `project_dot_agi/`, `SIK-CPM-01_v0.1/`, `Speace_Integration-Kernel_-SIK--main/`, `symbolic_math_lab-main/`, `tetha-speace-main/` | materiale di partenza e progetti collegati |
 
 ## Repository

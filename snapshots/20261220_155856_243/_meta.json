@@ -1,0 +1,10 @@
+{
+ "id": "20261220_155856_243",
+ "ts": 1797778736.297842,
+ "label": "prima di: python -m unittest -v dot_agi/test_acc_validatore.py",
+ "trace_id": "3b7bbce504e5",
+ "files": 52,
+ "bytes": 102069,
+ "skipped_large": [],
+ "signature": "c8e2574952267e65622942d5ee409202d7ff5464"
+}

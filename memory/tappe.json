@@ -10,11 +10,17 @@
     "ts": 1797770487.6,
     "tentativi": 1,
     "trace": "e9e07f5d39b1"
+   },
+   "DA-12": {
+    "ts": 1797779010.3,
+    "tentativi": 2,
+    "trace": "3b7bbce504e5"
    }
   },
   "tentativi": {
    "DA-10": 1,
-   "DA-11": 1
+   "DA-11": 1,
+   "DA-12": 2
   },
   "ultimo": {}
  }

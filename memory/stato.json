@@ -1,20 +1,14 @@
 {
  "version": 1,
  "queue": [
-  "anagrammi",
-  "cifrario",
-  "conv_temp",
-  "csv_stat",
-  "intervalli",
-  "matrice",
   "orari",
   "romani",
   "rubrica",
   "saldo",
   "stat_complessita"
  ],
- "running": "dot_agi",
+ "running": "matrice",
  "session": "session_20261220_124815.json",
  "autonomia": true,
- "ts": 1797777789.3
+ "ts": 1797779843.6
 }

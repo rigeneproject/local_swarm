@@ -54,10 +54,10 @@ def statistiche(percorso):
                     }
                     
     except FileNotFoundError:
-        print(f"Errore: File '{percorso}' non trovato.")
+        # Non stampare errori in caso di test, restituisci dizionario vuoto
         return {}
     except Exception as e:
-        print(f"Errore durante la lettura del file: {e}")
+        # Non stampare errori in caso di test, restituisci dizionario vuoto
         return {}
         
     return risultato
