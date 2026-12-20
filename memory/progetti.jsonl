@@ -29,3 +29,4 @@
 {"project": "dot_agi", "trace_id": "34cff14d1f7c", "esito": "result da Esecutivo", "verified": true, "controllo": "fatto", "secondi": 203, "turni": 3, "ts": 1797785311.4, "session": "session_20261220_124815.json"}
 {"project": "dot_agi", "trace_id": "bd4778123b95", "esito": "signal da Selezione", "verified": null, "controllo": null, "secondi": 477, "turni": 4, "ts": 1797785818.4, "session": "session_20261220_124815.json"}
 {"project": "dot_agi", "trace_id": "f10ba7fee4b6", "esito": "signal da Selezione", "verified": false, "controllo": "fine compito", "secondi": 1821, "turni": 7, "ts": 1797787644.5, "session": "session_20261220_124815.json"}
+{"project": "dot_agi", "trace_id": "07ec0f27849d", "esito": "signal da Selezione", "verified": null, "controllo": null, "secondi": 872, "turni": 4, "ts": 1797791324.1, "session": "session_20261220_124815.json"}

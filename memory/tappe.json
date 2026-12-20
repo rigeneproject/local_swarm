@@ -15,10 +15,10 @@
   "tentativi": {
    "DA-10": 1,
    "DA-11": 1,
-   "DA-12": 2
+   "DA-12": 1
   },
   "ultimo": {
-   "DA-12": "il controllo dei test del compito non e' passato"
+   "DA-12": "il compito si e' chiuso senza un verdetto del controllo dei test"
   },
   "riaperte": [
    {

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "seq": 3,
+ "seq": 6,
  "items": [
   {
    "tipo": "swarm",
@@ -61,6 +61,59 @@
    },
    "nota": "",
    "deciso_ts": 1797776934.0
+  },
+  {
+   "tipo": "swarm",
+   "titolo": "Miglioramento del controllo automatico dei test per segnalare chiaramente i file con funzioni test_ non corrispondenti",
+   "motivo": "L'esito E:5 mostra che il controllo automatico dei test ha trovato più funzioni test_ nei file di quante unittest ne abbia eseguite, causando confusione. Questo comportamento può portare a errori non rilevati.",
+   "fonti": [
+    "E:5"
+   ],
+   "modifica": "Aggiungere un messaggio esplicativo al controllo automatico dei test che indichi chiaramente in quale file si trovano le funzioni test_ che non sono state eseguite, e che non corrispondono a unittest.",
+   "misura": "Dopo l'applicazione della modifica, quando un test viene respinto per mancanza di corrispondenza tra funzioni test_ e unittest, il messaggio inviato agli agenti deve specificare i nomi dei file coinvolti.",
+   "id": "p004",
+   "stato": "nuova",
+   "ts": 1797789021.1,
+   "ciclo": "c002",
+   "fonti_testo": {
+    "E:5": "In 1 controlli respinti tutti i test eseguiti passavano: il controllo ha trovato piu' funzioni test_ nei file di quante unittest ne abbia eseguite, e il messaggio agli agenti non dice in quale file"
+   }
+  },
+  {
+   "tipo": "progetto",
+   "titolo": "Calcolo della media e deviazione standard delle energie consumate per compito",
+   "motivo": "L'esito E:11 mostra che la media dell'energia consumata per compito è di 17.0 kJ, ma non si ha informazione su come questa energia varia tra i compiti. Questo progetto permetterà di analizzare la variabilità del consumo energetico.",
+   "fonti": [
+    "E:11"
+   ],
+   "cartella": "energia_stat",
+   "consegna": "Scrivere un programma Python che calcola e stampa la media e la deviazione standard dell'energia consumata per compito, utilizzando i dati di energia registrati negli esiti dei compiti. Il programma deve leggere da un file 'energia_compiti.txt' dove ogni riga contiene il valore in kJ per un compito. Le funzioni richieste sono:\n1. media_energia(energie): calcola la media delle energie\n2. deviazione_standard(energie): calcola la deviazione standard\n3. energia_statistica(): legge i dati e stampa media e deviazione standard.\nIl test unittest deve verificare che:\n- media_energia([10, 20, 30]) == 20\n- deviazione_standard([10, 20, 30]) == 10\n- energia_statistica() funziona correttamente con dati di esempio.",
+   "id": "p005",
+   "stato": "nuova",
+   "ts": 1797789021.1,
+   "ciclo": "c002",
+   "fonti_testo": {
+    "E:11": "Energia GPU netta per compito: media 17.0 kJ su 32 compiti"
+   }
+  },
+  {
+   "tipo": "swarm",
+   "titolo": "Limitazione del numero massimo di file modificati per compito",
+   "motivo": "Il fatto C:1 mostra che un compito ha toccato 1 file, mentre il compito C:2 ne ha toccati 0. Questo indica una mancanza di controllo sulle modifiche effettuate e potrebbe portare a errori o mancanza di tracciabilità.",
+   "fonti": [
+    "C:1",
+    "C:2"
+   ],
+   "modifica": "Aggiungere un limite al numero massimo di file che possono essere toccati durante l'esecuzione di un compito. Se questo limite viene superato, il compito deve essere fermato e segnalato.",
+   "misura": "Dopo la modifica, se un compito tocca più file rispetto al limite imposto (es. 3), il sistema deve generare un avviso e interrompere l'esecuzione del compito.",
+   "id": "p006",
+   "stato": "nuova",
+   "ts": 1797789021.1,
+   "ciclo": "c002",
+   "fonti_testo": {
+    "C:1": "compito del 2026-12-20 18:27: progetto dot_agi; esito signal da Selezione; 1816 s; file toccati 1",
+    "C:2": "compito del 2026-12-20 17:56: progetto dot_agi; esito signal da Selezione; 472 s; file toccati 0"
+   }
   }
  ],
  "cycles": [
@@ -77,6 +130,20 @@
    "model": "qwen3-coder:30b",
    "gross_j": 1836,
    "id": "c001"
+  },
+  {
+   "ts": 1797788976.4,
+   "trigger": "autonomo",
+   "esito": "ok",
+   "proposte": 3,
+   "scartate": [],
+   "lette": 3,
+   "secondi": 44.7,
+   "tokens": 833,
+   "prompt_tokens": 2220,
+   "model": "qwen3-coder:30b",
+   "gross_j": 1902,
+   "id": "c002"
   }
  ]
 }

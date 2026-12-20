@@ -1,8 +1,8 @@
 {
  "version": 1,
  "queue": [],
- "running": null,
+ "running": "dot_agi",
  "session": "session_20261220_124815.json",
  "autonomia": true,
- "ts": 1797787644.5
+ "ts": 1797791324.3
 }

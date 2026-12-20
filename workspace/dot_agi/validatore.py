@@ -4,129 +4,160 @@ def giudica(dichiarazione, fonti_richieste, soglia=0.6):
     
     Args:
         dichiarazione (dict): La dichiarazione da valutare
-        fonti_richieste (list): Lista delle fonti richieste
-        soglia (float): Soglia minima di confidenza (default 0.6)
-        
+        fonti_richieste (list): Lista delle fonti che la prova deve coprire
+        soglia (float): Soglia minima di confidenza per il verdetto VERIFICATO
+    
     Returns:
         dict: Dizionario con chiavi "esito" (stringa) e "motivi" (lista di stringhe)
     """
-    # Controllo base per la dichiarazione
-    if not isinstance(dichiarazione, dict):
-        return {"esito": "NON_CHIARO", "motivi": ["La dichiarazione non è un dizionario"]}
+    risultato = {"esito": "VERIFICATO", "motivi": []}
     
-    # Verifica che i campi obbligatori siano presenti
+    # Regola 1: NON_CHIARO - dichiarazione non è un dizionario
+    if not isinstance(dichiarazione, dict):
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["La dichiarazione non è un dizionario"]
+        return risultato
+    
+    # Verifica che le chiavi obbligatorie siano presenti
     if "stato" not in dichiarazione:
-        return {"esito": "NON_CHIARO", "motivi": ["Campo 'stato' mancante"]}
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Manca la chiave 'stato'"]
+        return risultato
         
     if "confidenza" not in dichiarazione:
-        return {"esito": "NON_CHIARO", "motivi": ["Campo 'confidenza' mancante"]}
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Manca la chiave 'confidenza'"]
+        return risultato
         
     if "evidenze" not in dichiarazione:
-        return {"esito": "NON_CHIARO", "motivi": ["Campo 'evidenze' mancante"]}
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Manca la chiave 'evidenze'"]
+        return risultato
     
-    # Verifica stato
-    stato = dichiarazione["stato"]
-    if stato not in ["SUPERATO", "FALLITO"]:
-        return {"esito": "NON_CHIARO", "motivi": ["Lo stato deve essere 'SUPERATO' o 'FALLITO'"]}
+    # Regola 1: NON_CHIARO - stato non è uno dei due valori
+    if dichiarazione["stato"] not in ("SUPERATO", "FALLITO"):
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Lo stato deve essere 'SUPERATO' o 'FALLITO'"]
+        return risultato
     
-    # Verifica confidenza
-    confidenza = dichiarazione["confidenza"]
-    if not isinstance(confidenza, (int, float)):
-        return {"esito": "NON_CHIARO", "motivi": ["La confidenza deve essere un numero"]}
+    # Regola 1: NON_CHIARO - confidenza non è un numero o è fuori da 0..1
+    # La confidenza deve essere un numero (non una stringa) e compreso tra 0 e 1
+    if not isinstance(dichiarazione["confidenza"], (int, float)):
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["La confidenza deve essere un numero"]
+        return risultato
     
-    if isinstance(confidenza, bool):
-        return {"esito": "NON_CHIARO", "motivi": ["La confidenza deve essere un numero reale compreso tra 0 e 1"]}
-        
-    if not (0 <= confidenza <= 1):
-        return {"esito": "NON_CHIARO", "motivi": ["La confidenza deve essere compresa tra 0 e 1"]}
+    try:
+        confidenza = float(dichiarazione["confidenza"])
+        if not (0 <= confidenza <= 1):
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = ["La confidenza deve essere un numero tra 0 e 1"]
+            return risultato
+    except (ValueError, TypeError):
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["La confidenza deve essere un numero"]
+        return risultato
     
-    # Verifica evidenze
-    evidenze = dichiarazione["evidenze"]
-    if not isinstance(evidenze, list):
-        return {"esito": "NON_CHIARO", "motivi": ["Il campo 'evidenze' deve essere una lista"]}
+    # Regola 1: NON_CHIARO - evidenze non è una lista di dizionari con fonte e citazione stringhe
+    if not isinstance(dichiarazione["evidenze"], list):
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Le evidenze devono essere una lista"]
+        return risultato
     
-    for evidenza in evidenze:
+    for i, evidenza in enumerate(dichiarazione["evidenze"]):
         if not isinstance(evidenza, dict):
-            return {"esito": "NON_CHIARO", "motivi": ["Ogni elemento di 'evidenze' deve essere un dizionario"]}
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = [f"L'evidenza {i} non è un dizionario"]
+            return risultato
         if "fonte" not in evidenza or "citazione" not in evidenza:
-            return {"esito": "NON_CHIARO", "motivi": ["Ogni elemento di 'evidenze' deve contenere 'fonte' e 'citazione'"]}
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = [f"L'evidenza {i} deve contenere le chiavi 'fonte' e 'citazione'"]
+            return risultato
         if not isinstance(evidenza["fonte"], str) or not isinstance(evidenza["citazione"], str):
-            return {"esito": "NON_CHIARO", "motivi": ["Le chiavi 'fonte' e 'citazione' devono essere stringhe"]}
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = [f"L'evidenza {i} deve avere 'fonte' e 'citazione' come stringhe"]
+            return risultato
     
-    # Verifica lacune
-    if "lacune" not in dichiarazione:
-        return {"esito": "NON_CHIARO", "motivi": ["Campo 'lacune' mancante"]}
-        
-    lacune = dichiarazione["lacune"]
-    if lacune is None:
-        return {"esito": "NON_CHIARO", "motivi": ["Il campo 'lacune' deve essere una lista"]}
+    # Regola 1: NON_CHIARO - lacune non è una lista di stringhe
+    if "lacune" in dichiarazione:
+        if not isinstance(dichiarazione["lacune"], list):
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = ["Le lacune devono essere una lista"]
+            return risultato
+        for i, lacuna in enumerate(dichiarazione["lacune"]):
+            if not isinstance(lacuna, str):
+                risultato["esito"] = "NON_CHIARO"
+                risultato["motivi"] = [f"La lacuna {i} non è una stringa"]
+                return risultato
     
-    if not isinstance(lacune, list):
-        return {"esito": "NON_CHIARO", "motivi": ["Il campo 'lacune' deve essere una lista"]}
-    
-    for lacuna in lacune:
-        if not isinstance(lacuna, str):
-            return {"esito": "NON_CHIARO", "motivi": ["Ogni elemento di 'lacune' deve essere una stringa"]}
-    
-    # Verifica fonti_richieste
+    # Regola 1: NON_CHIARO - fonti_richieste non è una lista di stringhe
     if not isinstance(fonti_richieste, list):
-        return {"esito": "NON_CHIARO", "motivi": ["Il campo 'fonti_richieste' deve essere una lista"]}
+        risultato["esito"] = "NON_CHIARO"
+        risultato["motivi"] = ["Le fonti richieste devono essere una lista"]
+        return risultato
     
-    for fonte in fonti_richieste:
+    for i, fonte in enumerate(fonti_richieste):
         if not isinstance(fonte, str):
-            return {"esito": "NON_CHIARO", "motivi": ["Ogni elemento di 'fonti_richieste' deve essere una stringa"]}
+            risultato["esito"] = "NON_CHIARO"
+            risultato["motivi"] = [f"La fonte richiesta {i} non è una stringa"]
+            return risultato
     
     # Regola 2: FALLITO_VERIFICATO - stato è FALLITO e c'è almeno un'evidenza con citazione non vuota
-    if stato == "FALLITO":
-        for evidenza in evidenze:
-            citazione = evidenza["citazione"].strip()
-            if citazione:  # Se la citazione non è vuota
-                return {"esito": "FALLITO_VERIFICATO", "motivi": ["Il fallimento è stato verificato"]}
+    if dichiarazione["stato"] == "FALLITO":
+        for evidenza in dichiarazione["evidenze"]:
+            # Una citazione è considerata non vuota se dopo strip() ha lunghezza > 0
+            if evidenza["citazione"].strip():
+                risultato["esito"] = "FALLITO_VERIFICATO"
+                risultato["motivi"] = []
+                return risultato
     
     # Regola 3: NON_VERIFICATO - stato è FALLITO senza evidenze con citazione non vuota
-    if stato == "FALLITO":
-        ha_evidenza_con_citazione = any(evidenza["citazione"].strip() for evidenza in evidenze)
-        if not ha_evidenza_con_citazione:
-            return {"esito": "NON_VERIFICATO", "motivi": ["Il fallimento non è stato verificato"]}
+    if dichiarazione["stato"] == "FALLITO":
+        risultato["esito"] = "NON_VERIFICATO"
+        risultato["motivi"] = ["Fallimento senza prova"]
+        return risultato
     
-    # Controlla se ci sono evidenze con citazioni non vuote
-    ha_evidenza_con_citazione = any(evidenza["citazione"].strip() for evidenza in evidenze)
-    
-    # Regola 5: NON_VERIFICATO - nessuna evidenza con citazione non vuota
-    if not ha_evidenza_con_citazione:
-        return {"esito": "NON_VERIFICATO", "motivi": ["Non ci sono prove sufficienti"]}
-    
-    # Regola 5: NON_VERIFICATO - confidenza minore della soglia
-    if confidenza < soglia:
-        return {"esito": "NON_VERIFICATO", "motivi": ["La confidenza è inferiore alla soglia richiesta"]}
-    
-    # Controlla le fonti richieste
-    fonti_coperte = set()
-    for evidenza in evidenze:
-        fonte = evidenza["fonte"].strip()
-        citazione = evidenza["citazione"].strip()
-        if citazione:  # Se la citazione non è vuota, considera la fonte coperta
-            fonti_coperte.add(fonte)
+    # Regola 4: LACUNA - lacune contiene almeno una stringa non vuota o fonti richieste non coperte
+    if "lacune" in dichiarazione and dichiarazione["lacune"] is not None:
+        # Controlla se ci sono lacune non vuote
+        for lacuna in dichiarazione["lacune"]:
+            if isinstance(lacuna, str) and lacuna.strip():
+                risultato["esito"] = "LACUNA"
+                risultato["motivi"] = ["Ci sono lacune non vuote"]
+                return risultato
     
     # Controlla se tutte le fonti richieste sono coperte
-    fonti_richieste_normalizzate = set(fonte.strip() for fonte in fonti_richieste)
-    fonti_non_coperte = fonti_richieste_normalizzate - fonti_coperte
+    fonti_coperte = set()
+    for evidenza in dichiarazione["evidenze"]:
+        # Una citazione è considerata non vuota se dopo strip() ha lunghezza > 0
+        if evidenza["citazione"].strip():
+            fonti_coperte.add(evidenza["fonte"].strip())
     
-    # Regola 4: LACUNA - almeno una delle fonti richieste non è coperta
-    if fonti_non_coperte:
-        motivi = []
-        for fonte in fonti_non_coperte:
-            motivi.append(f"La fonte '{fonte}' non è coperta")
-        return {"esito": "LACUNA", "motivi": motivi}
+    # Se ci sono fonti richieste, controlla che siano coperte
+    if fonti_richieste:
+        fonti_richieste_normalizzate = [f.strip() for f in fonti_richieste]
+        
+        fonti_non_coperte = []
+        for fonte in fonti_richieste_normalizzate:
+            if fonte not in fonti_coperte:
+                fonti_non_coperte.append(fonte)
+        
+        if fonti_non_coperte:
+            risultato["esito"] = "LACUNA"
+            risultato["motivi"] = [f"Fonte non coperta: {fonte}" for fonte in fonti_non_coperte]
+            return risultato
     
-    # Regola 4: LACUNA - lacune contiene almeno una stringa non vuota
-    for lacuna in lacune:
-        if lacuna.strip():  # Se la lacuna non è vuota (dopo strip)
-            motivi = ["Ci sono lacune non verificate"]
-            # Aggiungi anche le fonti non coperte ai motivi
-            for fonte in fonti_non_coperte:
-                motivi.append(f"La fonte '{fonte}' non è coperta")
-            return {"esito": "LACUNA", "motivi": motivi}
+    # Regola 5: NON_VERIFICATO - nessuna evidenza con citazione non vuota o confidenza minore della soglia
+    ha_evidenza_con_citazione = any(evidenza["citazione"].strip() for evidenza in dichiarazione["evidenze"])
+    
+    if not ha_evidenza_con_citazione or confidenza < soglia:
+        risultato["esito"] = "NON_VERIFICATO"
+        # Aggiungiamo un motivo non vuoto
+        if not ha_evidenza_con_citazione:
+            risultato["motivi"] = ["Nessuna evidenza con citazione non vuota"]
+        else:
+            risultato["motivi"] = ["Confidenza minore della soglia"]
+        return risultato
     
     # Regola 6: VERIFICATO - in tutti gli altri casi
-    return {"esito": "VERIFICATO", "motivi": []}
+    return risultato
