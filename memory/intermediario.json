@@ -1,6 +1,6 @@
 {
  "version": 1,
- "seq": 2,
+ "seq": 3,
  "diretto": false,
  "items": [
   {
@@ -26,6 +26,18 @@
    "modificata": true,
    "esito": "nota scritta sulla tappa DA-13 di dot_agi: gli agenti la ricevono con la consegna",
    "deciso_ts": 1797807277.6,
+   "da": "Moderatore"
+  },
+  {
+   "tipo": "messaggio",
+   "progetto": "dot_agi",
+   "testo": "Guarda la cartella dot_agi e elenca, modulo per modulo, che cosa fa ciascun file Python. Solo lettura: nessun file va modificato.",
+   "motivo": "",
+   "id": "i003",
+   "stato": "inviata",
+   "ts": 1797809051.9,
+   "esito": "inviata alla chat di gruppo: lo swarm ha aperto un compito nuovo",
+   "deciso_ts": 1797809073.2,
    "da": "Moderatore"
   }
  ]

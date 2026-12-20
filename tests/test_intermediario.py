@@ -290,6 +290,8 @@ class TestQuadro(unittest.TestCase):
         self.assertNotIn("IN QUESTO TURNO", p)
         self.assertIn("rispondi SOLO a parole", p)
         self.assertIn("vale l'ultimo", p)
+        self.assertIn("non rispondere tu al posto dello swarm: prepara l'istruzione con istruzione", p)
+        self.assertIn("Non descrivere il contenuto di un file che non hai letto", p)
         self.assertIn("Invio diretto ACCESO", intermediary.system_prompt("F", "w", [], [], True, ["istruzione"]))
         only = intermediary.system_prompt("F", "w", [], [], True, ["read_file"])       # sola analisi: vince sull'invio diretto
         self.assertIn("lo strumento istruzione NON e' disponibile", only)
