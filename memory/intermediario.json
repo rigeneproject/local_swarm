@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "seq": 2,
+ "diretto": false,
+ "items": [
+  {
+   "tipo": "coda",
+   "progetto": "dot_agi",
+   "testo": "",
+   "motivo": "Ripartire il progetto dot_agi per verificare che i test vengano eseguiti correttamente e che il controllo automatico funzioni come previsto.",
+   "id": "i001",
+   "stato": "scartata",
+   "ts": 1797805775.3,
+   "esito": "scartata dal Moderatore",
+   "deciso_ts": 1797806001.0,
+   "da": "Moderatore"
+  },
+  {
+   "tipo": "nota_tappa",
+   "progetto": "dot_agi",
+   "testo": "Completa la tappa DA-13 \"Gestore degli obiettivi G0-G4: funzione di transizione pura con dieci stati e limiti\" concentrandoti solo sul test fallito test_limiti_malformati.\n\nPassi:\n1. Analizza il file obiettivi.py per verificare l'implementazione della funzione transizione\n2. Identifica la causa del fallimento del test test_limiti_malformati\n3. Correggi solo la parte necessaria per far passare quel test, con modifiche di poche righe per volta\n4. Esegui i test per verificare che test_limiti_malformati passi e che gli altri test continuino a passare\n\nNon riscrivere l'intera funzione transizione: modifica solo ciò che serve per il test fallito.",
+   "motivo": "Lo swarm sta lavorando alla tappa DA-13 e ha quasi completato il lavoro. Il test fallito è test_limiti_malformati. L'istruzione mira a concentrarsi solo su questo test per evitare di riscrivere codice già funzionante.",
+   "id": "i002",
+   "stato": "inviata",
+   "ts": 1797807241.6,
+   "modificata": true,
+   "esito": "nota scritta sulla tappa DA-13 di dot_agi: gli agenti la ricevono con la consegna",
+   "deciso_ts": 1797807277.6,
+   "da": "Moderatore"
+  }
+ ]
+}

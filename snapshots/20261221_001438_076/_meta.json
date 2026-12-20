@@ -1,0 +1,10 @@
+{
+ "id": "20261221_001438_076",
+ "ts": 1797808478.1417887,
+ "label": "prima di: cd dot_agi; if ($?) { python -m unittest test_acc_obiettivi.TestForm -v }",
+ "trace_id": "a1da8864a695",
+ "files": 62,
+ "bytes": 144677,
+ "skipped_large": [],
+ "signature": "c15d31f25493b379ea3f93b3eef72086a01c511f"
+}

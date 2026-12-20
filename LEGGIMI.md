@@ -10,6 +10,7 @@ su questo PC; tu sei il Moderatore e segui e decidi dal browser.
 | Esecuzione | Coder | `qwen3-coder:30b` | scrive e corregge i file, esegue i test |
 | Cervelletto | Revisore | `glm-4.7-flash` | controlla il lavoro; non ha strumenti di scrittura |
 | Rete di default | (profilo Coder) | `qwen3-coder:30b` | a swarm fermo scrive proposte; non avvia nulla |
+| Intermediario | (profilo Coder) | `qwen3-coder:30b` | parla con te, analizza l'attività dello swarm e scrive le istruzioni tecniche; non modifica file e non esegue comandi |
 | Talamo, Memoria, Amigdala, Omeostasi, Selezione | regole | nessuno | smistamento, memoria, rischio dei comandi, risorse |
 
 ## Avvio
@@ -24,6 +25,15 @@ Poi apri http://127.0.0.1:8766 (solo da questo PC). In alternativa: doppio clic 
 
 - **Cervello / Chat**: la mappa delle aree e la chat di gruppo; dalla chat si parla anche con un solo agente (sola lettura).
 - **Progetti**: una cartella per progetto dentro `workspace/`, con la consegna in `COMPITO.md`. «Invia allo swarm» la mette in coda.
+- **Intermediario** (scheda «🧭 Intermediario» nella chat): gli chiedi che cosa sta facendo lo swarm e come vanno i compiti, oppure gli dici a parole tue che cosa vuoi. A ogni domanda riceve dal server un quadro dei fatti (stato, compito in corso, tappe, esiti dei test, tagli, comandi rifiutati, ultimi messaggi) e può leggere i file di `workspace/`, `piani/` e `report/`.
+  - Quando serve scrive un'**istruzione tecnica**, che compare come scheda nella chat: un messaggio per la chat di gruppo, una nota per la tappa aperta di un progetto, la messa in coda di un progetto, oppure un progetto nuovo con la sua consegna.
+  - L'istruzione parte solo quando premi «Invia allo swarm»; prima puoi correggerne il testo, oppure scartarla. L'interruttore «Invio diretto» (spento all'avvio, lo accendi solo tu) le fa partire senza conferma.
+  - Un messaggio inviato entra nella chat di gruppo a tuo nome, con l'etichetta «tramite Intermediario».
+  - Non approva comandi, non cambia interruttori, non riapre né sblocca tappe, non tocca piani e test di accettazione: restano decisioni tue.
+  - A swarm fermo risponde subito. Se lo swarm lavora, risponde tra un passo e l'altro quando in memoria c'è già il suo modello, altrimenti appena il modello torna o il compito finisce: nessun cambio di modello in più.
+  - Il tasto «📊 Analizza l'attività» chiede una sola analisi: in quella risposta non prepara istruzioni.
+  - Sotto ogni risposta, «📋 quadro dei fatti ricevuto dal server» mostra i dati su cui ha risposto: è un modello locale e può sbagliare, quindi i numeri che contano vanno letti lì.
+  - Le istruzioni e l'interruttore sono salvati in `memory/intermediario.json`.
 - **Proposte**: le idee scritte dalla Rete di default. Le approvi, le modifichi o le rifiuti: nessuna parte da sola.
 - **Autonomia**: spenta finché non la accendi; poi resta com'è anche dopo un riavvio. Accesa, lo swarm riprende coda e proposte solo a PC libero. Stop la spegne.
 - **Dopo un arresto**: la coda torna com'era e resta ferma finché premi «Riprendi coda».
@@ -33,6 +43,7 @@ Poi apri http://127.0.0.1:8766 (solo da questo PC). In alternativa: doppio clic 
   - un BLOCK dell'Amigdala non passa mai. Ogni decisione compare nella scheda Attività; i rifiuti anche nella chat;
   - uno script python approvato esegue comunque codice scritto dai modelli: la regola è in `swarm/core/approval.py`.
 - **Chiusura di un compito**: conta la prova, non la parola. Il controllo dei test parte quando il Revisore scrive `[FATTO]`, ma anche dopo una sua revisione senza `[FATTO]` (se i test passano, il sistema gli chiede di scegliere tra `[FATTO]` e correzioni precise) e alla fine di un compito fermato dal limite di turni o dalla Selezione. I messaggi del sistema, come il motivo di un `[FATTO]` respinto, arrivano anche agli agenti. Quando un controllo non passa, gli agenti ricevono l'esito con i nomi di tutti i test non superati; lo stesso elenco apre il tentativo successivo di una tappa.
+- **Chiamate troncate**: se il limite di uscita taglia a metà una chiamata a uno strumento, la chiamata non viene eseguita, l'agente viene avvisato e riprova nello stesso turno con modifiche più piccole (al massimo due volte). Il taglio compare nella chat e nella scheda Attività.
 
 ## Progetti a tappe e progetto DOT→AGI
 
@@ -56,6 +67,10 @@ ricevano anche una tua nota e i nomi dei test che ancora non passano, usa lo ste
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 bench\riapri_tappa.py dot_agi DA-12 --sblocca --motivo "Correggi solo i casi che mancano."
 ```
+
+Con `--nota` al posto di `--sblocca` lo strumento scrive solo la nota, senza toccare i tentativi. La nota resta nella
+consegna della tappa finché la tappa non si chiude. Dall'interfaccia, la stessa nota si scrive tramite l'Intermediario,
+anche a server acceso.
 
 Il primo progetto a tappe è `dot_agi`: far evolvere lo swarm secondo i meccanismi della «Conversazione con Astra»,
 con un indicatore di sviluppo a 17 parametri.
@@ -86,10 +101,10 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 290 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 332 test, senza modelli.
 
 ## Sicurezza e risorse
 

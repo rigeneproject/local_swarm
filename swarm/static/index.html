@@ -106,6 +106,20 @@ details pre{white-space:pre-wrap;word-wrap:break-word;font:12px/1.45 Consolas,mo
 
 #chatcol{display:flex;flex-direction:column;min-width:0;min-height:0}
 #chhint{font-size:12px;color:var(--dim);padding:5px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#chhint .ibar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:5px}
+#chhint .ibar label{display:inline-flex;align-items:center;gap:5px;margin:0;color:var(--txt);cursor:pointer}
+#chhint .ibar .wait{color:var(--warn)}
+.instr{border:1px solid #1f6f68;border-left:4px solid #2dd4bf;border-radius:8px;padding:9px 12px;background:#10201f;max-width:100%}
+.instr .who{font-weight:600;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.instr .who small{color:var(--dim);font-weight:400}
+.instr textarea{width:100%;min-height:120px;font:13px/1.45 system-ui,Segoe UI,sans-serif;margin-top:4px}
+.instr pre{white-space:pre-wrap;word-wrap:break-word;margin:4px 0 0;font:13px/1.45 system-ui,Segoe UI,sans-serif}
+.instr .why{color:var(--dim);font-size:12.5px}
+.instr .out{font-size:12.5px;margin-top:5px}
+.instr .out.err{color:#fca5a5}
+.instr.inviata{border-color:#14532d;border-left-color:var(--ok);background:transparent}
+.instr.scartata{border-color:var(--line);border-left-color:var(--dim);background:transparent;opacity:.75}
+.instr .ctrl{margin-top:7px}
 #panes{flex:1;min-height:0;position:relative}
 .pane{position:absolute;inset:0;overflow-y:auto;padding:14px;display:none;flex-direction:column;gap:9px}
 .pane.on{display:flex}
@@ -165,6 +179,8 @@ label textarea{min-height:80px;font-size:12px}
 .node.inactive .nt{fill:var(--dim)}
 .node.background rect{stroke:#6d5ba8;stroke-dasharray:8 3}
 .node.background .ns{fill:#b9a7f5}
+.node.interface rect{stroke:#2dd4bf;fill:#12262a}
+.node.interface .ns{fill:#5eead4}
 .node.moderatore rect{fill:#231d3a;stroke:var(--user)}
 .node.moderatore .nt{fill:var(--user)}
 .node:hover rect{stroke:var(--accent)}
@@ -258,6 +274,8 @@ let ws, cfg = {}, models = [], colors = {}, agents = [], agentArea = {};
 let brain = {nodes:[], edges:[]}, counters = {areas:{}, edges:{}}, feed = [];
 let st = {state:'idle'}, channel = GROUP, sel = null, proj = {items:[], queue:[]};
 let auto = {on:false, why:'', hold:false, queue:0}, props = {items:[], stats:{}, cycles:[], busy:false, available:false};
+let inter = {available:false, name:'Intermediario', busy:false, todo:false, why:'', diretto:false, items:[], stats:{}};   // FA-10
+const idraft = {}, icards = {};   // istruzioni: testo in modifica e voci della chat che le mostrano
 const pdraft = {};   // proposte: nota e campi in modifica, per non perderli a ogni aggiornamento
 const panes = {}, unread = {}, streams = {}, picked = new Set();
 let edgeEls = {}, nodeEls = {}, geo = {};
@@ -270,8 +288,8 @@ let toastT;
 function toast(text){ const t=$('#toast'); t.textContent=text; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display='none', 9000); }
 
 /* ================================================================ cervello */
-const SIZE = {moderatore:[150,34], llm:[144,56], deterministic:[116,40], inactive:[116,40], background:[150,40]};
-const FIXED = {Moderatore:[310,22], Memoria:[88,104], Talamo:[310,104], Omeostasi:[532,104],
+const SIZE = {moderatore:[150,34], llm:[144,56], deterministic:[116,40], inactive:[116,40], background:[150,40], interface:[150,40]};
+const FIXED = {Moderatore:[310,22], Intermediario:[524,24], Memoria:[88,104], Talamo:[310,104], Omeostasi:[532,104],
   Linguaggio:[88,200], Esecutivo:[310,200], Selezione:[532,200],
   Amigdala:[88,306], Esecuzione:[262,306], Cervelletto:[452,306], 'Rete di default':[310,386]};
 function svg(tag, attrs, parent){ const e=document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
@@ -332,10 +350,13 @@ function drawBrain(){
   svg('path', {d:`M310,66 V${extra?360:334}`, class:'fiss'}, root);
   const gE = svg('g', {}, root), gN = svg('g', {}, root); svg('g', {id:'fx'}, root);
   const has = {}; brain.edges.forEach(e=>has[e.from+'>'+e.to]=e);
+  const iface = name=>{ const n = nodeOf(name); return !!n && n.kind==='interface'; };
+  // sempre visibili: le connessioni tra aree e il dialogo Moderatore <-> Intermediario; le altre solo a nodo scelto
+  const prim = e=>!e.wild && (e.to!=='Moderatore' || iface(e.from)) && !(iface(e.to) && e.from!=='Moderatore');
   brain.edges.forEach(e=>{
     const rev = has[e.to+'>'+e.from];
-    const primary = !e.wild && e.to!=='Moderatore';
-    const d = edgePath(e, !!rev && primary && !rev.wild && rev.to!=='Moderatore');
+    const primary = prim(e);
+    const d = edgePath(e, !!rev && primary && prim(rev));
     if(!d) return;
     const kind = e.kinds[0];
     const p = svg('path', {d, class:`edge k-${kind}${primary?'':' sec'}`, 'marker-end':`url(#arr-${kind})`}, gE);
@@ -346,7 +367,7 @@ function drawBrain(){
     const g = geo[n.name];
     const el = svg('g', {class:`node ${n.kind}`, transform:`translate(${g.x},${g.y})`, tabindex:0}, gN);
     const r = svg('rect', {x:-g.hw, y:-g.hh, width:g.hw*2, height:g.hh*2, rx:n.kind==='moderatore'?17:10}, el);
-    if(n.kind==='llm' && n.color) r.style.stroke = n.color;
+    if((n.kind==='llm' || n.kind==='interface') && n.color) r.style.stroke = n.color;
     if(n.kind==='llm'){
       svg('text', {class:'nt', y:-9}, el).textContent = n.name;
       const a = svg('text', {class:'ns', y:6}, el); a.textContent = n.agent; if(n.color) a.style.fill = n.color;
@@ -355,7 +376,7 @@ function drawBrain(){
       svg('text', {class:'nt', y:5}, el).textContent = '👤 Moderatore';
     } else {
       svg('text', {class:'nt', y:-2}, el).textContent = n.name;
-      svg('text', {class:'ns', y:12}, el).textContent = n.kind==='inactive' ? 'non attiva' : n.kind==='background' ? 'proposte · a swarm fermo' : (n.model ? 'regole + modello' : 'regole');
+      svg('text', {class:'ns', y:12}, el).textContent = n.kind==='inactive' ? 'non attiva' : n.kind==='background' ? 'proposte · a swarm fermo' : n.kind==='interface' ? 'analisi · istruzioni' : (n.model ? 'regole + modello' : 'regole');
     }
     svg('circle', {class:'mem', cx:-g.hw+9, cy:-g.hh+9, r:4}, el);
     const b = svg('g', {class:'badge', transform:`translate(${g.hw-3},${-g.hh+3})`}, el);
@@ -374,10 +395,10 @@ function updateBrain(){
   brain.nodes.forEach(n=>{
     const el = nodeEls[n.name]; if(!el) return;
     const c = (counters.areas||{})[n.name] || {};
-    el.classList.toggle('active', n.name===active || (n.kind==='background' && props.busy));
+    el.classList.toggle('active', n.name===active || (n.kind==='background' && props.busy) || (n.kind==='interface' && inter.busy));
     el.classList.toggle('loaded', !!n.model && n.model===st.loaded_model);
     el.classList.toggle('sel', n.name===sel);
-    const v = (n.kind==='llm' || n.kind==='background') ? (c.turns||0) : (c.in||0);
+    const v = (n.kind==='llm' || n.kind==='background' || n.kind==='interface') ? (c.turns||0) : (c.in||0);
     el.classList.toggle('count', v>0);
     el.querySelector('.badge text').textContent = v>99 ? '99+' : v;
   });
@@ -423,7 +444,7 @@ function renderArea(){
     return;
   }
   const n = nodeOf(sel) || {name:sel, kind:'?'}, c = (counters.areas||{})[sel] || {};
-  const kinds = {llm:'area con modello', deterministic:'area a regole', inactive:'area non attiva', moderatore:'interfaccia umana', background:'area a riposo, fuori dal bus'};
+  const kinds = {llm:'area con modello', deterministic:'area a regole', inactive:'area non attiva', moderatore:'interfaccia umana', background:'area a riposo, fuori dal bus', interface:'tra te e lo swarm, fuori dal bus'};
   const out = brain.edges.filter(e=>e.from===sel), inn = brain.edges.filter(e=>e.to===sel);
   const conn = (e, other, arrow)=>`<div class="conn">${arrow} <b>${esc(other)}</b><i style="border-color:var(--${ {eccitatoria:'ecc',inibitoria:'ini',modulatoria:'mod',interfaccia:'int'}[e.kinds[0]] })"></i>${esc(e.kinds.join(', '))}${e.types? ' · solo '+esc(e.types.join(', ')) : ''} <span class="dim">· ${(counters.edges||{})[e.from+'>'+e.to]||0} msg</span></div>`;
   let h = `<div class="ctrl" style="justify-content:space-between"><h3>${esc(n.name)} <span class="chip">${kinds[n.kind]||n.kind}</span></h3><button class="small" id="unsel">Chiudi ✕</button></div>`;
@@ -443,6 +464,14 @@ function renderArea(){
       <div class="kv"><span>Tetto di un ciclo</span><span>${p.budget_s} s · ${Math.round((p.budget_j||0)/1000)} kJ</span></div>
       <div class="kv"><span>Intervallo tra cicli autonomi</span><span>${p.intervallo_h} h</span></div>
       <div class="ctrl" style="margin:8px 0"><button class="primary" id="goProp">Apri le proposte</button></div>`;
+  } else if(n.kind==='interface'){
+    const s = inter.stats||{};
+    h += `<div class="kv"><span>Modello</span><span>${esc(n.model)}${n.model===st.loaded_model?' · in memoria':''}</span></div>
+      <div class="kv"><span>Strumenti</span><span>list_dir, read_file, search_files (sola lettura), istruzione</span></div>
+      <div class="kv"><span>Istruzioni in attesa · inviate · scartate</span><span>${s.in_attesa||0} · ${s.inviate||0} · ${s.scartate||0}</span></div>
+      <div class="kv"><span>Invio delle istruzioni</span><span>${inter.diretto?'diretto, senza conferma':'con la tua conferma'}</span></div>
+      <div class="kv"><span>Quando risponde</span><span>subito a swarm fermo; tra un passo e l'altro se lavora</span></div>
+      <div class="ctrl" style="margin:8px 0"><button class="primary" id="goInter">💬 Parla con l'Intermediario</button></div>`;
   } else if(n.model){
     h += `<div class="kv"><span>Modello per la chiamata breve</span><span>${esc(n.model)}</span></div>`;
   }
@@ -451,6 +480,10 @@ function renderArea(){
       (n.kind==='background' ? `<div class="kv"><span>Cicli di proposte</span><span>${c.turns||0}</span></div>
       <div class="kv"><span>Tempo al lavoro</span><span>${Math.round(c.seconds||0)} s</span></div>
       <div class="kv"><span>Token generati</span><span>${c.tokens||0}</span></div>` : '') +
+      (n.kind==='interface' ? `<div class="kv"><span>Risposte</span><span>${c.turns||0}</span></div>
+      <div class="kv"><span>Tempo al lavoro</span><span>${Math.round(c.seconds||0)} s</span></div>
+      <div class="kv"><span>Token generati</span><span>${c.tokens||0}</span></div>
+      <div class="kv"><span>Chiamate a strumenti</span><span>${c.tools||0}</span></div>` : '') +
       (n.kind==='llm' ? `<div class="kv"><span>Turni</span><span>${c.turns||0}</span></div>
       <div class="kv"><span>Tempo al lavoro</span><span>${Math.round(c.seconds||0)} s</span></div>
       <div class="kv"><span>Token generati</span><span>${c.tokens||0}</span></div>
@@ -462,6 +495,7 @@ function renderArea(){
   $('#unsel').onclick = ()=>select(sel);
   const go = $('#goChat'); if(go) go.onclick = ()=>{ setChannel(n.agent); setView('chat'); $('#input').focus(); };
   const gp = $('#goProp'); if(gp) gp.onclick = ()=>showLeft('prop');
+  const gi = $('#goInter'); if(gi) gi.onclick = ()=>{ setChannel(inter.name); setView('chat'); $('#input').focus(); };
 }
 function renderFeed(){
   $('#feed').innerHTML = feed.length ? feed.slice(0,80).map(f=>`<div class="k-${esc(f.k)}"><time>${timeS(f.ts)}</time><span>${esc(f.text)}</span></div>`).join('')
@@ -642,7 +676,9 @@ function pane(ch){
   if(!panes[ch]){
     const d = document.createElement('div'); d.className = 'pane'; d.dataset.ch = ch;
     const a = agents.find(x=>x.name===ch);
-    d.innerHTML = `<div class="empty">${ch===GROUP ? 'Scrivi qui un compito per tutto lo swarm, oppure manda un progetto dalla scheda Progetti.' : `Chat diretta con ${esc(ch)}${a? ' ('+esc(a.area)+')' : ''}. Risponde solo questo agente; può leggere i file ma non modificarli.`}</div>`;
+    d.innerHTML = `<div class="empty">${ch===GROUP ? 'Scrivi qui un compito per tutto lo swarm, oppure manda un progetto dalla scheda Progetti.'
+      : ch===inter.name ? 'Qui parli con l\'Intermediario. Chiedigli che cosa sta facendo lo swarm e come stanno andando i compiti, oppure digli a parole tue che cosa vuoi: lui scrive l\'istruzione tecnica per lo swarm e tu decidi se inviarla.'
+      : `Chat diretta con ${esc(ch)}${a? ' ('+esc(a.area)+')' : ''}. Risponde solo questo agente; può leggere i file ma non modificarli.`}</div>`;
     $('#panes').appendChild(d); panes[ch] = d; unread[ch] = 0;
   }
   return panes[ch];
@@ -650,19 +686,72 @@ function pane(ch){
 function atBottom(p){ return p.scrollHeight - p.scrollTop - p.clientHeight < 90; }
 function renderTabs(){
   const run = st.state!=='idle' ? (st.channel||GROUP) : null;
-  const tab = (ch, label, extra)=>`<button data-ch="${esc(ch)}" class="${ch===channel?'on':''}">${label}${extra||''}${run===ch?'<span class="spin"></span>':''}${unread[ch]?`<span class="n">${unread[ch]}</span>`:''}</button>`;
-  $('#chtabs').innerHTML = tab(GROUP, '👥 Gruppo') + agents.map(a=>tab(a.name, `<span class="dot" style="background:${a.color||'#999'}" title="${esc(a.area)} · ${esc(shortModel(a.model))}"></span>${esc(a.name)}`)).join('');
+  const tab = (ch, label, extra, busy)=>`<button data-ch="${esc(ch)}" class="${ch===channel?'on':''}">${label}${extra||''}${run===ch||busy?'<span class="spin"></span>':''}${unread[ch]?`<span class="n">${unread[ch]}</span>`:''}</button>`;
+  const wait = (inter.stats||{}).in_attesa||0;
+  const itab = inter.available ? tab(inter.name, `<span class="dot" style="background:${inter.color||'#2dd4bf'}" title="Intermediario · ${esc(shortModel(inter.model))}"></span>🧭 ${esc(inter.name)}`,
+    (wait ? `<small title="istruzioni in attesa della tua decisione">${wait} da decidere</small>` : '') + (inter.todo && !inter.busy ? '<small title="in attesa di un passo libero dello swarm">⏳</small>' : ''), inter.busy) : '';
+  $('#chtabs').innerHTML = tab(GROUP, '👥 Gruppo') + itab + agents.map(a=>tab(a.name, `<span class="dot" style="background:${a.color||'#999'}" title="${esc(a.area)} · ${esc(shortModel(a.model))}"></span>${esc(a.name)}`)).join('');
   document.querySelectorAll('#chtabs button').forEach(b=>b.onclick=()=>setChannel(b.dataset.ch));
+}
+const ANALISI = 'Analizza l\'attività dello swarm e dei compiti in corso: che cosa è andato bene, che cosa no, la causa più probabile e che cosa suggerisci di fare.';
+function renderHint(){
+  const ch = channel, box = $('#chhint');
+  if(ch===inter.name){   // FA-10
+    const wait = inter.busy ? 'sta rispondendo…' : inter.todo ? (inter.why || 'risponde tra poco') : '';
+    box.innerHTML = `Intermediario${inter.model? ' · '+esc(shortModel(inter.model)) : ''}. Analizza l'attività dello swarm e trasforma le tue indicazioni in istruzioni tecniche. Legge i file, non scrive e non esegue comandi; se lo swarm sta lavorando risponde tra un passo e l'altro.
+      <div class="ibar">
+        <button class="small" id="ianal" title="Manda all'Intermediario una richiesta di sola analisi: in questa risposta non prepara istruzioni">📊 Analizza l'attività</button>
+        <label title="Spento: ogni istruzione aspetta la tua conferma. Acceso: le istruzioni che prepara partono subito."><input type="checkbox" id="idirect" ${inter.diretto?'checked':''}> Invio diretto delle istruzioni, senza conferma</label>
+        ${wait ? `<span class="wait">⏳ ${esc(wait)}</span>` : ''}
+      </div>`;
+    $('#ianal').onclick = ()=>sendWS({type:'message', text:ANALISI, channel:inter.name, solo_analisi:true});   // in questo turno non prepara istruzioni
+    $('#idirect').onchange = ev=>{
+      if(ev.target.checked && !confirm('Accendere l\'invio diretto?\nLe istruzioni tecniche che l\'Intermediario prepara partiranno verso lo swarm senza aspettare la tua conferma. Puoi spegnerlo quando vuoi.')){ ev.target.checked = false; return; }
+      sendWS({type:'inter_direct', on:ev.target.checked});
+    };
+    return;
+  }
+  const a = agents.find(x=>x.name===ch);
+  box.textContent = ch===GROUP
+    ? 'Chat di gruppo: il messaggio entra dal Talamo e segue le connessioni del cervello (Architetto → Coder → Revisore).'
+    : `Chat diretta con ${ch}${a? ' · '+a.area+' · '+shortModel(a.model) : ''}. Sola lettura: può leggere i file, non scrive e non esegue comandi. Il lavoro sui file parte dalla chat di gruppo.`;
 }
 function setChannel(ch){
   channel = ch; pane(ch); unread[ch] = 0;
   for(const k in panes) panes[k].classList.toggle('on', k===ch);
-  const a = agents.find(x=>x.name===ch);
-  $('#chhint').textContent = ch===GROUP
-    ? 'Chat di gruppo: il messaggio entra dal Talamo e segue le connessioni del cervello (Architetto → Coder → Revisore).'
-    : `Chat diretta con ${ch}${a? ' · '+a.area+' · '+shortModel(a.model) : ''}. Sola lettura: può leggere i file, non scrive e non esegue comandi. Il lavoro sui file parte dalla chat di gruppo.`;
-  $('#input').placeholder = ch===GROUP ? 'Compito o istruzioni per lo swarm… (Invio = invia, Maiusc+Invio = a capo)' : `Scrivi a ${ch}… (Invio = invia, Maiusc+Invio = a capo)`;
+  renderHint();
+  $('#input').placeholder = ch===GROUP ? 'Compito o istruzioni per lo swarm… (Invio = invia, Maiusc+Invio = a capo)'
+    : ch===inter.name ? 'Chiedi un\'analisi o di\' che cosa vuoi dallo swarm, a parole tue… (Invio = invia, Maiusc+Invio = a capo)'
+    : `Scrivi a ${ch}… (Invio = invia, Maiusc+Invio = a capo)`;
   renderTabs(); panes[ch].scrollTop = panes[ch].scrollHeight;
+}
+const IKIND = {messaggio:'messaggio al gruppo', nota_tappa:'nota di tappa', coda:'metti in coda', nuovo_progetto:'nuovo progetto'};
+function instrHTML(e){   // FA-10: scheda di un'istruzione tecnica preparata dall'Intermediario
+  const it = (inter.items||[]).find(x=>x.id===e.iid);
+  if(!it) return `<div class="who">Istruzione ${esc(e.iid)} <small>non più in elenco</small></div>`;
+  const waiting = it.stato==='in attesa';
+  const chip = waiting ? '<span class="chip warn">in attesa della tua decisione</span>' : it.stato==='inviata' ? `<span class="chip ok">✓ inviata${it.da && it.da!=='Moderatore' ? ' · invio diretto' : ''}</span>` : `<span class="chip">${esc(it.stato)}</span>`;
+  const text = idraft[it.id] ?? it.testo;
+  return `<div class="who">Istruzione ${esc(it.id)} · ${esc(IKIND[it.tipo]||it.tipo)}${it.progetto? ' · progetto «'+esc(it.progetto)+'»' : ''} ${chip} <small>${time(it.ts)}${it.modificata?' · modificata da te':''}</small></div>
+    ${it.motivo ? `<div class="why">Perché: ${esc(it.motivo)}</div>` : ''}
+    ${it.tipo==='coda' && !text ? '' : waiting ? `<textarea data-iid="${esc(it.id)}" aria-label="testo dell'istruzione ${esc(it.id)}">${esc(text)}</textarea>` : `<pre>${esc(it.testo)}</pre>`}
+    ${it.errore && waiting ? `<div class="out err">Invio non riuscito: ${esc(it.errore)}</div>` : ''}
+    ${it.esito ? `<div class="out">→ ${esc(it.esito)}</div>` : ''}
+    ${waiting ? `<div class="ctrl"><button class="primary small" data-isend="${esc(it.id)}">Invia allo swarm</button><button class="small" data-idrop="${esc(it.id)}">Scarta</button>${it.tipo==='coda' && !text ? '' : '<small class="dim">Puoi correggere il testo prima di inviare.</small>'}</div>` : ''}`;
+}
+function wireInstr(el){
+  const ta = el.querySelector('textarea[data-iid]'); if(ta) ta.oninput = ()=>{ idraft[ta.dataset.iid] = ta.value; };
+  const s = el.querySelector('[data-isend]'); if(s) s.onclick = ()=>{ const id = s.dataset.isend; sendWS({type:'inter_send', id, text: idraft[id]}); };
+  const d = el.querySelector('[data-idrop]'); if(d) d.onclick = ()=>sendWS({type:'inter_drop', id:d.dataset.idrop});
+}
+function renderInstrCards(){
+  for(const k in icards){
+    const e = icards[k], el = document.getElementById('e-'+e.id); if(!el) continue;
+    const it = (inter.items||[]).find(x=>x.id===k) || {};
+    const typing = document.activeElement && document.activeElement.tagName==='TEXTAREA' && el.contains(document.activeElement);
+    if(typing && it.stato==='in attesa' && !it.errore) continue;   // non si interrompe chi sta correggendo il testo
+    el.className = 'instr ' + (it.stato||'').replace(' ','-'); el.innerHTML = instrHTML(e); wireInstr(el);
+  }
 }
 function setView(v){ document.body.className = 'v-'+v; document.querySelectorAll('#viewsw button').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); }
 document.querySelectorAll('#viewsw button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
@@ -686,7 +775,11 @@ function renderEntry(e){
   if(e.kind === 'user'){
     el.className = 'msg user';
     if(e.project) el.innerHTML = `<div class="who">Moderatore <small>${time(e.ts)} → progetto «${esc(e.project)}»</small></div><details><summary>consegna inviata (${e.text.length} caratteri)</summary><pre>${esc(e.text)}</pre></details>`;
-    else el.innerHTML = `<div class="who">Moderatore <small>${time(e.ts)}${e.channel?' → '+esc(e.channel):''}</small></div><div class="body">${esc(e.text)}</div>`;
+    else el.innerHTML = `<div class="who">Moderatore${e.via?` <span class="chip" title="Istruzione tecnica scritta dall'Intermediario e inviata a nome del Moderatore">tramite ${esc(e.via)}</span>`:''} <small>${time(e.ts)}${e.channel?' → '+esc(e.channel):''}</small></div><div class="body">${esc(e.text)}</div>`;
+  } else if(e.kind === 'instruction'){
+    icards[e.iid] = e;
+    el.className = 'instr ' + (((inter.items||[]).find(x=>x.id===e.iid)||{}).stato||'').replace(' ','-');
+    el.innerHTML = instrHTML(e); wireInstr(el);
   } else if(e.kind === 'system'){
     el.className = 'msg system ' + (e.level||''); el.textContent = e.text;
   } else {
@@ -694,6 +787,7 @@ function renderEntry(e){
     const s = e.stats && e.stats.gen_tps ? `<div class="stats">${e.stats.gen_tps} tok/s · prompt ${e.stats.prompt_tokens} tok (${e.stats.ctx_pct}% ctx) · carico ${e.stats.load_s}s</div>` : '';
     el.innerHTML = `<div class="who" style="color:${colors[e.agent]||'#ccc'}">${esc(e.agent)} <small>${e.area?esc(e.area)+' · ':''}${esc(shortModel(e.model))} · ${time(e.ts)}</small></div>
       ${e.thinking?`<details class="think"><summary>💭 ragionamento (${e.thinking.length} car.)</summary><pre>${esc(e.thinking)}</pre></details>`:''}
+      ${e.facts?`<details class="think"><summary>📋 quadro dei fatti ricevuto dal server (${e.facts.length} caratteri)</summary><pre>${esc(e.facts)}</pre></details>`:''}
       ${(e.tools||[]).map(toolHTML).join('')}
       <div class="body">${esc(e.text)}</div>${s}`;
   }
@@ -828,7 +922,12 @@ function applyBrain(b){
   if(sel && !nodeOf(sel)) sel = null;
   drawBrain(); renderArea(); renderTabs();
 }
-function resetPanes(){ for(const k in panes){ panes[k].remove(); delete panes[k]; } for(const k in streams) delete streams[k]; pane(GROUP); agents.forEach(a=>pane(a.name)); }
+function resetPanes(){ for(const k in panes){ panes[k].remove(); delete panes[k]; } for(const k in streams) delete streams[k]; for(const k in icards) delete icards[k]; pane(GROUP); if(inter.available) pane(inter.name); agents.forEach(a=>pane(a.name)); }
+function applyInter(m){   // FA-10
+  inter = m || inter; if(inter.color) colors[inter.name] = inter.color;
+  const live = new Set((inter.items||[]).filter(x=>x.stato==='in attesa').map(x=>x.id));
+  for(const k in idraft) if(!live.has(k)) delete idraft[k];
+}
 
 function connect(){
   ws = new WebSocket(`ws://${location.host}/ws`);
@@ -841,6 +940,7 @@ function connect(){
         models = m.models; colors = {}; applyCfg(m.cfg);
         counters = m.brain_state || counters; feed = (m.brain_state && m.brain_state.feed || []).slice().reverse();
         st = {state:m.state, detail:m.detail, agent:m.agent, loaded_model:m.loaded_model, channel:m.channel, project:m.project};
+        applyInter(m.inter);
         applyBrain(m.brain); renderFeed();
         resetPanes(); $('#approvals').innerHTML='';
         m.transcript.forEach(e=>addEntry(e, false));
@@ -865,6 +965,7 @@ function connect(){
       case 'proposals': { const ids = new Set((m.items||[]).filter(p=>p.stato==='nuova').map(p=>p.id));
         for(const k in pdraft) if(!ids.has(k)) delete pdraft[k];
         props = m; renderProposals(); updateBrain(); break; }
+      case 'inter': applyInter(m); renderTabs(); if(channel===inter.name) renderHint(); renderInstrCards(); updateBrain(); if(sel) renderArea(); break;
       case 'busy': toast(m.why); if(m.text && !$('#input').value){ $('#input').value = m.text; } break;
       case 'brain': {
         counters = m.counters || counters; const e = m.ev;

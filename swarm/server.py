@@ -43,6 +43,7 @@ from core import energy
 from core import explore
 from core import brainview, projects
 from core import persist, proactive, stages
+from core import intermediary
 from core import approval
 from core import events as eventlog
 from core.snapshot import EXCLUDE_DIRS
@@ -64,6 +65,8 @@ STATE_PATH = BASE.parent / "memory" / "stato.json"          # FA-01: cio' che de
 PROPOSALS_PATH = BASE.parent / "memory" / "proposte.json"   # FA-02: proposte della Rete di default
 PLANS_DIR = BASE.parent / "piani"                           # FA-06: piani a tappe, fuori dal workspace
 STAGES_PATH = BASE.parent / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
+INTER_PATH = BASE.parent / "memory" / "intermediario.json"  # FA-10: istruzioni preparate dall'Intermediario
+REPORT_DIR = BASE.parent / "report"                         # report di monitoraggio (l'Intermediario li puo' leggere)
 CHARS_PER_TOKEN = 3.2  # stima prudente per codice + italiano
 READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat diretta e' di sola lettura
 # I-50: chiude l'esito dei test che gli agenti leggono dopo una revisione senza [FATTO] e con test non superati
@@ -171,6 +174,12 @@ class Swarm:
         self._auto_sent: tuple | None = None
         self.idle_fn = persist.user_idle_s           # sostituibile nei test
         self.cycle_poll_s = 2.0                      # ogni quanto un ciclo di proposte controlla i suoi tetti
+        # FA-10: Intermediario (fuori dal bus). Risponde subito a swarm fermo, altrimenti tra un passo e l'altro.
+        self.inter = intermediary.InstructionStore(INTER_PATH)
+        self.inter_busy = False                      # un suo turno e' in corso
+        self.inter_analysis = False                  # l'ultima domanda chiede solo un'analisi: niente strumento istruzione
+        self.inter_todo = False                      # il Moderatore gli ha scritto e aspetta la risposta
+        self.inter_task: asyncio.Task | None = None  # il suo turno quando lo swarm non sta lavorando
         saved = self.persist.load()
         aut = persist.settings(self.cfg)
         self.autonomy: bool = saved["autonomia"] if saved["autonomia"] is not None else aut["attiva"]
@@ -373,6 +382,9 @@ class Swarm:
         cyc = {"ts": round(t0, 1), "trigger": trigger, "esito": "errore", "proposte": 0, "scartate": [], "lette": 0}
         ok, sources, usage, model = [], {}, {}, None
         try:
+            if self.inter_busy:              # FA-10: una risposta dell'Intermediario in corso finisce prima del ciclo
+                await self.inter_quiet()
+                t0, e0 = time.time(), monitor.energy_j()
             await self.set_state("running", "Rete di default: rileggo esiti e compiti...")
             text, sources = await asyncio.to_thread(self.cycle_digest, ps)
             self.events.emit("proactive", None, phase="inizio", area=proactive.AREA, trigger=trigger,
@@ -967,6 +979,432 @@ File nel workspace (indice della Memoria):
             self.resume_event.set()
             await self.set_state("idle", "")
 
+    # ------------------------------------------------- FA-10: Intermediario
+    def inter_area(self) -> dict | None:
+        return next((a for a in self.brain.areas.values() if a["kind"] == "interface"), None)
+
+    def inter_settings(self) -> dict:
+        return intermediary.settings((self.inter_area() or {}).get("params"))
+
+    def inter_agent(self) -> dict | None:
+        """Profilo dell'Intermediario: modello e contesto di un profilo di config.json (lo stesso del Coder, cosi'
+        Ollama non ricarica), strumenti di sola lettura piu' `istruzione`."""
+        area = self.inter_area()
+        if area is None:
+            return None
+        ps = self.inter_settings()
+        a = dict(self.brain.profiles[ps["profile"]])
+        tools = list(READ_TOOLS) + [intermediary.TOOL]
+        a.update(name=area["name"], area=area["name"], color=ps["color"], num_predict=ps["num_predict"],
+                 temperature=ps["temperature"], tools=tools,
+                 specs=[t for t in TOOL_SPECS if t["function"]["name"] in READ_TOOLS] + [intermediary.SPEC])
+        return a
+
+    def inter_readable(self) -> list[str]:
+        """Dove puo' leggere: cartella condivisa, piani delle tappe, report di monitoraggio. Non tutto read_roots."""
+        return [str(Path(self.cfg["workspace"])), str(PLANS_DIR), str(REPORT_DIR)]
+
+    def inter_why(self) -> str:
+        """Perche' la risposta non e' ancora partita (per l'interfaccia)."""
+        if not self.inter_todo or self.inter_busy:
+            return ""
+        a = self.inter_agent()
+        if self.run_task and a and self.loaded_model not in (None, a["model"]):
+            return (f"risponde appena torna in memoria {a['model']}: ora lavora {self.current_agent or 'un altro agente'} "
+                    f"con {self.loaded_model}, e cambiare modello adesso costerebbe due caricamenti")
+        if self.run_task:
+            return "risponde al prossimo passo libero dello swarm"
+        return ""
+
+    def inter_payload(self) -> dict:
+        a = self.inter_agent()
+        return {"type": "inter", "available": a is not None, "name": a["name"] if a else intermediary.NAME,
+                "model": a["model"] if a else None, "color": a["color"] if a else None,
+                "busy": self.inter_busy, "todo": self.inter_todo, "why": self.inter_why(),
+                "diretto": self.inter.direct, "stats": self.inter.stats(), "items": self.inter.items()[-80:]}
+
+    async def broadcast_inter(self):
+        await self.broadcast(self.inter_payload())
+
+    def _session_events(self, n: int) -> list[dict]:
+        """Le ultime righe del registro eventi della sessione (anche quelle di prima di un riavvio)."""
+        try:
+            lines = Path(self.events.path).read_text(encoding="utf-8", errors="replace").splitlines()[-n:]
+        except (OSError, TypeError):
+            return list(self.events.events)[-n:]
+        out = []
+        for line in lines:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(rec, dict):
+                out.append(rec)
+        return out
+
+    async def inter_digest(self, ps: dict) -> tuple[str, list[str]]:
+        """(quadro dei fatti, nomi dei progetti). Tutto letto dallo stato del server e dai suoi registri."""
+        items = (await self.projects_payload())["items"]
+        stage_info = {}
+        for p in items:
+            pl = p.get("plan")
+            if pl and not pl.get("error") and pl.get("id"):
+                stage_info[p["name"]] = {"ultimo": self.stages.last(p["name"], pl["id"]),
+                                         "nota": self.stages.note(p["name"], pl["id"])}
+        events = await asyncio.to_thread(self._session_events, ps["eventi"])
+        working = bool(self.run_task) and not self.run_channel and self.run_kind != "ciclo"
+        trace = self.current_trace if working else None
+        res = await asyncio.to_thread(monitor.snapshot)
+        state = {"state": self.state, "working": working, "kind": self.run_kind, "channel": self.run_channel,
+                 "project": self.run_project, "agent": self.current_agent, "trace": trace,
+                 "turns": self.brain.turns if working else None,
+                 "max_turns": self.brain.max_turns if working else None,
+                 "since": next((e.get("ts") for e in reversed(events) if e.get("ev") == "note"
+                                and e.get("text") == "compito ricevuto" and e.get("trace_id") == trace), None),
+                 "queue": list(self.queue), "queue_hold": self.queue_hold, "loaded_model": self.loaded_model,
+                 "autonomy": self.autonomy, "auto_approve": bool(self.cfg.get("auto_approve_commands")),
+                 "approvals": [{"agent": v["agent"], "command": v["command"]} for v in self.approvals.values()],
+                 "res": {k: res.get(k) for k in ("ram_free_gb", "vram_used_gb", "vram_total_gb", "disk_free_gb")}}
+        if working and self.run_project:
+            start = next((e for e in reversed(events) if e.get("ev") == "stage" and e.get("phase") == "inizio"
+                          and e.get("project") == self.run_project), None)
+            pl = next((p.get("plan") for p in items if p["name"] == self.run_project), None)
+            if start and pl and not pl.get("error"):
+                titolo = next((t["titolo"] for t in pl.get("tappe", []) if t["id"] == start.get("id")), "")
+                state["stage"] = {"id": start.get("id"), "titolo": titolo, "tentativo": start.get("tentativo"),
+                                  "max": pl.get("max_tentativi")}
+        text = intermediary.digest(time.time(), state, items, stage_info, events, self.transcript, self.inter.items(),
+                                   self.proposals.pending(), ps["digest_chars"])
+        return text, [p["name"] for p in items]
+
+    def inter_history(self, upto: int, n: int) -> list[dict]:
+        """La conversazione con il Moderatore: i suoi messaggi, le risposte, e che fine hanno fatto le istruzioni."""
+        name = self.inter_area()["name"]
+        msgs: list[dict] = []
+        for e in self.transcript[:upto]:
+            if e.get("channel") != name:
+                continue
+            if e["kind"] == "user":
+                role, text = "user", e["text"]
+            elif e["kind"] == "agent":
+                # solo le parole: l'elenco delle letture fatte verrebbe imitato come testo (visto dal vivo), e
+                # l'esito delle istruzioni arriva gia' dalle righe [Sistema] qui sotto
+                role, text = "assistant", intermediary.spoken(e.get("text")) or "(nessun messaggio)"
+            elif e["kind"] == "instruction":
+                it = self.inter.get(e.get("iid")) or {}
+                role = "user"
+                text = (f"[Sistema]: istruzione {e.get('iid')} ({it.get('tipo')}"
+                        + (f", {it['progetto']}" if it.get("progetto") else "") + f"): {it.get('stato', 'non trovata')}"
+                        + (f" - {it['esito']}" if it.get("esito") else "")
+                        + (f" - invio non riuscito: {it['errore']}" if it.get("errore") else ""))
+            else:
+                continue
+            if msgs and msgs[-1]["role"] == role:
+                msgs[-1]["content"] += "\n\n" + text
+            else:
+                msgs.append({"role": role, "content": text})
+        msgs = msgs[-n:]
+        while msgs and msgs[0]["role"] != "user":
+            msgs.pop(0)
+        return msgs
+
+    async def inter_message(self, text: str, ws: WebSocket | None = None, analysis: bool = False):
+        """Il Moderatore scrive all'Intermediario. Il messaggio entra sempre: la risposta arriva subito a swarm
+        fermo, altrimenti al primo passo libero del compito in corso. `analysis` = richiesta di sola analisi (il
+        tasto dell'interfaccia): in quel turno lo strumento `istruzione` non viene offerto al modello."""
+        area = self.inter_area()
+        if area is None:
+            await self.busy(ws, text, intermediary.NAME, "L'area Intermediario non e' configurata in brain.json.")
+            return
+        self.inter_analysis = analysis is True       # decide l'ultima domanda
+        await self.add_entry({"kind": "user", "text": text, "channel": area["name"]})
+        self.events.emit("inter", None, phase="domanda", area=area["name"], chars=len(text))
+        self.inter_todo = True
+        self.inter_kick()
+        await self.broadcast_inter()
+
+    def inter_kick(self) -> bool:
+        """Avvia il turno dell'Intermediario se lo swarm non sta usando il modello: fermo, in pausa o in attesa di
+        un'approvazione. Dentro un compito che sta lavorando lo serve checkpoint(), tra un passo e l'altro."""
+        if not self.inter_todo or self.inter_busy or self.inter_area() is None:
+            return False
+        if self.inter_task is not None and not self.inter_task.done():
+            return False
+        if self.run_task and self.state != "paused" and not self.approvals:
+            return False
+        self.inter_task = asyncio.create_task(self.inter_turn())
+        return True
+
+    async def inter_loop(self):
+        """Fa partire le risposte rimaste in attesa quando il compito in corso finisce o si ferma."""
+        while True:
+            await asyncio.sleep(1.0)
+            try:
+                if self.inter_kick():
+                    await self.broadcast_inter()
+            except asyncio.CancelledError:
+                raise
+            except Exception:  # noqa: BLE001
+                pass
+
+    async def inter_quiet(self):
+        """Aspetta la fine di un turno dell'Intermediario: due chiamate al modello non si sovrappongono."""
+        while self.inter_busy:
+            await asyncio.sleep(0.2)
+
+    async def inter_serve(self):
+        """Dentro un compito, tra un passo e l'altro: se il Moderatore ha scritto all'Intermediario e in memoria
+        c'e' gia' il suo modello, risponde qui (nessuno scambio di modello in piu'), poi il compito riprende."""
+        await self.inter_quiet()
+        if not self.inter_todo:
+            return
+        a = self.inter_agent()
+        if a is None or self.loaded_model not in (None, a["model"]):
+            return
+        if self.inter_task is not None and not self.inter_task.done():
+            return
+        await self.inter_turn(inline=True)
+
+    async def inter_turn(self, inline: bool = False):
+        """Un turno dell'Intermediario: quadro dei fatti, risposta al Moderatore e, se serve, istruzioni tecniche.
+        Non passa dal bus e non tocca il compito in corso: `inline` = chiamato da checkpoint() dentro un compito."""
+        a = self.inter_agent()
+        if a is None or self.inter_busy:
+            return
+        self.inter_busy, self.inter_todo = True, False
+        only, self.inter_analysis = self.inter_analysis, False
+        if only:                                     # sola analisi: restano gli strumenti di lettura
+            a = dict(a, tools=[t for t in a["tools"] if t != intermediary.TOOL],
+                     specs=[s for s in a["specs"] if s["function"]["name"] != intermediary.TOOL])
+        ps = self.inter_settings()
+        name = a["name"]
+        keep = (self.last_stats, self.turn_tokens, self.detail)   # il compito in corso riprende con i suoi numeri
+        self.turn_tokens = 0
+        eid = uuid.uuid4().hex[:10]
+        entry = {"id": eid, "kind": "agent", "agent": name, "model": a["model"], "text": "", "thinking": "",
+                 "tools": [], "ts": time.time(), "area": a["area"], "channel": name}
+        made: list[dict] = []
+        t0, e0 = time.time(), monitor.energy_j()
+        completed = False
+        await self.broadcast_inter()
+        await self.broadcast({"type": "stream_start", "entry": entry})
+        try:
+            upto = len(self.transcript)
+            facts, names = await self.inter_digest(ps)
+            entry["facts"] = facts                   # il Moderatore puo' vedere che cosa ha ricevuto il modello
+            system = intermediary.system_prompt(facts, self.cfg["workspace"], self.inter_readable(), names,
+                                                self.inter.direct, a["tools"])
+            reader = Tools(dict(self.cfg, read_roots=self.inter_readable(), write_roots=[]), self.request_approval)
+            turn: list[dict] = []
+            final_text, said = "", ""
+            steps = ps["max_passi_lavoro"] if inline else ps["max_passi"]   # dentro un compito: il compito aspetta meno
+            for step in range(steps + 1):
+                await self.ensure_model(a["model"])
+                hist = self.inter_history(upto, ps["storia"])
+                if hist and hist[-1]["role"] == "user":      # lo stato di adesso vicino alla domanda: le risposte
+                    hist[-1] = dict(hist[-1], content=hist[-1]["content"] + intermediary.now_note(facts))   # di prima invecchiano
+                msgs = self.fit_context(a, system, hist, turn)
+                use_tools = step < steps
+                if not use_tools:
+                    msgs.append({"role": "user", "content": "[Sistema]: limite di passi raggiunto. Rispondi ora al "
+                                 "Moderatore con quello che sai, senza strumenti."})
+                think = a.get("think")
+                if think == "first":
+                    think = step == 0
+                content, thinking, calls = await self.chat(a, msgs, eid, use_tools, think)
+                entry["thinking"] += thinking
+                leak = cut_call(content) if self.last_stats.get("done_reason") == "length" else None
+                if leak:        # I-51: una chiamata rimasta a meta' non e' partita
+                    content = (leak[0] + f"\n(chiamata a {leak[1]} troncata dal limite di uscita: non eseguita)").strip()
+                if not calls:
+                    final_text = content.strip()
+                    break
+                turn.append({"role": "assistant", "content": content, "tool_calls": calls})
+                if content.strip():
+                    said = content.strip()           # testo scritto insieme a una chiamata: vale solo se manca la risposta finale
+                for c in calls:
+                    fn = c["function"]
+                    tname, args = fn.get("name", "?"), fn.get("arguments") or {}
+                    if isinstance(args, str):
+                        try:
+                            args = json.loads(args)
+                        except json.JSONDecodeError:
+                            args = {}
+                    if not isinstance(args, dict):
+                        args = {}
+                    brief = ", ".join(f"{k}={str(v)[:60]!r}" for k, v in args.items() if k not in ("testo", "motivo"))
+                    await self.broadcast({"type": "tool_call", "id": eid, "name": tname, "args": args})
+                    if tname == intermediary.TOOL and only:
+                        result = ("ERRORE: istruzione non preparata: in questo turno il Moderatore ha chiesto solo "
+                                  "un'analisi. Descrivi a parole l'istruzione che proponi e chiedigli se la vuole.")
+                    elif tname == intermediary.TOOL:
+                        result = await self.inter_propose(args, names, made)
+                    elif tname in READ_TOOLS:
+                        result = await reader.call(name, tname, args)
+                    else:
+                        result = (f"ERRORE: {tname} non e' disponibile per l'Intermediario. Strumenti: "
+                                  f"{', '.join(a['tools'])}. Scrivere file ed eseguire comandi spetta allo swarm: "
+                                  "prepara un'istruzione.")
+                    entry["tools"].append({"name": tname, "args": args, "brief": brief, "result": result})
+                    await self.broadcast({"type": "tool_result", "id": eid, "name": tname, "result": result})
+                    turn.append({"role": "tool", "content": result, "tool_name": tname})
+            # una risposta sola: i passi intermedi non si ripetono, e un elenco di azioni scritto come testo si toglie
+            entry["text"] = squeeze(intermediary.spoken(final_text) or intermediary.spoken(said))
+            completed = True
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001  un errore qui non deve fermare il compito in corso
+            entry["text"] = (entry["text"] + f"\n(errore: {type(e).__name__}: {str(e)[:200]})").strip()
+            completed = True
+        finally:
+            entry["stats"] = self.last_stats
+            if not completed:
+                entry["text"] = (entry["text"] + "\n(risposta interrotta)").strip()
+            elif not entry["text"]:
+                entry["text"] = "(nessun messaggio)"
+            self.transcript.append(entry)
+            cards = [{"id": uuid.uuid4().hex[:10], "kind": "instruction", "channel": name, "iid": it["id"],
+                      "ts": time.time()} for it in made]     # la scheda sta nella chat, subito dopo la risposta
+            self.transcript.extend(cards)
+            self.save()
+            e1 = monitor.energy_j()
+            self.events.emit("inter", None, phase="risposta", area=a["area"], model=a["model"], inline=inline,
+                             seconds=round(time.time() - t0, 1), tokens=self.turn_tokens, tools=len(entry["tools"]),
+                             istruzioni=len(made), chars=len(entry["text"]), completed=completed,
+                             gross_j=round(e1 - e0) if e0 is not None and e1 is not None and e1 >= e0 else None)
+            self.last_stats, self.turn_tokens = keep[0], keep[1]
+            self.inter_busy = False
+            if not inline:
+                self.inter_task = None
+            try:
+                for e in [entry] + cards:
+                    await self.broadcast({"type": "entry", "entry": e})
+                if self.detail != keep[2]:      # es. "Scarico altri modelli e carico ..." lasciato da ensure_model
+                    await self.set_state(detail=keep[2] if self.run_task else "")
+                await self.broadcast_inter()
+            except Exception:  # noqa: BLE001
+                pass
+
+    async def inter_propose(self, args: dict, names: list[str], made: list[dict]) -> str:
+        """Lo strumento `istruzione`: controlla, registra e (solo con l'invio diretto) invia. Il testo che torna al
+        modello dice che cosa e' successo davvero."""
+        ps = self.inter_settings()
+        plans = {}
+        for n in names:
+            try:
+                plan = stages.load_plan(PLANS_DIR, n)
+                if plan:
+                    plans[n] = stages.summary(plan, self.stages)
+            except stages.PlanError as e:
+                plans[n] = {"error": str(e)}
+        try:
+            rec = intermediary.validate(args, names, plans)
+            if rec["tipo"] == "coda" and rec["progetto"] in self.queue:
+                raise intermediary.InstructionError(
+                    f"{rec['progetto']} e' gia' in coda"
+                    + (": la coda e' ferma dopo un riavvio e riparte quando il Moderatore preme «Riprendi coda» nella "
+                       "scheda Progetti" if self.queue_hold else ": parte quando tocca a lui") + ". Non serve un'istruzione")
+            if rec["tipo"] == "coda" and self.run_task and rec["progetto"] == self.run_project:
+                raise intermediary.InstructionError(f"lo swarm sta gia' lavorando a {rec['progetto']}. Per correggere il "
+                                                    "lavoro in corso usa 'messaggio' o 'nota_tappa'")
+            if len(self.inter.pending()) >= ps["max_in_attesa"]:
+                raise intermediary.InstructionError(
+                    f"ci sono gia' {len(self.inter.pending())} istruzioni in attesa della decisione del Moderatore: "
+                    "digli di inviarle o scartarle prima di prepararne altre")
+            same = next((i for i in self.inter.pending() if (i["tipo"], i["progetto"], i["testo"]) ==
+                         (rec["tipo"], rec["progetto"], rec["testo"])), None)
+            if same:
+                raise intermediary.InstructionError(f"istruzione identica gia' preparata ({same['id']}, in attesa)")
+        except intermediary.InstructionError as e:
+            return f"ERRORE: istruzione non preparata: {e}"
+        it = self.inter.add(rec)
+        made.append(it)
+        head = f"Istruzione {it['id']} preparata ({it['tipo']}" + (f", progetto {it['progetto']}" if it["progetto"] else "") + "). "
+        if not self.inter.direct:
+            return head + ("NON e' ancora partita: il Moderatore la vede qui sotto e decide se inviarla allo swarm o "
+                           "scartarla. Diglielo in una riga, senza ripeterne il testo.")
+        try:
+            done = await self.inter_send(it["id"], by=intermediary.NAME)
+            return head + f"Invio diretto acceso: inviata. Esito: {done['esito']}"
+        except intermediary.InstructionError as e:
+            return head + f"Invio diretto acceso, ma l'invio non e' riuscito: {e}. Resta in attesa del Moderatore."
+
+    async def inter_send(self, iid: str, text: str | None = None, by: str = "Moderatore") -> dict:
+        """Manda allo swarm un'istruzione in attesa. La decisione e' del Moderatore (o dell'invio diretto che ha
+        acceso lui); qui si fanno solo le quattro cose previste, con le stesse regole dei tasti dell'interfaccia."""
+        it = self.inter.waiting(iid)
+        if text is not None:
+            it = self.inter.edit(iid, text)
+        tipo, prog = it["tipo"], it.get("progetto") or ""
+        ws = Path(self.cfg["workspace"])
+        try:
+            if tipo == "messaggio":
+                if self.run_task and (self.run_channel or self.run_kind == "ciclo"):
+                    raise intermediary.InstructionError(
+                        "in questo momento e' in corso " + (f"una chat diretta con {self.run_channel}"
+                                                             if self.run_channel else "un ciclo di proposte")
+                        + ": riprova appena finisce")
+                running = bool(self.run_task)
+                await self.user_message(intermediary.message_text(it), via=self.inter_area()["name"])
+                esito = ("entrata nel compito in corso: la legge l'agente di turno al suo prossimo passo" if running
+                         else "inviata alla chat di gruppo: lo swarm ha aperto un compito nuovo")
+            elif tipo == "nota_tappa":
+                plan = stages.load_plan(PLANS_DIR, prog)
+                pos = stages.position(plan, self.stages) if plan else None
+                if not pos or pos["stage"] is None:
+                    raise intermediary.InstructionError(f"il progetto {prog} non ha una tappa aperta")
+                sid = pos["stage"]["id"]
+                if not self.stages.set_note(prog, sid, intermediary.note_text(it, f"{datetime.now():%Y-%m-%d}")):
+                    raise intermediary.InstructionError(f"la tappa {sid} e' gia' chiusa")
+                esito = f"nota scritta sulla tappa {sid} di {prog}: gli agenti la ricevono con la consegna"
+                if self.run_project == prog:
+                    esito += ", dal prossimo tentativo (quello in corso e' partito senza)"
+                elif pos["stato"] == "bloccata":
+                    esito += ". La tappa pero' e' bloccata: riparte solo se il Moderatore la riapre"
+                elif pos["stato"] == "non pronta":
+                    esito += ". La tappa pero' non ha ancora il criterio di accettazione: non parte finche' manca"
+                elif prog not in self.queue:
+                    esito += ". Il progetto non e' in coda: per farlo partire serve un'istruzione di tipo coda"
+            elif tipo == "coda":
+                added, skipped = await self.queue_add([prog])
+                if not added:
+                    raise intermediary.InstructionError(skipped[0] if skipped else "non messo in coda")
+                esito = f"progetto {prog} messo in coda"
+            else:   # nuovo_progetto
+                p = await asyncio.to_thread(projects.create, ws, prog, it["testo"])
+                added, skipped = await self.queue_add([p.name])
+                esito = f"progetto {p.name} creato nella cartella condivisa" + (
+                    " e messo in coda" if added else f", ma non messo in coda ({'; '.join(skipped)})")
+        except (intermediary.InstructionError, projects.ProjectError, stages.PlanError, OSError) as e:
+            self.inter.failed(iid, str(e))
+            await self.broadcast_inter()
+            raise intermediary.InstructionError(str(e)) from e
+        it = self.inter.close(iid, intermediary.SENT, esito, by)
+        self.events.emit("inter", None, phase="invio", area=self.inter_area()["name"], id=iid, tipo=tipo,
+                         project=prog or None, by=by, edited=bool(it.get("modificata")))
+        await self.notice(f"Istruzione {iid} dell'Intermediario inviata allo swarm"
+                          + ("" if by == "Moderatore" else " (invio diretto)") + f": {esito}.", "ok")
+        await self.broadcast_inter()
+        await self.broadcast_projects()
+        return it
+
+    async def inter_drop(self, iid: str) -> dict:
+        it = self.inter.close(iid, intermediary.DROPPED, "scartata dal Moderatore")
+        self.events.emit("inter", None, phase="scarto", area=(self.inter_area() or {}).get("name"), id=iid)
+        await self.broadcast_inter()
+        return it
+
+    async def inter_set_direct(self, on: bool):
+        """L'interruttore dell'invio diretto: lo tocca solo il Moderatore, dall'interfaccia."""
+        self.inter.set_direct(on)
+        self.events.emit("inter", None, phase="diretto", area=(self.inter_area() or {}).get("name"), on=self.inter.direct)
+        await self.notice("Intermediario: invio diretto acceso. Le istruzioni tecniche che prepara partono subito, "
+                          "senza la tua conferma. Non puo' comunque approvare comandi, cambiare interruttori, riaprire "
+                          "tappe o toccare test e piani." if self.inter.direct else
+                          "Intermediario: invio diretto spento. Ogni istruzione aspetta la tua conferma.",
+                          "warn" if self.inter.direct else "info")
+        await self.broadcast_inter()
+
     # ------------------------------------------------- F2-04: cartella condivisa e coda dei progetti
     async def projects_payload(self) -> dict:
         ws = Path(self.cfg["workspace"])
@@ -1190,7 +1628,8 @@ File nel workspace (indice della Memoria):
                 await self.notice(f"Spazio disco basso ({s['disk_free_gb']} GB): swarm in pausa. "
                                   "Libera spazio e premi Riprendi.", "error")
                 continue
-            return
+            break
+        await self.inter_serve()     # FA-10: tra un passo e l'altro puo' rispondere l'Intermediario
 
     async def run_conversation(self, start_agent: str):
         self.cfg["_auto_turns"] = 0
@@ -1245,6 +1684,7 @@ File nel workspace (indice della Memoria):
         self.swaps.reset()
         self.task_res = {"ram_min_gb": None, "swap_max_pct": None}
         try:
+            await self.inter_quiet()     # FA-10: una risposta dell'Intermediario in corso finisce prima del compito
             await self.set_state("running", "")
             # F2-05/F2-12: fondo della GPU prima del compito (nessuna chiamata al modello in questa finestra)
             base_s = float(self.cfg.get("energy_baseline_s", 5))
@@ -1541,7 +1981,9 @@ File nel workspace (indice della Memoria):
                             "temperature": a["temperature"]}}
         if use_tools:
             allowed = a.get("tools")  # strumenti dell'area (brain.json); assente = tutti
-            body["tools"] = [t for t in TOOL_SPECS if allowed is None or t["function"]["name"] in allowed]
+            # FA-10: un agente fuori dal bus porta le sue specifiche (l'Intermediario ha lo strumento `istruzione`)
+            body["tools"] = a.get("specs") or [t for t in TOOL_SPECS
+                                               if allowed is None or t["function"]["name"] in allowed]
         if think is not None:
             body["think"] = think
         content, thinking, calls = [], [], []
@@ -1593,9 +2035,16 @@ File nel workspace (indice della Memoria):
             pass
 
     async def user_message(self, text: str, target: str = "auto", channel: str | None = None,
-                           project: str | None = None, ws: WebSocket | None = None):
+                           project: str | None = None, ws: WebSocket | None = None, via: str | None = None,
+                           analysis: bool = False):
+        """via = nome dell'area che ha scritto il testo per conto del Moderatore (FA-10: l'Intermediario).
+        analysis = domanda di sola analisi per l'Intermediario."""
         text = text.strip()
         if not text:
+            return
+        area = self.inter_area()
+        if channel and area is not None and channel == area["name"]:   # FA-10: non occupa lo swarm
+            await self.inter_message(text, ws, analysis)
             return
         if channel:   # F2-04: chat diretta con un agente, fuori dal bus
             agent = self.direct_agent(channel)
@@ -1629,6 +2078,8 @@ File nel workspace (indice della Memoria):
         ent = {"kind": "user", "text": text, "to": target}
         if project:
             ent["project"] = project
+        if via:
+            ent["via"] = via
         if self.run_task and self.current_trace:
             ent["trace_id"] = self.current_trace
         await self.add_entry(ent)
@@ -1670,9 +2121,13 @@ File nel workspace (indice della Memoria):
             await self.notice("Autonomia spenta con Stop: lo swarm non avvia nulla da solo finche' non la "
                               "riaccendi.", "warn")
         self.save_state()
+        self.inter_todo = False        # FA-10: Stop ferma anche una risposta dell'Intermediario, in corso o in attesa
+        if self.inter_task is not None and not self.inter_task.done():
+            self.inter_task.cancel()
         await self.stop()
         await self.broadcast_projects()
         await self.broadcast_auto(force=True)
+        await self.broadcast_inter()
 
     async def guard_loop(self):
         g_warned = False
@@ -1709,11 +2164,12 @@ async def lifespan(_app):
     guard = asyncio.create_task(swarm.guard_loop())
     pump = asyncio.create_task(swarm.event_pump())
     auto = asyncio.create_task(swarm.autonomy_loop())
+    inter = asyncio.create_task(swarm.inter_loop())
     await swarm.after_start()
     yield
     # FA-01: in chiusura lo stato salvato non si tocca piu': al riavvio coda e progetto in corso riprendono
     swarm.shutting_down = True
-    for t in (guard, pump, auto, swarm.queue_task):
+    for t in (guard, pump, auto, inter, swarm.inter_task, swarm.queue_task):
         if t is not None:
             t.cancel()
     await swarm.stop()
@@ -1752,7 +2208,7 @@ async def ws_endpoint(ws: WebSocket):
         "bus_agents": [{"name": a["name"], "color": a.get("color"), "area": a["area"], "model": a["model"]}
                        for a in s.brain.agents()],
         "brain": s.brain_structure(), "brain_state": s.view.snapshot(), "projects": await s.projects_payload(),
-        "auto": s.auto_payload(), "proposals": s.proposals_payload(),
+        "auto": s.auto_payload(), "proposals": s.proposals_payload(), "inter": s.inter_payload(),
         "snapshots": s.snaps.list()[-20:],
         "approvals": [{"id": k, "agent": v["agent"], "command": v["command"], "cwd": v["cwd"], "risk": v.get("risk")}
                       for k, v in s.approvals.items()]}, ensure_ascii=False))
@@ -1763,7 +2219,8 @@ async def ws_endpoint(ws: WebSocket):
             if t == "message":
                 ch = msg.get("channel") or None
                 await s.user_message(str(msg.get("text", "")), msg.get("target", "auto"),
-                                     channel=ch if isinstance(ch, str) else None, ws=ws)
+                                     channel=ch if isinstance(ch, str) else None, ws=ws,
+                                     analysis=msg.get("solo_analisi") is True)
             elif t == "pause":
                 s.resume_event.clear()
                 await s.set_state(detail="Pausa richiesta (al prossimo passo)")
@@ -1790,6 +2247,19 @@ async def ws_endpoint(ws: WebSocket):
                 s.save_state()
                 await s.broadcast_projects()
                 await s.broadcast_auto(force=True)
+            elif t == "inter_send":          # FA-10: il Moderatore conferma un'istruzione dell'Intermediario
+                try:
+                    edit = msg.get("text")
+                    await s.inter_send(str(msg.get("id", "")), edit if isinstance(edit, str) else None)
+                except intermediary.InstructionError as e:
+                    await s.busy(ws, "", None, f"Istruzione non inviata: {e}")
+            elif t == "inter_drop":
+                try:
+                    await s.inter_drop(str(msg.get("id", "")))
+                except intermediary.InstructionError as e:
+                    await s.busy(ws, "", None, f"Istruzione non scartata: {e}")
+            elif t == "inter_direct":
+                await s.inter_set_direct(msg.get("on") is True)
             elif t == "proposals":
                 await ws.send_text(json.dumps(s.proposals_payload(), ensure_ascii=False))
             elif t == "propose":
@@ -1880,11 +2350,17 @@ async def ws_endpoint(ws: WebSocket):
                                  "una nuova sessione.")
                     continue
                 await s.stop()
+                s.inter_todo = False
+                if s.inter_task is not None and not s.inter_task.done():
+                    s.inter_task.cancel()
+                for it in list(s.inter.pending()):     # le schede stavano nella chat che si chiude
+                    s.inter.close(it["id"], intermediary.DROPPED, "scartata: aperta una nuova sessione")
                 s.transcript.clear()
                 s.session_file = s._new_session_file()
                 s.save_state()
                 s._new_brain()
                 await s.broadcast({"type": "reset", "brain": s.brain_structure(), "brain_state": s.view.snapshot()})
+                await s.broadcast_inter()
             elif t == "update_config":
                 new = msg.get("cfg", {})
                 auto_before = bool(s.cfg.get("auto_approve_commands"))

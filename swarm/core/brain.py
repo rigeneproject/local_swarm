@@ -8,6 +8,8 @@ Brain legge brain.json, costruisce connettoma, bus e registro, e iscrive al bus 
 - "inactive": area dichiarata (serve al connettoma) ma senza gestore.
 - "background": area che lavora fuori dal bus, a swarm fermo (FA-02, Rete di default): dichiarata qui con i suoi
   parametri e il profilo del modello, ma senza gestore sul bus. Non riceve compiti e non ne avvia.
+- "interface": area che parla con il Moderatore fuori dal bus (FA-10, Intermediario): analizza l'attivita' e
+  prepara istruzioni tecniche; come "background" ha parametri e profilo, non un gestore sul bus.
 Aggiungere un'area o cambiare il flusso si fa nel file, senza toccare il codice (RF-01).
 
 Il modello vero e proprio e i suoi strumenti restano fuori: Brain riceve una funzione run_agent(agent, env)
@@ -30,7 +32,8 @@ from .reserve import reserve_due
 from .selection import STOP, Selection
 
 RunAgent = Callable[[dict, dict], Awaitable[str]]
-KINDS = ("llm", "deterministic", "inactive", "background")
+KINDS = ("llm", "deterministic", "inactive", "background", "interface")
+OFF_BUS = ("background", "interface")       # aree con un modello che lavorano fuori dal bus
 WHEN = ("moderatore", "done", "default")
 DONE_MARK = "[FATTO]"
 # I-49: motivo per cui parte il controllo dei test. Solo il primo e' una dichiarazione del Revisore.
@@ -66,7 +69,9 @@ def check_config(cfg: dict, profiles: list[dict]):
             raise ConfigError(f"area {a['name']}: kind '{kind}' non tra {KINDS}")
         if kind == "deterministic" and a.get("handler") not in HANDLERS:
             raise ConfigError(f"area {a['name']}: gestore '{a.get('handler')}' sconosciuto ({sorted(HANDLERS)})")
-        if kind == "background":
+        if kind in OFF_BUS:
+            if kind == "interface" and sum(1 for x in cfg["areas"] if x.get("kind") == kind) > 1:
+                raise ConfigError(f"area {a['name']}: una sola area di tipo '{kind}'")
             p = (a.get("params") or {}).get("profile")
             if p not in prof:
                 raise ConfigError(f"area {a['name']}: profilo '{p}' non in config.json")
@@ -90,6 +95,9 @@ def check_config(cfg: dict, profiles: list[dict]):
                     raise ConfigError(f"area {a['name']}: route verso area sconosciuta {r.get('to')}")
     if len(agents) != len(set(agents)):
         raise ConfigError("nomi di agenti ripetuti")
+    for a in cfg["areas"]:       # l'area di interfaccia ha una chat con il suo nome: non puo' essere quello di un agente
+        if a.get("kind") == "interface" and a["name"] in agents:
+            raise ConfigError(f"area {a['name']}: il nome e' gia' quello di un agente")
     conn = Connectome(names, cfg.get("connectome", []))  # solleva ConnectomeError se incoerente
     # ogni route deve essere ammessa dal connettoma
     for a in cfg["areas"]:

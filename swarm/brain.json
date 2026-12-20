@@ -70,7 +70,11 @@
     {"name": "Rete di default", "kind": "background",
       "params": {"profile": "Coder", "max_proposte": 3, "budget_s": 240, "budget_j": 40000, "num_predict": 2200,
                  "temperature": 0.7, "intervallo_h": 6, "max_in_attesa": 6, "digest_chars": 7000, "sessioni": 4},
-      "_nota": "FA-02: figura proattiva in sola proposta. A swarm fermo rilegge esiti, compiti ed eventi e scrive proposte per il Moderatore (miglioramenti dello swarm, nuovi progetti). Lavora fuori dal bus: non riceve compiti e non ne avvia; una proposta diventa un progetto solo se il Moderatore la approva."}
+      "_nota": "FA-02: figura proattiva in sola proposta. A swarm fermo rilegge esiti, compiti ed eventi e scrive proposte per il Moderatore (miglioramenti dello swarm, nuovi progetti). Lavora fuori dal bus: non riceve compiti e non ne avvia; una proposta diventa un progetto solo se il Moderatore la approva."},
+    {"name": "Intermediario", "kind": "interface",
+      "params": {"profile": "Coder", "color": "#2dd4bf", "num_predict": 1500, "temperature": 0.3, "digest_chars": 6500,
+                 "storia": 16, "max_passi": 4, "max_passi_lavoro": 1, "max_in_attesa": 5, "eventi": 4000},
+      "_nota": "FA-10: agente intermediario tra il Moderatore e lo swarm, fuori dal bus. Analizza l'attivita' dello swarm su un quadro dei fatti costruito dal codice (stato, compito in corso, tappe, esiti) e trasforma le istruzioni generali del Moderatore in istruzioni tecniche: messaggio al gruppo, nota di tappa, progetto in coda, progetto nuovo. Un'istruzione parte quando il Moderatore la conferma (o subito, con l'invio diretto acceso da lui). Legge i file, non scrive e non esegue; non approva comandi, non tocca interruttori, tappe, test di accettazione o piani."}
   ],
   "connectome": [
     {"from": "Moderatore", "to": "Talamo", "kind": "interfaccia", "types": ["percept"]},
@@ -86,6 +90,9 @@
     {"from": "*", "to": ["Memoria"], "kind": "eccitatoria"},
     {"from": ["Memoria"], "to": ["Rete di default"], "kind": "eccitatoria", "types": ["result"]},
     {"from": ["Rete di default"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
+    {"from": "Moderatore", "to": "Intermediario", "kind": "interfaccia", "types": ["percept"]},
+    {"from": ["Memoria"], "to": ["Intermediario"], "kind": "eccitatoria", "types": ["result"]},
+    {"from": ["Intermediario"], "to": "Moderatore", "kind": "interfaccia", "types": ["task"]},
     {"from": ["Esecutivo", "Cervelletto"], "to": "Moderatore", "kind": "interfaccia"},
     {"from": ["Memoria", "Amigdala", "Omeostasi"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
     {"from": "*", "to": "Moderatore", "kind": "interfaccia", "types": ["signal", "error"]}

@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20 18:29",
+ "data": "2026-12-21 00:18",
  "versione_parametri": 1,
  "indice": 0.0,
  "indice_sospeso": false,
@@ -13,7 +13,7 @@
  "parametri": 17,
  "lavori": {
   "tappe": 11,
-  "tappe_chiuse": 2
+  "tappe_chiuse": 4
  },
  "righe": [
   {

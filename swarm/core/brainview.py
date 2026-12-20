@@ -40,13 +40,15 @@ def structure(cfg: dict, agents: list[dict], profiles: dict | None = None) -> di
             n.update(agent=ag["name"], model=ag["model"], color=ag.get("color"), tools=ag.get("tools"),
                      num_ctx=ag.get("num_ctx"), temperature=ag.get("temperature"),
                      routes=[{"when": r["when"], "to": r["to"], "type": r["type"]} for r in a.get("routes", [])])
-        elif a["kind"] in ("deterministic", "background"):
+        elif a["kind"] in ("deterministic", "background", "interface"):
             n["handler"] = a.get("handler")
             prof = (a.get("params") or {}).get("profile")
             if prof and profiles and prof in profiles:
                 n["model"] = profiles[prof]["model"]   # area a regole che usa un modello per una chiamata breve
-            if a["kind"] == "background":
+            if a["kind"] in ("background", "interface"):
                 n["params"] = {k: v for k, v in (a.get("params") or {}).items() if k != "profile"}
+            if a["kind"] == "interface":
+                n["color"] = (a.get("params") or {}).get("color")
         nodes.append(n)
     edges: dict[tuple[str, str], dict] = {}
     for e in cfg.get("connectome", []):
@@ -258,6 +260,43 @@ class BrainView:
         if rec.get("ok"):
             return {"k": "approvato", "text": f"Approvazione automatica: approvato «{cmd}»"}
         return {"k": "rifiutato", "text": f"Approvazione automatica: rifiutato «{cmd}» ({rec.get('why') or '?'})"}
+
+    # FA-10: Intermediario (fuori dal bus: gli eventi li scrive il server)
+    def _ev_inter(self, rec):
+        area, ts, phase = rec.get("area") or "Intermediario", rec.get("ts"), rec.get("phase")
+        a = self._area(area)
+        a["last"] = ts
+
+        def edge(s, d):
+            self._area(s)["out"] += 1
+            self._area(d)["in"] += 1
+            self.edges[f"{s}>{d}"] = self.edges.get(f"{s}>{d}", 0) + 1
+
+        if phase == "domanda":
+            edge(MODERATORE, area)
+            return {"k": "msg", "from": MODERATORE, "to": area, "type": "percept", "edge": "interfaccia",
+                    "text": f"{MODERATORE} → {area} · messaggio"}
+        if phase == "risposta":
+            a["turns"] += 1
+            a["seconds"] = round(a["seconds"] + (rec.get("seconds") or 0), 1)
+            a["tokens"] += rec.get("tokens") or 0
+            a["tools"] += rec.get("tools") or 0
+            n = rec.get("istruzioni") or 0
+            return {"k": "diretta", "area": area,
+                    "text": f"{area}: risposta in {rec.get('seconds') or 0:.0f} s, {rec.get('tokens') or 0} token"
+                            + (f", {n} istruzioni preparate" if n else "")
+                            + (" (tra un passo e l'altro del compito)" if rec.get("inline") else "")}
+        if phase == "invio":
+            edge(area, MODERATORE)
+            return {"k": "msg", "from": area, "to": MODERATORE, "type": "task", "edge": "interfaccia",
+                    "text": f"{area} → {MODERATORE} · istruzione {rec.get('id')} ({rec.get('tipo')}"
+                            + (f", {rec.get('project')}" if rec.get("project") else "") + f") inviata da {rec.get('by')}"}
+        if phase == "scarto":
+            return {"k": "nota", "area": area, "text": f"Moderatore: istruzione {rec.get('id')} scartata"}
+        if phase == "diretto":
+            return {"k": "nota", "area": area,
+                    "text": "Intermediario: invio diretto " + ("acceso" if rec.get("on") else "spento")}
+        return None
 
     def _ev_direct(self, rec):
         area = rec.get("area") or "?"

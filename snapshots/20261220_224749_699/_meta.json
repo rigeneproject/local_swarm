@@ -1,0 +1,10 @@
+{
+ "id": "20261220_224749_699",
+ "ts": 1797803269.7647588,
+ "label": "prima di: cd dot_agi; if ($?) { python -m unittest test_acc_validatore.TestValidatore.test_confidenza_fuori_sc",
+ "trace_id": "908d5c9c1dd2",
+ "files": 59,
+ "bytes": 121393,
+ "skipped_large": [],
+ "signature": "75e865d949c55d5d6bd2c6924754027101730653"
+}

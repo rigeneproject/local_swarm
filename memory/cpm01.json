@@ -2,22 +2,22 @@
  "sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
  "memory": {
   "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecutivo\"]": {
-   "quality": 0.37327057092842053,
-   "seconds": 36.980860465428414,
-   "count": 36,
-   "joules": 1870.3609915347547
+   "quality": 0.5480985221104273,
+   "seconds": 93.87103945496263,
+   "count": 39,
+   "joules": 2683.7024339287245
   },
   "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecuzione\"]": {
-   "quality": 0.37327057092842053,
-   "seconds": 461.3945238517899,
-   "count": 36,
-   "joules": 23970.278178081055
+   "quality": 0.5480985221104273,
+   "seconds": 939.6282293691515,
+   "count": 39,
+   "joules": 26209.530137627942
   },
   "[\"glm-4.7-flash:latest\", \"glm-4.7-flash:latest\", \"Cervelletto\"]": {
-   "quality": 0.37327057092842053,
-   "seconds": 259.928636903887,
-   "count": 36,
-   "joules": 16123.95908727865
+   "quality": 0.5480985221104273,
+   "seconds": 386.2882297708618,
+   "count": 39,
+   "joules": 15651.357880570682
   }
  },
  "joules": "netti",

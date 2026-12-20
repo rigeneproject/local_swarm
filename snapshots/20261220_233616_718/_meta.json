@@ -1,0 +1,10 @@
+{
+ "id": "20261220_233616_718",
+ "ts": 1797806176.7704954,
+ "label": "prima di: cd C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi; if ($?) { python -m unittest test_acc_obiettiv",
+ "trace_id": "035c17f1fece",
+ "files": 62,
+ "bytes": 144410,
+ "skipped_large": [],
+ "signature": "cf48cead2a96ed7af3039f55853f927eb250fecb"
+}

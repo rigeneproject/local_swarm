@@ -10,16 +10,25 @@
     "ts": 1797785313.0,
     "tentativi": 1,
     "trace": "34cff14d1f7c"
+   },
+   "DA-12": {
+    "ts": 1797805700.7,
+    "tentativi": 2,
+    "trace": "908d5c9c1dd2"
+   },
+   "DA-13": {
+    "ts": 1797808612.7,
+    "tentativi": 2,
+    "trace": "a1da8864a695"
    }
   },
   "tentativi": {
    "DA-10": 1,
    "DA-11": 1,
-   "DA-12": 1
+   "DA-12": 2,
+   "DA-13": 2
   },
-  "ultimo": {
-   "DA-12": "il compito si e' chiuso senza un verdetto del controllo dei test"
-  },
+  "ultimo": {},
   "riaperte": [
    {
     "id": "DA-10",
@@ -51,6 +60,7 @@
     "ts": 1797784406.7,
     "nota": "Tappa riaperta dal Moderatore il 2026-12-20. I test di accettazione sono stati rinforzati dopo un controllo del codice: ora provano casi che la consegna chiede e che prima nessun test provava. La consegna qui sopra e' stata precisata negli stessi punti.\nI file di questa tappa (validatore.py) sono gia' nella cartella: leggili e correggili, non riscriverli da capo.\nCon i test di accettazione di oggi: accettazione non superata: 15 passati, 4 falliti, 1 errori su 20 test.\nTest non superati: test_fonti_richieste_malformate, test_fallimento_senza_prova_con_lacuna_dichiarata, test_lacuna_e_fonte_scoperta_insieme, test_lacune_presente_ma_non_lista, test_spazi_attorno_al_nome_della_fonte_richiesta."
    }
-  ]
+  ],
+  "note": {}
  }
 }
