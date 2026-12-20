@@ -144,12 +144,15 @@ class StageStore:
             p["ultimo"][sid] = why[:1500]
         self.save()
 
-    def unblock(self, project: str, sid: str) -> bool:
-        """Decisione del Moderatore: la tappa bloccata puo' essere ritentata da capo."""
+    def unblock(self, project: str, sid: str, note: str = "") -> bool:
+        """Decisione del Moderatore: la tappa bloccata puo' essere ritentata da capo. Con una nota, gli agenti la
+        ricevono con la consegna al posto dell'esito dell'ultimo tentativo (bench/riapri_tappa.py --sblocca)."""
         p = self._p(project)
         if sid in p["fatte"] or sid not in p["tentativi"]:
             return False
         del p["tentativi"][sid]
+        if note.strip():
+            p["ultimo"][sid] = note.strip()[:1500]
         self.save()
         return True
 

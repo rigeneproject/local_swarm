@@ -32,7 +32,7 @@ Poi apri http://127.0.0.1:8766 (solo da questo PC). In alternativa: doppio clic 
   - tutto il resto è rifiutato con una nota per l'agente, senza aspettarti: niente `python -c`, niente `pip`, niente concatenazioni o redirezioni, niente script o cartelle fuori dal workspace;
   - un BLOCK dell'Amigdala non passa mai. Ogni decisione compare nella scheda Attività; i rifiuti anche nella chat;
   - uno script python approvato esegue comunque codice scritto dai modelli: la regola è in `swarm/core/approval.py`.
-- **Chiusura di un compito**: conta la prova, non la parola. Il controllo dei test parte quando il Revisore scrive `[FATTO]`, ma anche dopo una sua revisione senza `[FATTO]` (se i test passano, il sistema gli chiede di scegliere tra `[FATTO]` e correzioni precise) e alla fine di un compito fermato dal limite di turni o dalla Selezione. I messaggi del sistema, come il motivo di un `[FATTO]` respinto, arrivano anche agli agenti.
+- **Chiusura di un compito**: conta la prova, non la parola. Il controllo dei test parte quando il Revisore scrive `[FATTO]`, ma anche dopo una sua revisione senza `[FATTO]` (se i test passano, il sistema gli chiede di scegliere tra `[FATTO]` e correzioni precise) e alla fine di un compito fermato dal limite di turni o dalla Selezione. I messaggi del sistema, come il motivo di un `[FATTO]` respinto, arrivano anche agli agenti. Quando un controllo non passa, gli agenti ricevono l'esito con i nomi di tutti i test non superati; lo stesso elenco apre il tentativo successivo di una tappa.
 
 ## Progetti a tappe e progetto DOT→AGI
 
@@ -49,6 +49,13 @@ Se rinforzi i test di accettazione di una tappa già chiusa, puoi riaprirla. A s
 Lo strumento esegue i test di oggi sul lavoro che c'è nella cartella: se li supera la tappa resta chiusa, altrimenti
 torna da fare e gli agenti ricevono il motivo e i nomi dei test non superati. La chiusura di prima resta in
 `memory/tappe.json`, sotto `riaperte`.
+
+Una tappa bloccata dopo i tentativi previsti si sblocca dalla scheda Progetti (tasto Riapri). Se vuoi che gli agenti
+ricevano anche una tua nota e i nomi dei test che ancora non passano, usa lo stesso strumento, a server spento:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\riapri_tappa.py dot_agi DA-12 --sblocca --motivo "Correggi solo i casi che mancano."
+```
 
 Il primo progetto a tappe è `dot_agi`: far evolvere lo swarm secondo i meccanismi della «Conversazione con Astra»,
 con un indicatore di sviluppo a 17 parametri.
@@ -82,7 +89,7 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 .\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 283 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 290 test, senza modelli.
 
 ## Sicurezza e risorse
 

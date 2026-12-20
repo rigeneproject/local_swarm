@@ -26,6 +26,9 @@ TEST_FILE = re.compile(r"^test.*\.py$")  # come il modello predefinito di unitte
 TEST_DEF = re.compile(r"^\s*(?:async\s+)?def\s+test\w*\s*\(", re.M)
 SUMMARY = re.compile(r"(\d+) (passed|failed|errors?|skipped)")
 RAN = re.compile(r"Ran (\d+) tests?")
+# nomi dei test non superati: "FAIL: test_x (modulo.Classe.test_x)" di unittest, "FAILED file::test_x" di pytest
+BAD = re.compile(r"^(?:FAIL|ERROR): (\w+)|^(?:FAILED|ERROR) (\S+::\S+)", re.M)   # non "FAILED (failures=2)"
+MAX_BAD = 30
 ROOT = "."
 
 
@@ -71,6 +74,17 @@ def parse(output: str, code: int) -> dict:
         counts["passed"] = ran - counts["failed"] - counts["errors"]
     counts["ok"] = code == 0 and counts["passed"] > 0 and not counts["failed"] and not counts["errors"]
     return counts
+
+
+def failing(output: str) -> list[str]:
+    """Nomi dei test falliti o in errore, senza doppioni, nell'ordine dell'uscita. Le ultime righe dell'uscita ne
+    mostrano uno o due: con dieci test falliti chi deve correggere ne vedrebbe solo la coda (I-50)."""
+    out: list[str] = []
+    for a, b in BAD.findall(output):
+        name = a or b
+        if name not in out:
+            out.append(name)
+    return out[:MAX_BAD]
 
 
 class TestGate:
@@ -149,7 +163,7 @@ class TestGate:
             out, code = self._run_once(argv, cwd)
             r = parse(out, code)
             ran = r["passed"] + r["failed"] + r["errors"] + r["skipped"]
-            r.update(project=project, code=code, expected=expected, ran=ran,
+            r.update(project=project, code=code, expected=expected, ran=ran, bad=failing(out),
                      tail="\n".join(out.strip().splitlines()[-25:]))
             if ran < expected:  # es. test in sottocartelle non raccolti: non basta che passino quelli trovati
                 r["ok"] = False
@@ -177,8 +191,9 @@ class TestGate:
             if not r["ok"]:
                 short = (f"; eseguiti {r['ran']} test su {r['expected']} funzioni test_ trovate nei file"
                          if r.get("ran", 0) < r.get("expected", 0) else "")
+                names = ("\nTest non superati: " + ", ".join(r["bad"])) if r.get("bad") else ""
                 problems.append(f"test di '{r['project']}' non superati: {r['passed']} passati, {r['failed']} falliti, "
-                                f"{r['errors']} errori (exit code {r['code']}){short}\n{r['tail']}")
+                                f"{r['errors']} errori (exit code {r['code']}){short}{names}\n{r['tail']}")
         ok = not problems
         if not plan["projects"]:
             msg = "Controllo test: nessun file Python modificato in questo compito, nessun test da eseguire."
@@ -192,4 +207,5 @@ class TestGate:
                 self.baseline[t] = max(n, self.baseline.get(t, 0))
         return {"ok": ok, "refused": refused, "message": msg, "projects": plan["projects"],
                 "runs": [{k: r[k] for k in ("project", "passed", "failed", "errors", "code", "seconds")} for r in runs],
+                "bad": [n for r in runs if not r["ok"] for n in r.get("bad", [])][:MAX_BAD],
                 "missing": plan["missing"], "shrunk": plan["shrunk"]}

@@ -283,6 +283,37 @@ class TestRiapri(unittest.TestCase):
         self.assertFalse(store.done("demo", "T-2"))
         self.assertIn("riaperta lo stesso dal Moderatore", store.last("demo", "T-2"))
 
+    def test_unblock_gives_new_attempts_and_says_what_still_fails(self):
+        (self.root / "workspace" / "demo" / "nuovo.py").write_text("def f():\n    return 1\n", encoding="utf-8")
+        plans = self.root / "piani" / "demo"
+        raw = json.loads((plans / "piano.json").read_text(encoding="utf-8"))
+        raw["tappe"][2].update(accettazione="test_acc_nuovo.py", file=["nuovo.py"])       # la terza tappa ora e' pronta
+        (plans / "piano.json").write_text(json.dumps(raw), encoding="utf-8")
+        (plans / "accettazione" / "test_acc_nuovo.py").write_text(
+            "import unittest\nimport nuovo\n\n\nclass T(unittest.TestCase):\n"
+            "    def test_due(self):\n        self.assertEqual(nuovo.f(), 2)\n"
+            "    def test_tipo(self):\n        self.assertIsInstance(nuovo.f(), int)\n", encoding="utf-8")
+        store = stages.StageStore(self.state)
+        with self.assertRaises(SystemExit):                                             # non ancora bloccata
+            self.tool.sblocca(self.root, "demo", ["T-3"], "x")
+        store.record("demo", "T-3", False, "il controllo dei test del compito non e' passato")
+        store.record("demo", "T-3", False, "il controllo dei test del compito non e' passato")
+        plan = stages.load_plan(self.root / "piani", "demo")
+        self.assertEqual(stages.position(plan, stages.StageStore(self.state))["stato"], "bloccata")
+        with self.assertRaises(SystemExit):                                             # una tappa chiusa non si sblocca
+            self.tool.sblocca(self.root, "demo", ["T-1"], "x")
+        out = self.tool.sblocca(self.root, "demo", ["T-3"], "Riparti dalla versione di prima.")
+        store = stages.StageStore(self.state)
+        self.assertEqual(store.attempts("demo", "T-3"), 0)
+        note = store.last("demo", "T-3")
+        for piece in ("Tappa sbloccata dal Moderatore", "altri 2 tentativi", "Riparti dalla versione di prima.",
+                      "nuovo.py", "non riscriverli da capo", "1 passati, 1 falliti", "Test non superati: test_due."):
+            self.assertIn(piece, note)
+        self.assertIn("T-3: sbloccata.", out[0])
+        self.assertEqual(out[-1], "Progetto demo: 2 tappe chiuse su 3; prossima: T-3 (aperta).")
+        brief = stages.stage_brief("Regole.", plan, stages.position(plan, store), note)
+        self.assertIn("Nota del Moderatore su questa tappa:", brief)                     # non "esito del tentativo"
+
     def test_the_tool_refuses_to_run_beside_a_live_server(self):
         import socket
         with socket.socket() as srv:
@@ -389,6 +420,7 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
                 for name, content in step.get("files", {}).items():
                     (self.ws / project / name).write_text(content, encoding="utf-8")
                 s.task_gate = step.get("gate", True)
+                s.task_bad = step.get("bad", [])
                 s.project_done(f"tr-{len(s.briefs)}", step.get("esito", "result da Esecutivo"), 1.0)
             finally:
                 s.run_task = None
@@ -479,6 +511,26 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
         await s2.queue_add(["demo"])
         await self.finished(s2)
         self.assertTrue(s2.stages.done("demo", "T-1"))
+
+    async def test_retry_after_a_failed_check_names_the_failing_tests(self):
+        """I-50: il tentativo successivo riceve i nomi dei test non superati, non solo "non e' passato"."""
+        s = self.new_swarm({1: {"files": {"calc.py": BAD}, "gate": False, "bad": ["test_somma", "test_resto"]},
+                            2: {"files": {"calc.py": GOOD}}})
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertIn("il controllo dei test del compito non e' passato", s.briefs[1])
+        self.assertIn("Test non superati: test_somma, test_resto", s.briefs[1])
+        self.assertTrue(s.stages.done("demo", "T-1"))
+        rows = [json.loads(r) for r in server.PROJECTS_PATH.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(rows[0].get("non_superati"), ["test_somma", "test_resto"])
+        self.assertTrue(all("non_superati" not in r for r in rows[1:]))     # solo l'esito con il controllo fallito
+
+    async def test_retry_after_a_failed_acceptance_names_the_failing_tests(self):
+        s = self.new_swarm({1: {"files": {"calc.py": BAD}}, 2: {"files": {"calc.py": GOOD}}})
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertIn("Test non superati: test_", s.briefs[1])      # i nomi dei test di accettazione falliti
+        self.assertTrue(s.stages.done("demo", "T-1"))
 
     async def test_gate_passed_but_acceptance_failed_is_not_a_closed_stage(self):
         s = self.new_swarm({1: {"files": {"calc.py": BAD}, "gate": True}, 2: {"files": {"calc.py": GOOD}}})

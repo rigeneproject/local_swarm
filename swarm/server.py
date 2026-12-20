@@ -66,6 +66,9 @@ PLANS_DIR = BASE.parent / "piani"                           # FA-06: piani a tap
 STAGES_PATH = BASE.parent / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
 CHARS_PER_TOKEN = 3.2  # stima prudente per codice + italiano
 READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat diretta e' di sola lettura
+# I-50: chiude l'esito dei test che gli agenti leggono dopo una revisione senza [FATTO] e con test non superati
+REVIEW_FACTS = ("\nQuesto e' l'esito dell'esecuzione di tutti i test della cartella, fatta dal sistema: vale piu' dei "
+                "conteggi scritti nei messaggi. Le correzioni partono dai test elencati qui; chi rivede li riesegue.")
 
 
 def load_cfg() -> dict:
@@ -113,6 +116,7 @@ class Swarm:
         self.task_gate: bool | None = None   # ultimo verdetto del controllo dei test nel compito
         self.task_gate_why: str | None = None  # I-49: da dove viene quel verdetto ([FATTO], revisione, fine compito)
         self.gate_refused = False            # il Moderatore ha rifiutato il controllo in questo compito
+        self.task_bad: list[str] = []        # I-50: nomi dei test non superati all'ultimo controllo del compito
         self.advisor: Advisor | None = None  # F2-07, creato al primo compito (servono le dimensioni dei modelli)
         self.turn_tokens = 0
         # F2-04: vista del cervello, chat diretta e coda dei progetti
@@ -668,7 +672,8 @@ class Swarm:
             v["message"] = v["message"].replace("[FATTO] respinto dal controllo automatico dei test:",
                                                 "Controllo automatico dei test non superato:", 1)
         self.events.emit("gate", trace_id, agent=agent, motivo=why, ok=v["ok"], refused=refused,
-                         projects=v["projects"], runs=v["runs"], missing=v["missing"], shrunk=v["shrunk"])
+                         projects=v["projects"], runs=v["runs"], missing=v["missing"], shrunk=v["shrunk"],
+                         bad=v.get("bad") or [])
         if why == GATE_DONE:                      # la misura del Cervelletto conta i [FATTO] giusti e sbagliati
             self.events.add_metric("Cervelletto", gate_ok=int(v["ok"]), gate_ko=int(not v["ok"]))
         self.task_res["test_gate"] = [r for r in v["runs"]] if v["ok"] else "respinto"
@@ -676,6 +681,7 @@ class Swarm:
         judged = bool(v["projects"]) or refused
         if judged:
             self.task_gate, self.task_gate_why = v["ok"], why
+            self.task_bad = [] if v["ok"] else list(v.get("bad") or [])   # I-50: serve al tentativo successivo
         lines = v["message"].split("\n")
         short = (lines[0] + (" " + lines[1].lstrip("- ").strip() if len(lines) > 1 else ""))[:400]
         if why == GATE_DONE:
@@ -688,7 +694,10 @@ class Swarm:
                 await self.notice("Controllo finale (compito fermato senza [FATTO]). " + (v["message"] if v["ok"] else short),
                                   "ok" if v["ok"] else "warn")
         elif judged and not v["ok"]:              # revisione senza [FATTO] e test non superati: tutto prosegue
-            await self.notice("Dopo la revisione, senza [FATTO]. " + short, "info")
+            # I-50: l'esito lo leggono anche gli agenti. Dal vivo (20/12, DA-12) il Revisore ripeteva "2 errori"
+            # senza eseguire i test mentre i falliti erano 10, e il Coder correggeva sulla sua parola.
+            head = "Dopo la revisione, senza [FATTO]. "
+            await self.tell(trace_id, head + v["message"] + REVIEW_FACTS, "info", shown=head + short)
         return v
 
     async def make_advisor(self):
@@ -1048,7 +1057,10 @@ File nel workspace (indice della Memoria):
             res = await asyncio.to_thread(stages.acceptance, plan, stage, Path(self.cfg["workspace"]))
         elif last.get("verified") is None:
             res["why"] = "il compito si e' chiuso senza un verdetto del controllo dei test"
-        self.stages.record(name, sid, res["ok"], f"{res['why']}\n{res['tail']}".strip(), last.get("trace_id"))
+        # I-50: chi riprova deve sapere quali test non passano, non solo che qualcosa non e' passato
+        bad = res.get("bad") or (last.get("non_superati") if last.get("verified") is False else None) or []
+        names = f"Test non superati: {', '.join(str(b) for b in bad)}\n" if bad and not res["ok"] else ""
+        self.stages.record(name, sid, res["ok"], f"{res['why']}\n{names}{res['tail']}".strip(), last.get("trace_id"))
         pos = stages.position(plan, self.stages)
         self.events.emit("stage", last.get("trace_id"), phase="fine", project=name, id=sid, ok=res["ok"],
                          why=res["why"], passed=res["passed"], failed=res["failed"], errors=res["errors"],
@@ -1091,6 +1103,8 @@ File nel workspace (indice della Memoria):
                "controllo": self.task_gate_why if self.task_gate is not None else None,   # I-49: origine del verdetto
                "secondi": round(seconds), "turni": self.brain.turns, "ts": round(time.time(), 1),
                "session": self.session_file.name}
+        if self.task_gate is False and self.task_bad:
+            rec["non_superati"] = list(self.task_bad)       # I-50: il tentativo successivo riparte da questi nomi
         self.project_last[name] = rec
         try:
             projects.append_outcome(PROJECTS_PATH, rec)
@@ -1215,7 +1229,7 @@ File nel workspace (indice della Memoria):
             self.brain.reserve = int(self.cfg.get("verify_reserve_turns", 1))
             self.gate = TestGate(Path(self.cfg["workspace"]), timeout=self.cfg.get("command_timeout_s", 120))
             await asyncio.to_thread(self.gate.begin)
-            self.task_gate, self.task_gate_why, self.gate_refused = None, None, False
+            self.task_gate, self.task_gate_why, self.gate_refused, self.task_bad = None, None, False, []
             await self.make_advisor()
             if self.advisor:
                 self.advisor.begin()

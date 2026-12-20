@@ -10,6 +10,9 @@ Va usato a SERVER SPENTO: il server tiene lo stato delle tappe in memoria e lo r
 Le tappe si fanno in ordine: riaprire una tappa riporta il progetto a quella.
 
 Uso: .venv\\Scripts\\python.exe bench\\riapri_tappa.py <progetto> <tappa> [<tappa> ...] --motivo "testo" [--forza]
+
+Con --sblocca le tappe non sono chiuse ma bloccate dopo i tentativi previsti: il Moderatore ne concede altri, e la
+nota per gli agenti dice quali test di accettazione il lavoro nella cartella non supera oggi.
 """
 from __future__ import annotations
 
@@ -75,18 +78,57 @@ def riapri(root: Path, project: str, sids: list, motivo: str, forza: bool = Fals
     return out
 
 
+def sblocca(root: Path, project: str, sids: list, motivo: str, python: str | None = None) -> list:
+    """Tappe bloccate dopo i tentativi previsti: il Moderatore ne concede altri. Come il tasto Riapri della pagina,
+    ma gli agenti ricevono con la consegna il motivo e i nomi dei test di accettazione che il lavoro nella cartella
+    non supera oggi, al posto dell'esito dell'ultimo tentativo. Non tocca nulla se una tappa non va bene."""
+    cfg = json.loads((root / "swarm" / "config.json").read_text(encoding="utf-8"))
+    ws = Path(cfg["workspace"])
+    plan = stages.load_plan(root / "piani", project)
+    if plan is None:
+        raise SystemExit(f"Il progetto {project} non ha un piano in piani\\{project}\\piano.json.")
+    by_id = {t["id"]: t for t in plan["tappe"]}
+    store = stages.StageStore(root / "memory" / "tappe.json")
+    for sid in sids:
+        if sid not in by_id:
+            raise SystemExit(f"La tappa {sid} non e' nel piano di {project}.")
+        if store.done(project, sid):
+            raise SystemExit(f"La tappa {sid} e' chiusa: per riaprirla non serve --sblocca.")
+        if store.attempts(project, sid) < plan["max_tentativi"]:
+            raise SystemExit(f"La tappa {sid} non e' bloccata ({store.attempts(project, sid)} tentativi su "
+                             f"{plan['max_tentativi']}): non c'e' nulla da sbloccare.")
+    out, giorno = [], time.strftime("%Y-%m-%d")
+    for sid in sids:
+        t = by_id[sid]
+        res = stages.acceptance(plan, t, ws, python)
+        nota = (f"Tappa sbloccata dal Moderatore il {giorno}: altri {plan['max_tentativi']} tentativi. {motivo.strip()}\n"
+                f"I file di questa tappa ({', '.join(t['file'])}) sono gia' nella cartella: leggili e correggili, "
+                f"non riscriverli da capo.\nCon i test di accettazione di oggi: {res['why']}.")
+        if res["bad"]:
+            nota += "\nTest non superati: " + ", ".join(res["bad"]) + "."
+        store.unblock(project, sid, nota)
+        out.append(f"{sid}: sbloccata. {res['why']}" + (f" Non superati: {', '.join(res['bad'])}." if res["bad"] else ""))
+    pos = stages.position(plan, store)
+    out.append(f"Progetto {project}: {pos['done']} tappe chiuse su {pos['total']}; prossima: "
+               f"{pos['stage']['id'] if pos['stage'] else 'nessuna'} ({pos['stato']}).")
+    return out
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Riapre tappe chiuse di un progetto a tappe (a server spento).")
+    ap = argparse.ArgumentParser(description="Riapre tappe chiuse, o sblocca tappe bloccate, di un progetto a tappe "
+                                             "(a server spento).")
     ap.add_argument("progetto")
     ap.add_argument("tappe", nargs="+")
     ap.add_argument("--motivo", required=True, help="perche' la tappa viene riaperta: arriva agli agenti con la consegna")
     ap.add_argument("--forza", action="store_true", help="riapre anche se il lavoro supera i test di oggi")
+    ap.add_argument("--sblocca", action="store_true", help="le tappe sono bloccate, non chiuse: concede altri tentativi")
     a = ap.parse_args()
     port = int(json.loads((ROOT / "swarm" / "config.json").read_text(encoding="utf-8")).get("port", 8765))
     if server_acceso(port):
         raise SystemExit(f"Il server dello swarm e' acceso (porta {port}): spegnilo prima, altrimenti riscrive lo "
                          f"stato delle tappe che tiene in memoria.")
-    for riga in riapri(ROOT, a.progetto, a.tappe, a.motivo, a.forza):
+    righe = sblocca(ROOT, a.progetto, a.tappe, a.motivo) if a.sblocca else riapri(ROOT, a.progetto, a.tappe, a.motivo, a.forza)
+    for riga in righe:
         print(riga)
 
 

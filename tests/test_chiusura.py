@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "swarm"))
 
 from core import energy  # noqa: E402
 from core import events as eventlog  # noqa: E402
+from core import testgate  # noqa: E402
 from core.brain import GATE_DONE, GATE_END, GATE_REVIEW, Brain  # noqa: E402
 from core.brainview import BrainView  # noqa: E402
 from core.events import EventLog  # noqa: E402
@@ -39,6 +40,7 @@ GOOD = "def somma(a, b):\n    return a + b\n"
 BAD = "def somma(a, b):\n    return a - b\n"
 TEST = ("import unittest\nfrom calc import somma\n\n\nclass T(unittest.TestCase):\n"
         "    def test_somma_piccola(self):\n        self.assertEqual(somma(2, 3), 5)\n")
+TEST2 = TEST + "\n    def test_somma_grande(self):\n        self.assertEqual(somma(10, 20), 30)\n"
 OK = {"ok": True, "projects": ["demo"], "message": "Controllo test superato: demo: 7 test passati."}
 KO = {"ok": False, "projects": ["demo"], "message": "Controllo automatico dei test non superato:\n- 1 fallito"}
 
@@ -158,6 +160,40 @@ class TestVista(unittest.TestCase):
         self.assertIn("respinto", str(c))
 
 
+# ------------------------------------------------------------------ I-50: i nomi dei test non superati
+class TestNomiDeiTestFalliti(unittest.TestCase):
+    def test_names_from_unittest_and_pytest_output(self):
+        out = ("test_a (t.T.test_a) ... FAIL\ntest_b (t.T.test_b) ... ERROR\ntest_c (t.T.test_c) ... ok\n\n"
+               "======\nFAIL: test_a (t.T.test_a)\n------\nTraceback (most recent call last):\nAssertionError\n\n"
+               "======\nERROR: test_b (t.T.test_b)\n------\nTraceback (most recent call last):\nValueError\n\n"
+               "------\nRan 3 tests in 0.001s\n\nFAILED (failures=1, errors=1)\n")
+        self.assertEqual(testgate.failing(out), ["test_a", "test_b"])          # non "(failures=1," dell'ultima riga
+        self.assertEqual(testgate.failing("FAILED demo/test_x.py::test_uno - assert 1 == 2\n"
+                                          "FAILED demo/test_x.py::test_uno - di nuovo\n1 failed in 0.1s\n"),
+                         ["demo/test_x.py::test_uno"])
+        self.assertEqual(testgate.failing("Ran 2 tests in 0.001s\n\nOK\n"), [])
+
+    def test_verdict_names_every_failing_test_not_only_the_last_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            gate = testgate.TestGate(ws)
+            gate.begin()
+            (ws / "demo").mkdir()
+            (ws / "demo" / "calc.py").write_text(BAD, encoding="utf-8")
+            (ws / "demo" / "test_calc.py").write_text(
+                "import unittest\nfrom calc import somma\n\n\nclass T(unittest.TestCase):\n" + "".join(
+                    f"    def test_f{i}(self):\n        self.assertEqual(somma({i}, 1), {i + 1})\n" for i in range(6)),
+                encoding="utf-8")
+            plan = gate.plan()
+            runs = [gate.run(pr, plan["tests"][pr]) for pr in plan["projects"]]
+            v = gate.verdict(plan, runs)
+        names = [f"test_f{i}" for i in range(6)]
+        self.assertEqual((v["ok"], v["bad"]), (False, names))
+        self.assertIn("Test non superati: " + ", ".join(names), v["message"])
+        self.assertNotIn("test_f0", runs[0]["tail"])       # le ultime righe da sole non lo nominavano
+        self.assertNotIn("bad", v["runs"][0])              # negli eventi i nomi stanno una volta sola, in "bad"
+
+
 # ------------------------------------------------------------------ il server, con il controllo vero
 class TestServer(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -251,6 +287,39 @@ class TestServer(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(shown), 1)
         self.assertNotIn("\n", shown[0])                                 # in chat una riga, agli agenti tutto
         self.assertIn("non superati", shown[0])
+
+    async def test_failed_check_after_a_review_reaches_the_agents_with_the_failing_tests(self):
+        """I-50. Dal vivo: il Revisore scriveva "2 errori" senza eseguire i test, i falliti erano 10, e nessun
+        agente riceveva l'esito vero del controllo."""
+        seen = await self.run_task([
+            ("Architetto", "piano", None),
+            ("Coder", "scritto", {"demo/calc.py": BAD, "demo/test_calc.py": TEST2}),
+            ("Revisore", "Ho trovato 1 errore in calc.py: correggi la riga 2.", None),
+            ("Coder", "corretto", {"demo/calc.py": GOOD}),
+            ("Revisore", "Riverificato. [FATTO]", None)])
+        for who, text in (seen[3], seen[4]):                             # il Coder che corregge e il Revisore che rivede
+            self.assertIn("[Sistema]: Dopo la revisione, senza [FATTO]. Controllo automatico dei test non superato", text, who)
+            self.assertIn("0 passati, 2 falliti", text)
+            self.assertIn("Test non superati: test_somma_grande, test_somma_piccola", text)
+            self.assertIn("vale piu' dei conteggi scritti nei messaggi", text)
+        self.assertNotIn("[Sistema]", seen[2][1])                        # prima del controllo non c'era niente
+        self.assertEqual(self.gates(), [(GATE_REVIEW, False), (GATE_DONE, True)])
+        shown = [e["text"] for e in self.s.transcript if e.get("per_agenti")]
+        self.assertEqual(len(shown), 1)
+        self.assertNotIn("\n", shown[0])                                 # in chat resta una riga
+        gate = [e for e in eventlog.load(self.s.events.path) if e["ev"] == "gate"]
+        self.assertEqual([sorted(e["bad"]) for e in gate], [["test_somma_grande", "test_somma_piccola"], []])
+        self.assertEqual(self.s.task_bad, [])                            # l'ultimo controllo e' passato
+
+    async def test_halted_task_keeps_the_failing_names_for_the_next_attempt(self):
+        await self.run_task([
+            ("Architetto", "piano", None),
+            ("Coder", "scritto", {"demo/calc.py": BAD, "demo/test_calc.py": TEST2})], turns=2)
+        self.assertEqual(self.gates(), [(GATE_END, False)])
+        self.s.run_project = "demo"
+        self.s.project_done("t", "limite turni", 1.0)
+        rec = self.s.project_last["demo"]
+        self.assertEqual((rec["verified"], sorted(rec["non_superati"])), (False, ["test_somma_grande", "test_somma_piccola"]))
 
     async def test_words_only_approval_is_settled_in_one_more_reviewer_turn(self):
         seen = await self.run_task([
