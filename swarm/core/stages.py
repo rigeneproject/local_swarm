@@ -119,10 +119,27 @@ class StageStore:
 
     def _p(self, project: str) -> dict:
         p = self.data.setdefault(project, {})
-        for k in ("fatte", "tentativi", "ultimo"):
+        for k in ("fatte", "tentativi", "ultimo", "note"):
             if not isinstance(p.get(k), dict):
                 p[k] = {}
         return p
+
+    def note(self, project: str, sid: str) -> str:
+        """Nota del Moderatore sulla tappa: resta fino alla chiusura, anche se un tentativo finisce senza dire
+        quali test mancano (visto dal vivo il 20/12: l'esito "senza verdetto" aveva preso il posto della nota)."""
+        return str(self._p(project)["note"].get(sid) or "")
+
+    def set_note(self, project: str, sid: str, note: str) -> bool:
+        """Decisione del Moderatore: scrive o toglie la nota di una tappa non chiusa, senza toccare i tentativi."""
+        p = self._p(project)
+        if sid in p["fatte"]:
+            return False
+        if note.strip():
+            p["note"][sid] = note.strip()[:1500]
+        else:
+            p["note"].pop(sid, None)
+        self.save()
+        return True
 
     def done(self, project: str, sid: str) -> bool:
         return sid in self._p(project)["fatte"]
@@ -140,6 +157,7 @@ class StageStore:
         if ok:
             p["fatte"][sid] = {"ts": round(time.time(), 1), "tentativi": p["tentativi"][sid], "trace": trace}
             p["ultimo"].pop(sid, None)
+            p["note"].pop(sid, None)
         else:
             p["ultimo"][sid] = why[:1500]
         self.save()
@@ -152,7 +170,7 @@ class StageStore:
             return False
         del p["tentativi"][sid]
         if note.strip():
-            p["ultimo"][sid] = note.strip()[:1500]
+            p["ultimo"][sid] = p["note"][sid] = note.strip()[:1500]
         self.save()
         return True
 
@@ -169,9 +187,10 @@ class StageStore:
                               "nota": note[:1500]})
         p["tentativi"].pop(sid, None)
         if note.strip():
-            p["ultimo"][sid] = note.strip()[:1500]
+            p["ultimo"][sid] = p["note"][sid] = note.strip()[:1500]
         else:
             p["ultimo"].pop(sid, None)
+            p["note"].pop(sid, None)
         self.save()
         return True
 
@@ -235,7 +254,7 @@ def prepare(plan: dict, stage: dict, ws: Path) -> bool:
     return True
 
 
-def stage_brief(base: str, plan: dict, pos: dict, last: str = "") -> str:
+def stage_brief(base: str, plan: dict, pos: dict, last: str = "", note: str = "") -> str:
     t = pos["stage"]
     parts = [base.strip(), "",
              f"=== TAPPA {pos['n']} di {pos['total']}: {t['id']} - {t['titolo']} ===", t["consegna"], "",
@@ -246,8 +265,10 @@ def stage_brief(base: str, plan: dict, pos: dict, last: str = "") -> str:
     if last and pos["tentativi"]:
         parts += ["", f"Questo e' il tentativo {pos['tentativi'] + 1} di {plan['max_tentativi']}. "
                       f"Esito del tentativo precedente:", last]
-    elif last:                # tappa riaperta: non c'e' un tentativo precedente, c'e' la nota di chi l'ha riaperta
-        parts += ["", "Nota del Moderatore su questa tappa:", last]
+        if note.strip() and note.strip() != last.strip():       # la nota resta accanto all'esito
+            parts += ["", "Nota del Moderatore su questa tappa:", note.strip()]
+    elif last or note.strip():  # tappa riaperta: non c'e' un tentativo precedente, c'e' la nota di chi l'ha riaperta
+        parts += ["", "Nota del Moderatore su questa tappa:", note.strip() or last]
     return "\n".join(parts)
 
 

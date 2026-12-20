@@ -33,7 +33,9 @@ TOOL_SPECS = [
             "path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}},
     {"type": "function", "function": {
         "name": "edit_file",
-        "description": "Sostituisce UNA occorrenza esatta di old_text con new_text in un file esistente.",
+        "description": "Sostituisce UNA occorrenza esatta di old_text con new_text in un file esistente. "
+                       "In old_text metti solo le poche righe da cambiare, copiate esatte, non l'intera funzione: "
+                       "una chiamata troppo lunga viene troncata e non parte. Per piu' modifiche fai piu' chiamate.",
         "parameters": {"type": "object", "properties": {
             "path": {"type": "string"}, "old_text": {"type": "string"}, "new_text": {"type": "string"}},
             "required": ["path", "old_text", "new_text"]}}},

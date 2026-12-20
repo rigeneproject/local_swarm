@@ -379,6 +379,87 @@ class TestServer(unittest.IsolatedAsyncioTestCase):
         rec = self.s.project_last["demo"]
         self.assertEqual((rec["verified"], sorted(rec["non_superati"])), (False, ["test_somma_grande", "test_somma_piccola"]))
 
+    # ------------------------------------------------------------------ I-51: chiamate troncate dal limite di uscita
+    CUT = ("Correggo il controllo.\n<tool_call>\n<function=edit_file>\n<parameter=path>\ndemo/calc.py\n</parameter>\n"
+           "<parameter=old_text>\ndef somma(a, b):\n    return a - b\n" + "# riga della funzione intera\n" * 50)
+
+    async def turn(self, replies):
+        """Un turno vero del Coder (run_turn) con il modello sostituito: replies = (testo, chiamate, motivo di fine)."""
+        s = self.s = server.Swarm()
+        (self.ws / "demo" / "calc.py").write_text(BAD, encoding="utf-8")
+        sent = []
+
+        async def no_model(model):
+            s.loaded_model = model
+
+        async def chat(a, msgs, eid, use_tools, think=None):
+            sent.append(msgs)
+            text, calls, reason = replies.pop(0)
+            s.last_stats = {"model": a["model"], "gen_tokens": 4096 if reason == "length" else 40, "done_reason": reason}
+            return text, "", calls
+        s.ensure_model, s.chat = no_model, chat
+        text = await s.run_turn("Coder", env={"trace_id": "t-cut"})
+        self.assertEqual(replies, [], "non tutte le risposte previste sono state chieste")
+        return text, sent
+
+    async def test_cut_tool_call_is_told_to_the_agent_who_retries_in_small_pieces(self):
+        """Dal vivo (20/12): 7 turni del Coder con edit_file sull'intera funzione, fermati a 4096 token. La chiamata
+        restava nel testo, nessun file veniva scritto e nessuno lo diceva all'agente."""
+        small = [{"function": {"name": "edit_file", "arguments": {
+            "path": "demo/calc.py", "old_text": "return a - b", "new_text": "return a + b"}}}]
+        text, sent = await self.turn([(self.CUT, [], "length"), ("", small, "stop"), ("Corretta la riga 2.", [], "stop")])
+        self.assertEqual((self.ws / "demo" / "calc.py").read_text(encoding="utf-8"), GOOD)
+        second = "\n".join(m["content"] for m in sent[1])
+        for piece in ("troncata dal limite di uscita (4096 token)", "una chiamata a edit_file", "NON e' partita",
+                      "SOLO le poche righe da cambiare"):
+            self.assertIn(piece, second)
+        self.assertNotIn("<parameter=", second)                          # la chiamata a meta' non torna nel contesto
+        self.assertIn("(chiamata a edit_file troncata dal limite di uscita: NON eseguita", text)
+        self.assertNotIn("<tool_call>", text)
+        self.assertTrue(text.startswith("Correggo il controllo.") and text.endswith("Corretta la riga 2."))
+        cut = [e for e in eventlog.load(self.s.events.path) if e["ev"] == "cut"]
+        self.assertEqual([(e["agent"], e["tool"], e["gen_tokens"], e["retry"]) for e in cut], [("Coder", "edit_file", 4096, True)])
+        self.assertIn("chiamata a edit_file troncata dal limite di uscita, non eseguita", self.notes())
+
+    async def test_cut_call_that_keeps_coming_ends_the_turn_saying_nothing_was_written(self):
+        text, sent = await self.turn([(self.CUT, [], "length")] * 3)
+        self.assertEqual(len(sent), 3)                                   # due avvisi, poi basta
+        self.assertEqual((self.ws / "demo" / "calc.py").read_text(encoding="utf-8"), BAD)
+        self.assertEqual(text.count("NON eseguita, nessun file modificato"), 3)
+        self.assertNotIn("<function=", text)                             # chi legge dopo non vede codice mai scritto
+        self.assertLess(len(text), 600)
+        cut = [e["retry"] for e in eventlog.load(self.s.events.path) if e["ev"] == "cut"]
+        self.assertEqual(cut, [True, True, False])
+
+    async def test_cut_after_complete_calls_runs_them_and_reports_the_lost_one(self):
+        ok = [{"function": {"name": "edit_file", "arguments": {
+            "path": "demo/calc.py", "old_text": "return a - b", "new_text": "return a + b"}}}]
+        text, sent = await self.turn([("Prima modifica.\n" + self.CUT.split("\n", 1)[1], ok, "length"),
+                                      ("Finito.", [], "stop")])
+        self.assertEqual((self.ws / "demo" / "calc.py").read_text(encoding="utf-8"), GOOD)       # quella completa e' partita
+        self.assertIn("mentre scrivevi una chiamata a edit_file", sent[1][-1]["content"])
+        self.assertEqual(sent[1][-1]["role"], "user")
+
+    async def test_cut_answer_without_a_call_is_marked_and_repetitions_are_removed(self):
+        loop = "Analisi.\n" + "Leggo il file validatore.py attuale per vedere cosa c'e':\n" * 200
+        text, _ = await self.turn([(loop, [], "length")])
+        self.assertEqual(text.count("Leggo il file validatore.py"), 1)
+        self.assertIn("frase ripetuta piu' volte: tolta", text)
+        self.assertTrue(text.endswith("(risposta troncata dal limite di uscita)"))
+        text, _ = await self.turn([("Risposta normale, " * 30, [], "stop")])                       # non tagliata: intatta
+        self.assertEqual(text.count("Risposta normale"), 30)
+
+    def test_cut_call_and_squeeze(self):
+        self.assertIsNone(server.cut_call("testo normale con <b>tag</b>"))
+        self.assertEqual(server.cut_call("Prima.\n\n<tool_call>\n<function=write_file>\n<parameter=path>"), ("Prima.", "write_file"))
+        self.assertEqual(server.cut_call("<function=run_command"), None)
+        self.assertEqual(server.cut_call("x <tool_call>\n{\"name\": \"edit"), ("x", "uno strumento"))
+        self.assertEqual(server.squeeze("a b c. " * 3), "a b c. " * 3)                             # frasi corte: non toccate
+        s = server.squeeze("Inizio. " + "Questa frase si ripete identica. " * 8 + "Fine.")
+        self.assertEqual(s.count("Questa frase si ripete identica"), 1)
+        self.assertTrue(s.startswith("Inizio.") and s.endswith("Fine."))
+        self.assertLess(len(s), 110)
+
     async def test_words_only_approval_is_settled_in_one_more_reviewer_turn(self):
         seen = await self.run_task([
             ("Architetto", "piano", None),

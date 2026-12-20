@@ -13,6 +13,7 @@ Uso: .venv\\Scripts\\python.exe bench\\riapri_tappa.py <progetto> <tappa> [<tapp
 
 Con --sblocca le tappe non sono chiuse ma bloccate dopo i tentativi previsti: il Moderatore ne concede altri, e la
 nota per gli agenti dice quali test di accettazione il lavoro nella cartella non supera oggi.
+Con --nota si scrive solo la nota di una tappa aperta, senza toccare i tentativi gia' usati.
 """
 from __future__ import annotations
 
@@ -114,6 +115,38 @@ def sblocca(root: Path, project: str, sids: list, motivo: str, python: str | Non
     return out
 
 
+def annota(root: Path, project: str, sids: list, motivo: str, python: str | None = None) -> list:
+    """Scrive la nota del Moderatore di una tappa non chiusa, senza toccare i tentativi: gli agenti la ricevono con
+    la consegna a ogni tentativo, insieme ai nomi dei test di accettazione che il lavoro non supera oggi."""
+    cfg = json.loads((root / "swarm" / "config.json").read_text(encoding="utf-8"))
+    ws = Path(cfg["workspace"])
+    plan = stages.load_plan(root / "piani", project)
+    if plan is None:
+        raise SystemExit(f"Il progetto {project} non ha un piano in piani\\{project}\\piano.json.")
+    by_id = {t["id"]: t for t in plan["tappe"]}
+    store = stages.StageStore(root / "memory" / "tappe.json")
+    for sid in sids:
+        if sid not in by_id:
+            raise SystemExit(f"La tappa {sid} non e' nel piano di {project}.")
+        if store.done(project, sid):
+            raise SystemExit(f"La tappa {sid} e' chiusa: una nota non serve.")
+        if not by_id[sid]["pronta"]:
+            raise SystemExit(f"La tappa {sid} non ha un test di accettazione: non puo' partire.")
+    out, giorno = [], time.strftime("%Y-%m-%d")
+    for sid in sids:
+        t = by_id[sid]
+        res = stages.acceptance(plan, t, ws, python)
+        nota = (f"Nota del Moderatore del {giorno}. {motivo.strip()}\n"
+                f"I file di questa tappa ({', '.join(t['file'])}) sono gia' nella cartella: leggili e correggili, "
+                f"non riscriverli da capo.\nCon i test di accettazione di oggi: {res['why']}.")
+        if res["bad"]:
+            nota += "\nTest non superati: " + ", ".join(res["bad"]) + "."
+        store.set_note(project, sid, nota)
+        out.append(f"{sid}: nota scritta ({store.attempts(project, sid)} tentativi usati su {plan['max_tentativi']}). "
+                   f"{res['why']}" + (f" Non superati: {', '.join(res['bad'])}." if res["bad"] else ""))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Riapre tappe chiuse, o sblocca tappe bloccate, di un progetto a tappe "
                                              "(a server spento).")
@@ -122,12 +155,18 @@ def main():
     ap.add_argument("--motivo", required=True, help="perche' la tappa viene riaperta: arriva agli agenti con la consegna")
     ap.add_argument("--forza", action="store_true", help="riapre anche se il lavoro supera i test di oggi")
     ap.add_argument("--sblocca", action="store_true", help="le tappe sono bloccate, non chiuse: concede altri tentativi")
+    ap.add_argument("--nota", action="store_true", help="scrive solo la nota per gli agenti, senza toccare i tentativi")
     a = ap.parse_args()
     port = int(json.loads((ROOT / "swarm" / "config.json").read_text(encoding="utf-8")).get("port", 8765))
     if server_acceso(port):
         raise SystemExit(f"Il server dello swarm e' acceso (porta {port}): spegnilo prima, altrimenti riscrive lo "
                          f"stato delle tappe che tiene in memoria.")
-    righe = sblocca(ROOT, a.progetto, a.tappe, a.motivo) if a.sblocca else riapri(ROOT, a.progetto, a.tappe, a.motivo, a.forza)
+    if a.nota:
+        righe = annota(ROOT, a.progetto, a.tappe, a.motivo)
+    elif a.sblocca:
+        righe = sblocca(ROOT, a.progetto, a.tappe, a.motivo)
+    else:
+        righe = riapri(ROOT, a.progetto, a.tappe, a.motivo, a.forza)
     for riga in righe:
         print(riga)
 

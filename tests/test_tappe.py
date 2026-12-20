@@ -325,6 +325,38 @@ class TestRiapri(unittest.TestCase):
         brief = stages.stage_brief("Regole.", plan, stages.position(plan, store), note)
         self.assertIn("Nota del Moderatore su questa tappa:", brief)                     # non "esito del tentativo"
 
+    def test_the_moderators_note_survives_an_attempt_without_a_verdict(self):
+        """Dal vivo (20/12): dopo un tentativo chiuso senza verdetto la nota con i nomi dei test era sparita."""
+        plan = stages.load_plan(self.root / "piani", "demo")
+        store = stages.StageStore(self.state)
+        store.reopen("demo", "T-2", "Aggiunto un caso: test_vuoto.")
+        self.assertEqual(store.note("demo", "T-2"), "Aggiunto un caso: test_vuoto.")
+        store.record("demo", "T-2", False, "il compito si e' chiuso senza un verdetto del controllo dei test")
+        store = stages.StageStore(self.state)                                           # anche dopo un riavvio
+        brief = stages.stage_brief("Regole.", plan, stages.position(plan, store), store.last("demo", "T-2"),
+                                   store.note("demo", "T-2"))
+        for piece in ("tentativo 2 di 2", "senza un verdetto", "Nota del Moderatore su questa tappa:", "test_vuoto"):
+            self.assertIn(piece, brief)
+        store.record("demo", "T-2", True, trace="tr-9")
+        self.assertEqual(stages.StageStore(self.state).note("demo", "T-2"), "")          # a tappa chiusa la nota va via
+
+    def test_note_only_keeps_the_attempts(self):
+        self.stronger()
+        store = stages.StageStore(self.state)
+        store.reopen("demo", "T-1")
+        store.record("demo", "T-1", False, "il controllo dei test del compito non e' passato")
+        out = self.tool.annota(self.root, "demo", ["T-1"], "Correggi solo il caso che manca.")
+        store = stages.StageStore(self.state)
+        self.assertEqual(store.attempts("demo", "T-1"), 1)                              # i tentativi non cambiano
+        self.assertEqual(store.last("demo", "T-1"), "il controllo dei test del compito non e' passato")
+        for piece in ("Nota del Moderatore del", "Correggi solo il caso che manca.", "non riscriverli da capo",
+                      "Test non superati: test_booleano."):
+            self.assertIn(piece, store.note("demo", "T-1"))
+        self.assertIn("T-1: nota scritta (1 tentativi usati su 2).", out[0])
+        with self.assertRaises(SystemExit):                                             # una tappa chiusa non ha note
+            self.tool.annota(self.root, "demo", ["T-2"], "x")
+        self.assertFalse(store.set_note("demo", "T-2", "x"))
+
     def test_the_tool_refuses_to_run_beside_a_live_server(self):
         import socket
         with socket.socket() as srv:
@@ -535,6 +567,17 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
         rows = [json.loads(r) for r in server.PROJECTS_PATH.read_text(encoding="utf-8").splitlines()]
         self.assertEqual(rows[0].get("non_superati"), ["test_somma", "test_resto"])
         self.assertTrue(all("non_superati" not in r for r in rows[1:]))     # solo l'esito con il controllo fallito
+
+    async def test_retry_without_a_verdict_still_carries_the_moderators_note(self):
+        s = self.new_swarm({1: {"gate": None}, 2: {"files": {"calc.py": GOOD}}})
+        s.stages.set_note("demo", "T-1", "Nota di prova: manca test_somma.")
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertIn("Nota del Moderatore su questa tappa:\nNota di prova: manca test_somma.", s.briefs[0])
+        self.assertIn("senza un verdetto del controllo dei test", s.briefs[1])
+        self.assertIn("Nota del Moderatore su questa tappa:\nNota di prova: manca test_somma.", s.briefs[1])
+        self.assertTrue(s.stages.done("demo", "T-1"))
+        self.assertEqual(s.stages.note("demo", "T-1"), "")
 
     async def test_retry_after_a_failed_acceptance_names_the_failing_tests(self):
         s = self.new_swarm({1: {"files": {"calc.py": BAD}}, 2: {"files": {"calc.py": GOOD}}})

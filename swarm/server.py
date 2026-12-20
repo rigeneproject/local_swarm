@@ -69,6 +69,32 @@ READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat dire
 # I-50: chiude l'esito dei test che gli agenti leggono dopo una revisione senza [FATTO] e con test non superati
 REVIEW_FACTS = ("\nQuesto e' l'esito dell'esecuzione di tutti i test della cartella, fatta dal sistema: vale piu' dei "
                 "conteggi scritti nei messaggi. Le correzioni partono dai test elencati qui; chi rivede li riesegue.")
+# I-51: una risposta fermata dal limite di uscita lascia nel testo la chiamata allo strumento, che non e' mai partita.
+# Visto dal vivo il 20/12: 7 turni del Coder con edit_file sull'intera funzione, 4096 token esatti, nessun file scritto.
+LEAK = re.compile(r"<tool_call>|<function=[\w.-]+>")
+LEAK_NAME = re.compile(r"<function=([\w.-]+)>")
+MAX_CUT_RETRIES = 2
+CUT_NOTE = ("[Sistema]: la tua risposta e' stata troncata dal limite di uscita ({n} token) mentre scrivevi una chiamata "
+            "a {tool}: la chiamata NON e' partita e nessun file e' stato modificato. Rifalla piu' corta. Con edit_file "
+            "metti in old_text SOLO le poche righe da cambiare, copiate esatte (non l'intera funzione), e in new_text "
+            "le righe nuove; fai una modifica per chiamata, anche piu' chiamate di fila. Solo per un file corto puoi "
+            "usare write_file con il contenuto completo.")
+REPEATED = re.compile(r"(.{20,200}?)(?:\s*\1){3,}", re.S)
+
+
+def cut_call(content: str) -> tuple[str, str] | None:
+    """Chiamata a uno strumento rimasta nel testo: (testo scritto prima della chiamata, nome dello strumento)."""
+    m = LEAK.search(content)
+    if not m:
+        return None
+    name = LEAK_NAME.search(content, m.start())
+    return content[:m.start()].rstrip(), (name.group(1) if name else "uno strumento")
+
+
+def squeeze(text: str) -> str:
+    """Una frase ripetuta piu' di tre volte di fila resta una volta sola: un modello in ripetizione riempirebbe il
+    contesto dei turni successivi (visto dal vivo: 14.000 caratteri della stessa riga)."""
+    return REPEATED.sub(lambda m: m.group(1).rstrip() + " (frase ripetuta piu' volte: tolta)", text)
 
 
 def load_cfg() -> dict:
@@ -1011,7 +1037,8 @@ File nel workspace (indice della Memoria):
                             continue
                         stage = pos["stage"]
                         await asyncio.to_thread(stages.prepare, plan, stage, ws)
-                        text = stages.stage_brief(text, plan, pos, self.stages.last(name, stage["id"]))
+                        text = stages.stage_brief(text, plan, pos, self.stages.last(name, stage["id"]),
+                                                  self.stages.note(name, stage["id"]))
                         self.events.emit("stage", None, phase="inizio", project=name, id=stage["id"], n=pos["n"],
                                          total=pos["total"], tentativo=pos["tentativi"] + 1)
                 except (stages.PlanError, OSError) as e:
@@ -1395,6 +1422,7 @@ File nel workspace (indice della Memoria):
         final_text = ""
         completed = False
         force_final = False
+        cuts = 0                                  # I-51: chiamate troncate dal limite di uscita in questo turno
         sel = self.brain.selection if env is not None else None
         try:
             for step in range(self.cfg["max_tool_steps"] + 1):
@@ -1425,8 +1453,31 @@ File nel workspace (indice della Memoria):
                     s = self.last_stats
                     self.events.add_metric(name, prompt_tokens=s.get("prompt_tokens"), gen_tokens=s.get("gen_tokens"),
                                            load_s=s.get("load_s"))
+                # I-51: risposta fermata dal limite di uscita. Una chiamata rimasta nel testo non e' mai partita:
+                # l'agente lo deve sapere, e chi legge dopo di lui non deve credere che il file sia cambiato.
+                cut = self.last_stats.get("done_reason") == "length"
+                leak = cut_call(content) if cut else None
+                if cut:
+                    self.events.emit("cut", env["trace_id"] if env is not None else None, agent=name,
+                                     tool=leak[1] if leak else None, gen_tokens=self.last_stats.get("gen_tokens"),
+                                     retry=bool(leak and use_tools and cuts < MAX_CUT_RETRIES))
+                if leak:
+                    lost = f"(chiamata a {leak[1]} troncata dal limite di uscita: NON eseguita, nessun file modificato)"
+                    content = (leak[0] + "\n" + lost).strip()
+                    again = CUT_NOTE.format(n=self.last_stats.get("gen_tokens"), tool=leak[1])
                 if not calls:
+                    if leak and use_tools and cuts < MAX_CUT_RETRIES:     # glielo si dice e riprova nello stesso turno
+                        cuts += 1
+                        entry["text"] += content + "\n"
+                        turn += [{"role": "assistant", "content": content}, {"role": "user", "content": again}]
+                        if env is not None:
+                            await self.notice(f"{name}: chiamata a {leak[1]} troncata dal limite di uscita, non "
+                                              f"eseguita. Avvisato: riprova a piccoli pezzi ({cuts} di "
+                                              f"{MAX_CUT_RETRIES}).", "warn")
+                        continue
                     final_text = content.strip()
+                    if cut and not leak:
+                        final_text = squeeze(final_text) + "\n(risposta troncata dal limite di uscita)"
                     break
                 turn.append({"role": "assistant", "content": content, "tool_calls": calls})
                 if content.strip():
@@ -1469,6 +1520,8 @@ File nel workspace (indice della Memoria):
                         self.events.emit("selection", env["trace_id"], agent=name, tool_loop="stop", tool=tname)
                         await self.notice(f"Selezione: {name} ripete {tname} con lo stesso risultato: turno chiuso.", "warn")
                         break
+                if leak and not force_final:      # le chiamate complete sono partite, l'ultima e' rimasta a meta'
+                    turn.append({"role": "user", "content": again})
             entry["text"] = (entry["text"] + final_text).strip()
             completed = True
             return entry["text"]
@@ -1522,6 +1575,7 @@ File nel workspace (indice della Memoria):
                         "gen_tps": round(ev / max(ch.get("eval_duration", 1) / 1e9, 1e-9), 1),
                         "wall_s": round(time.time() - t0, 1),
                         "ctx_pct": round(100 * (ch.get("prompt_eval_count", 0) + ev) / a["num_ctx"]),
+                        "done_reason": ch.get("done_reason"),      # "length" = fermata dal limite di uscita
                     }
                     await self.broadcast({"type": "llm_stats", "stats": self.last_stats})
         return "".join(content), "".join(thinking), calls
