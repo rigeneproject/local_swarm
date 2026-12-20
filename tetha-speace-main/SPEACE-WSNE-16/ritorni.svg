@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="565" viewBox="0 0 1060 565">
+  <rect x="0" y="0" width="1060" height="565" fill="#f7fafc" rx="3" />
+  <text x="30" y="43" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700">Quanto errore rimane quando una regola ritorna?</text>
+  <text x="30" y="76" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400">WSNE-16   /   MSE dopo la scelta del modulo e prima degli aggiornamenti. Valori più bassi sono migliori.</text>
+  <text x="30" y="122" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Strategia</text>
+  <text x="352" y="122" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Cambia prima il prodotto</text>
+  <text x="710" y="122" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Cambia prima la media</text>
+  <text x="30" y="172" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">KEEP</text>
+  <text x="98" y="172" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Nessuna espulsione</text>
+  <rect x="352" y="154" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="154" width="46.774399579320765" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="172" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,05018</text>
+  <rect x="710" y="154" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="154" width="49.95955446722963" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="172" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,05360</text>
+  <text x="30" y="227" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">LRU</text>
+  <text x="98" y="227" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Uso meno recente</text>
+  <rect x="352" y="209" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="209" width="205.31001448570248" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="227" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,22028</text>
+  <rect x="710" y="209" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="209" width="230.0" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="227" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,24677</text>
+  <text x="30" y="282" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">LFU</text>
+  <text x="98" y="282" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Uso meno frequente</text>
+  <rect x="352" y="264" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="264" width="147.19596416509205" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="282" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,15793</text>
+  <rect x="710" y="264" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="264" width="112.43950300237076" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="282" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,12064</text>
+  <text x="30" y="337" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">COST</text>
+  <text x="98" y="337" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Costo di riapprendimento</text>
+  <rect x="352" y="319" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="319" width="65.59708216162959" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="337" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07038</text>
+  <rect x="710" y="319" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="319" width="64.21568877776735" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="337" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,06890</text>
+  <text x="30" y="392" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">UTIL</text>
+  <text x="98" y="392" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Utilità storica</text>
+  <rect x="352" y="374" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="374" width="48.54978171544134" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="392" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,05209</text>
+  <rect x="710" y="374" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="374" width="46.72265976994911" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="392" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,05013</text>
+  <text x="30" y="447" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">MIX</text>
+  <text x="98" y="447" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Combinazione adattiva</text>
+  <rect x="352" y="429" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="352" y="429" width="75.88586428060898" height="24" fill="#07796f" rx="3" />
+  <text x="595" y="447" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,08142</text>
+  <rect x="710" y="429" width="230" height="24" fill="#e1e9ef" rx="3" />
+  <rect x="710" y="429" width="76.73936557025688" height="24" fill="#375d91" rx="3" />
+  <text x="953" y="447" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,08233</text>
+  <text x="30" y="506" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Ogni colonna comprende 240 ritorni per strategia. Le barre condividono la stessa scala a partire da zero.</text>
+  <text x="30" y="537" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Ogni rete dispone di due posti per conservare le versioni precedenti di tre funzioni.</text>
+</svg>

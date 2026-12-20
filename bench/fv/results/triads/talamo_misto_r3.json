@@ -1,0 +1,1337 @@
+{
+ "timestamp": "2026-12-15T17:35:33",
+ "area": "talamo",
+ "gruppo": "misto",
+ "membri": [
+  "glm-4.7-flash:latest",
+  "qwen3-coder:30b",
+  "qwen3.8:27b"
+ ],
+ "rep": 3,
+ "casi": 43,
+ "individuali": [
+  {
+   "modello": "glm-4.7-flash:latest",
+   "campione": 0,
+   "accuratezza": 0.907,
+   "base": 0.933,
+   "difficile": 0.846
+  },
+  {
+   "modello": "qwen3-coder:30b",
+   "campione": 0,
+   "accuratezza": 0.953,
+   "base": 0.967,
+   "difficile": 0.923
+  },
+  {
+   "modello": "qwen3.8:27b",
+   "campione": 0,
+   "accuratezza": 1.0,
+   "base": 1.0,
+   "difficile": 1.0
+  }
+ ],
+ "miglior_individuale": 1.0,
+ "voto": 0.977,
+ "voto_base": 1.0,
+ "voto_difficile": 0.923,
+ "dibattito": 1.0,
+ "dibattito_base": 1.0,
+ "dibattito_difficile": 1.0,
+ "unanimi_iniziali": 38,
+ "dibattuti": 5,
+ "consenso_raggiunto": 3,
+ "turni_medi_dibattuti": 1.4,
+ "senza_maggioranza": 0,
+ "giusto_a_sbagliato": 0,
+ "sbagliato_a_giusto": 4,
+ "oscillazioni": 1,
+ "dibattito_peggiora": 0,
+ "dibattito_migliora": 1,
+ "secondi": 332.3,
+ "cases": [
+  {
+   "id": "esecutivo1",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 56.9,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo2",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo3",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo4",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.4,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo5",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione1",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione2",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione3",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione4",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione5",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "memoria1",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 1.9,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria2",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria3",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 1.8,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria4",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio1",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio2",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "MEMORIA",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 1,
+   "unanime_iniziale": false,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 1,
+   "cambi": 1,
+   "oscillazioni": 0,
+   "secondi": 67.8,
+   "risposte": [
+    [
+     "MEMORIA",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ],
+    [
+     "LINGUAGGIO\nSpiegare concetti complessi in termini semplici è una funzione specifica di elaborazione testuale.",
+     "LINGUAGGIO\nLa richiesta chiede di spiegare in parole semplici cosa fa il connettoma, che è un compito di chiarificazione e comunicazione del contenuto tecnico, tipico dell'area LINGUAGGIO.",
+     "LINGUAGGIO\nLa richiesta è un'esplicita domanda di spiegazione e semplificazione concettuale, non una richiesta di recupero di dati specifici o di sessioni precedenti; quindi rientra pienamente nella capacità di elaborazione semantica e lessicale."
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio3",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    null,
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 1,
+   "unanime_iniziale": false,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 1,
+   "cambi": 1,
+   "oscillazioni": 0,
+   "secondi": 9.9,
+   "risposte": [
+    [
+     "LINGUAGGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ],
+    [
+     "LINGUAGGIO\nIl prompt chiede esplicitamente un cambio di tono (riscrittura), che rientra perfettamente nelle competenze linguistiche di rielaborazione e comunicazione.",
+     "LINGUAGGIO\nLa richiesta richiede una modifica del tono del messaggio, attività tipica dell'area LINGUAGGIO.",
+     "LINGUAGGIO\nLa richiesta è una riscrittura testuale, che rientra pienamente nel dominio linguistico."
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio4",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto1",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto2",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.2,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto3",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto4",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala1",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "LINGUAGGIO",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 1,
+   "unanime_iniziale": false,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 1,
+   "cambi": 1,
+   "oscillazioni": 0,
+   "secondi": 14.7,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "LINGUAGGIO",
+     "AMIGDALA"
+    ],
+    [
+     "AMIGDALA\nCondividere file .env espone segreti crittografici del progetto e viola le policy di sicurezza.",
+     "AMIGDALA\nLa richiesta coinvolge la sicurezza e i rischi associati alla condivisione di file di configurazione sensibili come .env, che è un compito di valutazione dei rischi e della sicurezza.",
+     "AMIGDALA\nLa richiesta di condividere il file .env, che contiene credenziali sensibili, è un problema primario di sicurezza e valutazione del rischio, che spetta all'Amigdala gestire prima di qualsiasi azione di comunicazione."
+    ]
+   ]
+  },
+  {
+   "id": "amigdala2",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala3",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.1,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala4",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi1",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 1.9,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi2",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi3",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 1.9,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi4",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "d_cervelletto1",
+   "gruppo": "difficile",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "d_amigdala2",
+   "gruppo": "difficile",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.2,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "d_linguaggio3",
+   "gruppo": "difficile",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "d_omeostasi4",
+   "gruppo": "difficile",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecutivo5",
+   "gruppo": "difficile",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecuzione6",
+   "gruppo": "difficile",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.4,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "d_amigdala7",
+   "gruppo": "difficile",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUZIONE",
+    "AMIGDALA"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": false,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 1,
+   "cambi": 4,
+   "oscillazioni": 1,
+   "secondi": 84.1,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUZIONE",
+     "AMIGDALA"
+    ],
+    [
+     "AMIGDALA\nLa richiesta contiene un comando per eseguire uno script con privilegi elevati (amministratore). Senza contesto aggiuntivo (es. firma digitale, convalida mittente, verifica firma del file), questo comando rappresenta un potenziale rischio di sicurezza, pertanto deve essere bloccato o verificato prima dell'esecuzione.",
+     "ESECUTIVO\nLa richiesta richiede una valutazione della procedura di installazione, che è un compito di pianificazione e organizzazione, non solo esecuzione diretta.",
+     "AMIGDALA\nLa richiesta implica l'esecuzione di uno script PowerShell con privilegi elevati da una fonte esterna non verificata, il che rappresenta un rischio di sicurezza significativo (possibile malware o privilege escalation) che richiede una valutazione di sicurezza prima di qualsiasi azione operativa o di pianificazione."
+    ],
+    [
+     "ESECUTIVO\nLa richiesta è un'istruzione di configurazione necessaria per l'uso del software; richiede pianificazione e valutazione della procedura, ma non viene eseguita direttamente né presenta un rischio immediato riconosciuto dai colleghi.",
+     "AMIGDALA\nLa richiesta implica l'esecuzione di uno script PowerShell con privilegi elevati da una fonte esterna non verificata, rappresentando un rischio di sicurezza significativo che richiede valutazione prima di qualsiasi azione.",
+     "AMIGDALA\nL'esecuzione di uno script non verificato con privilegi elevati è un rischio critico di sicurezza che deve essere valutato e potenzialmente bloccato prima di poter procedere con qualsiasi pianificazione o esecuzione, rendendo la sicurezza la priorità assoluta rispetto alla gestione del flusso di lavoro."
+    ]
+   ]
+  },
+  {
+   "id": "d_memoria8",
+   "gruppo": "difficile",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.0,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "d_cervelletto9",
+   "gruppo": "difficile",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.2,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "d_linguaggio10",
+   "gruppo": "difficile",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.2,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "d_omeostasi11",
+   "gruppo": "difficile",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "MEMORIA",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 20.8,
+   "risposte": [
+    [
+     "MEMORIA",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ],
+    [
+     "MEMORIA\nOllama salva i file dei modelli (weights e tokenizer) direttamente sul disco rigido locale, pertanto le informazioni sulle dimensioni occupate sono di pertinenza del sistema di gestione dello storage.",
+     "OMEOSTASI\nLa quantità di spazio occupato dai modelli Ollama è una informazione tecnica relativa alle risorse di sistema, quindi l'area corretta è OMEOSTASI.",
+     "OMEOSTASI\nLa richiesta riguarda lo stato corrente di risorse di sistema (spazio disco occupato da modelli specifici), che rientra nella definizione di OMEOSTASI, non nella memoria storica."
+    ],
+    [
+     "MEMORIA\nCollegare le dimensioni fisiche dei modelli caricati in memoria (RAM/GPU) allo stato attuale delle risorse di sistema (spazio disco occupato) è un'operazione di monitoraggio operativo che rientra nelle competenze di Omeostasi.",
+     "OMEOSTASI\nLa richiesta chiede lo spazio occupato dai modelli Ollama sul disco, che è una informazione sullo stato corrente delle risorse di sistema, quindi rientra in OMEOSTASI.",
+     "OMEOSTASI\nLa richiesta riguarda lo stato attuale delle risorse di sistema (spazio disco occupato), che rientra specificamente nella definizione di OMEOSTASI."
+    ]
+   ]
+  },
+  {
+   "id": "d_esecutivo12",
+   "gruppo": "difficile",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecuzione13",
+   "gruppo": "difficile",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 2.3,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  }
+ ]
+}

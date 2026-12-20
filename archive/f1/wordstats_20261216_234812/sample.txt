@@ -1,0 +1,6 @@
+This is a sample text for testing the word statistics program.
+The program should count the frequency of each word.
+This text contains some repeated words, like "the" and "word".
+The quick brown fox jumps over the lazy dog.
+Another sentence with some words to count.
+The end of the sample text.

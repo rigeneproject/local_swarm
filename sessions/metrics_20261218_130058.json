@@ -1,0 +1,25 @@
+{
+ "Architetto": {
+  "turns": 1,
+  "tool_calls": 1,
+  "prompt_tokens": 3630,
+  "gen_tokens": 51,
+  "wall_s": 5.3,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Omeostasi": {
+  "turns": 0,
+  "tool_calls": 0,
+  "prompt_tokens": 0,
+  "gen_tokens": 0,
+  "wall_s": 0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0,
+  "scambi": 0,
+  "caricamenti": 1,
+  "turni": 1
+ }
+}

@@ -1,0 +1,522 @@
+{
+  "authorises_execution": false,
+  "cases": {
+    "cooperation": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": {
+        "cost": {
+          "cost_cents": 4,
+          "cpu_seconds": 4,
+          "storage_mib": 3
+        },
+        "deficit": {},
+        "feasible": true,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "alpha"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federated"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": true,
+      "treaty_blocks": []
+    },
+    "disagreement": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "deny"
+      ]
+    },
+    "exit": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "revoke"
+      ]
+    },
+    "expired": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "outside-treaty-window"
+      ]
+    },
+    "isolated": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "absent"
+      ]
+    },
+    "offline": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 6,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 2
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "loss"
+      ]
+    },
+    "recovery": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 8,
+        "storage_mib": 16
+      },
+      "cooperative": null,
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {},
+        "feasible": true,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federable"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": [
+        "revoke"
+      ]
+    },
+    "scarcity": {
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 3,
+        "storage_mib": 16
+      },
+      "cooperative": {
+        "cost": {
+          "cost_cents": 4,
+          "cpu_seconds": 4,
+          "storage_mib": 3
+        },
+        "deficit": {
+          "cpu_seconds": 1
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "alpha"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "local": {
+        "cost": {
+          "cost_cents": 3,
+          "cpu_seconds": 8,
+          "storage_mib": 6
+        },
+        "deficit": {
+          "cpu_seconds": 5
+        },
+        "feasible": false,
+        "missing": [],
+        "steps": [
+          [
+            "twin",
+            "internal"
+          ],
+          [
+            "dispatch",
+            "internal"
+          ]
+        ]
+      },
+      "offers": [
+        {
+          "blockers": [],
+          "capability": "twin",
+          "peer": "alpha",
+          "state": "federated"
+        },
+        {
+          "blockers": [
+            "stale"
+          ],
+          "capability": "twin",
+          "peer": "beta",
+          "state": "external-observed"
+        },
+        {
+          "blockers": [
+            "exit",
+            "unverified"
+          ],
+          "capability": "twin",
+          "peer": "gamma",
+          "state": "external-observed"
+        }
+      ],
+      "partner_dependent": false,
+      "treaty_blocks": []
+    }
+  },
+  "contact_authorized": false,
+  "experiment": "SIK-ECR-03",
+  "goal": "dispatch",
+  "internal": {
+    "catalogue": "latent",
+    "dispatch": "latent",
+    "memory": "latent",
+    "messages": "native",
+    "twin": "latent"
+  },
+  "synthetic": true
+}

@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "devstral:24b",
+ "think": false,
+ "score": 0.39,
+ "passed": false,
+ "wall_s": 0.0,
+ "metrics": {
+  "gen_tps_32k": 4.5,
+  "long_gen_tps_32k": 2.9,
+  "free_ram_65k_gb": 9.7,
+  "load_s": 6.7
+ },
+ "cases": [
+  {
+   "model": "devstral:24b",
+   "ctx": 8192,
+   "load_s": 11.5,
+   "gen_tps": 6.1,
+   "gen_tokens": 300,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 16.0,
+   "gpu_pct": 65,
+   "vram_used_mb": 11491,
+   "free_ram_gb": 19.2,
+   "sample": "Certainly! Below is a Python function that parses a CSV file of orders and returns the total amount per customer per mon"
+  },
+  {
+   "model": "devstral:24b",
+   "ctx": 32768,
+   "load_s": 6.7,
+   "gen_tps": 4.5,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 12116,
+   "long_prompt_tps": 642.1,
+   "long_gen_tps": 2.9,
+   "size_gb": 20.1,
+   "gpu_pct": 51,
+   "vram_used_mb": 11384,
+   "free_ram_gb": 15.1,
+   "sample": "Certainly! Below is a Python function that parses a CSV file of orders and returns the total amount per customer per mon"
+  },
+  {
+   "model": "devstral:24b",
+   "ctx": 65536,
+   "load_s": 9.0,
+   "gen_tps": 3.5,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 12116,
+   "long_prompt_tps": 556.0,
+   "long_gen_tps": 2.6,
+   "size_gb": 25.6,
+   "gpu_pct": 39,
+   "vram_used_mb": 11219,
+   "free_ram_gb": 9.7,
+   "sample": "Certainly! Here's a Python function that parses a CSV file of orders and returns the total amount per customer per month"
+  }
+ ],
+ "timestamp": "2026-12-14T00:12:05"
+}

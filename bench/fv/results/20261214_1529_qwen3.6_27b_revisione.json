@@ -1,0 +1,38 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "qwen3.6:27b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "wall_s": 139.3,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 10,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [],
+    "recall": 1.0,
+    "precisione": 1.0
+   },
+   "output": "[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo ordine nella somma.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica è invertita: restituisce True se n è dispari (n % 2 == 1), mentre la docstring richiede True se pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"L'argomento predefinito tags=[] è mutabile, causando accumulo di tag tra chiamate successive invece di creare una lista nuova.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione while i <= len(items) causa IndexError quando i == len(items), poiché l'indice massimo valido è len(items) - 1.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato della stringa '%Y-%d-%m' interpreta giorno e mese in ordine invertito rispetto alla docstring 'AAAA-MM-GG' (che richiede '%Y-%m-%d').\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100, restituendo un valore decimale sbagliato per la percentuale.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"L'espressione '... or True' restituisce sempre True, ignorando il controllo sui permessi di amministratore.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"L'uso di 'is' per confrontare stringhe non è affidabile; dovrebbe usare '==' per verificare l'uguaglianza del valore.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"La slice items[-n + 1:] restituisce n-1 elementi invece degli ultimi n elementi (dovrebbe essere items[-n:]).\"\n  },\n  {\n    \"riga\": 93,\n    \"problema\": \"f.close è un riferimento al metodo ma non viene chiamato (mancano le parentesi), quindi il file non viene chiuso.\"\n  }\n]",
+   "gen_tps": 4.0,
+   "wall_s": 139.3,
+   "gen_tokens": 540,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-14T16:13:10"
+}

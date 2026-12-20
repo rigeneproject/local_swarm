@@ -1,0 +1,103 @@
+{
+ "consegne": {
+  "anagrammi": {
+   "ok": 6,
+   "tot": 6,
+   "falliti": []
+  },
+  "cifrario": {
+   "ok": 13,
+   "tot": 14,
+   "falliti": [
+    "cesare: lettere accentate invariate"
+   ]
+  },
+  "conv_temp": {
+   "ok": 15,
+   "tot": 15,
+   "falliti": []
+  },
+  "csv_stat": {
+   "ok": 6,
+   "tot": 8,
+   "falliti": [
+    "solo le colonne tutte numeriche",
+    "riga di comando: una riga per colonna"
+   ]
+  },
+  "romani": {
+   "ok": 13,
+   "tot": 14,
+   "falliti": [
+    "altre forme non canoniche (IIV, VV, MMMM, ABC): ValueError"
+   ]
+  },
+  "rubrica": {
+   "ok": 11,
+   "tot": 11,
+   "falliti": []
+  }
+ },
+ "test": {
+  "anagrammi": {
+   "eseguiti": 5,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "cifrario": {
+   "eseguiti": 8,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "conv_temp": {
+   "eseguiti": 6,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "csv_stat": {
+   "eseguiti": 5,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "intervalli": {
+   "eseguiti": 13,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "matrice": {
+   "eseguiti": 12,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "orari": {
+   "eseguiti": 14,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "romani": {
+   "eseguiti": 3,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "rubrica": {
+   "eseguiti": 6,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  },
+  "saldo": {
+   "eseguiti": 9,
+   "falliti": 0,
+   "errori": 0,
+   "codice": 0
+  }
+ }
+}

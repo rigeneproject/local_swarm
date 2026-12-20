@@ -1,0 +1,27 @@
+# Ambiente Python e cache
+.venv/
+__pycache__/
+*.pyc
+
+# File locali di Claude Code e dell'app
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# File di lavoro temporanei dello swarm
+workspace/.replay/
+memory/custode.stop
+sessions/custode.log
+*.tmp
+
+# Segreti: non devono mai entrare nel repository
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+.git-credentials
+credentials*
+
+# Windows
+Thumbs.db
+desktop.ini

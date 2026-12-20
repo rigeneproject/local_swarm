@@ -1,0 +1,43 @@
+{
+ "timestamp": "2026-12-16T14:05:11",
+ "id": "E09",
+ "descrizione": "Correzione per persuasione nel Talamo: nel dibattito i membri che sbagliano si lasciano convincere.",
+ "riprodotto": 3,
+ "prove": 3,
+ "secondi": 723.1,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "miglior_individuale": 1.0,
+    "voto": 0.923,
+    "dibattito": 1.0,
+    "dibattuti": 2,
+    "sbagliato_a_giusto": 2,
+    "giusto_a_sbagliato": 0
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "miglior_individuale": 1.0,
+    "voto": 0.923,
+    "dibattito": 1.0,
+    "dibattuti": 2,
+    "sbagliato_a_giusto": 2,
+    "giusto_a_sbagliato": 0
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "miglior_individuale": 1.0,
+    "voto": 1.0,
+    "dibattito": 1.0,
+    "dibattuti": 3,
+    "sbagliato_a_giusto": 3,
+    "giusto_a_sbagliato": 0
+   }
+  }
+ ]
+}

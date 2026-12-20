@@ -1,0 +1,34 @@
+{
+  "experiment": "SIK-ECR-01",
+  "roles": {"proposer":"gptdot", "verifier":"local", "human_reviewer":"founder"},
+  "budget": {"cpu_seconds":10, "storage_mib":16, "cost_cents":5},
+  "available": ["identity", "audit", "fixtures"],
+  "mission_order": ["messages", "memory", "catalogue", "twin", "dispatch"],
+  "capabilities": [
+    {
+      "id":"messages", "system":"nervous", "maturity":"C2", "status":"candidate",
+      "technologies":["json"], "requires":["identity"], "needs":{"cpu_seconds":2,"storage_mib":2,"cost_cents":1},
+      "check":"replay", "evidence":"fixture-01"
+    },
+    {
+      "id":"memory", "system":"memory", "maturity":"C2", "status":"candidate",
+      "technologies":["jsonl"], "requires":["audit"], "needs":{"cpu_seconds":2,"storage_mib":6,"cost_cents":1},
+      "check":"append", "evidence":"fixture-02"
+    },
+    {
+      "id":"catalogue", "system":"sensory", "maturity":"C1", "status":"candidate",
+      "technologies":["https","json"], "requires":["open-terms"], "needs":{"cpu_seconds":2,"storage_mib":2,"cost_cents":1},
+      "check":"provenance", "evidence":"fixture-03"
+    },
+    {
+      "id":"twin", "system":"metabolic", "maturity":"C2", "status":"candidate",
+      "technologies":["python"], "requires":["fixtures"], "needs":{"cpu_seconds":5,"storage_mib":4,"cost_cents":2},
+      "check":"accounting", "evidence":"fixture-04"
+    },
+    {
+      "id":"dispatch", "system":"cognitive", "maturity":"C2", "status":"candidate",
+      "technologies":["python"], "requires":["messages","twin"], "needs":{"cpu_seconds":3,"storage_mib":2,"cost_cents":1},
+      "check":"capacity", "evidence":"fixture-05"
+    }
+  ]
+}

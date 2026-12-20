@@ -1,0 +1,112 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "qwen3.6:27b",
+ "think": false,
+ "score": 0.99,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 714.4,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 6,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n\"passi\": [\n{\"n\": 1, \"descrizione\": \"Creare la struttura di base del progetto con un file `main.py` per l'entry point CLI e un file `todo_manager.py` per la logica di business.\", \"file\": [\"main.py\", \"todo_manager.py\"]},\n{\"n\": 2, \"descrizione\": \"Implementare la classe `TodoManager` in `todo_manager.py` con metodi per caricare/salvare i dati da/verso `todo.json`, aggiungere task (`add`), elencarli (`list`) e segnalarli come completati (`done`).\", \"file\": [\"todo_manager.py\"]},\n{\"n\": 3, \"descrizione\": \"Implementare l'interfaccia CLI in `main.py` usando `argparse` per gestire i comandi add, list e done, collegandoli ai metodi di `TodoManager`.\", \"file\": [\"main.py\"]},\n{\"n\": 4, \"descrizione\": \"Creare il file `test_todo_manager.py` con unittest per testare la logica di `TodoManager`: aggiunta task, visualizzazione lista, completamento task e persistenza su JSON.\", \"file\": [\"test_todo_manager.py\"]},\n{\"n\": 5, \"descrizione\": \"Eseguire i test con `python -m unittest test_todo_manager` e correggere eventuali errori per garantire che tutti i test passino.\", \"file\": [\"test_todo_manager.py\", \"todo_manager.py\"]},\n{\"n\": 6, \"descrizione\": \"Verificare manualmente il funzionamento della CLI eseguendo comandi come `python main.py add \\\"Compito 1\\\"`, `python main.py list` e `python main.py done 0`.\", \"file\": [\"main.py\", \"todo.json\"]}\n],\n\"criteri_accettazione\": [\n\"Tutti i test in `test_todo_manager.py` devono passare senza errori.\",\n\"I comandi CLI add, list e done devono funzionare correttamente, modificando e leggendo il file `todo.json` come previsto.\"\n]\n}",
+   "gen_tps": 4.0,
+   "wall_s": 111.7,
+   "gen_tokens": 442,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n\"passi\": [\n{\n\"n\": 1,\n\"descrizione\": \"Configurare la struttura del progetto e installare le dipendenze necessarie (FastAPI, uvicorn, SQLAlchemy, Pydantic, pytest).\",\n\"file\": [\"requirements.txt\", \"pyproject.toml\"]\n},\n{\n\"n\": 2,\n\"descrizione\": \"Definire il modello SQLAlchemy per la tabella 'Libri' e configurare la connessione al database SQLite.\",\n\"file\": [\"app/database.py\", \"app/models.py\"]\n},\n{\n\"n\": 3,\n\"descrizione\": \"Creare gli schemi Pydantic per la validazione dei dati in ingresso (CreateBook) e in uscita (BookResponse).\",\n\"file\": [\"app/schemas.py\"]\n},\n{\n\"n\": 4,\n\"descrizione\": \"Implementare le funzioni CRUD nel repository o servizio per interagire con il database.\",\n\"file\": [\"app/crud.py\"]\n},\n{\n\"n\": 5,\n\"descrizione\": \"Creare i router FastAPI con gli endpoint REST per Creazione (POST), Lettura (GET), Modifica (PUT/PATCH) e Cancellazione (DELETE).\",\n\"file\": [\"app/routers/books.py\"]\n},\n{\n\"n\": 6,\n\"descrizione\": \"Assemblare l'applicazione principale includendo i router e la configurazione del database.\",\n\"file\": [\"app/main.py\"]\n},\n{\n\"n\": 7,\n\"descrizione\": \"Scrivere test unitari per verificare la corretta funzionalità di ogni endpoint CRUD utilizzando pytest e un database di test in memoria.\",\n\"file\": [\"tests/test_books.py\", \"tests/conftest.py\"]\n},\n{\n\"n\": 8,\n\"descrizione\": \"Eseguire i test automatici e correggere eventuali errori per garantire che tutti gli scenari siano coperti.\",\n\"file\": [\"tests/test_books.py\"]\n}\n],\n\"criteri_accettazione\": [\n\"Tutti gli endpoint REST (POST /books, GET /books/{id}, PUT /books/{id}, DELETE /books/{id}) rispondono con i codici di stato HTTP corretti e i dati attesi.\",\n\"I test automatici passano senza errori, coprendo almeno un caso positivo per ogni operazione CRUD.\"\n]\n}",
+   "gen_tps": 4.0,
+   "wall_s": 130.6,
+   "gen_tokens": 518,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "(giorn|pianific|schedul|cron|attivit\\S* pianificat)"
+    ]
+   },
+   "output": "{\n\"passi\": [\n{\n\"n\": 1,\n\"descrizione\": \"Creare la struttura di progetto e definire le dipendenze necessarie (pandas per il CSV, smtplib/email per l'invio).\",\n\"file\": [\"requirements.txt\", \"README.md\"]\n},\n{\n\"n\": 2,\n\"descrizione\": \"Implementare la funzione di configurazione che legge le credenziali email e i percorsi delle cartelle da un file .env o config.json.\",\n\"file\": [\"config.py\", \".env.example\"]\n},\n{\n\"n\": 3,\n\"descrizione\": \"Sviluppare il modulo di lettura dati che individua il file CSV più recente nella cartella condivisa e lo carica in un DataFrame pandas.\",\n\"file\": [\"data_loader.py\"]\n},\n{\n\"n\": 4,\n\"descrizione\": \"Creare la logica di elaborazione per raggruppare i dati per cliente e calcolare i totali (es. somma degli importi).\",\n\"file\": [\"processor.py\"]\n},\n{\n\"n\": 5,\n\"descrizione\": \"Implementare il generatore del report che formatta i dati elaborati in una tabella HTML pronta per l'email.\",\n\"file\": [\"report_generator.py\"]\n},\n{\n\"n\": 6,\n\"descrizione\": \"Sviluppare la funzione di invio email che costruisce il messaggio con oggetto, corpo HTML e destinatari, utilizzando SMTP.\",\n\"file\": [\"email_sender.py\"]\n},\n{\n\"n\": 7,\n\"descrizione\": \"Creare lo script principale (main.py) che orchestra le chiamate alle funzioni precedenti in sequenza logica.\",\n\"file\": [\"main.py\"]\n},\n{\n\"n\": 8,\n\"descrizione\": \"Aggiungere gestione degli errori e logging per tracciare eventuali fallimenti nella lettura o nell'invio.\",\n\"file\": [\"logger_config.py\", \"main.py\"]\n}\n],\n\"criteri_accettazione\": [\n\"L'esecuzione dello script main.py deve leggere correttamente un file CSV di test, calcolare i totali per cliente senza errori e generare un oggetto email con il corpo HTML formattato.\",\n\"Lo script deve gestire gracefully la mancanza del file CSV o credenziali errate, registrando l'errore nel log invece di crashare.\"\n]\n}",
+   "gen_tps": 4.0,
+   "wall_s": 132.2,
+   "gen_tokens": 524,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n\"passi\": [\n{\n\"n\": 1,\n\"descrizione\": \"Analizzare la struttura del progetto Flask esistente, identificando i file principali (app.py/main.py), le definizioni delle rotte, i modelli di dati e le dipendenze in requirements.txt.\",\n\"file\": [\"app.py\", \"requirements.txt\", \"models.py\"]\n},\n{\n\"n\": 2,\n\"descrizione\": \"Creare un nuovo ambiente virtuale e installare FastAPI e Uvicorn come server ASGI, aggiornando il file di dipendenze per riflettere le nuove librerie necessarie.\",\n\"file\": [\"requirements.txt\", \"pyproject.toml\"]\n},\n{\n\"n\": 3,\n\"descrizione\": \"Sostituire l'istanza dell'app Flask con un'istanza FastAPI e configurare il server Uvicorn per l'avvio dell'applicazione.\",\n\"file\": [\"main.py\", \"app.py\"]\n},\n{\n\"n\": 4,\n\"descrizione\": \"Convertire i decoratori delle rotte Flask (@app.route) in decoratori FastAPI (@app.get, @app.post, ecc.), assicurandosi che i metodi HTTP corrispondano esattamente al comportamento originale.\",\n\"file\": [\"routes.py\", \"main.py\"]\n},\n{\n\"n\": 5,\n\"descrizione\": \"Definire schemi Pydantic per la validazione dei dati in ingresso e in uscita, sostituendo eventuali controlli manuali o librerie di validazione usate con Flask.\",\n\"file\": [\"schemas.py\", \"models.py\"]\n},\n{\n\"n\": 6,\n\"descrizione\": \"Migrare la logica di gestione degli errori da Flask a FastAPI, utilizzando le eccezioni HTTP standard di Starlette/FastAPI per mantenere i codici di stato coerenti.\",\n\"file\": [\"exceptions.py\", \"main.py\"]\n},\n{\n\n\"n\": 7,\n\"descrizione\": \"Aggiornare la configurazione del database (se presente) per funzionare con l'asincronicità di FastAPI, se necessario, o mantenere le connessioni sincrone se non si richiede asincronia immediata.\",\n\"file\": [\"database.py\", \"config.py\"]\n},\n{\n\"n\": 8,\n\"descrizione\": \"Scrivere test unitari e di integrazione per verificare che tutte le rotte migrati restituiscano le stesse risposte (status code, body JSON) rispetto al comportamento Flask originale.\",\n\"file\": [\"tests/test_routes.py\", \"tests/conftest.py\"]\n},\n{\n\"n\": 9,\n\"descrizione\": \"Eseguire i test e c",
+   "gen_tps": 4.0,
+   "wall_s": 176.3,
+   "gen_tokens": 700,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n\"passi\": [\n{\n\"n\": 1,\n\"descrizione\": \"Analizzare la struttura attuale del database e definire lo schema per la tabella utenti, includendo campi per username, password_hash e salt.\",\n\"file\": [\"models/User.js\", \"database/schema.sql\"]\n},\n{\n\"n\": 2,\n\"descrizione\": \"Implementare la logica di registrazione utente che genera un salt casuale, hash della password usando bcrypt o argon2, e salva i dati nel database.\",\n\"file\": [\"controllers/authController.js\", \"services/hashService.js\"]\n},\n{\n\"n\": 3,\n\"descrizione\": \"Creare l'endpoint API per la registrazione (/api/register) che valida l'input, chiama il controller di autenticazione e restituisce una risposta appropriata.\",\n\"file\": [\"routes/authRoutes.js\", \"controllers/authController.js\"]\n},\n{\n\"n\": 4,\n\"descrizione\": \"Implementare la logica di login che recupera l'hash dal database, verifica la password fornita contro l'hash usando la funzione di confronto sicura della libreria di hashing.\",\n\"file\": [\"controllers/authController.js\", \"services/hashService.js\"]\n},\n{\n\"n\": 5,\n\"descrizione\": \"Creare l'endpoint API per il login (/api/login) che gestisce le credenziali, genera un token JWT se la verifica ha successo e lo restituisce al client.\",\n\"file\": [\"routes/authRoutes.js\", \"controllers/authController.js\", \"middleware/jwtMiddleware.js\"]\n},\n{\n\"n\": 6,\n\"descrizione\": \"Implementare middleware di autenticazione per proteggere le route private verificando la validità del token JWT.\",\n\"file\": [\"middleware/authMiddleware.js\", \"routes/protectedRoutes.js\"]\n},\n{\n\"n\": 7,\n\"descrizione\": \"Aggiungere gestione degli errori e messaggi di feedback sicuri (es. 'Credenziali non valide' invece di specificare se l'utente o la password sono sbagliati) per prevenire enumerazione utenti.\",\n\"file\": [\"controllers/authController.js\", \"utils/errorHandler.js\"]\n},\n{\n\"n\": 8,\n\"descrizione\": \"Scrivere test unitari per le funzioni di hashing e confronto delle password per garantire sicurezza e correttezza.\",\n\"file\": [\"tests/hashService.test.js\", \"tests/authController",
+   "gen_tps": 4.0,
+   "wall_s": 163.6,
+   "gen_tokens": 646,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-14T00:29:00"
+}

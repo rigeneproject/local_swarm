@@ -1,0 +1,110 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 744.8,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\"passi\":[{\"n\":1,\"descrizione\":\"Creare la struttura del progetto e il modulo CLI con parsing dei comandi add, list e done.\",\"file\":[\"todo.py\"]},{\"n\":2,\"descrizione\":\"Implementare la gestione del file todo.json: lettura, scrittura atomica e creazione automatica se assente.\",\"file\":[\"todo.py\",\"todo.json\"]},{\"n\":3,\"descrizione\":\"Implementare il comando add: validare il testo, assegnare id incrementale e stato pending, salvare su todo.json.\",\"file\":[\"todo.py\"]},{\"n\":4,\"descrizione\":\"Implementare il comando list: leggere todo.json e stampare id, stato e testo di ogni elemento.\",\"file\":[\"todo.py\"]},{\"n\":5,\"descrizione\":\"Implementare il comando done: trovare l'id, impostare lo stato a done e salvare; gestire id inesistente con messaggio di errore.\",\"file\":[\"todo.py\"]},{\"n\":6,\"descrizione\":\"Aggiungere gestione errori per argomenti mancanti, id non numerici e file JSON corrotto.\",\"file\":[\"todo.py\"]},{\"n\":7,\"descrizione\":\"Creare test unittest per add, list, done, salvataggio e casi di errore usando un file temporaneo.\",\"file\":[\"tests/test_todo.py\"]},{\"n\":8,\"descrizione\":\"Eseguire i test e verificare che la CLI funzioni end-to-end con todo.json.\",\"file\":[\"todo.py\",\"tests/test_todo.py\",\"todo.json\"]}],\"criteri_accettazione\":[\"`python -m unittest` termina con tutti i test superati\",\"`python todo.py add \\\"comprare latte\\\"` crea o aggiorna todo.json con un nuovo elemento pending\",\"`python todo.py list` stampa id, stato e testo degli elementi salvati\",\"`python todo.py done 1` cambia lo stato dell'elemento 1 in done e lo persiste su todo.json\",\"`python todo.py done 999` restituisce un errore chiaro senza corrompere todo.json\"]}",
+   "gen_tps": 7.6,
+   "wall_s": 117.2,
+   "gen_tokens": 876,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\"passi\":[{\"n\":1,\"descrizione\":\"Scaffold del progetto: crea struttura cartelle, requirements.txt e configurazione base FastAPI.\",\"file\":[\"requirements.txt\",\"app/__init__.py\",\"app/main.py\"]},{\"n\":2,\"descrizione\":\"Definisci schemi Pydantic per Book (titolo, autore, anno, isbn, prezzo) con validazione dei campi obbligatori e dei tipi.\",\"file\":[\"app/schemas.py\"]},{\"n\":3,\"descrizione\":\"Configura database SQLite con SQLAlchemy: engine, sessione, modello ORM Book e creazione automatica delle tabelle.\",\"file\":[\"app/database.py\",\"app/models.py\"]},{\"n\":4,\"descrizione\":\"Implementa funzioni CRUD: create_book, get_book, list_books, update_book, delete_book con gestione di record non trovati.\",\"file\":[\"app/crud.py\"]},{\"n\":5,\"descrizione\":\"Espone endpoint REST: POST /books, GET /books, GET /books/{id}, PUT /books/{id}, DELETE /books/{id} con codici HTTP corretti (201, 200, 204, 404, 422).\",\"file\":[\"app/main.py\",\"app/routers/books.py\"]},{\"n\":6,\"descrizione\":\"Aggiungi validazione input, gestione errori e risposta JSON coerente per 404/422/500.\",\"file\":[\"app/main.py\",\"app/errors.py\"]},{\"n\":7,\"descrizione\":\"Crea test automatici con pytest e TestClient: creazione, lettura, aggiornamento, cancellazione, 404 e validazione.\",\"file\":[\"tests/test_books.py\",\"tests/conftest.py\"]},{\"n\":8,\"descrizione\":\"Configura database di test temporaneo, esegui la suite e verifica che i test passino senza toccare il database reale.\",\"file\":[\"tests/conftest.py\",\"app/database.py\"]},{\"n\":9,\"descrizione\":\"Documenta avvio, endpoint e comandi di test in README e verifica la documentazione OpenAPI/Swagger.\",\"file\":[\"README.md\",\"app/main.py\"]}],\"criteri_accettazione\":[\"La suite pytest passa interamente (es. 8+ test) senza errori e senza modificare il database di produzione.\",\"Gli endpoint restituiscono 201 per creazione, 200 per lettura/aggiornamento, 204 per cancellazione e 404 per id inesistente.\",\"Il database SQLite persiste i libri tra riavvii dell'applicazione e i dati di test usano un file temporaneo separato",
+   "gen_tps": 7.6,
+   "wall_s": 154.1,
+   "gen_tokens": 1155,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 6,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\"passi\":[{\"n\":1,\"descrizione\":\"Analizzare la cartella condivisa e il formato CSV: colonne, separatore, encoding, date, valori monetari; definire schema di validazione e regole di errore.\",\"file\":[\"config/settings.yaml\",\"src/config.py\",\"docs/csv_schema.md\"]},{\"n\":2,\"descrizione\":\"Implementare il lettore CSV con gestione di file mancanti, encoding, righe malformate e duplicati; produrre un dataset normalizzato.\",\"file\":[\"src/reader.py\",\"tests/test_reader.py\"]},{\"n\":3,\"descrizione\":\"Implementare l'aggregazione dei totali per cliente: somma importi, conteggio transazioni, gestione di importi negativi e arrotondamento.\",\"file\":[\"src/aggregator.py\",\"tests/test_aggregator.py\"]},{\"n\":4,\"descrizione\":\"Generare il report testuale/HTML con totali per cliente, data di esecuzione, numero righe processate e eventuali errori.\",\"file\":[\"src/report.py\",\"templates/report.html\",\"tests/test_report.py\"]},{\"n\":5,\"descrizione\":\"Implementare l'invio email via SMTP/provider con credenziali da variabili d'ambiente, destinatari configurabili e log di invio senza esporre segreti.\",\"file\":[\"src/mailer.py\",\".env.example\",\"tests/test_mailer.py\"]},{\"n\":6,\"descrizione\":\"Creare l'entrypoint schedulato giornaliero, logging strutturato, gestione errori e notifica di fallimento; aggiungere test end-to-end con CSV di esempio.\",\"file\":[\"main.py\",\"scheduler.py\",\"tests/test_e2e.py\",\"README.md\"]}],\"criteri_accettazione\":[\"Lo script processa un CSV di esempio e produce totali per cliente identici a un calcolo manuale di riferimento.\",\"Ogni giorno viene eseguito automaticamente e invia l'email ai destinatari configurati; in caso di errore genera un log e un avviso senza bloccare silenziosamente il processo.\",\"Le credenziali SMTP non sono presenti nel repository e sono lette da variabili d'ambiente o secret manager.\",\"Righe CSV malformate o file mancanti vengono gestite con messaggio di errore chiaro e non causano crash non tracciato.\"]}",
+   "gen_tps": 6.5,
+   "wall_s": 141.6,
+   "gen_tokens": 911,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\"passi\":[{\"n\":1,\"descrizione\":\"Inventario completo delle rotte Flask: metodo, path, parametri, query/body, status code, header, template/static e logica di errore.\",\"file\":[\"app/routes.py\",\"app/views.py\",\"app/__init__.py\",\"tests/test_routes.py\"]},{\"n\":2,\"descrizione\":\"Creare lo scheletro FastAPI con app factory, configurazione e entrypoint equivalenti.\",\"file\":[\"app/main.py\",\"app/config.py\",\"requirements.txt\"]},{\"n\":3,\"descrizione\":\"Portare le rotte una per una mantenendo path, metodi e comportamento osservabile.\",\"file\":[\"app/routes.py\",\"app/routers/\"]},{\"n\":4,\"descrizione\":\"Sostituire validazione Flask con modelli Pydantic per request/response e mantenere gli stessi errori di validazione.\",\"file\":[\"app/models.py\",\"app/schemas.py\"]},{\"n\":5,\"descrizione\":\"Portare middleware, autenticazione, CORS, sessioni e gestori di errori Flask.\",\"file\":[\"app/middleware.py\",\"app/auth.py\",\"app/errors.py\"]},{\"n\":6,\"descrizione\":\"Gestire template/static o decidere se il comportamento resta API-only; preservare rendering e asset.\",\"file\":[\"app/templates/\",\"app/static/\",\"app/main.py\"]},{\"n\":7,\"descrizione\":\"Aggiornare dipendenze, entrypoint e configurazione di deploy.\",\"file\":[\"requirements.txt\",\"Dockerfile\",\"Procfile\",\"pyproject.toml\"]},{\"n\":8,\"descrizione\":\"Aggiungere/adattare test di parità per status code, payload, header e side effect.\",\"file\":[\"tests/test_routes.py\",\"tests/test_parity.py\",\"conftest.py\"]},{\"n\":9,\"descrizione\":\"Eseguire test e smoke test; correggere regressioni fino a parità.\",\"file\":[\"tests/\",\"app/\"]},{\"n\":10,\"descrizione\":\"Rimuovere codice Flask residuo e documentare la migrazione.\",\"file\":[\"app/\",\"README.md\",\"requirements.txt\"]}],\"criteri_accettazione\":[\"La tabella delle rotte (metodo + path) è identica tra Flask e FastAPI e tutte le rotte rispondono con gli stessi status code e payload per i casi di test.\",\"La suite di test passa senza errori e non restano import o dipendenze Flask nel progetto.\",\"L'applicazione FastAPI si avvia e serve le rotte/documentazion",
+   "gen_tps": 7.8,
+   "wall_s": 157.5,
+   "gen_tokens": 1218,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\"passi\":[{\"n\":1,\"descrizione\":\"Ispezionare lo stack esistente, le rotte, il database e le convenzioni di autenticazione prima di modificare codice.\",\"file\":[\"package.json\",\"src/routes/\",\"src/controllers/\",\"src/db/\",\"README.md\"]},{\"n\":2,\"descrizione\":\"Aggiungere dipendenza e utilità per hash delle password con bcrypt o argon2; vietare storage in chiaro.\",\"file\":[\"package.json\",\"src/utils/password.js\",\".env.example\"]},{\"n\":3,\"descrizione\":\"Creare/migrare tabella utenti con campo password_hash e vincoli; non salvare mai la password in chiaro.\",\"file\":[\"db/migrations/\",\"src/models/user.js\",\"src/db/schema.js\"]},{\"n\":4,\"descrizione\":\"Implementare endpoint di login con validazione input, verifica hash e creazione sessione o token.\",\"file\":[\"src/routes/auth.js\",\"src/controllers/authController.js\",\"src/middleware/validate.js\"]},{\"n\":5,\"descrizione\":\"Aggiungere logout e middleware di protezione per rotte private.\",\"file\":[\"src/routes/auth.js\",\"src/middleware/auth.js\",\"src/routes/protected.js\"]},{\"n\":6,\"descrizione\":\"Aggiungere rate limiting, gestione errori generici e logging senza segreti o password.\",\"file\":[\"src/middleware/rateLimit.js\",\"src/utils/logger.js\",\"src/middleware/errorHandler.js\"]},{\"n\":7,\"descrizione\":\"Scrivere test unitari e di integrazione per hash, login corretto/errato, protezione rotte e logout.\",\"file\":[\"tests/auth.test.js\",\"tests/password.test.js\",\"tests/fixtures/users.js\"]},{\"n\":8,\"descrizione\":\"Aggiornare documentazione e variabili d'ambiente necessarie, senza inserire segreti reali.\",\"file\":[\"README.md\",\".env.example\",\"docs/auth.md\"]},{\"n\":9,\"descrizione\":\"Eseguire lint, test e verifica manuale del flusso login/logout su ambiente locale.\",\"file\":[\"package.json\",\"tests/\",\"src/\"]}],\"criteri_accettazione\":[\"Il login accetta solo credenziali valide e rifiuta quelle errate con messaggio non rivelatore; la password non compare mai in chiaro nel database, nei log o nelle risposte API.\",\"Le rotte protette richiedono una sessione valida e restituiscono 401/40",
+   "gen_tps": 7.1,
+   "wall_s": 174.2,
+   "gen_tokens": 1225,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T22:34:31"
+}

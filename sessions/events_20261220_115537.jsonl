@@ -1,0 +1,3 @@
+{"ev": "model", "ts": 1797764148.236, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "swap_energy", "ts": 1797764166.435, "trace_id": null, "before": null, "after": "qwen3-coder:30b", "seconds": 14.8, "gross_j": 470.6, "net_j": 470.6, "load_s": 14.8}
+{"ev": "direct", "ts": 1797764166.436, "trace_id": null, "agent": "Coder", "area": "Esecuzione", "model": "qwen3-coder:30b", "seconds": 18.2, "tokens": 2, "chars": 2}

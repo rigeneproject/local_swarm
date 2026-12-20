@@ -1,0 +1,40 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "qwen3.8:27b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "wall_s": 59.6,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 10,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [],
+    "recall": 1.0,
+    "precisione": 1.0
+   },
+   "output": "[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1, saltando il primo elemento della lista (indice 0), mentre la docstring indica di sommare tutti gli ordini.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica è invertita: restituisce True se il numero è dispari (n % 2 == 1) invece che se è pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Uso di un mutabile default argument (tags=[]), che causa stato condiviso tra chiamate successive, violando la docstring che promette una lista nuova se non fornita.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"Condizione del while errata (i <= len(items)), che causa un IndexError quando i raggiunge la lunghezza della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato della data è errato: usa \\\"%Y-%d-%m\\\" (anno-giorno-mese) invece di \\\"%Y-%m-%d\\\" (anno-mese-giorno) come specificato nella docstring.\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100, restituendo un valore non corretto come percentuale.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"L'espressione 'or True' rende la funzione sempre True, ignorando il controllo dei permessi di amministratore.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Uso dell'operatore 'is' per confrontare stringhe, che verifica l'identità dell'oggetto invece del valore, e può fallire per stringhe internate o create dinamicamente.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Il slicing è errato: items[-n + 1:] restituisce n-1 elementi invece degli ultimi n elementi.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Manca il punto dopo f.close, causando un SyntaxError.\"\n  }\n]",
+   "gen_tps": 9.7,
+   "wall_s": 59.6,
+   "gen_tokens": 544,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T23:39:21",
+ "rescored": true
+}

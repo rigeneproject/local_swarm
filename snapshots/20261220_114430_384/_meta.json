@@ -1,0 +1,10 @@
+{
+ "id": "20261220_114430_384",
+ "ts": 1797763470.4247582,
+ "label": "prima di: python -m unittest",
+ "trace_id": "af0d3123014c",
+ "files": 39,
+ "bytes": 67069,
+ "skipped_large": [],
+ "signature": "90290d345d9f686441b959bc70b3ef06c35ec698"
+}

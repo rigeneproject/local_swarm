@@ -1,0 +1,44 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "qwen3-coder:30b",
+ "think": false,
+ "score": 0.947,
+ "passed": true,
+ "metrics": {
+  "json_valido": true,
+  "bug_trovati": 9,
+  "falsi_allarmi": 0,
+  "recall": 0.9,
+  "precisione": 1.0,
+  "mancati": [
+   "save_report"
+  ]
+ },
+ "wall_s": 13.3,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 0.9473684210526316,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 9,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [
+     "save_report"
+    ],
+    "recall": 0.9,
+    "precisione": 1.0
+   },
+   "output": "[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da i=1 invece di i=0, saltando il primo ordine nella somma.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La condizione restituisce True per numeri dispari invece che pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Utilizzo di un valore predefinito mutabile (lista) come parametro, causando comportamento non desiderato tra chiamate.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"Condizione del ciclo while è <= invece di <, causando un IndexError.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato della data è errato: %Y-%d-%m invece di %Y-%m-%d.\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"La percentuale viene calcolata moltiplicando per 10 invece di 100.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"La condizione restituisce sempre True a causa dell'operatore or con True.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Utilizzo di 'is' per confrontare stringhe; dovrebbe essere '==' per confronto di valore.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"L'espressione items[-n + 1:] restituisce un sottoinsieme errato degli ultimi n elementi.\"\n  }\n]",
+   "gen_tps": 35.0,
+   "wall_s": 13.3,
+   "gen_tokens": 390,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:49:59",
+ "rescored": true
+}

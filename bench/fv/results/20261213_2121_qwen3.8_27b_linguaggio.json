@@ -1,0 +1,93 @@
+{
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "model": "qwen3.8:27b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {},
+ "wall_s": 41.6,
+ "cases": [
+  {
+   "id": "tabella",
+   "score": 1.0,
+   "detail": {
+    "righe_tabella>=6": true,
+    "intestazione": true,
+    "tutti_i_modelli": true,
+    "solo_tabella": true
+   },
+   "output": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n|---|---|---|\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "gen_tps": 14.0,
+   "wall_s": 9.4,
+   "gen_tokens": 113,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "riassunto",
+   "score": 1.0,
+   "detail": {
+    "max_60_parole": true,
+    "cita_moe": true,
+    "cita_densi": true,
+    "cita_numeri": true
+   },
+   "output": "Il benchmark su GPU da 12 GB mostra che i modelli MoE, attivando solo parte dei parametri, raggiungono 30-40 token al secondo. I modelli densi, più lenti (3,5-14 token/s) e penalizzati da prompt lunghi, verranno utilizzati principalmente per compiti con risposte brevi, poiché un modello sperimentale consuma quasi tutta la RAM disponibile.",
+   "gen_tps": 8.9,
+   "wall_s": 10.7,
+   "gen_tokens": 83,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "traduzione",
+   "score": 1.0,
+   "detail": {
+    "model": true,
+    "memory": true,
+    "gpu": true,
+    "niente_italiano": true
+   },
+   "output": "The model has been unloaded from memory to free up the GPU. Please try again in one minute.",
+   "gen_tps": 12.2,
+   "wall_s": 2.8,
+   "gen_tokens": 21,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "busta",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "campi_esatti": true,
+    "type_result": true,
+    "priority_1": true,
+    "from_to": true
+   },
+   "output": "{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}",
+   "gen_tps": 12.6,
+   "wall_s": 6.3,
+   "gen_tokens": 65,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "semplice",
+   "score": 1.0,
+   "detail": {
+    "max_4_frasi": true,
+    "senza_gergo": true,
+    "cita_il_limite": true
+   },
+   "output": "Il sistema carica un unico modello alla volta per garantire che tutta la memoria disponibile sia dedicata esclusivamente a quel compito specifico. Questo approccio assicura che le risposte siano sempre coerenti e di alta qualità, evitando interferenze tra diverse intelligenze artificiali. In pratica, è come avere un solo esperto al tavolo che può concentrarsi al 100% sulla tua domanda senza distrazioni.",
+   "gen_tps": 7.1,
+   "wall_s": 12.4,
+   "gen_tokens": 80,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T23:40:02"
+}

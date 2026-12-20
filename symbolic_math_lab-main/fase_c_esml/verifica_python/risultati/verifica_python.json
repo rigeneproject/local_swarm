@@ -1,0 +1,342 @@
+{
+ "prove": {
+  "A": {
+   "celle": 120,
+   "identiche": 117,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    31,
+    37
+   ],
+   "recuperi_py": [
+    31,
+    37
+   ],
+   "formule_valutate_js": 11650139,
+   "formule_valutate_py": 11650149
+  },
+  "B": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    32,
+    37
+   ],
+   "recuperi_py": [
+    32,
+    37
+   ],
+   "formule_valutate_js": 11588100,
+   "formule_valutate_py": 11588100
+  },
+  "C1": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    39,
+    34
+   ],
+   "recuperi_py": [
+    39,
+    34
+   ],
+   "formule_valutate_js": 11315771,
+   "formule_valutate_py": 11315771
+  },
+  "C2": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    40,
+    34
+   ],
+   "recuperi_py": [
+    40,
+    34
+   ],
+   "formule_valutate_js": 11151953,
+   "formule_valutate_py": 11151953
+  },
+  "C3": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    43,
+    35
+   ],
+   "recuperi_py": [
+    43,
+    35
+   ],
+   "formule_valutate_js": 11018892,
+   "formule_valutate_py": 11018892
+  },
+  "C4": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    43,
+    35
+   ],
+   "recuperi_py": [
+    43,
+    35
+   ],
+   "formule_valutate_js": 10625049,
+   "formule_valutate_py": 10625049
+  },
+  "C5": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    42,
+    37
+   ],
+   "recuperi_py": [
+    42,
+    37
+   ],
+   "formule_valutate_js": 10041173,
+   "formule_valutate_py": 10041173
+  },
+  "D1": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    37,
+    39
+   ],
+   "recuperi_py": [
+    37,
+    39
+   ],
+   "formule_valutate_js": 10733678,
+   "formule_valutate_py": 10733678
+  },
+  "D2": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    25,
+    28
+   ],
+   "recuperi_py": [
+    25,
+    28
+   ],
+   "formule_valutate_js": 14639246,
+   "formule_valutate_py": 14639246
+  },
+  "D3": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    38,
+    32
+   ],
+   "recuperi_py": [
+    38,
+    32
+   ],
+   "formule_valutate_js": 12349323,
+   "formule_valutate_py": 12349323
+  },
+  "D4": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    36,
+    40
+   ],
+   "recuperi_py": [
+    36,
+    40
+   ],
+   "formule_valutate_js": 10317775,
+   "formule_valutate_py": 10317775
+  },
+  "D5": {
+   "celle": 120,
+   "identiche": 120,
+   "genoma_uguale": true,
+   "recuperi_js": [
+    37,
+    39
+   ],
+   "recuperi_py": [
+    37,
+    39
+   ],
+   "formule_valutate_js": 10507094,
+   "formule_valutate_py": 10507094
+  }
+ },
+ "apprendimento": {
+  "1": {
+   "C": {
+    "genoma_uguale": true,
+    "costo_uguale": true,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "2123243322314",
+    "costo_py": 142395879,
+    "costo_js": 142395879
+   },
+   "D": {
+    "genoma_uguale": true,
+    "costo_uguale": false,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "1122433333412",
+    "costo_py": 143079380,
+    "costo_js": 143079356
+   },
+   "storia_uguale": true
+  },
+  "2": {
+   "C": {
+    "genoma_uguale": true,
+    "costo_uguale": true,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "1122242431212",
+    "costo_py": 149109742,
+    "costo_js": 149109742
+   },
+   "D": {
+    "genoma_uguale": true,
+    "costo_uguale": false,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "3142222442314",
+    "costo_py": 149404586,
+    "costo_js": 149404585
+   },
+   "storia_uguale": true
+  },
+  "3": {
+   "C": {
+    "genoma_uguale": true,
+    "costo_uguale": true,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "2123343431313",
+    "costo_py": 140516342,
+    "costo_js": 140516342
+   },
+   "D": {
+    "genoma_uguale": true,
+    "costo_uguale": false,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "1123222421334",
+    "costo_py": 141306032,
+    "costo_js": 141306025
+   },
+   "storia_uguale": true
+  },
+  "4": {
+   "C": {
+    "genoma_uguale": true,
+    "costo_uguale": true,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "2123343421312",
+    "costo_py": 132925407,
+    "costo_js": 132925407
+   },
+   "D": {
+    "genoma_uguale": true,
+    "costo_uguale": false,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "2123444344434",
+    "costo_py": 133439355,
+    "costo_js": 133439347
+   },
+   "storia_uguale": true
+  },
+  "5": {
+   "C": {
+    "genoma_uguale": true,
+    "costo_uguale": true,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "2233343421312",
+    "costo_py": 137399542,
+    "costo_js": 137399542
+   },
+   "D": {
+    "genoma_uguale": true,
+    "costo_uguale": false,
+    "recuperi_uguali": true,
+    "genomi_valutati_uguali": true,
+    "genoma": "1144344332334",
+    "costo_py": 137512766,
+    "costo_js": 137512755
+   },
+   "storia_uguale": true
+  }
+ },
+ "differenze": [
+  {
+   "braccio": "A",
+   "insieme": "iid",
+   "problema": 3,
+   "campi": [
+    "valutate"
+   ],
+   "js": {
+    "valutate": 69426
+   },
+   "py": {
+    "valutate": 69427
+   }
+  },
+  {
+   "braccio": "A",
+   "insieme": "alterata",
+   "problema": 23,
+   "campi": [
+    "valutate"
+   ],
+   "js": {
+    "valutate": 169529
+   },
+   "py": {
+    "valutate": 169533
+   }
+  },
+  {
+   "braccio": "A",
+   "insieme": "alterata",
+   "problema": 42,
+   "campi": [
+    "valutate"
+   ],
+   "js": {
+    "valutate": 189591
+   },
+   "py": {
+    "valutate": 189596
+   }
+  }
+ ],
+ "riepilogo": {
+  "celle_di_prova": 1440,
+  "celle_identiche": 1437,
+  "bracci": 12,
+  "corse_di_apprendimento": 5,
+  "corse_identiche": 0
+ }
+}

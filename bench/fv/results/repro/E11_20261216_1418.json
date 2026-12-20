@@ -1,0 +1,39 @@
+{
+ "timestamp": "2026-12-16T14:18:12",
+ "id": "E11",
+ "descrizione": "Degenerazione delle etichette: glm a temperatura 0,7 storpia i nomi delle aree (risposte illeggibili),\na 0,2 no.",
+ "riprodotto": 2,
+ "prove": 3,
+ "secondi": 87.3,
+ "runs": [
+  {
+   "riprodotto": false,
+   "dettaglio": {
+    "illeggibili_0_7": [],
+    "illeggibili_0_2": [],
+    "su": 15
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "illeggibili_0_7": [
+     "LINGUAGGGIO"
+    ],
+    "illeggibili_0_2": [],
+    "su": 15
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "illeggibili_0_7": [
+     "LINGUAGGGIO",
+     "OMEGOSTASI"
+    ],
+    "illeggibili_0_2": [],
+    "su": 15
+   }
+  }
+ ]
+}

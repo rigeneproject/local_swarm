@@ -1,0 +1,34 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "python": "3.12.10",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "theta": "1.0.2",
+  "revision": "1ca50ef01360affdefa2f704371f9d51ba7291d8",
+  "total_MiB": 6143.5,
+  "free_before_MiB": 5130.0,
+  "seed": 42,
+  "steps": 100,
+  "batch": 128,
+  "lr": 0.01,
+  "theta_parameters": 216198784,
+  "target_parameters": 4417,
+  "lape": "official lookup",
+  "latent_shape": [
+    69,
+    128
+  ],
+  "latent_dtype": "torch.float32",
+  "first_gradient_norm": 0.031570326536893845,
+  "loop_seconds": 2.9703504999997676,
+  "mse_before": 0.03310679644346237,
+  "mse_after": 0.006679718382656574,
+  "latent_delta": 7.230706691741943,
+  "cumulative_allocated_peak_MiB": {
+    "load": 831.74,
+    "encode": 844.81,
+    "decode": 846.46,
+    "train": 896.1
+  },
+  "reserved_peak_MiB": 912.0
+}

@@ -1,0 +1,14 @@
+{"project": "anagrammi", "trace_id": "48e376f5df4e", "esito": "limite turni", "verified": null, "secondi": 492, "turni": 5, "ts": 1797760770.2, "session": "session_20261220_105113.json"}
+{"project": "cifrario", "trace_id": "7ffdb36314e7", "esito": "result da Esecutivo", "verified": true, "secondi": 152, "turni": 3, "ts": 1797760927.1, "session": "session_20261220_105113.json"}
+{"project": "conv_temp", "trace_id": "e18f754f1321", "esito": "signal da Selezione", "verified": false, "secondi": 343, "turni": 5, "ts": 1797761275.0, "session": "session_20261220_105113.json"}
+{"project": "csv_stat", "trace_id": "3d37f5ecb30d", "esito": "result da Esecutivo", "verified": true, "secondi": 376, "turni": 3, "ts": 1797761656.1, "session": "session_20261220_105113.json"}
+{"project": "intervalli", "trace_id": "3260f7de562c", "esito": "result da Esecutivo", "verified": true, "secondi": 134, "turni": 3, "ts": 1797761795.2, "session": "session_20261220_105113.json"}
+{"project": "matrice", "trace_id": "33f8a4a4fab5", "esito": "result da Esecutivo", "verified": true, "secondi": 130, "turni": 3, "ts": 1797761930.8, "session": "session_20261220_105113.json"}
+{"project": "orari", "trace_id": "5388499d73a3", "esito": "result da Esecutivo", "verified": true, "secondi": 491, "turni": 5, "ts": 1797762426.8, "session": "session_20261220_105113.json"}
+{"project": "romani", "trace_id": "e6fc7b531d6a", "esito": "limite turni", "verified": null, "secondi": 702, "turni": 5, "ts": 1797763133.8, "session": "session_20261220_105113.json"}
+{"project": "rubrica", "trace_id": "63d35705aad6", "esito": "result da Esecutivo", "verified": true, "secondi": 238, "turni": 3, "ts": 1797763376.6, "session": "session_20261220_105113.json"}
+{"project": "saldo", "trace_id": "af0d3123014c", "esito": "result da Esecutivo", "verified": true, "secondi": 140, "turni": 3, "ts": 1797763521.8, "session": "session_20261220_105113.json"}
+{"project": "dot_agi", "trace_id": "1378721e87f5", "esito": "limite turni", "verified": null, "secondi": 1160, "turni": 5, "ts": 1797768585.3, "session": "session_20261220_124815.json"}
+{"project": "dot_agi", "trace_id": "5beefa746067", "esito": "limite turni", "verified": null, "secondi": 902, "turni": 5, "ts": 1797769493.1, "session": "session_20261220_124815.json"}
+{"project": "dot_agi", "trace_id": "0e6354c68973", "esito": "result da Esecutivo", "verified": true, "secondi": 197, "turni": 3, "ts": 1797770013.9, "session": "session_20261220_124815.json"}
+{"project": "dot_agi", "trace_id": "e9e07f5d39b1", "esito": "result da Esecutivo", "verified": true, "secondi": 465, "turni": 5, "ts": 1797770485.9, "session": "session_20261220_124815.json"}

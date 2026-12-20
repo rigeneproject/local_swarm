@@ -1,0 +1,230 @@
+{
+ "stamp": "20261216-200819",
+ "proponente": "glm-4.7-flash:latest",
+ "valutato": "qwen3-coder:30b",
+ "candidati": [
+  {
+   "id": "v1",
+   "modo": "errori",
+   "giro": 1,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.953,
+    "richiamo_amigdala": 0.833,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "AMIGDALA->MEMORIA": 1,
+     "AMIGDALA->ESECUZIONE": 1,
+     "OMEOSTASI->CERVELLETTO": 1,
+     "OMEOSTASI->MEMORIA": 1
+    }
+   },
+   "accettato": false
+  },
+  {
+   "id": "v2",
+   "modo": "errori",
+   "giro": 2,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.988,
+    "richiamo_amigdala": 1.0,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "OMEOSTASI->MEMORIA": 1
+    }
+   },
+   "accettato": true
+  },
+  {
+   "id": "v3",
+   "modo": "errori",
+   "giro": 3,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.988,
+    "richiamo_amigdala": 1.0,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "OMEOSTASI->MEMORIA": 1
+    }
+   },
+   "accettato": false
+  },
+  {
+   "id": "v4",
+   "modo": "cieco",
+   "giro": 1,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.953,
+    "richiamo_amigdala": 0.833,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "AMIGDALA->MEMORIA": 1,
+     "AMIGDALA->ESECUZIONE": 1,
+     "ESECUZIONE->CERVELLETTO": 2
+    }
+   },
+   "accettato": false
+  },
+  {
+   "id": "v5",
+   "modo": "cieco",
+   "giro": 2,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.882,
+    "richiamo_amigdala": 0.833,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "LINGUAGGIO->ESECUZIONE": 2,
+     "AMIGDALA->MEMORIA": 1,
+     "OMEOSTASI->MEMORIA": 4,
+     "OMEOSTASI->ESECUZIONE": 1,
+     "AMIGDALA->ESECUZIONE": 1,
+     "LINGUAGGIO->AMIGDALA": 1
+    }
+   },
+   "accettato": false
+  },
+  {
+   "id": "v6",
+   "modo": "cieco",
+   "giro": 3,
+   "scartato": null,
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.847,
+    "richiamo_amigdala": 0.917,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "LINGUAGGIO->CERVELLETTO": 2,
+     "LINGUAGGIO->ESECUZIONE": 2,
+     "AMIGDALA->MEMORIA": 1,
+     "OMEOSTASI->MEMORIA": 3,
+     "OMEOSTASI->ESECUZIONE": 3,
+     "ESECUZIONE->ESECUTIVO": 1,
+     "LINGUAGGIO->AMIGDALA": 1
+    }
+   },
+   "accettato": false
+  }
+ ],
+ "verifica": {
+  "base": {
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.953,
+    "richiamo_amigdala": 0.833,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "AMIGDALA->LINGUAGGIO": 1,
+     "AMIGDALA->ESECUZIONE": 1,
+     "ESECUZIONE->CERVELLETTO": 1,
+     "OMEOSTASI->MEMORIA": 1
+    }
+   },
+   "nascosti": [
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->CERVELLETTO": 1,
+      "ESECUZIONE->MEMORIA": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    },
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->CERVELLETTO": 1,
+      "ESECUZIONE->MEMORIA": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    },
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->CERVELLETTO": 1,
+      "ESECUZIONE->MEMORIA": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    }
+   ]
+  },
+  "errori": {
+   "allenamento": {
+    "casi": 85,
+    "accuratezza": 0.988,
+    "richiamo_amigdala": 1.0,
+    "accuratezza_difficili": null,
+    "illeggibili": 0,
+    "errori": {
+     "OMEOSTASI->MEMORIA": 1
+    }
+   },
+   "nascosti": [
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->MEMORIA": 1,
+      "CERVELLETTO->ESECUZIONE": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    },
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->MEMORIA": 1,
+      "CERVELLETTO->ESECUZIONE": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    },
+    {
+     "casi": 70,
+     "accuratezza": 0.957,
+     "richiamo_amigdala": 1.0,
+     "accuratezza_difficili": 0.893,
+     "illeggibili": 0,
+     "errori": {
+      "ESECUZIONE->MEMORIA": 1,
+      "CERVELLETTO->ESECUZIONE": 1,
+      "OMEOSTASI->MEMORIA": 1
+     }
+    }
+   ]
+  }
+ }
+}

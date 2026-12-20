@@ -1,0 +1,93 @@
+{
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {},
+ "wall_s": 13.1,
+ "cases": [
+  {
+   "id": "tabella",
+   "score": 1.0,
+   "detail": {
+    "righe_tabella>=6": true,
+    "intestazione": true,
+    "tutti_i_modelli": true,
+    "solo_tabella": true
+   },
+   "output": "| Modello | Velocità (tok/s) | RAM libera (GB) |\n| :--- | :--- | :--- |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "gen_tps": 35.8,
+   "wall_s": 3.6,
+   "gen_tokens": 103,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "riassunto",
+   "score": 1.0,
+   "detail": {
+    "max_60_parole": true,
+    "cita_moe": true,
+    "cita_densi": true,
+    "cita_numeri": true
+   },
+   "output": "Il benchmark ha testato sette modelli su scheda 12 GB. I MoE generano 30-40 token/s, mentre i modelli densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM con contesti grandi, quindi i densi saranno usati per compiti a risposta breve.",
+   "gen_tps": 36.5,
+   "wall_s": 3.1,
+   "gen_tokens": 89,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "traduzione",
+   "score": 1.0,
+   "detail": {
+    "model": true,
+    "memory": true,
+    "gpu": true,
+    "niente_italiano": true
+   },
+   "output": "The model has been downloaded from memory to free up the GPU. Please try again in one minute.",
+   "gen_tps": 36.1,
+   "wall_s": 1.0,
+   "gen_tokens": 21,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "busta",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "campi_esatti": true,
+    "type_result": true,
+    "priority_1": true,
+    "from_to": true
+   },
+   "output": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "gen_tps": 36.7,
+   "wall_s": 2.2,
+   "gen_tokens": 61,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "semplice",
+   "score": 1.0,
+   "detail": {
+    "max_4_frasi": true,
+    "senza_gergo": true,
+    "cita_il_limite": true
+   },
+   "output": "Il sistema opera con un unico modello per garantire che tutte le informazioni scambiate siano coerenti e non frammentate. Utilizzando un unico \"cervello\" digitale, evitiamo che le risposte diventino contraddittorie o confuse. Questo approccio garantisce che ogni risposta sia basata su un unico contesto logico, senza interruzioni. Inoltre, permette di mantenere una memoria unica e continua durante tutta la conversazione.",
+   "gen_tps": 36.3,
+   "wall_s": 3.3,
+   "gen_tokens": 100,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:41:41"
+}

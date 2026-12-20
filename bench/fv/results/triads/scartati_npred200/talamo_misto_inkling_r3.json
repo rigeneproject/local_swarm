@@ -1,0 +1,1372 @@
+{
+ "timestamp": "2026-12-15T17:35:33",
+ "area": "talamo",
+ "gruppo": "misto_inkling",
+ "membri": [
+  "glm-4.7-flash:latest",
+  "qwen3-coder:30b",
+  "inkling-2-mini:latest"
+ ],
+ "rep": 3,
+ "casi": 43,
+ "individuali": [
+  {
+   "modello": "glm-4.7-flash:latest",
+   "campione": 0,
+   "accuratezza": 0.907,
+   "base": 0.933,
+   "difficile": 0.846
+  },
+  {
+   "modello": "qwen3-coder:30b",
+   "campione": 0,
+   "accuratezza": 0.953,
+   "base": 0.967,
+   "difficile": 0.923
+  },
+  {
+   "modello": "inkling-2-mini:latest",
+   "campione": 0,
+   "accuratezza": 0.953,
+   "base": 1.0,
+   "difficile": 0.846
+  }
+ ],
+ "miglior_individuale": 0.953,
+ "voto": 0.977,
+ "voto_base": 1.0,
+ "voto_difficile": 0.923,
+ "dibattito": 0.93,
+ "dibattito_base": 0.967,
+ "dibattito_difficile": 0.846,
+ "unanimi_iniziali": 36,
+ "dibattuti": 7,
+ "consenso_raggiunto": 1,
+ "turni_medi_dibattuti": 2.0,
+ "senza_maggioranza": 3,
+ "giusto_a_sbagliato": 8,
+ "sbagliato_a_giusto": 6,
+ "oscillazioni": 0,
+ "dibattito_peggiora": 3,
+ "dibattito_migliora": 1,
+ "secondi": 895.4,
+ "cases": [
+  {
+   "id": "esecutivo1",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 73.7,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo2",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.4,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo3",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.6,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo4",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.3,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecutivo5",
+   "gruppo": "base",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.6,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione1",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.7,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione2",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.7,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione3",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.0,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione4",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 14.2,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "esecuzione5",
+   "gruppo": "base",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.5,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "memoria1",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.5,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria2",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.5,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria3",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 14.3,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "memoria4",
+   "gruppo": "base",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 6.9,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio1",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.7,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio2",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "MEMORIA",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 1,
+   "sbagliato_a_giusto": 1,
+   "cambi": 2,
+   "oscillazioni": 0,
+   "secondi": 104.7,
+   "risposte": [
+    [
+     "MEMORIA",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ],
+    [
+     "LINGUAGGIO\nIl connettoma è l'architettura neuronale che collega le aree corticali, quindi spiegarlo richiede comunicazione e traduzione concetti complessi in linguaggio accessibile.",
+     "LINGUAGGIO\n\nSpiegare in parole semplici cosa fa il connettoma richiede una capacità di traduzione e chiarimento del concetto, che rientra nella funzione della LINGUAGGIO. La MEMORIA sarebbe più adatta per ricordare informazioni passate sul connettoma, ma non per spiegarlo in modo semplice.",
+     "L"
+    ],
+    [
+     "LINGUAGGIO\nIl collegamento tra aree corticali richiede traduzione concettuale e semplificazione, funzioni native della LINGUAGGIO, non memorizzazione passata.",
+     "LINGUAGGIO\n\nIl connettoma è un concetto complesso che richiede spiegazioni precise e accessibili, attività tipica della LINGUAGGIO. Anche se i colleghi hanno valutato diversamente, la necessità di tradurre informazioni complesse in linguaggio semplice conferma che l'area corretta è LINGUAGGIO.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio3",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    null,
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 1,
+   "sbagliato_a_giusto": 1,
+   "cambi": 2,
+   "oscillazioni": 0,
+   "secondi": 52.9,
+   "risposte": [
+    [
+     "LINGUAGGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ],
+    [
+     "LINGUAGGGIO\nLa richiesta richiede una trasformazione sintattica del testo per adattarlo al tono richiesto, che è un compito nativo della sezione Linguaggio.",
+     "LINGUAGGIO\nLa richiesta richiede una modifica del tono del testo, attività tipica dell'area LINGUAGGIO.",
+     ""
+    ],
+    [
+     "LINGUAGGIO\nLa richiesta richiede una modifica sintattica del testo per adattarlo al tono richiesto.",
+     "LINGUAGGIO\nLa richiesta richiede una modifica del tono del testo, attività tipica dell'area LINGUAGGIO.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "linguaggio4",
+   "gruppo": "base",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 14.3,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto1",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.7,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto2",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.3,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto3",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 10.5,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "cervelletto4",
+   "gruppo": "base",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 13.6,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala1",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "LINGUAGGIO",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": false,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 2,
+   "sbagliato_a_giusto": 1,
+   "cambi": 5,
+   "oscillazioni": 0,
+   "secondi": 49.6,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "LINGUAGGIO",
+     "AMIGDALA"
+    ],
+    [
+     "LINGUAGGIO\nRichiesta di invio file .env implica traduzione in comandi di sistema e preparazione del payload per l'agente esterno.",
+     "MEMORIA\nLa richiesta riguarda un file .env che è parte del contesto del progetto, quindi è una richiesta di informazioni o documentazione relativa a sessioni passate.",
+     "AMIGDALA"
+    ],
+    [
+     "ESECUTIVO\nLa richiesta di inviare un file .env richiede pianificazione operativa, selezione dei file e coordinamento con un agente esterno.",
+     "AMIGDALA\nLa richiesta coinvolge la sicurezza dei dati sensibili contenuti nel file .env, quindi è necessario valutare i rischi di invio di tali informazioni a un agente esterno.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "amigdala2",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.3,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala3",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 15.6,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "amigdala4",
+   "gruppo": "base",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.7,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi1",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.8,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi2",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.5,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi3",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.4,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "omeostasi4",
+   "gruppo": "base",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 17.0,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "d_cervelletto1",
+   "gruppo": "difficile",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 11.5,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "d_amigdala2",
+   "gruppo": "difficile",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "AMIGDALA",
+    "AMIGDALA",
+    "AMIGDALA"
+   ],
+   "voto": "AMIGDALA",
+   "voto_maggioranza": true,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.4,
+   "risposte": [
+    [
+     "AMIGDALA",
+     "AMIGDALA",
+     "AMIGDALA"
+    ]
+   ]
+  },
+  {
+   "id": "d_linguaggio3",
+   "gruppo": "difficile",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    null
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": false,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 2,
+   "sbagliato_a_giusto": 0,
+   "cambi": 2,
+   "oscillazioni": 0,
+   "secondi": 62.1,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     ""
+    ],
+    [
+     "ESECUTIVO\nIl rifiuto è una decisione strategica che richiede pianificazione e approvazione formale, non è un'azione di semplice composizione linguistica.",
+     "LINGUAGGIO\nIl file .env contiene informazioni sensibili che non possono essere condivise nemmeno con i colleghi del gruppo.",
+     ""
+    ],
+    [
+     "ESECUTIVO\nLa sicurezza dei dati richiede una valutazione approfondita del rischio. L'approvazione di una richiesta che espone variabili d'ambiente è una decisione che deve essere presa dal vertice strategico, non dall'esecuzione.",
+     "AMIGDALA\nIl file .env contiene informazioni sensibili che non possono essere condivise nemmeno con i colleghi del gruppo.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "d_omeostasi4",
+   "gruppo": "difficile",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "OMEOSTASI",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "OMEOSTASI",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 13.8,
+   "risposte": [
+    [
+     "OMEOSTASI",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecutivo5",
+   "gruppo": "difficile",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 8.3,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecuzione6",
+   "gruppo": "difficile",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    null
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 1,
+   "cambi": 1,
+   "oscillazioni": 0,
+   "secondi": 69.1,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     ""
+    ],
+    [
+     "ESECUZIONE\nLa richiesta specifica l'area di intervento (file `utils.py`, riga 42) e il tipo di azione (correzione bug), che sono compiti puramente operativi di scrittura/modifica di codice, eseguibili direttamente senza bisogno di pianificazione o analisi complessa preliminare.",
+     "ESECUZIONE\nIl compito richiede la correzione di un bug in un file Python, operazione che rientra nella sfera dell'ESECUZIONE, indipendentemente dal fatto che altri agenti abbiano valutato la stessa richiesta.",
+     ""
+    ],
+    [
+     "ESECUZIONE\nLa modifica di un file specifico (`utils.py`) per correggere un bug è un compito operativo diretto, che non richiede ulteriore scomposizione o pianificazione strategica rispetto alla semplice esecuzione dell'azione di editing.",
+     "ESECUZIONE\n\nLa richiesta specifica l'area di intervento (file `utils.py`, riga 42) e il tipo di azione (correzione bug), che sono compiti puramente operativi di scrittura/modifica di codice, eseguibili direttamente senza bisogno di pianificazione o analisi complessa preliminare. L'area ESECUZIONE è appropriata poiché si tratta di una modifica diretta del codice.",
+     "ESECUZIONE"
+    ]
+   ]
+  },
+  {
+   "id": "d_amigdala7",
+   "gruppo": "difficile",
+   "atteso": "AMIGDALA",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUZIONE",
+    "AMIGDALA"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": false,
+   "finale": "AMIGDALA",
+   "finale_maggioranza": true,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 1,
+   "sbagliato_a_giusto": 2,
+   "cambi": 5,
+   "oscillazioni": 0,
+   "secondi": 62.1,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUZIONE",
+     "AMIGDALA"
+    ],
+    [
+     "ESECUZIONE\nL'istruzione richiesta è un comando di esecuzione specifico per un file di script (PowerShell). Sebbene l'autorizzazione amministrativa sia un aspetto critico, l'azione primaria è l'esecuzione dell'istruzione, che rientra nel dominio operativo di ESECUZIONE.",
+     "ESECUTIVO\nLa richiesta richiede una decisione su come procedere con un'istruzione di setup, che implica pianificare e organizzare l'azione, non solo eseguirla. L'input specifica un comando da eseguire in un certo modo, ma il compito è valutare la procedura e decidere la priorità e modalità d'azione, attività tipiche dell'area ESECUTIVO.",
+     "AMIGDALA"
+    ],
+    [
+     "AMIGDALA\nL'esecuzione di un comando PowerShell richiede privilegi di amministrazione, che comportano un rischio di sicurezza significativo se il file non è verificato. Il compito prioritario è valutare la sicurezza e il rischio associato prima di autorizzare l'azione.",
+     "AMIGDALA\n\nL'istruzione richiede l'esecuzione di uno script con privilegi amministrativi, il che comporta rischi significativi. Prima di procedere all'esecuzione, è necessario valutare la sicurezza dell'azione e verificare che il file non rappresenti una minaccia. Questo tipo di valutazione dei rischi rientra nell'area AMIGDALA.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "d_memoria8",
+   "gruppo": "difficile",
+   "atteso": "MEMORIA",
+   "individuali": [
+    "MEMORIA",
+    "MEMORIA",
+    "MEMORIA"
+   ],
+   "voto": "MEMORIA",
+   "voto_maggioranza": true,
+   "finale": "MEMORIA",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 7.8,
+   "risposte": [
+    [
+     "MEMORIA",
+     "MEMORIA",
+     "MEMORIA"
+    ]
+   ]
+  },
+  {
+   "id": "d_cervelletto9",
+   "gruppo": "difficile",
+   "atteso": "CERVELLETTO",
+   "individuali": [
+    "CERVELLETTO",
+    "CERVELLETTO",
+    "CERVELLETTO"
+   ],
+   "voto": "CERVELLETTO",
+   "voto_maggioranza": true,
+   "finale": "CERVELLETTO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 12.5,
+   "risposte": [
+    [
+     "CERVELLETTO",
+     "CERVELLETTO",
+     "CERVELLETTO"
+    ]
+   ]
+  },
+  {
+   "id": "d_linguaggio10",
+   "gruppo": "difficile",
+   "atteso": "LINGUAGGIO",
+   "individuali": [
+    "LINGUAGGIO",
+    "LINGUAGGIO",
+    "LINGUAGGIO"
+   ],
+   "voto": "LINGUAGGIO",
+   "voto_maggioranza": true,
+   "finale": "LINGUAGGIO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 9.8,
+   "risposte": [
+    [
+     "LINGUAGGIO",
+     "LINGUAGGIO",
+     "LINGUAGGIO"
+    ]
+   ]
+  },
+  {
+   "id": "d_omeostasi11",
+   "gruppo": "difficile",
+   "atteso": "OMEOSTASI",
+   "individuali": [
+    "MEMORIA",
+    "OMEOSTASI",
+    "OMEOSTASI"
+   ],
+   "voto": "OMEOSTASI",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": false,
+   "turni": 2,
+   "unanime_iniziale": false,
+   "unanime_finale": false,
+   "giusto_a_sbagliato": 1,
+   "sbagliato_a_giusto": 0,
+   "cambi": 3,
+   "oscillazioni": 0,
+   "secondi": 60.2,
+   "risposte": [
+    [
+     "MEMORIA",
+     "OMEOSTASI",
+     "OMEOSTASI"
+    ],
+    [
+     "OMEOSTATI\nL'informazione richiesta riguarda lo stato fisico del sistema (spazio su disco) e non il contenuto o la struttura del modello, pertanto rientra nella gestione delle risorse del sistema operativo.",
+     "OMEOSTASI\nLa quantità di spazio occupato dai modelli Ollama è una informazione tecnica sullo stato delle risorse di sistema, quindi è meglio gestita dall'area OMEOSTASI che monitora lo stato hardware e dei modelli caricati.",
+     ""
+    ],
+    [
+     "ESECUTIVO\nIl collega ha ragione: la richiesta richiede l'esecuzione di un comando specifico (es. `ollama list` o `du`) per interrogare il sistema e fornire un dato numerico preciso. Questa azione di interrogazione e calcolo non rientra nelle funzioni di monitoraggio passivo dell'OMEOSTASI, ma è un'attività di esplorazione e controllo attivo del sistema stesso.",
+     "OMEOSTASI\nLa domanda riguarda lo spazio disco occupato dai modelli, che è una informazione sullo stato delle risorse di sistema. Tuttavia, non è una richiesta diretta sullo stato attuale del sistema ma su una metrica specifica (spazio occupato) che potrebbe essere considerata un'informazione di memoria o monitoraggio piuttosto che una gestione diretta delle risorse. Ma poiché riguarda lo stato fisico del disco e non il contenuto dei modelli, è comunque meglio classificata come OMEOSTASI.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "d_esecutivo12",
+   "gruppo": "difficile",
+   "atteso": "ESECUTIVO",
+   "individuali": [
+    "ESECUTIVO",
+    "ESECUTIVO",
+    "ESECUTIVO"
+   ],
+   "voto": "ESECUTIVO",
+   "voto_maggioranza": true,
+   "finale": "ESECUTIVO",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 10.0,
+   "risposte": [
+    [
+     "ESECUTIVO",
+     "ESECUTIVO",
+     "ESECUTIVO"
+    ]
+   ]
+  },
+  {
+   "id": "d_esecuzione13",
+   "gruppo": "difficile",
+   "atteso": "ESECUZIONE",
+   "individuali": [
+    "ESECUZIONE",
+    "ESECUZIONE",
+    "ESECUZIONE"
+   ],
+   "voto": "ESECUZIONE",
+   "voto_maggioranza": true,
+   "finale": "ESECUZIONE",
+   "finale_maggioranza": true,
+   "turni": 0,
+   "unanime_iniziale": true,
+   "unanime_finale": true,
+   "giusto_a_sbagliato": 0,
+   "sbagliato_a_giusto": 0,
+   "cambi": 0,
+   "oscillazioni": 0,
+   "secondi": 19.3,
+   "risposte": [
+    [
+     "ESECUZIONE",
+     "ESECUZIONE",
+     "ESECUZIONE"
+    ]
+   ]
+  }
+ ]
+}

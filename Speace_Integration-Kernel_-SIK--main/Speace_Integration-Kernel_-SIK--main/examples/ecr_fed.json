@@ -1,0 +1,25 @@
+{
+  "experiment": "SIK-ECR-03",
+  "synthetic": true,
+  "local": "cell-a",
+  "native": ["messages"],
+  "goal": "dispatch",
+  "treaty": {
+    "id": "test-a", "local": "cell-a", "peer": "alpha", "operator": "operator-alpha",
+    "terms": "terms-v1", "scope": "twin", "purpose": "dispatch",
+    "starts": "2026-12-13", "expires": "2026-12-15",
+    "consent_local": true, "consent_peer": true, "gate_local": true, "gate_peer": true,
+    "dwell_complete": true, "revoked": false,
+    "needs": {"cpu_seconds": 1, "storage_mib": 1, "cost_cents": 3}
+  },
+  "cases": {
+    "isolated": {"event":"absent", "date":"2026-12-13", "cpu_seconds":6},
+    "cooperation": {"event":"normal", "date":"2026-12-13", "cpu_seconds":6},
+    "offline": {"event":"loss", "date":"2026-12-13", "cpu_seconds":6},
+    "expired": {"event":"normal", "date":"2026-12-15", "cpu_seconds":6},
+    "exit": {"event":"revoke", "date":"2026-12-13", "cpu_seconds":6},
+    "recovery": {"event":"revoke", "date":"2026-12-13", "cpu_seconds":8},
+    "scarcity": {"event":"normal", "date":"2026-12-13", "cpu_seconds":3},
+    "disagreement": {"event":"deny", "date":"2026-12-13", "cpu_seconds":6}
+  }
+}

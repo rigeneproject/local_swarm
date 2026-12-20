@@ -1,0 +1,10 @@
+{
+ "id": "20261220_130742_343",
+ "ts": 1797768462.3832119,
+ "label": "prima di: python -m unittest dot_agi.test_acc_genoma.TestValida.test_versione -v",
+ "trace_id": "1378721e87f5",
+ "files": 42,
+ "bytes": 78551,
+ "skipped_large": [],
+ "signature": "73852cf08e6517e7c47c237fdd5811b248817a33"
+}

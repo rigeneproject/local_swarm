@@ -1,0 +1,38 @@
+{
+  "protocollo": "p01_coder_glm",
+  "protocollo_sha256": "95e10254389e2c762bc576789eec09981775b5478654d7cb67b5e7b287c2474f",
+  "blocchi_completi": 5,
+  "blocchi_mancanti": [],
+  "coppie": 10,
+  "compiti_distinti": 2,
+  "esito": {
+    "n": 10,
+    "a_ok": 7,
+    "b_ok": 2,
+    "solo_a": 6,
+    "solo_b": 1,
+    "diff": -0.5,
+    "p": 0.125
+  },
+  "energia_netta_j": {
+    "n": 10,
+    "mediana_a": 3018.9,
+    "mediana_b": 3367.1,
+    "media_diff": 1126.1,
+    "rapporto_mediane": 1.115,
+    "p": 0.2441,
+    "esatto": true
+  },
+  "secondi": {
+    "n": 10,
+    "mediana_a": 71.5,
+    "mediana_b": 80.6,
+    "media_diff": 23.2,
+    "rapporto_mediane": 1.126,
+    "p": 0.4082,
+    "esatto": true
+  },
+  "potenza": "servono almeno 6 coppie discordanti nello stesso verso per p < 0.05",
+  "decisione": "nessuna differenza dimostrata",
+  "regola": "B migliore / A migliore se McNemar esatto p < 0,05 e la differenza di tassi di successo e' almeno 0,30. Altrimenti 'B consuma meno senza esiti peggiori' se il test esatto dei segni sui joule netti da' p < 0,05, il rapporto delle mediane B/A e' al massimo 0,80 e B non fallisce piu' coppie di A. Altrimenti nessuna differenza dimostrata e il Coder resta qwen3-coder. La decisione di cambiare modello resta del Moderatore."
+}

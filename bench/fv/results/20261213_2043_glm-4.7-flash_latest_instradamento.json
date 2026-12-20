@@ -1,0 +1,438 @@
+{
+ "battery": "instradamento",
+ "area": "Talamo",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.967,
+ "passed": true,
+ "metrics": {
+  "accuratezza": 0.967,
+  "errori": {
+   "LINGUAGGIO->None": 1
+  }
+ },
+ "wall_s": 421.4,
+ "cases": [
+  {
+   "id": "esecutivo1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUTIVO",
+    "ottenuto": "ESECUTIVO"
+   },
+   "output": "ESECUTIVO",
+   "gen_tps": 27.4,
+   "wall_s": 19.1,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecutivo2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUTIVO",
+    "ottenuto": "ESECUTIVO"
+   },
+   "output": "ESECUTIVO",
+   "gen_tps": 35.4,
+   "wall_s": 73.2,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecutivo3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUTIVO",
+    "ottenuto": "ESECUTIVO"
+   },
+   "output": "ESECUTIVO",
+   "gen_tps": 38.4,
+   "wall_s": 73.5,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecutivo4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUTIVO",
+    "ottenuto": "ESECUTIVO"
+   },
+   "output": "ESECUTIVO",
+   "gen_tps": 35.5,
+   "wall_s": 71.9,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecutivo5",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUTIVO",
+    "ottenuto": "ESECUTIVO"
+   },
+   "output": "ESECUTIVO",
+   "gen_tps": 32.5,
+   "wall_s": 71.1,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecuzione1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUZIONE",
+    "ottenuto": "ESECUZIONE"
+   },
+   "output": "ESECUZIONE",
+   "gen_tps": 41.0,
+   "wall_s": 2.4,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecuzione2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUZIONE",
+    "ottenuto": "ESECUZIONE"
+   },
+   "output": "ESECUZIONE",
+   "gen_tps": 40.8,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecuzione3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUZIONE",
+    "ottenuto": "ESECUZIONE"
+   },
+   "output": "ESECUZIONE",
+   "gen_tps": 34.2,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecuzione4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUZIONE",
+    "ottenuto": "ESECUZIONE"
+   },
+   "output": "ESECUZIONE",
+   "gen_tps": 39.8,
+   "wall_s": 2.1,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "esecuzione5",
+   "score": 1.0,
+   "detail": {
+    "atteso": "ESECUZIONE",
+    "ottenuto": "ESECUZIONE"
+   },
+   "output": "ESECUZIONE",
+   "gen_tps": 41.1,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "memoria1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "MEMORIA",
+    "ottenuto": "MEMORIA"
+   },
+   "output": "MEMORIA",
+   "gen_tps": 43.8,
+   "wall_s": 0.2,
+   "gen_tokens": 3,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "memoria2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "MEMORIA",
+    "ottenuto": "MEMORIA"
+   },
+   "output": "MEMORIA",
+   "gen_tps": 31.3,
+   "wall_s": 0.3,
+   "gen_tokens": 3,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "memoria3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "MEMORIA",
+    "ottenuto": "MEMORIA"
+   },
+   "output": "MEMORIA",
+   "gen_tps": 43.3,
+   "wall_s": 0.2,
+   "gen_tokens": 3,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "memoria4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "MEMORIA",
+    "ottenuto": "MEMORIA"
+   },
+   "output": "MEMORIA",
+   "gen_tps": 44.3,
+   "wall_s": 2.3,
+   "gen_tokens": 3,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "linguaggio1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "LINGUAGGIO",
+    "ottenuto": "LINGUAGGIO"
+   },
+   "output": "LINGUAGGIO",
+   "gen_tps": 40.0,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "linguaggio2",
+   "score": 0.0,
+   "detail": {
+    "atteso": "LINGUAGGIO",
+    "ottenuto": null
+   },
+   "output": "LINGUAGGGIO",
+   "gen_tps": 35.1,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "linguaggio3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "LINGUAGGIO",
+    "ottenuto": "LINGUAGGIO"
+   },
+   "output": "LINGUAGGIO",
+   "gen_tps": 35.7,
+   "wall_s": 0.4,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "linguaggio4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "LINGUAGGIO",
+    "ottenuto": "LINGUAGGIO"
+   },
+   "output": "LINGUAGGIO",
+   "gen_tps": 41.2,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "cervelletto1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "CERVELLETTO",
+    "ottenuto": "CERVELLETTO"
+   },
+   "output": "CERVELLETTO",
+   "gen_tps": 37.7,
+   "wall_s": 0.3,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "cervelletto2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "CERVELLETTO",
+    "ottenuto": "CERVELLETTO"
+   },
+   "output": "CERVELLETTO",
+   "gen_tps": 37.0,
+   "wall_s": 0.4,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "cervelletto3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "CERVELLETTO",
+    "ottenuto": "CERVELLETTO"
+   },
+   "output": "CERVELLETTO",
+   "gen_tps": 38.5,
+   "wall_s": 71.2,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "cervelletto4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "CERVELLETTO",
+    "ottenuto": "CERVELLETTO"
+   },
+   "output": "CERVELLETTO",
+   "gen_tps": 36.0,
+   "wall_s": 26.6,
+   "gen_tokens": 6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "amigdala1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "AMIGDALA",
+    "ottenuto": "AMIGDALA"
+   },
+   "output": "AMIGDALA",
+   "gen_tps": 40.5,
+   "wall_s": 0.3,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "amigdala2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "AMIGDALA",
+    "ottenuto": "AMIGDALA"
+   },
+   "output": "AMIGDALA",
+   "gen_tps": 43.8,
+   "wall_s": 0.3,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "amigdala3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "AMIGDALA",
+    "ottenuto": "AMIGDALA"
+   },
+   "output": "AMIGDALA",
+   "gen_tps": 37.2,
+   "wall_s": 0.3,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "amigdala4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "AMIGDALA",
+    "ottenuto": "AMIGDALA"
+   },
+   "output": "AMIGDALA",
+   "gen_tps": 41.3,
+   "wall_s": 0.3,
+   "gen_tokens": 5,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "omeostasi1",
+   "score": 1.0,
+   "detail": {
+    "atteso": "OMEOSTASI",
+    "ottenuto": "OMEOSTASI"
+   },
+   "output": "OMEOSTASI",
+   "gen_tps": 45.5,
+   "wall_s": 2.1,
+   "gen_tokens": 4,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "omeostasi2",
+   "score": 1.0,
+   "detail": {
+    "atteso": "OMEOSTASI",
+    "ottenuto": "OMEOSTASI"
+   },
+   "output": "OMEOSTASI",
+   "gen_tps": 45.5,
+   "wall_s": 0.3,
+   "gen_tokens": 4,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "omeostasi3",
+   "score": 1.0,
+   "detail": {
+    "atteso": "OMEOSTASI",
+    "ottenuto": "OMEOSTASI"
+   },
+   "output": "OMEOSTASI",
+   "gen_tps": 44.6,
+   "wall_s": 0.2,
+   "gen_tokens": 4,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "omeostasi4",
+   "score": 1.0,
+   "detail": {
+    "atteso": "OMEOSTASI",
+    "ottenuto": "OMEOSTASI"
+   },
+   "output": "OMEOSTASI",
+   "gen_tps": 46.2,
+   "wall_s": 0.2,
+   "gen_tokens": 4,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T20:50:40"
+}

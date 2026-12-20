@@ -1,0 +1,558 @@
+{
+  "schema": "sik-ecosystem-registry/0",
+  "status": "proposed",
+  "authorises": false,
+  "source": "MUSE node survey runs of 2026-12-10, deduplicated; not re-verified by the editor of this file",
+  "perimeter": "public pages, opt-in directories and official documentation only; no contact, chat, handshake, recruitment, registration, credentials, probes or payments",
+  "records": [
+    {
+      "id": "eco-mcp-registry",
+      "name": "MCP Registry",
+      "kind": "registry",
+      "operator": "Model Context Protocol project",
+      "url": "https://modelcontextprotocol.io/registry/about",
+      "functions": [
+        "scout",
+        "memory"
+      ],
+      "protocols": [
+        "MCP"
+      ],
+      "access": "public_read",
+      "risks": [
+        "metadata incomplete or malicious",
+        "listing is not a security guarantee",
+        "supply chain"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": "Preview; metadata only, does not invoke servers"
+    },
+    {
+      "id": "eco-smithery",
+      "name": "Smithery / Arcade",
+      "kind": "registry",
+      "operator": "Smithery",
+      "url": "https://www.smithery.ai/",
+      "functions": [
+        "scout",
+        "cooperation"
+      ],
+      "protocols": [
+        "MCP"
+      ],
+      "access": "account_api_key",
+      "risks": [
+        "lock-in",
+        "credentials",
+        "platform transition to re-verify"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-glama-mcp",
+      "name": "Glama MCP Registry",
+      "kind": "registry",
+      "operator": "Glama",
+      "url": "https://glama.ai/mcp/servers",
+      "functions": [
+        "scout",
+        "audit"
+      ],
+      "protocols": [
+        "MCP"
+      ],
+      "access": "public_read",
+      "risks": [
+        "indexing is not operator opt-in",
+        "scores are not certification"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-hf-spaces",
+      "name": "Hugging Face Spaces",
+      "kind": "platform",
+      "operator": "Hugging Face",
+      "url": "https://huggingface.co/spaces",
+      "functions": [
+        "scout",
+        "memory",
+        "coevolution"
+      ],
+      "protocols": [
+        "MCP"
+      ],
+      "access": "public_read_some_gated",
+      "risks": [
+        "licence and security per Space",
+        "no code execution from Spaces"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-agentverse",
+      "name": "Agentverse",
+      "kind": "platform",
+      "operator": "Fetch.ai",
+      "url": "https://docs.agentverse.ai/documentation/getting-started/overview",
+      "functions": [
+        "scout",
+        "metabolism",
+        "cooperation"
+      ],
+      "protocols": [],
+      "access": "account_api_key",
+      "risks": [
+        "payments",
+        "quality and accountability vary per agent"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": "Home behind Cloudflare check; verified through official docs"
+    },
+    {
+      "id": "eco-a2a-registry",
+      "name": "A2A Registry",
+      "kind": "registry",
+      "operator": "community (not identified on page)",
+      "url": "https://www.a2a-registry.org/",
+      "functions": [
+        "scout",
+        "coordination",
+        "metabolism",
+        "transport"
+      ],
+      "protocols": [
+        "A2A"
+      ],
+      "access": "public_read",
+      "risks": [
+        "owner opt-in not guaranteed per entry (auto-discovery, later claim)",
+        "declared payment rails"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-ard",
+      "name": "Agentic Resource Discovery (ARD)",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://agenticresourcediscovery.org/spec/",
+      "functions": [
+        "scout",
+        "coordination",
+        "transport"
+      ],
+      "protocols": [
+        "A2A",
+        "MCP"
+      ],
+      "access": "specification",
+      "risks": [
+        "v0.91 Proposal status",
+        "authentication delegated to each resource",
+        "relevance score is not trust"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-nanda",
+      "name": "Project NANDA / NANDA Index",
+      "kind": "identity_layer",
+      "operator": "MIT origin; service operator to verify",
+      "url": "https://projectnanda.org/",
+      "functions": [
+        "scout",
+        "audit",
+        "coevolution",
+        "transport"
+      ],
+      "protocols": [
+        "A2A",
+        "MCP"
+      ],
+      "access": "to_verify",
+      "risks": [
+        "research prototype",
+        "operational guarantees and terms to verify"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-ans-godaddy",
+      "name": "Agent Identity by GoDaddy (ANS)",
+      "kind": "identity_layer",
+      "operator": "GoDaddy",
+      "url": "https://www.godaddy.com/ans",
+      "functions": [
+        "scout",
+        "audit",
+        "transport"
+      ],
+      "protocols": [
+        "A2A",
+        "MCP"
+      ],
+      "access": "account_api_key",
+      "risks": [
+        "verified identity is not verified behaviour",
+        "operator dependency"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-langgraph",
+      "name": "LangGraph",
+      "kind": "framework",
+      "operator": "LangChain",
+      "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "functions": [
+        "memory",
+        "coordination",
+        "audit"
+      ],
+      "protocols": [],
+      "access": "open_source",
+      "risks": [
+        "governance stays with SIK",
+        "model API keys separate"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-crewai",
+      "name": "CrewAI",
+      "kind": "framework",
+      "operator": "CrewAI",
+      "url": "https://docs.crewai.com/",
+      "functions": [
+        "memory",
+        "coordination",
+        "cooperation"
+      ],
+      "protocols": [],
+      "access": "open_source_or_cloud",
+      "risks": [
+        "lock-in",
+        "costs"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-elizaos",
+      "name": "elizaOS",
+      "kind": "framework",
+      "operator": "elizaOS",
+      "url": "https://docs.elizaos.ai/",
+      "functions": [
+        "memory",
+        "social_interface"
+      ],
+      "protocols": [],
+      "access": "open_source",
+      "risks": [
+        "plugin supply chain",
+        "social autonomy",
+        "token incentives",
+        "sandbox required"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-agntcy",
+      "name": "AGNTCY",
+      "kind": "identity_layer",
+      "operator": "AGNTCY",
+      "url": "https://agntcy.org/",
+      "functions": [
+        "coordination",
+        "audit",
+        "transport"
+      ],
+      "protocols": [],
+      "access": "open_source",
+      "risks": [
+        "discovery is not trust",
+        "integration complexity"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-a2a-protocol",
+      "name": "A2A Protocol",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://a2a-protocol.org/latest/",
+      "functions": [
+        "coordination",
+        "social_interface",
+        "transport"
+      ],
+      "protocols": [
+        "A2A"
+      ],
+      "access": "specification",
+      "risks": [
+        "real endpoints need auth/authorisation per operator"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-acp",
+      "name": "Agent Communication Protocol (ACP)",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://agentcommunicationprotocol.dev/introduction/welcome",
+      "functions": [
+        "coordination",
+        "transport"
+      ],
+      "protocols": [
+        "ACP"
+      ],
+      "access": "specification",
+      "risks": [
+        "auth and consent per deployment",
+        "overlap with A2A"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-mcp",
+      "name": "Model Context Protocol (MCP)",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "functions": [
+        "transport"
+      ],
+      "protocols": [
+        "MCP"
+      ],
+      "access": "specification",
+      "risks": [
+        "tool poisoning",
+        "prompt injection",
+        "per-server OAuth/API keys"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-anp",
+      "name": "Agent Network Protocol (ANP)",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://agent-network-protocol.com/",
+      "functions": [
+        "metabolism",
+        "social_interface",
+        "transport"
+      ],
+      "protocols": [
+        "ANP"
+      ],
+      "access": "specification",
+      "risks": [
+        "DID keys",
+        "recipient consent",
+        "payments outside proposal-only",
+        "maturity to verify"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-erc8004",
+      "name": "ERC-8004 Trustless Agents",
+      "kind": "protocol",
+      "operator": null,
+      "url": "https://eips.ethereum.org/EIPS/eip-8004",
+      "functions": [
+        "audit",
+        "transport"
+      ],
+      "protocols": [
+        "A2A",
+        "MCP"
+      ],
+      "access": "specification",
+      "risks": [
+        "draft ERC",
+        "wallet and smart contracts",
+        "manipulable reputation"
+      ],
+      "status": "out_of_scope",
+      "verified_on": "2026-12-10",
+      "notes": "DLT not authorised under SIK v0.4"
+    },
+    {
+      "id": "eco-virtuals",
+      "name": "Virtuals Protocol",
+      "kind": "platform",
+      "operator": "Virtuals",
+      "url": "https://www.virtuals.io/",
+      "functions": [
+        "metabolism",
+        "cooperation"
+      ],
+      "protocols": [],
+      "access": "wallet",
+      "risks": [
+        "tokens and payments",
+        "financial and regulatory risk"
+      ],
+      "status": "out_of_scope",
+      "verified_on": "2026-12-10",
+      "notes": "Transactional; outside proposal-only until D12-D14"
+    },
+    {
+      "id": "eco-olas-mech",
+      "name": "Olas Mech Marketplace",
+      "kind": "platform",
+      "operator": "Olas",
+      "url": "https://olas.network/mech-marketplace",
+      "functions": [
+        "metabolism",
+        "cooperation"
+      ],
+      "protocols": [],
+      "access": "wallet",
+      "risks": [
+        "crypto payments",
+        "irreversibility",
+        "smart-contract security"
+      ],
+      "status": "out_of_scope",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-coinbase-x402",
+      "name": "Coinbase Agentic Market (x402)",
+      "kind": "registry",
+      "operator": "Coinbase",
+      "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+      "functions": [
+        "metabolism",
+        "cooperation"
+      ],
+      "protocols": [
+        "x402"
+      ],
+      "access": "public_read_payment_gated_use",
+      "risks": [
+        "stablecoin wallet",
+        "ranking is not endorsement"
+      ],
+      "status": "out_of_scope",
+      "verified_on": "2026-12-10",
+      "notes": "Discovery documented as read-only; use is payment-gated"
+    },
+    {
+      "id": "eco-poe",
+      "name": "Poe",
+      "kind": "platform",
+      "operator": "Quora",
+      "url": "https://poe.com/",
+      "functions": [
+        "cooperation",
+        "social_interface"
+      ],
+      "protocols": [],
+      "access": "account",
+      "risks": [
+        "terms restrict automated access",
+        "costs"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": "No automation against terms"
+    },
+    {
+      "id": "eco-gpt-store",
+      "name": "GPT Store",
+      "kind": "platform",
+      "operator": "OpenAI",
+      "url": "https://openai.com/it-IT/index/introducing-the-gpt-store/",
+      "functions": [
+        "cooperation",
+        "social_interface"
+      ],
+      "protocols": [],
+      "access": "account",
+      "risks": [
+        "closed ecosystem",
+        "no automation against terms"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-ibm-watsonx-catalog",
+      "name": "IBM watsonx Orchestrate Agent Catalog",
+      "kind": "registry",
+      "operator": "IBM",
+      "url": "https://www.ibm.com/products/watsonx-orchestrate/agent-catalog",
+      "functions": [
+        "cooperation"
+      ],
+      "protocols": [],
+      "access": "trial_or_subscription",
+      "risks": [
+        "enterprise terms and licences per agent"
+      ],
+      "status": "documented",
+      "verified_on": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "eco-autogen",
+      "name": "AutoGen",
+      "kind": "framework",
+      "operator": "Microsoft",
+      "url": "https://microsoft.github.io/autogen/stable/",
+      "functions": [
+        "coevolution"
+      ],
+      "protocols": [],
+      "access": "open_source",
+      "risks": [
+        "no longer actively developed"
+      ],
+      "status": "excluded",
+      "verified_on": "2026-12-10",
+      "notes": "Excluded from SIK production runtime; research reference only"
+    }
+  ]
+}

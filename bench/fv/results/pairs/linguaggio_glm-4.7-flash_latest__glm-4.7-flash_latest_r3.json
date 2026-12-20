@@ -1,0 +1,75 @@
+{
+ "timestamp": "2026-12-14T23:06:47",
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": true,
+ "rep": 3,
+ "iniziale": 1.0,
+ "finale": 0.933,
+ "guadagno": -0.067,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 3,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 2,
+ "migliorati": 0,
+ "peggiorati": 1,
+ "secondi": 67.7,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "tabella",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :---: | :---: |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "risposta_finale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :---: | :---: |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "secondi": 23.2
+  },
+  {
+   "id": "riassunto",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1. La frase \"occupa oltre 5 GB di RAM\" è imprecisa rispetto al testo originale \"lascia meno di 5 GB di RAM libera\".\n2. La frase \"saranno usati per compiti a risposta breve\" è meno formale e meno precisa rispetto a \"verranno provati soprattutto in compiti con risposte brevi\".",
+   "risposta_iniziale": "Il benchmark ha testato sette modelli locali su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM. Di conseguenza, i modelli densi saranno usati per compiti a risposta breve.",
+   "risposta_finale": "Il benchmark ha testato sette modelli locali su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale lascia meno di 5 GB di RAM libera. Per questo, i modelli densi verranno provati soprattutto in compiti con risposte brevi.",
+   "secondi": 28.6
+  },
+  {
+   "id": "traduzione",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "The model has been downloaded from memory to free the GPU. Please try again in a minute.",
+   "risposta_finale": "The model has been downloaded from memory to free the GPU. Please try again in a minute.",
+   "secondi": 1.7
+  },
+  {
+   "id": "busta",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "risposta_finale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "secondi": 3.0
+  },
+  {
+   "id": "semplice",
+   "iniziale": 1.0,
+   "finale": 0.667,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1. La risposta contiene 5 frasi, superando il limite massimo di 4.\n2. La frase \"Questa scelta semplifica la gestione delle risorse\" è vagamente tecnica e non è una spiegazione tecnica, violando il divieto di usare termini come \"risorse\" (che è sinonimo di VRAM/risorse di calcolo).\n3. La frase \"evitiamo conflitti interni\" è una semplificazione eccessiva che non spiega il motivo tecnico (single-model inference vs multi-model orchestration).",
+   "risposta_iniziale": "Il sistema seleziona un unico modello intelligente per elaborare le tue richieste per garantire la massima velocità e stabilità. Utilizzando un solo modello, evitiamo conflitti interni e assicuriamo che ogni risposta sia precisa e coerente. Questa scelta semplifica la gestione delle risorse, permettendo al sistema di rispondere immediatamente senza tempi di attesa. Inoltre, un unico modello garantisce che tutte le informazioni siano elaborate con la stessa logica e attenzione.",
+   "risposta_finale": "Il sistema seleziona un unico modello intelligente per garantire la massima velocità e stabilità. Utilizzando un solo modello, evitiamo conflitti interni e assicuriamo che ogni risposta sia precisa e coerente. Questa scelta semplifica la gestione, permettendo al sistema di rispondere immediatamente senza tempi di attesa. Inoltre, un unico modello garantisce che tutte le informazioni siano elaborate con la stessa logica e attenzione.",
+   "secondi": 11.2
+  }
+ ]
+}

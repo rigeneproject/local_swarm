@@ -1,0 +1,62 @@
+{
+ "Omeostasi": {
+  "turns": 0,
+  "tool_calls": 0,
+  "prompt_tokens": 0,
+  "gen_tokens": 0,
+  "wall_s": 0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0,
+  "cpm_pareri": 3,
+  "cpm_accordo": 3,
+  "scambi": 1,
+  "caricamenti": 1,
+  "turni": 3,
+  "gpu_j": 9589.4,
+  "gpu_net_j": 6782.7,
+  "swap_net_j": 586.5
+ },
+ "Architetto": {
+  "turns": 1,
+  "tool_calls": 1,
+  "prompt_tokens": 3938,
+  "gen_tokens": 208,
+  "wall_s": 9.9,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Coder": {
+  "turns": 1,
+  "tool_calls": 9,
+  "prompt_tokens": 40434,
+  "gen_tokens": 2622,
+  "wall_s": 106.0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Revisore": {
+  "turns": 1,
+  "tool_calls": 7,
+  "prompt_tokens": 27904,
+  "gen_tokens": 447,
+  "wall_s": 51.9,
+  "load_s": 19.0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Cervelletto": {
+  "turns": 0,
+  "tool_calls": 0,
+  "prompt_tokens": 0,
+  "gen_tokens": 0,
+  "wall_s": 0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0,
+  "gate_ok": 1,
+  "gate_ko": 0
+ }
+}

@@ -1,0 +1,10 @@
+This is a sample text file for testing the word statistics program.
+The program should count words and find the most frequent ones.
+This is just a sample text to test our word counter.
+We are testing how the program handles different words and frequencies.
+The sample text contains various words that will be counted.
+Testing, testing, one, two, three - this is a simple sample.
+Sample text for testing word statistics.
+The quick brown fox jumps over the lazy dog.
+A sample text file with some repeated words like sample, text, and word.
+This is the end of the sample text file.

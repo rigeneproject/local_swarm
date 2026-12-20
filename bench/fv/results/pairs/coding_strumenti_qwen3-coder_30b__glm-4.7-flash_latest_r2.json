@@ -1,0 +1,80 @@
+{
+ "timestamp": "2026-12-14T21:18:58",
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "proponente": "qwen3-coder:30b",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": false,
+ "rep": 2,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 2,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 3,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 634.3,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "todo",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nOK\n",
+   "test_finali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nOK\n",
+   "secondi": 144.8,
+   "passi_correzione": 0
+  },
+  {
+   "id": "wordstats",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Test non eseguiti**: Il codice contiene un blocco `if __name__ == \"__main__\":` con print, ma non utilizza la libreria `unittest` come richiesto (\"Scrivi dei test tuoi ed eseguili\"). L'esecuzione di `unittest discover` non trova alcun test perché non sono stati definiti come classi `unittest.TestCase`.\n2.  **Eccezioni**: Le funzioni non gestiscono casi limite come `n` negativo o `n` maggiore del numero di parole presenti (il codice restituisce tutto, ma non solleva eccezioni, il che è accettabile, ma la gestione degli input non è esplicita).\n3.  **Punteggiatura**: La regex `r\"[a-zàèìòùáéíóúâêîôûäëïöüãẽĩõũç]+\"` non gestisce correttamente la punteggiura interna alle parole (es. \"città,\" dove la virgola è separata) e non gestisce il trattino o l'apostrofo se presenti (es. \"non-so\", \"l'importante\").",
+   "test_iniziali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n",
+   "test_finali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n",
+   "secondi": 197.2,
+   "passi_correzione": 10
+  },
+  {
+   "id": "roman",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Requisito violato**: Nel file `roman.py`, la funzione `from_roman` solleva `ValueError` per stringhe non valide o non canoniche (es. 'IIII', 'VV', 'ABC', ''). Tuttavia, il codice controlla esplicitamente se la stringa è vuota (`if not s`) e solleva un errore con messaggio \"Input must be a non-empty string\". Questo viola il requisito di sollevare `ValueError` per stringhe vuote (che sono tecnicamente \"non valide\" o \"non canoniche\" nel contesto di numeri romani).\n2.  **Requisito violato**: Il requisito specifica di sollevare `ValueError` per stringhe non valide o non canoniche. Il codice controlla solo i caratteri presenti nella mappa e la validazione canonica tramite `to_roman`. Tuttavia, non verifica esplicitamente casi come 'IL' (49), 'IC' (99) o 'XM' (990) che sono tecnicamente non validi o non canonici, anche se il test `test_from_roman_errors` ne contiene uno. Sebbene il test passi, la logica di validazione non copre tutti i casi limite richiesti dal requisito (es. 'IL', 'XM').\n3.  **Test non significativo**: Il test `test_from_roman_errors` include `from_roman('IL')` e `from_roman('IC')`. Sebbene questi siano non validi, il requisito del compito non richiedeva esplicitamente di testare questi casi specifici, rendendo il test meno \"significativo\" rispetto alla copertura completa dei requisiti specificati.",
+   "test_iniziali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.014s\n\nOK\n",
+   "test_finali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.022s\n\nOK\n",
+   "secondi": 130.1,
+   "passi_correzione": 4
+  },
+  {
+   "id": "orders",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Test non rilevati**: Il codice del Coder usa `if __name__ == \"__main__\":` per eseguire i test, ma l'istruzione fornita per l'esecuzione è `python -m unittest discover`. Questo comando non esegue i test contenuti nel `if __name__ == \"__main__\":` del modulo, quindi i test non vengono mai eseguiti (come confermato dall'output \"NO TESTS RAN\").\n2.  **Test non significativi**: I test sono scritti all'interno del file `test_orders.py` invece che in un file separato (come suggerito dallo stile standard di unittest) e contengono solo assert di confronto diretto con valori hardcoded. Non testano casi limite specifici (es. file non esistente, formato data errato, importo negativo, header mancante) che sono essenziali per la robustezza della funzione.",
+   "test_iniziali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.012s\n\nOK\n",
+   "test_finali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.012s\n\nOK\n",
+   "secondi": 122.3,
+   "passi_correzione": 4
+  },
+  {
+   "id": "bugfix_stack",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "test_finali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "secondi": 39.9,
+   "passi_correzione": 0
+  }
+ ]
+}

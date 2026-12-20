@@ -1,0 +1,110 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "qwen3.8:27b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 354.3,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto e il file principale dell'applicazione CLI con l'argparser per i comandi add, list e done.\",\n      \"file\": [\n        \"todo.py\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare la logica di gestione dello stato: funzioni per caricare e salvare la lista dei task nel file todo.json, gestendo anche il caso in cui il file non esiste.\",\n      \"file\": [\n        \"todo.py\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementare la funzione 'add' che aggiunge un nuovo task con un ID univoco e un flag 'done' impostato a false, aggiornando il file JSON.\",\n      \"file\": [\n        \"todo.py\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare la funzione 'list' che legge il file JSON e stampa la lista dei task in modo leggibile, mostrando lo stato di completamento.\",\n      \"file\": [\n        \"todo.py\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementare la funzione 'done' che accetta un ID, verifica l'esistenza del task, imposta il flag 'done' a true e salva le modifiche nel file JSON.\",\n      \"file\": [\n        \"todo.py\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare il file di test unittest per verificare la creazione del file JSON e l'aggiunta corretta di un task.\",\n      \"file\": [\n        \"test_todo.py\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Aggiungere test per la funzione 'list' assicurandosi che restituisca i dati corretti e gestisca correttamente lo stato vuoto.\",\n      \"file\": [\n        \"test_todo.py\"\n      ]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiungere test per la funzione 'done' verificando il cambio di stato e la gestione degli errori per ID inesistenti.\",\n      \"file\": [\n        \"test_todo.py\"\n      ]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Eseguire la suite di test per garantire che tutte le funzionalità siano corrette e che non ci siano errori di runtime",
+   "gen_tps": 9.8,
+   "wall_s": 76.3,
+   "gen_tokens": 735,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto e definire i requisiti nelle dipendenze (fastapi, uvicorn, sqlalchemy, pytest, httpx).\",\n      \"file\": [\n        \"requirements.txt\",\n        \"pyproject.toml\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Definire il modello SQLAlchemy per la tabella 'libri' con campi id, titolo, autore, anno e isbn.\",\n      \"file\": [\n        \"app/models.py\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare gli schemi Pydantic per la validazione dei dati in input e output (BookCreate, BookUpdate, BookResponse).\",\n      \"file\": [\n        \"app/schemas.py\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Configurare la connessione al database SQLite e creare la sessione di database.\",\n      \"file\": [\n        \"app/database.py\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementare le funzioni di business logic per le operazioni CRUD (create, read, update, delete).\",\n      \"file\": [\n        \"app/crud.py\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare i router FastAPI per gli endpoint REST /books (GET, POST, PUT, DELETE).\",\n      \"file\": [\n        \"app/routers/books.py\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Creare il file principale dell'applicazione FastAPI e includere i router.\",\n      \"file\": [\n        \"app/main.py\"\n      ]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrivere i test automatici per la creazione di un libro.\",\n      \"file\": [\n        \"tests/test_books.py\"\n      ]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Scrivere i test automatici per la lettura di un libro esistente.\",\n      \"file\": [\n        \"tests/test_books.py\"\n      ]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Scrivere i test automatici per la modifica di un libro.\",\n      \"file\": [\n        \"tests/test_books.py\"\n      ]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Scrivere i test automatici per la cancellazione di un libro",
+   "gen_tps": 11.5,
+   "wall_s": 68.0,
+   "gen_tokens": 771,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto e il file di configurazione per cartella condivisa, credenziali email e parametri di scheduling.\",\n      \"file\": [\n        \"config.yaml\",\n        \"requirements.txt\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare la funzione di lettura e validazione del file CSV dalla cartella condivisa, gestendo errori di percorso e formato dati.\",\n      \"file\": [\n        \"src/data_loader.py\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Sviluppare la logica di aggregazione per calcolare i totali per cliente a partire dai dati letti.\",\n      \"file\": [\n        \"src/aggregator.py\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare il modulo di invio email con template HTML per il report e gestione delle credenziali SMTP.\",\n      \"file\": [\n        \"src/email_sender.py\",\n        \"templates/report.html\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Scrivere lo script principale che orchestra le fasi di lettura, calcolo e invio, con logging dettagliato.\",\n      \"file\": [\n        \"main.py\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Implementare un sistema di logging per tracciare l'esecuzione giornaliera e gli eventuali errori.\",\n      \"file\": [\n        \"src/logger.py\",\n        \"logs/app.log\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Creare un file di esempio CSV per testare la pipeline end-to-end.\",\n      \"file\": [\n        \"test_data/sample.csv\"\n      ]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrivere test unitari per le funzioni di aggregazione e validazione dati.\",\n      \"file\": [\n        \"tests/test_aggregator.py\",\n        \"tests/test_data_loader.py\"\n      ]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Configurare lo scheduler (cron o task scheduler) per l'esecuzione automatica giornaliera.\",\n      \"file\": [\n        \"scheduler_config.json\",\n        \"README.md\"\n      ]\n    }\n  ],\n  \"criteri_accettazi",
+   "gen_tps": 10.5,
+   "wall_s": 67.6,
+   "gen_tokens": 697,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Analizzare la struttura del progetto Flask esistente, identificando tutte le rotte, i middleware, le dipendenze e la configurazione per creare un inventario completo da replicare.\",\n      \"file\": [\n        \"app.py\",\n        \"requirements.txt\",\n        \"config.py\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare la struttura base del progetto FastAPI, includendo il file di avvio principale, la configurazione delle dipendenze e la gestione delle variabili d'ambiente.\",\n      \"file\": [\n        \"main.py\",\n        \"requirements.txt\",\n        \".env.example\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Definire i modelli Pydantic per la validazione degli input e la serializzazione delle uscite, assicurando la compatibilità con i formati JSON gestiti da Flask.\",\n      \"file\": [\n        \"models/schemas.py\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare i router API FastAPI replicando esattamente le rotte, i metodi HTTP e i parametri di query/path definiti nel progetto Flask.\",\n      \"file\": [\n        \"routers/api.py\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Migrare la logica di business dalle view Flask alle funzioni asincrone di FastAPI, gestendo correttamente le eccezioni e i codici di stato HTTP.\",\n      \"file\": [\n        \"services/business_logic.py\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Configurare i middleware per la gestione degli errori, la CORS e la logging, assicurando che il comportamento di risposta sia identico a quello di Flask.\",\n      \"file\": [\n        \"middleware/error_handler.py\",\n        \"middleware/cors.py\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Implementare i test unitari per le nuove rotte FastAPI, verificando che le risposte, gli header e i codici di stato corrispondano a quelli del sistema Flask originale.\",\n      \"file\": [\n        \"tests/test_api.py\"\n      ]\n    },\n    {\n      \"n\": 8,\n      \"de",
+   "gen_tps": 10.1,
+   "wall_s": 79.9,
+   "gen_tokens": 795,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Aggiornare il modello utente per includere il campo password_hash e aggiornare lo schema del database con una migrazione.\",\n      \"file\": [\n        \"models/User.js\",\n        \"migrations/001_add_password_hash.sql\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare un modulo di utilità per la gestione delle password che includa funzioni per l'hashing (es. bcrypt) e la verifica.\",\n      \"file\": [\n        \"utils/password.js\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementare il controller per il login che gestisce la richiesta, verifica le credenziali e genera un token di sessione.\",\n      \"file\": [\n        \"controllers/authController.js\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Definire le rotte API per il login e la gestione delle sessioni, collegandole al controller.\",\n      \"file\": [\n        \"routes/authRoutes.js\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Creare un middleware di autenticazione che valida il token di sessione nelle richieste protette.\",\n      \"file\": [\n        \"middleware/authMiddleware.js\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Sviluppare la vista frontend per il form di login con validazione dei campi e gestione degli errori.\",\n      \"file\": [\n        \"views/login.html\",\n        \"js/login.js\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Aggiungere la configurazione di sicurezza per la gestione delle sessioni e dei cookie (httpOnly, secure).\",\n      \"file\": [\n        \"config/session.js\"\n      ]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrivere test unitari per le funzioni di hashing/verifica password e per il controller di login.\",\n      \"file\": [\n        \"tests/password.test.js\",\n        \"tests/authController.test.js\"\n      ]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Le password non sono mai memorizzate in chiaro nel database, ma solo come hash.\",\n    \"Il login funziona correttamente con cre",
+   "gen_tps": 10.2,
+   "wall_s": 62.5,
+   "gen_tokens": 623,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T23:23:05"
+}

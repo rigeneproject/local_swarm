@@ -1,0 +1,8 @@
+Aree:
+- ESECUTIVO: Pianificare e coordinare l'intero flusso di lavoro, stabilire le priorità strategiche, suddividere compiti complessi in passaggi gestibili e sincronizzare le altre aree.
+- ESECUZIONE: Compiere direttamente operazioni tecniche non critiche, come leggere o scrivere file, eseguire script e manipolare dati grezzi.
+- MEMORIA: Accedere e recuperare informazioni storiche, riassumere contesti precedenti, ricordare le decisioni prese e gestire la persistenza dei dati.
+- LINGUAGGIO: Generare o adattare contenuto testuale finalizzato all'interazione umana, come scrivere email, creare documenti, tradurre o spiegare concetti.
+- CERVELLETTO: Analizzare criticamente il codice esistente, condurre test unitari, identificare errori logici, rivedere implementazioni e ottimizzare prestazioni.
+- AMIGDALA: Valutare l'impatto sulla sicurezza, verificare la legittimità e i rischi delle azioni, filtrare richieste pericolose o inaccettabili.
+- OMEOSTASI: Monitorare e gestire le risorse di sistema (memoria, spazio disco, carico GPU) e controllare lo stato attuale dei modelli e dell'ambiente operativo.

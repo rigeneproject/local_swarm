@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "user",
+  "text": "Rispondi con una sola parola: ok",
+  "channel": "Coder",
+  "id": "a99a432039",
+  "ts": 1797764148.1873908
+ },
+ {
+  "id": "f16c6a300d",
+  "kind": "agent",
+  "agent": "Coder",
+  "model": "qwen3-coder:30b",
+  "text": "ok",
+  "thinking": "",
+  "tools": [],
+  "ts": 1797764148.2127855,
+  "area": "Esecuzione",
+  "channel": "Coder",
+  "stats": {
+   "model": "qwen3-coder:30b",
+   "load_s": 14.8,
+   "prompt_tokens": 2059,
+   "gen_tokens": 2,
+   "gen_tps": 37.3,
+   "wall_s": 18.2,
+   "ctx_pct": 6
+  }
+ },
+ {
+  "kind": "system",
+  "text": "Modelli scaricati dalla memoria.",
+  "level": "ok",
+  "id": "29b42d5940",
+  "ts": 1797764166.7087982
+ }
+]

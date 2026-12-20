@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "qwen3.6:27b",
+ "think": false,
+ "score": 0.38,
+ "passed": false,
+ "wall_s": 0.0,
+ "metrics": {
+  "gen_tps_32k": 4.0,
+  "long_gen_tps_32k": 3.3,
+  "free_ram_65k_gb": 12.1,
+  "load_s": 15.0
+ },
+ "cases": [
+  {
+   "model": "qwen3.6:27b",
+   "ctx": 8192,
+   "load_s": 27.1,
+   "gen_tps": 4.3,
+   "gen_tokens": 270,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 17.4,
+   "gpu_pct": 56,
+   "vram_used_mb": 11735,
+   "free_ram_gb": 15.9,
+   "sample": "```python\nimport csv\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom typing import Dict, Tuple\n\n\n"
+  },
+  {
+   "model": "qwen3.6:27b",
+   "ctx": 32768,
+   "load_s": 15.0,
+   "gen_tps": 4.0,
+   "gen_tokens": 268,
+   "long_prompt_tokens": 11704,
+   "long_prompt_tps": 490.4,
+   "long_gen_tps": 3.3,
+   "size_gb": 19.2,
+   "gpu_pct": 51,
+   "vram_used_mb": 11653,
+   "free_ram_gb": 14.2,
+   "sample": "```python\nimport csv\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom typing import Dict, Tuple\n\n\n"
+  },
+  {
+   "model": "qwen3.6:27b",
+   "ctx": 65536,
+   "load_s": 25.0,
+   "gen_tps": 3.5,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 11704,
+   "long_prompt_tps": 458.1,
+   "long_gen_tps": 2.7,
+   "size_gb": 21.5,
+   "gpu_pct": 45,
+   "vram_used_mb": 11509,
+   "free_ram_gb": 12.1,
+   "sample": "```python\nimport csv\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom typing import Dict, Tuple\n\n\n"
+  }
+ ],
+ "timestamp": "2026-12-14T16:22:49"
+}

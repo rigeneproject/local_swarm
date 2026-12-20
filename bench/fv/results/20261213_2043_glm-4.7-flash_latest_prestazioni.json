@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "wall_s": 0.0,
+ "metrics": {
+  "gen_tps_32k": 35.9,
+  "long_gen_tps_32k": 32.6,
+  "free_ram_65k_gb": 12.6,
+  "load_s": 17.7
+ },
+ "cases": [
+  {
+   "model": "glm-4.7-flash:latest",
+   "ctx": 8192,
+   "load_s": 19.3,
+   "gen_tps": 40.0,
+   "gen_tokens": 300,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 19.7,
+   "gpu_pct": 52,
+   "vram_used_mb": 11315,
+   "free_ram_gb": 15.6,
+   "sample": "Here is the Python function. It uses the built-in `csv` module for parsing and `datetime` for handling the date logic.\n\n"
+  },
+  {
+   "model": "glm-4.7-flash:latest",
+   "ctx": 32768,
+   "load_s": 17.7,
+   "gen_tps": 35.9,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 9276,
+   "long_prompt_tps": 576.1,
+   "long_gen_tps": 32.6,
+   "size_gb": 21.1,
+   "gpu_pct": 50,
+   "vram_used_mb": 11480,
+   "free_ram_gb": 14.3,
+   "sample": "Here is a Python function that accomplishes this. It uses the built-in `csv` module for parsing and the `collections.def"
+  },
+  {
+   "model": "glm-4.7-flash:latest",
+   "ctx": 65536,
+   "load_s": 18.3,
+   "gen_tps": 30.7,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 9276,
+   "long_prompt_tps": 509.5,
+   "long_gen_tps": 29.8,
+   "size_gb": 22.9,
+   "gpu_pct": 46,
+   "vram_used_mb": 11389,
+   "free_ram_gb": 12.6,
+   "sample": "Here is the Python function. It uses the built-in `csv` module for parsing and `datetime` for handling the date logic.\n\n"
+  }
+ ],
+ "timestamp": "2026-12-13T21:03:24"
+}

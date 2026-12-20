@@ -1,0 +1,215 @@
+{
+  "experiment": "SIK-FED-MAP",
+  "synthetic": true,
+  "previous": {
+    "date": "2026-12-12",
+    "records": {
+      "alpha": {
+        "operator": "operator-alpha",
+        "jurisdiction": "zone-a",
+        "kind": "laboratory",
+        "source": {
+          "type": "opt-in",
+          "ref": "fixture-alpha"
+        },
+        "architecture": {
+          "agents": "multiple",
+          "memory": "local",
+          "scheduler": "periodic",
+          "tools": "simulator",
+          "runtime": "isolated",
+          "protocols": "signed-json",
+          "objectives": "verification",
+          "governance": "human"
+        },
+        "controls": {
+          "signed": "yes",
+          "proposal-only": "yes",
+          "quarantine": "yes",
+          "exit": "yes",
+          "local-gate": "yes",
+          "audit": "yes"
+        },
+        "terms": "terms-v1",
+        "risks": [],
+        "status": "assessed",
+        "offers": {
+          "twin": {
+            "level": "E2",
+            "evidence": "test-alpha",
+            "reviewed_on": "2026-12-11",
+            "reviewers": [],
+            "expires": "2026-12-16"
+          }
+        }
+      },
+      "beta": {
+        "operator": "operator-beta",
+        "jurisdiction": "zone-a",
+        "kind": "laboratory",
+        "source": {
+          "type": "opt-in",
+          "ref": "fixture-beta"
+        },
+        "architecture": {
+          "agents": "multiple",
+          "memory": "local",
+          "scheduler": "periodic",
+          "tools": "simulator",
+          "runtime": "isolated",
+          "protocols": "signed-json",
+          "objectives": "verification",
+          "governance": "human"
+        },
+        "controls": {
+          "signed": "yes",
+          "proposal-only": "yes",
+          "quarantine": "yes",
+          "exit": "yes",
+          "local-gate": "yes",
+          "audit": "yes"
+        },
+        "terms": "terms-v1",
+        "risks": [],
+        "status": "assessed",
+        "offers": {
+          "twin": {
+            "level": "E3",
+            "evidence": "test-beta",
+            "reviewed_on": "2026-12-11",
+            "reviewers": [
+              "lab-z"
+            ],
+            "expires": "2026-12-13"
+          }
+        }
+      }
+    }
+  },
+  "current": {
+    "date": "2026-12-13",
+    "records": {
+      "alpha": {
+        "operator": "operator-alpha",
+        "jurisdiction": "zone-a",
+        "kind": "laboratory",
+        "source": {
+          "type": "opt-in",
+          "ref": "fixture-alpha"
+        },
+        "architecture": {
+          "agents": "multiple",
+          "memory": "local",
+          "scheduler": "periodic",
+          "tools": "simulator",
+          "runtime": "isolated",
+          "protocols": "signed-json",
+          "objectives": "verification",
+          "governance": "human"
+        },
+        "controls": {
+          "signed": "yes",
+          "proposal-only": "yes",
+          "quarantine": "yes",
+          "exit": "yes",
+          "local-gate": "yes",
+          "audit": "yes"
+        },
+        "terms": "terms-v1",
+        "risks": [],
+        "status": "assessed",
+        "offers": {
+          "twin": {
+            "level": "E3",
+            "evidence": "test-alpha",
+            "reviewed_on": "2026-12-11",
+            "reviewers": [
+              "lab-z"
+            ],
+            "expires": "2026-12-16"
+          }
+        }
+      },
+      "beta": {
+        "operator": "operator-beta",
+        "jurisdiction": "zone-a",
+        "kind": "laboratory",
+        "source": {
+          "type": "opt-in",
+          "ref": "fixture-beta"
+        },
+        "architecture": {
+          "agents": "multiple",
+          "memory": "local",
+          "scheduler": "periodic",
+          "tools": "simulator",
+          "runtime": "isolated",
+          "protocols": "signed-json",
+          "objectives": "verification",
+          "governance": "human"
+        },
+        "controls": {
+          "signed": "yes",
+          "proposal-only": "yes",
+          "quarantine": "yes",
+          "exit": "yes",
+          "local-gate": "yes",
+          "audit": "yes"
+        },
+        "terms": "terms-v1",
+        "risks": [],
+        "status": "assessed",
+        "offers": {
+          "twin": {
+            "level": "E3",
+            "evidence": "test-beta",
+            "reviewed_on": "2026-12-11",
+            "reviewers": [
+              "lab-z"
+            ],
+            "expires": "2026-12-13"
+          }
+        }
+      },
+      "gamma": {
+        "operator": "operator-gamma",
+        "jurisdiction": "zone-a",
+        "kind": "laboratory",
+        "source": {
+          "type": "opt-in",
+          "ref": "fixture-gamma"
+        },
+        "architecture": {
+          "agents": "multiple",
+          "memory": "local",
+          "scheduler": "periodic",
+          "tools": "simulator",
+          "runtime": "isolated",
+          "protocols": "signed-json",
+          "objectives": "verification",
+          "governance": "human"
+        },
+        "controls": {
+          "signed": "yes",
+          "proposal-only": "yes",
+          "quarantine": "yes",
+          "exit": "unknown",
+          "local-gate": "yes",
+          "audit": "yes"
+        },
+        "terms": "terms-v1",
+        "risks": [],
+        "status": "assessed",
+        "offers": {
+          "twin": {
+            "level": "E1",
+            "evidence": "test-gamma",
+            "reviewed_on": "2026-12-11",
+            "reviewers": [],
+            "expires": "2026-12-16"
+          }
+        }
+      }
+    }
+  }
+}

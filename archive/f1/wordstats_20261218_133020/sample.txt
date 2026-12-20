@@ -1,0 +1,7 @@
+This is a sample text file for testing the word statistics program.
+The program should count words and ignore punctuation.
+It will also count the total number of words in the file.
+This is another sentence with some repeated words like "the" and "words".
+The quick brown fox jumps over the lazy dog.
+Another line with different words and more punctuation!
+Testing, testing, 123... this is only a test.

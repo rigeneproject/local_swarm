@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Swarm cerebrale – Cervello e chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0e1116;--panel:#161a22;--panel2:#1d222c;--line:#2a303c;--txt:#e6e8ee;--dim:#8d95a7;
+--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--user:#c4b5fd;--accent:#60a5fa;
+--ecc:#4ade80;--ini:#f87171;--mod:#fbbf24;--int:#a5b4fc;--det:#5eead4}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+select,input,button,textarea{font:inherit}
+select,input[type=text],input[type=number]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--accent)} button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+button.primary{background:#2563eb;border-color:#2563eb} button.danger{border-color:#7f1d1d;color:#fca5a5} button.okb{border-color:#14532d;color:#86efac}
+button.small{font-size:12px;padding:3px 8px}
+code{font:12px Consolas,monospace}
+
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap}
+#state{padding:2px 10px;border-radius:99px;font-size:12px;background:var(--panel2);border:1px solid var(--line)}
+#state.running{color:var(--ok);border-color:var(--ok)} #state.paused{color:var(--warn);border-color:var(--warn)}
+#detail{color:var(--dim);font-size:13px;flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#conn{font-size:12px;color:var(--dim);white-space:nowrap}
+.hctrl{display:flex;gap:6px;flex-wrap:wrap}
+#viewsw{display:none;gap:0}
+#viewsw button{border-radius:0} #viewsw button:first-child{border-radius:6px 0 0 6px} #viewsw button:last-child{border-radius:0 6px 6px 0}
+#viewsw button.on{background:#2563eb;border-color:#2563eb}
+
+main{flex:1;display:grid;grid-template-columns:minmax(400px,47%) 1fr;min-height:0}
+#braincol{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--panel)}
+#brainbox{position:relative;padding:6px 8px 0}
+#brain{display:block;width:100%;height:auto;max-height:50vh}
+#legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--dim);padding:2px 12px 6px}
+#legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+#legend i.dash{border-top-style:dashed}
+#legend b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px}
+#res{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+.meter{display:flex;align-items:center;gap:6px}
+.meter .bar{width:64px;height:6px;background:var(--panel2);border-radius:3px;overflow:hidden}
+.meter .bar>div{height:100%;background:var(--accent);transition:width .5s}
+.meter.hi .bar>div{background:var(--warn)} .meter.crit .bar>div{background:var(--err)}
+.meter span{color:var(--txt)}
+
+.tabs{display:flex;gap:2px;padding:4px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs button{flex:none;border:none;border-bottom:2px solid transparent;border-radius:7px 7px 0 0;background:transparent;color:var(--dim);padding:6px 12px}
+.tabs button:hover{color:var(--txt)}
+.tabs button.on{background:var(--bg);color:var(--txt);border-bottom-color:var(--accent)}
+.tabs button .n{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:9px;background:#2563eb;color:#fff;font-size:11px;line-height:17px;text-align:center}
+.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tabs button small{color:var(--dim);margin-left:5px;font-size:11px}
+.tabs button .spin{display:inline-block;width:9px;height:9px;margin-left:6px;border:2px solid var(--ok);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lpanes{flex:1;min-height:0;overflow-y:auto;background:var(--bg);padding:10px 12px}
+#lpanes>div{display:none} #lpanes>div.on{display:block}
+.dim{color:var(--dim)} .kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:1px 0}
+.kv span:last-child{color:var(--dim);text-align:right}
+h3{font-size:14px;margin:0 0 4px} h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:12px 0 4px}
+.chip{display:inline-block;padding:0 7px;border-radius:9px;font-size:11.5px;line-height:18px;border:1px solid var(--line);color:var(--dim)}
+.chip.ok{color:var(--ok);border-color:#14532d} .chip.ko{color:var(--err);border-color:#7f1d1d} .chip.warn{color:var(--warn);border-color:#854d0e}
+.chip.run{color:var(--ok);border-color:var(--ok)} .chip.q{color:var(--accent);border-color:#1e3a8a}
+.feed div{font-size:12.5px;padding:2px 0;border-bottom:1px dashed #20252f;display:flex;gap:8px}
+.feed time{color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
+.feed .k-drop,.feed .k-selezione{color:var(--err)} .feed .k-gate,.feed .k-fine,.feed .k-inizio{color:var(--txt);font-weight:600}
+.feed .k-model,.feed .k-energia,.feed .k-cpm,.feed .k-istantanea{color:var(--dim)}
+.conn{font-size:12.5px;padding:1px 0}
+.conn i{display:inline-block;width:14px;border-top:2px solid;vertical-align:middle;margin:0 5px}
+.path{display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px;margin-bottom:6px}
+.path code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.proj{border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-top:7px;background:var(--panel)}
+.proj.running{border-color:var(--ok)} .proj.queued{border-color:#1e3a8a}
+.proj .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proj .top b{font-size:13.5px} .proj .top .sp{flex:1}
+.proj small{color:var(--dim)}
+.plan{margin:5px 0 2px} .plan small{display:block}
+.plan .bar{height:6px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:3px}
+.plan .bar i{display:block;height:100%;background:var(--ok)}
+.plan .ind{color:var(--txt)}
+#pform{border:1px dashed var(--line);border-radius:8px;padding:8px;margin-top:8px}
+#pform input,#pform textarea{width:100%;margin-top:4px}
+textarea{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px}
+#auto{cursor:pointer;white-space:nowrap} .chip.on{color:var(--ok);border-color:var(--ok)}
+.banner{border:1px solid #854d0e;background:#2a2410;color:var(--warn);border-radius:8px;padding:7px 9px;margin-bottom:8px;font-size:13px}
+.banner button{margin-left:6px}
+label.sw{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--panel);margin:6px 0 8px;font-size:13px;color:var(--txt);cursor:pointer}
+label.sw input{margin-top:3px;flex:none}
+.prop{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;background:var(--panel)}
+.prop.nuova{border-color:#6d5ba8}
+.prop .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.prop .top b{font-size:13.5px}
+.prop p{margin:5px 0;font-size:13px}
+.prop .src{font-size:12px;color:var(--dim);padding:1px 0}
+.prop .src code{color:var(--txt)}
+.prop .ed{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px}
+.prop .ed input,.prop .ed textarea,.prop input.note{width:100%;margin-top:4px}
+.prop .ctrl{margin-top:6px}
+details{margin-top:5px;background:var(--panel2);border-radius:6px;padding:3px 8px}
+details summary{cursor:pointer;color:var(--dim);font-size:12px}
+details pre{white-space:pre-wrap;word-wrap:break-word;font:12px/1.45 Consolas,monospace;margin:6px 0;max-height:340px;overflow:auto}
+
+#chatcol{display:flex;flex-direction:column;min-width:0;min-height:0}
+#chhint{font-size:12px;color:var(--dim);padding:5px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#panes{flex:1;min-height:0;position:relative}
+.pane{position:absolute;inset:0;overflow-y:auto;padding:14px;display:none;flex-direction:column;gap:9px}
+.pane.on{display:flex}
+.empty{color:var(--dim);font-size:13px;margin:auto;text-align:center;max-width:360px}
+.msg{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--dim);border-radius:8px;padding:9px 12px;max-width:100%}
+.msg .who{font-weight:600;font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.msg .who small{color:var(--dim);font-weight:400}
+.msg .body{white-space:pre-wrap;word-wrap:break-word;margin-top:4px}
+.msg.user{border-left-color:var(--user)} .msg.user .who{color:var(--user)}
+.msg.system{background:transparent;border:1px dashed var(--line);border-left-width:1px;color:var(--dim);font-size:13px;padding:5px 10px}
+.msg.system.warn{color:var(--warn)} .msg.system.error{color:var(--err)} .msg.system.ok{color:var(--ok)}
+.msg.streaming{box-shadow:0 0 0 1px var(--accent) inset}
+.tool summary{color:#a5d6a7} .tool.err summary{color:var(--err)}
+.think pre{color:#9aa3b5;font-style:italic}
+.stats{font-size:11px;color:var(--dim);margin-top:4px}
+#approvals{padding:0 14px}
+.approval{border:1px solid var(--warn);border-radius:8px;padding:8px;background:#2a2410;margin:6px 0}
+.approval code{display:block;white-space:pre-wrap;word-wrap:break-word;background:#0004;padding:6px;border-radius:4px;margin:4px 0}
+.approval input{width:100%;margin:4px 0 6px}
+.risk{font-size:12px;margin:4px 0;padding:4px 6px;border-radius:4px;background:#0003}
+.risk b{padding:0 4px;border-radius:3px}
+.risk.ALLOW b{background:#14532d} .risk.ASK b{background:#854d0e} .risk.BLOCK b{background:#7f1d1d}
+#toast{display:none;margin:6px 14px 0;padding:6px 10px;border-radius:6px;border:1px solid #854d0e;background:#2a2410;color:var(--warn);font-size:13px}
+#composer{border-top:1px solid var(--line);padding:9px 14px;background:var(--panel);display:flex;gap:8px;align-items:flex-end}
+#composer textarea{flex:1;resize:vertical;min-height:48px;max-height:220px;border-radius:8px;padding:8px}
+
+#drawer{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:100vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 30px #0008;transform:translateX(105%);transition:transform .2s;z-index:10;overflow-y:auto;padding:12px 14px}
+#drawer.on{transform:none}
+#drawer h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 6px}
+.snap{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin:3px 0}
+.snap span{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label{font-size:12.5px;color:var(--dim);display:block;margin-top:6px}
+label input[type=text],label input[type=number],label select,label textarea{width:100%;margin-top:2px}
+label textarea{min-height:80px;font-size:12px}
+.agentcfg{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+/* ---- cervello (SVG) */
+#brain text{font-family:system-ui,Segoe UI,sans-serif;pointer-events:none;user-select:none}
+.hemi{fill:#141922;stroke:#2b3342;stroke-width:1.5}
+.fiss{stroke:#232a37;stroke-width:1.5;stroke-dasharray:3 7;fill:none}
+.edge{fill:none;stroke-width:1.5;opacity:.5;transition:opacity .25s,stroke-width .25s}
+.edge.sec{opacity:0}
+.edge.k-eccitatoria{stroke:var(--ecc)} .edge.k-inibitoria{stroke:var(--ini)} .edge.k-modulatoria{stroke:var(--mod)} .edge.k-interfaccia{stroke:var(--int);stroke-dasharray:5 4}
+#brain.has-sel .edge{opacity:.1} #brain.has-sel .edge.sec{opacity:0}
+#brain.has-sel .edge.show{opacity:.95}
+#brain .edge.fire,#brain.has-sel .edge.fire{opacity:1;stroke-width:3.4}
+.dot.k-eccitatoria{fill:var(--ecc)} .dot.k-inibitoria{fill:var(--ini)} .dot.k-modulatoria{fill:var(--mod)} .dot.k-interfaccia{fill:var(--int)} .dot{fill:#fff}
+.node{cursor:pointer}
+.node rect{fill:#1b212c;stroke:#3a4456;stroke-width:1.5;transition:stroke .2s,fill .2s}
+.node .nt{fill:var(--txt);font-size:13.5px;font-weight:600;text-anchor:middle}
+.node .ns{fill:var(--dim);font-size:10.5px;text-anchor:middle}
+.node .nm{fill:#6f7890;font-size:9.5px;text-anchor:middle}
+.node.deterministic rect{stroke:#2f6f69}
+.node.deterministic .ns{fill:var(--det)}
+.node.inactive rect{stroke-dasharray:4 4;fill:#151a22;stroke:#2c3340}
+.node.inactive .nt{fill:var(--dim)}
+.node.background rect{stroke:#6d5ba8;stroke-dasharray:8 3}
+.node.background .ns{fill:#b9a7f5}
+.node.moderatore rect{fill:#231d3a;stroke:var(--user)}
+.node.moderatore .nt{fill:var(--user)}
+.node:hover rect{stroke:var(--accent)}
+.node.sel rect{stroke:#fff;stroke-width:2.2}
+.node .mem{fill:var(--ok);display:none} .node.loaded .mem{display:inline}
+.node .badge{display:none} .node.count .badge{display:inline}
+.node .badge circle{fill:#2563eb} .node .badge text{fill:#fff;font-size:10px;font-weight:600;text-anchor:middle}
+.node.active rect{stroke:var(--ok);stroke-width:2.6;animation:pulse 1.2s ease-in-out infinite}
+.node.flash rect{fill:#25344d} .node.flash-ko rect{fill:#4a1f24;stroke:var(--err)} .node.flash-ok rect{fill:#173a26;stroke:var(--ok)}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 2px #4ade8055)}50%{filter:drop-shadow(0 0 9px #4ade80cc)}}
+
+@media (max-width:1000px){
+  main{grid-template-columns:1fr}
+  #viewsw{display:flex}
+  body.v-chat #braincol{display:none} body.v-brain #chatcol{display:none}
+  #brain{max-height:44vh}
+}
+</style>
+</head>
+<body class="v-brain">
+<header>
+  <h1>🧠 Swarm cerebrale</h1>
+  <span id="state">idle</span>
+  <span id="auto" class="chip" role="button" tabindex="0">autonomia spenta</span>
+  <span id="detail"></span>
+  <div id="viewsw"><button data-v="brain" class="on">Cervello</button><button data-v="chat">Chat</button></div>
+  <div class="hctrl">
+    <button id="pause" title="Pausa al prossimo passo">⏸ Pausa</button>
+    <button id="resume" title="Riprendi">▶ Riprendi</button>
+    <button class="danger" id="stop" title="Ferma tutto: turno in corso, ciclo di proposte, coda dei progetti e autonomia">⏹ Stop</button>
+    <button id="unload" title="Scarica i modelli e libera RAM e VRAM">⏏ Scarica modelli</button>
+    <button id="newsess" title="La chat attuale resta salvata in sessions/">🗋 Nuova sessione</button>
+    <button id="gear" title="Impostazioni e istantanee">⚙</button>
+  </div>
+  <span id="conn">connessione…</span>
+</header>
+<main>
+  <section id="braincol">
+    <div id="brainbox"><svg id="brain" viewBox="0 0 620 350" role="img" aria-label="Aree del cervello e connessioni"></svg></div>
+    <div id="legend">
+      <span><i style="border-color:var(--ecc)"></i>eccitatoria</span>
+      <span><i style="border-color:var(--ini)"></i>inibitoria</span>
+      <span><i style="border-color:var(--mod)"></i>modulatoria</span>
+      <span><i class="dash" style="border-color:var(--int)"></i>interfaccia</span>
+      <span><b></b>modello in memoria</span>
+      <span>bordo verde = al lavoro · clic su un'area per i dettagli</span>
+    </div>
+    <div id="res"></div>
+    <div class="tabs" id="ltabs">
+      <button data-t="area" class="on">Area</button>
+      <button data-t="feed">Attività</button>
+      <button data-t="proj">Progetti<span class="n" id="qn" style="display:none"></span></button>
+      <button data-t="prop">Proposte<span class="n" id="pn" style="display:none"></span></button>
+    </div>
+    <div id="lpanes">
+      <div id="t-area" class="on"></div>
+      <div id="t-feed"><div class="feed" id="feed"></div></div>
+      <div id="t-proj"></div>
+      <div id="t-prop"></div>
+    </div>
+  </section>
+  <section id="chatcol">
+    <div class="tabs" id="chtabs"></div>
+    <div id="chhint"></div>
+    <div id="panes"></div>
+    <div id="approvals"></div>
+    <div id="toast"></div>
+    <div id="composer">
+      <textarea id="input"></textarea>
+      <button class="primary" id="send">Invia</button>
+    </div>
+  </section>
+</main>
+<aside id="drawer">
+  <div class="ctrl" style="justify-content:space-between"><b>Impostazioni</b><button id="dclose" class="small">Chiudi ✕</button></div>
+  <h2>Istantanee del workspace</h2>
+  <div id="snaplist"><small class="dim">nessuna</small></div>
+  <h2>Ultima chiamata al modello</h2>
+  <div id="llm" class="stats">–</div>
+  <h2>Configurazione</h2>
+  <small class="dim">Profili di base (config.json). Aree, ruoli e connessioni del cervello stanno in brain.json.</small>
+  <div id="settings"></div>
+  <button class="primary" id="save" style="margin-top:8px;width:100%">Salva impostazioni</button>
+</aside>
+<script>
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const GROUP = 'gruppo';
+let ws, cfg = {}, models = [], colors = {}, agents = [], agentArea = {};
+let brain = {nodes:[], edges:[]}, counters = {areas:{}, edges:{}}, feed = [];
+let st = {state:'idle'}, channel = GROUP, sel = null, proj = {items:[], queue:[]};
+let auto = {on:false, why:'', hold:false, queue:0}, props = {items:[], stats:{}, cycles:[], busy:false, available:false};
+const pdraft = {};   // proposte: nota e campi in modifica, per non perderli a ogni aggiornamento
+const panes = {}, unread = {}, streams = {}, picked = new Set();
+let edgeEls = {}, nodeEls = {}, geo = {};
+
+function esc(s){return (s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function time(ts){return new Date((ts||Date.now()/1000)*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+function timeS(ts){return new Date((ts||Date.now()/1000)*1000).toLocaleTimeString('it-IT')}
+function sendWS(o){ if(ws && ws.readyState===1) ws.send(JSON.stringify(o)); }
+let toastT;
+function toast(text){ const t=$('#toast'); t.textContent=text; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display='none', 9000); }
+
+/* ================================================================ cervello */
+const SIZE = {moderatore:[150,34], llm:[144,56], deterministic:[116,40], inactive:[116,40], background:[150,40]};
+const FIXED = {Moderatore:[310,22], Memoria:[88,104], Talamo:[310,104], Omeostasi:[532,104],
+  Linguaggio:[88,200], Esecutivo:[310,200], Selezione:[532,200],
+  Amigdala:[88,306], Esecuzione:[262,306], Cervelletto:[452,306], 'Rete di default':[310,386]};
+function svg(tag, attrs, parent){ const e=document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+
+function layout(){
+  geo = {}; let extra = 0;
+  brain.nodes.forEach(n=>{
+    const [w,h] = SIZE[n.kind] || SIZE.deterministic;
+    const p = FIXED[n.name] || [88 + 148*(extra++), 380];   // aree nuove: una riga in fondo
+    geo[n.name] = {x:p[0], y:p[1], hw:w/2, hh:h/2};
+  });
+}
+function border(g, tx, ty, gap){   // punto sul bordo del nodo in direzione (tx,ty)
+  const dx = tx-g.x, dy = ty-g.y; if(!dx && !dy) return [g.x, g.y];
+  const t = Math.min(dx? (g.hw+gap)/Math.abs(dx) : 1e9, dy? (g.hh+gap)/Math.abs(dy) : 1e9);
+  return [g.x+dx*t, g.y+dy*t];
+}
+function rectDist(g, x, y){ const dx=Math.max(Math.abs(x-g.x)-g.hw,0), dy=Math.max(Math.abs(y-g.y)-g.hh,0); return Math.hypot(dx,dy); }
+function curve(a, b, k){            // curva da a verso b con scostamento k del punto di controllo
+  const A=geo[a], B=geo[b], dx=B.x-A.x, dy=B.y-A.y, len=Math.hypot(dx,dy)||1;
+  const cx=(A.x+B.x)/2 - dy/len*k, cy=(A.y+B.y)/2 + dx/len*k;
+  const s=border(A,cx,cy,3), e=border(B,cx,cy,8);
+  return {s, e, c:[cx,cy], len};
+}
+function clearance(a, b, cv){       // distanza minima della curva dagli altri nodi
+  let min = 1e9;
+  for(let i=1;i<10;i++){ const t=i/10, u=1-t;
+    const x=u*u*cv.s[0]+2*u*t*cv.c[0]+t*t*cv.e[0], y=u*u*cv.s[1]+2*u*t*cv.c[1]+t*t*cv.e[1];
+    for(const n in geo){ if(n===a||n===b) continue; min=Math.min(min, rectDist(geo[n],x,y)); } }
+  return min;
+}
+function edgePath(e, twoWay){
+  const A=geo[e.from], B=geo[e.to]; if(!A||!B) return null;
+  const len = Math.hypot(B.x-A.x, B.y-A.y);
+  let best=null;
+  const cands = twoWay ? [Math.max(14, len*0.1)] : [len*0.06, -len*0.06, len*0.2, -len*0.2, len*0.34, -len*0.34];
+  for(const k of cands){
+    const cv = curve(e.from, e.to, k), cl = clearance(e.from, e.to, cv);
+    const score = Math.min(cl, 18) - Math.abs(k)*0.012;
+    if(!best || score>best.score) best={cv, score};
+  }
+  const {s,e:en,c} = best.cv;
+  return `M${s[0].toFixed(1)},${s[1].toFixed(1)} Q${c[0].toFixed(1)},${c[1].toFixed(1)} ${en[0].toFixed(1)},${en[1].toFixed(1)}`;
+}
+function shortModel(m){ return (m||'').replace(':latest',''); }
+
+function drawBrain(){
+  const root = $('#brain'); root.innerHTML = ''; edgeEls = {}; nodeEls = {};
+  layout();
+  const defs = svg('defs', {}, root);
+  [['eccitatoria','--ecc'],['inibitoria','--ini'],['modulatoria','--mod'],['interfaccia','--int']].forEach(([k,v])=>{
+    const m = svg('marker', {id:'arr-'+k, viewBox:'0 0 10 10', refX:8, refY:5, markerWidth:7, markerHeight:7, orient:'auto-start-reverse'}, defs);
+    svg('path', {d:'M0,0 L10,5 L0,10 z', fill:`var(${v})`}, m);
+  });
+  const extra = Object.values(geo).some(g=>g.y>340);   // quarta riga: Rete di default e aree nuove
+  root.setAttribute('viewBox', `0 0 620 ${extra?424:350}`);
+  svg('rect', {x:8, y:58, width:604, height:extra?358:284, rx:120, class:'hemi'}, root);
+  svg('path', {d:`M310,66 V${extra?360:334}`, class:'fiss'}, root);
+  const gE = svg('g', {}, root), gN = svg('g', {}, root); svg('g', {id:'fx'}, root);
+  const has = {}; brain.edges.forEach(e=>has[e.from+'>'+e.to]=e);
+  brain.edges.forEach(e=>{
+    const rev = has[e.to+'>'+e.from];
+    const primary = !e.wild && e.to!=='Moderatore';
+    const d = edgePath(e, !!rev && primary && !rev.wild && rev.to!=='Moderatore');
+    if(!d) return;
+    const kind = e.kinds[0];
+    const p = svg('path', {d, class:`edge k-${kind}${primary?'':' sec'}`, 'marker-end':`url(#arr-${kind})`}, gE);
+    svg('title', {}, p).textContent = `${e.from} → ${e.to} · ${e.kinds.join(', ')} · tipi: ${e.types? e.types.join(', ') : 'tutti'}`;
+    edgeEls[e.from+'>'+e.to] = p;
+  });
+  brain.nodes.forEach(n=>{
+    const g = geo[n.name];
+    const el = svg('g', {class:`node ${n.kind}`, transform:`translate(${g.x},${g.y})`, tabindex:0}, gN);
+    const r = svg('rect', {x:-g.hw, y:-g.hh, width:g.hw*2, height:g.hh*2, rx:n.kind==='moderatore'?17:10}, el);
+    if(n.kind==='llm' && n.color) r.style.stroke = n.color;
+    if(n.kind==='llm'){
+      svg('text', {class:'nt', y:-9}, el).textContent = n.name;
+      const a = svg('text', {class:'ns', y:6}, el); a.textContent = n.agent; if(n.color) a.style.fill = n.color;
+      svg('text', {class:'nm', y:20}, el).textContent = shortModel(n.model);
+    } else if(n.kind==='moderatore'){
+      svg('text', {class:'nt', y:5}, el).textContent = '👤 Moderatore';
+    } else {
+      svg('text', {class:'nt', y:-2}, el).textContent = n.name;
+      svg('text', {class:'ns', y:12}, el).textContent = n.kind==='inactive' ? 'non attiva' : n.kind==='background' ? 'proposte · a swarm fermo' : (n.model ? 'regole + modello' : 'regole');
+    }
+    svg('circle', {class:'mem', cx:-g.hw+9, cy:-g.hh+9, r:4}, el);
+    const b = svg('g', {class:'badge', transform:`translate(${g.hw-3},${-g.hh+3})`}, el);
+    svg('circle', {r:9.5}, b); svg('text', {y:3.5}, b);
+    svg('title', {}, el).textContent = n.note || n.name;
+    el.onclick = ()=>select(n.name);
+    el.onkeydown = ev=>{ if(ev.key==='Enter') select(n.name); };
+    nodeEls[n.name] = el;
+  });
+  updateBrain();
+}
+
+function nodeOf(name){ return brain.nodes.find(n=>n.name===name); }
+function updateBrain(){
+  const active = st.state==='running' && st.agent ? agentArea[st.agent] : null;
+  brain.nodes.forEach(n=>{
+    const el = nodeEls[n.name]; if(!el) return;
+    const c = (counters.areas||{})[n.name] || {};
+    el.classList.toggle('active', n.name===active || (n.kind==='background' && props.busy));
+    el.classList.toggle('loaded', !!n.model && n.model===st.loaded_model);
+    el.classList.toggle('sel', n.name===sel);
+    const v = (n.kind==='llm' || n.kind==='background') ? (c.turns||0) : (c.in||0);
+    el.classList.toggle('count', v>0);
+    el.querySelector('.badge text').textContent = v>99 ? '99+' : v;
+  });
+  for(const k in edgeEls){
+    const [a,b] = k.split('>'), n = (counters.edges||{})[k]||0, p = edgeEls[k];
+    p.classList.toggle('show', sel!==null && (a===sel||b===sel));
+    if(!p.classList.contains('fire')) p.style.strokeWidth = n ? Math.min(4, 1.5+Math.log2(1+n)*0.55) : '';
+  }
+  $('#brain').classList.toggle('has-sel', sel!==null);
+}
+function flash(name, cls){ const el=nodeEls[name]; if(!el) return; cls = cls||'flash'; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls), 1300); }
+function fire(from, to, kind){
+  const p = edgeEls[from+'>'+to];
+  if(!p || document.hidden){ flash(to); return; }
+  p.classList.add('fire'); p.style.strokeWidth = '';
+  setTimeout(()=>{ p.classList.remove('fire'); updateBrain(); }, 1500);
+  const k = ['eccitatoria','inibitoria','modulatoria','interfaccia'].includes(kind) ? kind : (p.getAttribute('class').match(/k-(\w+)/)||[])[1];
+  const dot = svg('circle', {r:5.5, class:'dot k-'+k}, $('#fx'));
+  const L = p.getTotalLength(), t0 = performance.now(), D = 900;
+  (function step(now){
+    const t = Math.min(1, (now-t0)/D), pt = p.getPointAtLength(L*t);
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    if(t<1) requestAnimationFrame(step); else { dot.remove(); flash(to); }
+  })(t0);
+}
+
+function select(name){
+  sel = (sel===name) ? null : name;
+  updateBrain(); renderArea(); showLeft('area');
+}
+const WHEN = {moderatore:'se fa una domanda al Moderatore', done:'quando scrive [FATTO]', default:'di norma'};
+function renderArea(){
+  const box = $('#t-area');
+  if(!sel){
+    const t = counters.tasks||0, g = counters.gate||{}, am = counters.amigdala||{};
+    box.innerHTML = `<h3>Il cervello dello swarm</h3>
+      <p class="dim" style="margin:0 0 6px">Ogni richiesta entra dal Talamo, che la smista. L'Esecutivo pianifica, l'Esecuzione scrive il codice, il Cervelletto verifica e chiude solo se i test passano. Memoria, Amigdala, Omeostasi e Selezione lavorano a regole.</p>
+      <div class="kv"><span>Compiti in questa sessione</span><span>${t}</span></div>
+      <div class="kv"><span>Controlli dei test superati / respinti</span><span>${g.ok||0} / ${g.ko||0}</span></div>
+      <div class="kv"><span>Pareri dell'Amigdala sui comandi</span><span>${Object.entries(am).map(([k,v])=>k+' '+v).join(' · ')||'nessuno'}</span></div>
+      <div class="kv"><span>Messaggi scartati dal connettoma</span><span>${counters.dropped||0}</span></div>
+      <p class="dim" style="margin-top:8px">Fai clic su un'area per vedere agente, strumenti, connessioni e contatori. Dalle aree con un modello puoi aprire la chat diretta.</p>`;
+    return;
+  }
+  const n = nodeOf(sel) || {name:sel, kind:'?'}, c = (counters.areas||{})[sel] || {};
+  const kinds = {llm:'area con modello', deterministic:'area a regole', inactive:'area non attiva', moderatore:'interfaccia umana', background:'area a riposo, fuori dal bus'};
+  const out = brain.edges.filter(e=>e.from===sel), inn = brain.edges.filter(e=>e.to===sel);
+  const conn = (e, other, arrow)=>`<div class="conn">${arrow} <b>${esc(other)}</b><i style="border-color:var(--${ {eccitatoria:'ecc',inibitoria:'ini',modulatoria:'mod',interfaccia:'int'}[e.kinds[0]] })"></i>${esc(e.kinds.join(', '))}${e.types? ' · solo '+esc(e.types.join(', ')) : ''} <span class="dim">· ${(counters.edges||{})[e.from+'>'+e.to]||0} msg</span></div>`;
+  let h = `<div class="ctrl" style="justify-content:space-between"><h3>${esc(n.name)} <span class="chip">${kinds[n.kind]||n.kind}</span></h3><button class="small" id="unsel">Chiudi ✕</button></div>`;
+  if(n.note) h += `<p class="dim" style="margin:2px 0 6px">${esc(n.note)}</p>`;
+  if(n.kind==='llm'){
+    h += `<div class="kv"><span>Agente</span><span style="color:${n.color||'inherit'}">${esc(n.agent)}</span></div>
+      <div class="kv"><span>Modello</span><span>${esc(n.model)}${n.model===st.loaded_model?' · in memoria':''}</span></div>
+      <div class="kv"><span>Strumenti</span><span>${esc((n.tools||['tutti']).join(', '))}</span></div>
+      <div class="kv"><span>Contesto · temperatura</span><span>${n.num_ctx} · ${n.temperature}</span></div>
+      <div class="ctrl" style="margin:8px 0"><button class="primary" id="goChat">💬 Chat diretta con ${esc(n.agent)}</button></div>`;
+    h += `<h4>Dove va il suo messaggio</h4>` + (n.routes||[]).map(r=>`<div class="conn">→ <b>${esc(r.to)}</b> <span class="dim">(${esc(r.type)}) ${WHEN[r.when]||esc(r.when)}</span></div>`).join('');
+  } else if(n.kind==='background'){
+    const p = n.params||{};
+    h += `<div class="kv"><span>Modello</span><span>${esc(n.model)}${n.model===st.loaded_model?' · in memoria':''}</span></div>
+      <div class="kv"><span>Strumenti</span><span>nessuno: scrive solo proposte</span></div>
+      <div class="kv"><span>Proposte per ciclo · in attesa al massimo</span><span>${p.max_proposte} · ${p.max_in_attesa}</span></div>
+      <div class="kv"><span>Tetto di un ciclo</span><span>${p.budget_s} s · ${Math.round((p.budget_j||0)/1000)} kJ</span></div>
+      <div class="kv"><span>Intervallo tra cicli autonomi</span><span>${p.intervallo_h} h</span></div>
+      <div class="ctrl" style="margin:8px 0"><button class="primary" id="goProp">Apri le proposte</button></div>`;
+  } else if(n.model){
+    h += `<div class="kv"><span>Modello per la chiamata breve</span><span>${esc(n.model)}</span></div>`;
+  }
+  if(n.kind!=='inactive') h += `<h4>Contatori della sessione</h4>
+      <div class="kv"><span>Messaggi ricevuti / inviati</span><span>${c.in||0} / ${c.out||0}</span></div>` +
+      (n.kind==='background' ? `<div class="kv"><span>Cicli di proposte</span><span>${c.turns||0}</span></div>
+      <div class="kv"><span>Tempo al lavoro</span><span>${Math.round(c.seconds||0)} s</span></div>
+      <div class="kv"><span>Token generati</span><span>${c.tokens||0}</span></div>` : '') +
+      (n.kind==='llm' ? `<div class="kv"><span>Turni</span><span>${c.turns||0}</span></div>
+      <div class="kv"><span>Tempo al lavoro</span><span>${Math.round(c.seconds||0)} s</span></div>
+      <div class="kv"><span>Token generati</span><span>${c.tokens||0}</span></div>
+      <div class="kv"><span>Chiamate a strumenti</span><span>${c.tools||0}</span></div>` : '') +
+      `<div class="kv"><span>Ultima attività</span><span>${c.last? timeS(c.last) : '–'}</span></div>`;
+  h += `<h4>Connessioni in uscita (${out.length})</h4>` + (out.map(e=>conn(e, e.to, '→')).join('') || '<span class="dim">nessuna</span>');
+  h += `<h4>Connessioni in entrata (${inn.length})</h4>` + (inn.map(e=>conn(e, e.from, '←')).join('') || '<span class="dim">nessuna</span>');
+  box.innerHTML = h;
+  $('#unsel').onclick = ()=>select(sel);
+  const go = $('#goChat'); if(go) go.onclick = ()=>{ setChannel(n.agent); setView('chat'); $('#input').focus(); };
+  const gp = $('#goProp'); if(gp) gp.onclick = ()=>showLeft('prop');
+}
+function renderFeed(){
+  $('#feed').innerHTML = feed.length ? feed.slice(0,80).map(f=>`<div class="k-${esc(f.k)}"><time>${timeS(f.ts)}</time><span>${esc(f.text)}</span></div>`).join('')
+    : '<span class="dim">Ancora nessuna attività in questa sessione.</span>';
+}
+function showLeft(t){
+  document.querySelectorAll('#ltabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+  document.querySelectorAll('#lpanes>div').forEach(d=>d.classList.toggle('on', d.id==='t-'+t));
+}
+document.querySelectorAll('#ltabs button').forEach(b=>b.onclick=()=>showLeft(b.dataset.t));
+
+/* ================================================================ progetti */
+function outcomeChip(p){
+  if(p.running) return '<span class="chip run">▶ in lavorazione</span>';
+  if(p.queued) return `<span class="chip q">in coda (${proj.queue.indexOf(p.name)+1})</span>`;
+  const l = p.last; if(!l) return '';
+  const when = ` · ${l.secondi||0} s · ${time(l.ts)}`;
+  if(l.verified===true) return `<span class="chip ok" title="${esc(l.esito||'')}">✓ test superati${when}</span>`;
+  if(l.verified===false) return `<span class="chip ko" title="${esc(l.esito||'')}">✗ test non superati${when}</span>`;
+  const e = l.esito||'nessun esito';
+  const txt = e.startsWith('signal') ? 'domanda al Moderatore' : e.startsWith('result') ? 'chiuso senza test' : e;
+  return `<span class="chip warn" title="${esc(e)}">${esc(txt)}${when}</span>`;
+}
+function planLine(p){   // FA-06: tappe del piano e indicatore del progetto
+  const pl = p.plan; if(!pl) return '';
+  if(pl.error) return `<div class="plan"><small>piano delle tappe non valido: ${esc(pl.error)}</small></div>`;
+  const ind = p.indicator;
+  const where = pl.stato==='finito' ? 'tutte le tappe chiuse' :
+    `tappa ${esc(pl.id)}: ${esc(pl.titolo)}` + (pl.stato==='bloccata' ? ` · <b>bloccata</b> dopo ${pl.tentativi} tentativi <button class="small" data-unblock="${esc(p.name)}" data-id="${esc(pl.id)}">Riapri</button>`
+      : pl.stato==='non pronta' ? ' · <b>non pronta</b>: manca il criterio di accettazione'
+      : pl.tentativi ? ` · tentativo ${pl.tentativi+1} di ${pl.max_tentativi}` : '');
+  return `<div class="plan">
+    <div class="bar" role="progressbar" aria-label="tappe chiuse" aria-valuemin="0" aria-valuemax="${pl.total}" aria-valuenow="${pl.done}"><i style="width:${Math.round(100*pl.done/pl.total)}%"></i></div>
+    <small>Tappe chiuse ${pl.done} di ${pl.total} · ${where}</small>
+    ${ind ? `<small class="ind" title="Cambia solo con le misure, non con le tappe chiuse. Aggiornato il ${esc(ind.data||'')}">Indicatore di sviluppo ${esc(String(ind.indice))} su 100 · livello ${esc(ind.livello||'nessuno')}${ind.livello_nome?' ('+esc(ind.livello_nome)+')':''} · misure valide ${ind.misure_valide} di ${ind.parametri}${ind.veto?' · <b>veto attivo</b>':''}</small>` : ''}
+  </div>`;
+}
+function renderProjects(){
+  const box = $('#t-proj'), q = proj.queue||[];
+  const n = q.length + (proj.running?1:0);
+  $('#qn').style.display = n ? '' : 'none'; $('#qn').textContent = n;
+  const open = new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.n));
+  const form = $('#pform'), formOpen = form && !form.hidden, fName = form? $('#pname').value : '', fBrief = form? $('#pbrief').value : '';
+  const names = new Set((proj.items||[]).map(p=>p.name)); [...picked].forEach(x=>{ if(!names.has(x)) picked.delete(x); });
+  const hold = auto.hold && q.length ? `<div class="banner">Coda ripristinata dopo il riavvio del server: ${q.length} ${q.length===1?'progetto':'progetti'} in attesa (${esc(q.join(', '))}). ${auto.on ? 'Riparte da sola quando il PC è libero.' : 'L\'autonomia è spenta: riparte solo da qui.'}<button class="small okb" id="presume">▶ Riprendi coda</button></div>` : '';
+  box.innerHTML = `${hold}<h3>Cartella condivisa dei progetti</h3>
+    <div class="path"><code title="${esc(proj.path||'')}">${esc(proj.path||'')}</code><button class="small" id="pcopy">Copia</button></div>
+    <p class="dim" style="margin:0 0 8px">Una cartella per progetto. Scrivi la consegna nel file <code>${esc(proj.brief_name||'COMPITO.md')}</code> dentro la cartella: da qui la mandi allo swarm, che lavora un progetto alla volta e lo chiude solo se i test passano.</p>
+    <div class="ctrl">
+      <button class="primary small" id="pqueue">Metti in coda i selezionati</button>
+      <button class="small" id="ppick">Seleziona quelli senza esito</button>
+      <button class="small" id="pclear" ${q.length?'':'disabled'}>Svuota coda</button>
+      <button class="small" id="pnew">＋ Nuovo progetto</button>
+      <button class="small" id="pref" title="Rileggi la cartella">↻</button>
+    </div>
+    <div id="pform" ${formOpen?'':'hidden'}>
+      <input type="text" id="pname" placeholder="nome della cartella (minuscole, cifre, _)" maxlength="40">
+      <textarea id="pbrief" rows="4" placeholder="Consegna per lo swarm: cosa deve fare, quali file, come si verifica…"></textarea>
+      <div class="ctrl" style="margin-top:6px"><button class="primary small" id="pcreate">Crea cartella e consegna</button></div>
+    </div>
+    ${(proj.items||[]).map(p=>`<div class="proj ${p.running?'running':p.queued?'queued':''}">
+      <div class="top">
+        ${p.has_brief && !p.queued && !p.running ? `<input type="checkbox" data-n="${esc(p.name)}" ${picked.has(p.name)?'checked':''} aria-label="seleziona ${esc(p.name)}">` : ''}
+        <b>${esc(p.name)}</b> ${outcomeChip(p)}<span class="sp"></span>
+        ${p.has_brief ? `<button class="small" data-send="${esc(p.name)}" ${p.queued||p.running?'disabled':''}>Invia allo swarm</button>` : `<button class="small" data-write="${esc(p.name)}">Scrivi nel gruppo</button>`}
+      </div>
+      <small>${p.files}${p.capped?'+':''} file · ${p.tests} di test${p.mtime? ' · modificato '+new Date(p.mtime*1000).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : ''}${p.has_brief?'':' · senza consegna'}</small>
+      ${planLine(p)}
+      ${p.has_brief ? `<details data-n="${esc(p.name)}" ${open.has(p.name)?'open':''}><summary>consegna</summary><pre>${esc(p.brief)}</pre></details>` : ''}
+    </div>`).join('') || '<p class="dim">Nessun progetto nella cartella.</p>'}`;
+  $('#pname').value = fName; $('#pbrief').value = fBrief;
+  $('#pcopy').onclick = ()=>navigator.clipboard && navigator.clipboard.writeText(proj.path||'').then(()=>toast('Percorso copiato.'));
+  $('#pref').onclick = ()=>sendWS({type:'projects'});
+  const pr = $('#presume'); if(pr) pr.onclick = ()=>{ sendWS({type:'queue_resume'}); setChannel(GROUP); };
+  $('#pclear').onclick = ()=>sendWS({type:'queue_clear'});
+  $('#pnew').onclick = ()=>{ $('#pform').hidden = !$('#pform').hidden; };
+  $('#pcreate').onclick = ()=>{ sendWS({type:'project_new', name:$('#pname').value.trim(), brief:$('#pbrief').value}); $('#pname').value=''; $('#pbrief').value=''; $('#pform').hidden=true; };
+  $('#ppick').onclick = ()=>{ (proj.items||[]).forEach(p=>{ if(p.has_brief && !p.last && !p.queued && !p.running) picked.add(p.name); }); renderProjects(); };
+  $('#pqueue').onclick = ()=>{ if(!picked.size){ toast('Seleziona almeno un progetto con una consegna.'); return; }
+    sendWS({type:'queue_add', names:[...picked]}); picked.clear(); };
+  box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ c.checked ? picked.add(c.dataset.n) : picked.delete(c.dataset.n); });
+  box.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{ sendWS({type:'queue_add', names:[b.dataset.send]}); setChannel(GROUP); });
+  box.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=()=>sendWS({type:'stage_unblock', project:b.dataset.unblock, id:b.dataset.id}));
+  box.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{ setChannel(GROUP); setView('chat'); const i=$('#input'); i.value = `Nel progetto '${b.dataset.write}' (cartella condivisa): `; i.focus(); });
+}
+
+/* ================================================================ autonomia e proposte (FA-01, FA-02) */
+function when(ts){ return new Date((ts||0)*1000).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+function renderAuto(){
+  const c = $('#auto');
+  c.textContent = auto.on ? 'autonomia accesa' : 'autonomia spenta';
+  c.className = 'chip' + (auto.on ? ' on' : '');
+  c.title = auto.on ? (auto.why || 'A PC libero lo swarm riprende la coda ripristinata e scrive proposte. Non avvia compiti nuovi.') : 'Lo swarm lavora solo quando glielo chiedi. Fai clic per aprire le proposte e l\'interruttore.';
+  const sw = $('#autosw'); if(sw) sw.checked = !!auto.on;
+  const w = $('#autowhy'); if(w) w.textContent = auto.on ? (auto.why || 'accesa: prossimo controllo a breve') : 'spenta: lo swarm lavora solo quando glielo chiedi';
+}
+$('#auto').onclick = ()=>{ showLeft('prop'); setView('brain'); };
+$('#auto').onkeydown = ev=>{ if(ev.key==='Enter') $('#auto').onclick(); };
+function draft(id){ return pdraft[id] || (pdraft[id] = {open:false, note:''}); }
+const PFIELDS = {progetto:[['titolo','Titolo',0],['cartella','Cartella (minuscole, cifre, _)',0],['consegna','Consegna per lo swarm',7]],
+                 swarm:[['titolo','Titolo',0],['modifica','Che cosa cambiare',3],['misura','Come si misura l\'effetto',2]]};
+function propCard(p){
+  const d = draft(p.id), isNew = p.stato==='nuova';
+  const chip = {nuova:'<span class="chip q">da decidere</span>', approvata:'<span class="chip ok">✓ approvata</span>', rifiutata:'<span class="chip ko">✗ rifiutata</span>'}[p.stato] || '';
+  const src = (p.fonti||[]).map(f=>`<div class="src"><code>${esc(f)}</code> ${esc((p.fonti_testo||{})[f]||'')}</div>`).join('');
+  let body = p.tipo==='progetto'
+    ? `<div class="kv"><span>Cartella nella cartella condivisa</span><span><code>${esc(p.project||p.cartella)}</code></span></div>
+       <details data-n="${esc(p.id)}"><summary>consegna per lo swarm</summary><pre>${esc(p.consegna)}</pre></details>`
+    : `<p><b>Che cosa cambiare:</b> ${esc(p.modifica)}</p><p><b>Come si misura:</b> ${esc(p.misura)}</p>`;
+  let act = '';
+  if(isNew){
+    const ed = d.open ? `<div class="ed">${PFIELDS[p.tipo].map(([k,label,rows])=>{
+        const v = esc(d[k]!==undefined ? d[k] : (p[k]||''));
+        return `<label>${label}${rows ? `<textarea rows="${rows}" data-id="${esc(p.id)}" data-f="${k}">${v}</textarea>` : `<input type="text" data-id="${esc(p.id)}" data-f="${k}" value="${v}">`}</label>`; }).join('')}</div>` : '';
+    act = `${ed}<input type="text" class="note" data-id="${esc(p.id)}" data-f="note" maxlength="300" value="${esc(d.note||'')}" placeholder="Nota (facoltativa): perché approvi o rifiuti. La Rete di default la rilegge al prossimo ciclo.">
+      <div class="ctrl">
+        <button class="small okb" data-act="approva" data-id="${esc(p.id)}">${p.tipo==='progetto' ? '✓ Approva: crea il progetto' : '✓ Approva: registra'}</button>
+        ${p.tipo==='progetto' ? `<button class="small okb" data-act="coda" data-id="${esc(p.id)}">✓ Approva e metti in coda</button>` : ''}
+        <button class="small" data-act="modifica" data-id="${esc(p.id)}">${d.open ? 'Annulla modifiche' : '✎ Modifica'}</button>
+        <button class="small danger" data-act="rifiuta" data-id="${esc(p.id)}">✗ Rifiuta</button>
+      </div>`;
+  } else if(p.nota){ act = `<p class="dim">Nota del Moderatore: ${esc(p.nota)}</p>`; }
+  return `<div class="prop ${esc(p.stato)}">
+    <div class="top"><span class="chip">${p.tipo==='progetto' ? 'nuovo progetto' : 'modifica allo swarm'}</span><b>${esc(p.titolo)}</b>${chip}${p.modificata?'<span class="chip">modificata</span>':''}<small class="dim">${esc(p.id)} · ${when(p.ts)}</small></div>
+    <p>${esc(p.motivo)}</p>
+    <h4 style="margin-top:6px">Nasce da</h4>${src || '<span class="dim">nessuna fonte</span>'}
+    ${body}${act}</div>`;
+}
+function renderProposals(){
+  const box = $('#t-prop'), s = props.stats||{}, items = props.items||[];
+  $('#pn').style.display = s.nuove ? '' : 'none'; $('#pn').textContent = s.nuove||'';
+  const open = new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.n));
+  const c = (props.cycles||[])[0], set = props.settings||{};
+  const idle = st.state==='idle' && !proj.running;
+  let last = '<span class="dim">Nessun ciclo ancora.</span>';
+  if(c){
+    const bad = c.scartate||[];
+    last = `<div class="dim" style="font-size:12.5px">Ultimo ciclo ${when(c.ts)} · avviato ${c.trigger==='autonomo'?'in autonomia':'dal Moderatore'} · ${Math.round(c.secondi||0)} s${c.gross_j!=null?' · '+(c.gross_j/1000).toFixed(1)+' kJ':''} · ${c.proposte||0} proposte accettate${c.esito && c.esito!=='ok' ? ' · '+esc(c.esito) : ''}</div>` +
+      (bad.length ? `<details data-n="scartate" ${open.has('scartate')?'open':''}><summary>${bad.length} scartate dal controllo automatico</summary>${bad.map(b=>`<div class="src"><b>${esc(b.titolo)}</b>: ${esc(b.perche)}</div>`).join('')}</details>` : '');
+  }
+  const news = items.filter(p=>p.stato==='nuova'), done = items.filter(p=>p.stato!=='nuova');
+  box.innerHTML = `<h3>Proposte della Rete di default</h3>
+    <p class="dim" style="margin:0 0 6px">A swarm fermo la Rete di default rilegge esiti dei progetti, compiti ed eventi e propone miglioramenti dello swarm o nuovi progetti. Non avvia nulla: ogni proposta aspetta la tua decisione. Una modifica allo swarm approvata resta una nota da realizzare e misurare a parte.</p>
+    <label class="sw"><input type="checkbox" id="autosw" ${auto.on?'checked':''}><span><b>Autonomia</b> <span class="dim">· a PC libero riprende la coda ripristinata dopo un riavvio e scrive proposte (al più ogni ${set.intervallo_h||'?'} h, mai con ${set.max_in_attesa||'?'} proposte da decidere). Non avvia compiti nuovi. Stop la spegne.</span><br><small id="autowhy" class="dim"></small></span></label>
+    <div class="ctrl"><button class="primary small" id="pgen" ${props.available && idle && !props.busy ? '' : 'disabled'}>${props.busy ? 'Sto scrivendo proposte…' : 'Scrivi proposte ora'}</button>
+      <span class="dim" style="font-size:12.5px">${s.nuove||0} da decidere · ${s.approvate||0} approvate · ${s.rifiutate||0} rifiutate${s.utili_pct!=null ? ' · giudicate utili '+s.utili_pct+'%' : ''}${props.model ? ' · modello '+esc(shortModel(props.model)) : ''}</span></div>
+    <div style="margin-top:6px">${last}</div>
+    ${news.length ? `<h4>Da decidere (${news.length})</h4>` + news.map(propCard).join('') : ''}
+    ${done.length ? `<h4>Già decise (${done.length})</h4>` + done.map(propCard).join('') : ''}
+    ${items.length ? '' : '<p class="dim" style="margin-top:10px">Nessuna proposta. Premi «Scrivi proposte ora» oppure accendi l\'autonomia.</p>'}`;
+  box.querySelectorAll('details').forEach(d=>{ if(open.has(d.dataset.n)) d.open = true; });
+  $('#autosw').onchange = ev=>sendWS({type:'autonomy', on: ev.target.checked});
+  $('#pgen').onclick = ()=>sendWS({type:'propose'});
+  box.oninput = ev=>{ const t = ev.target; if(t.dataset && t.dataset.f) draft(t.dataset.id)[t.dataset.f] = t.value; };
+  box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const id = b.dataset.id, a = b.dataset.act, d = draft(id), p = items.find(x=>x.id===id); if(!p) return;
+    if(a==='modifica'){ if(d.open){ PFIELDS[p.tipo].forEach(([k])=>delete d[k]); } d.open = !d.open; renderProposals(); return; }
+    let edit = null;
+    if(d.open){ edit = {}; PFIELDS[p.tipo].forEach(([k])=>{ if(d[k]!==undefined) edit[k] = d[k]; }); }
+    sendWS({type:'proposal_decide', id, action: a==='rifiuta' ? 'rifiuta' : 'approva', note: d.note||'', edit, queue: a==='coda'});
+  });
+  renderAuto();
+}
+
+/* ================================================================ chat */
+function chOf(e){ return e.channel || GROUP; }
+function pane(ch){
+  if(!panes[ch]){
+    const d = document.createElement('div'); d.className = 'pane'; d.dataset.ch = ch;
+    const a = agents.find(x=>x.name===ch);
+    d.innerHTML = `<div class="empty">${ch===GROUP ? 'Scrivi qui un compito per tutto lo swarm, oppure manda un progetto dalla scheda Progetti.' : `Chat diretta con ${esc(ch)}${a? ' ('+esc(a.area)+')' : ''}. Risponde solo questo agente; può leggere i file ma non modificarli.`}</div>`;
+    $('#panes').appendChild(d); panes[ch] = d; unread[ch] = 0;
+  }
+  return panes[ch];
+}
+function atBottom(p){ return p.scrollHeight - p.scrollTop - p.clientHeight < 90; }
+function renderTabs(){
+  const run = st.state!=='idle' ? (st.channel||GROUP) : null;
+  const tab = (ch, label, extra)=>`<button data-ch="${esc(ch)}" class="${ch===channel?'on':''}">${label}${extra||''}${run===ch?'<span class="spin"></span>':''}${unread[ch]?`<span class="n">${unread[ch]}</span>`:''}</button>`;
+  $('#chtabs').innerHTML = tab(GROUP, '👥 Gruppo') + agents.map(a=>tab(a.name, `<span class="dot" style="background:${a.color||'#999'}" title="${esc(a.area)} · ${esc(shortModel(a.model))}"></span>${esc(a.name)}`)).join('');
+  document.querySelectorAll('#chtabs button').forEach(b=>b.onclick=()=>setChannel(b.dataset.ch));
+}
+function setChannel(ch){
+  channel = ch; pane(ch); unread[ch] = 0;
+  for(const k in panes) panes[k].classList.toggle('on', k===ch);
+  const a = agents.find(x=>x.name===ch);
+  $('#chhint').textContent = ch===GROUP
+    ? 'Chat di gruppo: il messaggio entra dal Talamo e segue le connessioni del cervello (Architetto → Coder → Revisore).'
+    : `Chat diretta con ${ch}${a? ' · '+a.area+' · '+shortModel(a.model) : ''}. Sola lettura: può leggere i file, non scrive e non esegue comandi. Il lavoro sui file parte dalla chat di gruppo.`;
+  $('#input').placeholder = ch===GROUP ? 'Compito o istruzioni per lo swarm… (Invio = invia, Maiusc+Invio = a capo)' : `Scrivi a ${ch}… (Invio = invia, Maiusc+Invio = a capo)`;
+  renderTabs(); panes[ch].scrollTop = panes[ch].scrollHeight;
+}
+function setView(v){ document.body.className = 'v-'+v; document.querySelectorAll('#viewsw button').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); }
+document.querySelectorAll('#viewsw button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+function toolHTML(t){
+  const err = (t.result||'').startsWith('ERRORE') || (t.result||'').startsWith('COMANDO RIFIUTATO');
+  const args = Object.entries(t.args||{}).map(([k,v])=>{ v = typeof v === 'string' ? v : JSON.stringify(v); return `${k}: ${v.length>4000? v.slice(0,4000)+'\n…' : v}`; }).join('\n');
+  const head = `${esc(t.name)} ${esc(t.brief || Object.entries(t.args||{}).filter(([k])=>!['content','new_text','old_text'].includes(k)).map(([k,v])=>`${k}=${String(v).slice(0,60)}`).join(', '))}`;
+  return `<details class="tool${err?' err':''}"><summary>🔧 ${head}${t.result===undefined?' …':''}</summary><pre>${esc(args)}</pre>${t.result!==undefined?`<pre>→ ${esc(t.result)}</pre>`:''}</details>`;
+}
+function entryEl(e){
+  let el = document.getElementById('e-'+e.id);
+  if(!el){
+    const p = pane(chOf(e)); const em = p.querySelector('.empty'); if(em) em.remove();
+    el = document.createElement('div'); el.id = 'e-'+e.id; p.appendChild(el);
+  }
+  return el;
+}
+function renderEntry(e){
+  const el = entryEl(e);
+  if(e.kind === 'user'){
+    el.className = 'msg user';
+    if(e.project) el.innerHTML = `<div class="who">Moderatore <small>${time(e.ts)} → progetto «${esc(e.project)}»</small></div><details><summary>consegna inviata (${e.text.length} caratteri)</summary><pre>${esc(e.text)}</pre></details>`;
+    else el.innerHTML = `<div class="who">Moderatore <small>${time(e.ts)}${e.channel?' → '+esc(e.channel):''}</small></div><div class="body">${esc(e.text)}</div>`;
+  } else if(e.kind === 'system'){
+    el.className = 'msg system ' + (e.level||''); el.textContent = e.text;
+  } else {
+    el.className = 'msg agent'; el.style.borderLeftColor = colors[e.agent] || '#999';
+    const s = e.stats && e.stats.gen_tps ? `<div class="stats">${e.stats.gen_tps} tok/s · prompt ${e.stats.prompt_tokens} tok (${e.stats.ctx_pct}% ctx) · carico ${e.stats.load_s}s</div>` : '';
+    el.innerHTML = `<div class="who" style="color:${colors[e.agent]||'#ccc'}">${esc(e.agent)} <small>${e.area?esc(e.area)+' · ':''}${esc(shortModel(e.model))} · ${time(e.ts)}</small></div>
+      ${e.thinking?`<details class="think"><summary>💭 ragionamento (${e.thinking.length} car.)</summary><pre>${esc(e.thinking)}</pre></details>`:''}
+      ${(e.tools||[]).map(toolHTML).join('')}
+      <div class="body">${esc(e.text)}</div>${s}`;
+  }
+  return el;
+}
+function addEntry(e, live){
+  const ch = chOf(e), p = pane(ch), b = atBottom(p);
+  delete streams[e.id]; renderEntry(e);
+  if(b || !live) p.scrollTop = p.scrollHeight;
+  if(live && ch!==channel){ unread[ch] = (unread[ch]||0)+1; renderTabs(); }
+}
+function startStream(e){
+  const el = entryEl(e), p = pane(chOf(e));
+  el.className = 'msg agent streaming'; el.style.borderLeftColor = colors[e.agent] || '#999';
+  el.innerHTML = `<div class="who" style="color:${colors[e.agent]||'#ccc'}">${esc(e.agent)} <small>${e.area?esc(e.area)+' · ':''}${esc(shortModel(e.model))} · ${time(e.ts)} · in corso…</small></div>
+    <details class="think" style="display:none"><summary>💭 ragionamento</summary><pre></pre></details>
+    <div class="items"></div><div class="body"></div>`;
+  streams[e.id] = {el, p, curBody: el.querySelector('.body'), tools: []};
+  p.scrollTop = p.scrollHeight;
+}
+function onDelta(m){
+  const s = streams[m.id]; if(!s) return; const b = atBottom(s.p);
+  if(m.field === 'thinking'){ const d = s.el.querySelector('.think'); d.style.display=''; d.querySelector('pre').textContent += m.text; }
+  else s.curBody.textContent += m.text;
+  if(b) s.p.scrollTop = s.p.scrollHeight;
+}
+function onTool(m, isResult){
+  const s = streams[m.id]; if(!s) return; const b = atBottom(s.p);
+  if(!isResult){
+    const items = s.el.querySelector('.items');
+    if(s.curBody.textContent.trim()){ const d = document.createElement('div'); d.className='body'; d.textContent = s.curBody.textContent; items.appendChild(d); s.curBody.textContent=''; }
+    const t = {name:m.name, args:m.args}; const w = document.createElement('div'); w.innerHTML = toolHTML(t);
+    items.appendChild(w); s.tools.push({t, w});
+  } else {
+    const last = [...s.tools].reverse().find(x=>x.t.name===m.name && x.t.result===undefined);
+    if(last){ last.t.result = m.result; last.w.innerHTML = toolHTML(last.t); }
+  }
+  if(b) s.p.scrollTop = s.p.scrollHeight;
+}
+
+function setState(m){
+  st = Object.assign({}, st, m);
+  const e = $('#state'); e.textContent = {idle:'libero', running:'al lavoro', paused:'in pausa'}[st.state] || st.state; e.className = st.state;
+  $('#detail').textContent = [st.project? `progetto ${st.project}` : '', st.detail||'', st.loaded_model? `in memoria: ${shortModel(st.loaded_model)}` : ''].filter(Boolean).join('  ·  ');
+  const pg = $('#pgen'); if(pg) pg.disabled = !(props.available && st.state==='idle' && !proj.running && !props.busy);
+  updateBrain(); renderTabs(); if(sel) renderArea();
+}
+function meter(label, val, max, unit, warnAt, critAt){
+  const pct = max? Math.min(100, 100*val/max) : 0, cls = pct>=critAt?'crit':pct>=warnAt?'hi':'';
+  return `<div class="meter ${cls}">${label}<div class="bar"><div style="width:${pct}%"></div></div><span>${val}/${max} ${unit}</span></div>`;
+}
+function onStats(s){
+  $('#res').innerHTML = meter('RAM', s.ram_used_gb, s.ram_total_gb, 'GB', 80, 92) +
+    (s.vram_total_gb!==undefined ? meter('VRAM', s.vram_used_gb, s.vram_total_gb, 'GB', 95, 99) : '') +
+    `<div class="meter">CPU <span>${s.cpu_pct}%</span></div>` +
+    (s.gpu_util!==undefined ? `<div class="meter">GPU <span>${s.gpu_util}% · ${s.gpu_temp}°C</span></div>` : '') +
+    `<div class="meter">paging <span>${s.swap_pct}%</span></div>` +
+    `<div class="meter">disco libero <span style="color:${s.disk_free_gb<10?'var(--warn)':''}">${s.disk_free_gb} GB</span></div>`;
+}
+
+function renderApproval(a){
+  const box = $('#approvals');
+  const d = document.createElement('div'); d.className='approval'; d.id='ap-'+a.id;
+  const r = a.risk || {};
+  const why = [r.rule_why ? 'regole: '+(r.rule||'nessuna decisione')+' – '+r.rule_why : (r.rule? 'regole: '+r.rule : ''),
+               r.llm ? 'modello: '+r.llm+(r.llm_why? ' – '+r.llm_why : '') : (r.llm_why||'')].filter(Boolean).join(' · ');
+  const risk = a.risk ? `<div class="risk ${esc(r.final||'ASK')}">Amigdala: <b>${esc(r.final||'ASK')}</b> ${esc(why)}</div>` : '';
+  d.innerHTML = `<b>${esc(a.agent)}</b> vuole eseguire:<code>${esc(a.command)}</code><small class="dim">in ${esc(a.cwd)}</small>
+    ${risk}
+    <input type="text" placeholder="nota per l'agente (opzionale)">
+    <div class="ctrl"><button class="okb">✓ Approva</button><button class="danger">✗ Rifiuta</button></div>`;
+  const send = ok => sendWS({type:'approve', id:a.id, ok, note:d.querySelector('input').value});
+  d.querySelector('.okb').onclick = ()=>send(true);
+  d.querySelector('.danger').onclick = ()=>send(false);
+  box.appendChild(d);
+}
+function renderSnaps(items){
+  const box = $('#snaplist');
+  if(!items || !items.length){ box.innerHTML = '<small class="dim">nessuna</small>'; return; }
+  box.innerHTML = '';
+  items.slice(-8).reverse().forEach(s=>{
+    const d = document.createElement('div'); d.className = 'snap';
+    d.innerHTML = `<span title="${esc(s.label)}">${time(s.ts)} · ${s.files} file · ${esc(s.label||'')}</span><button class="small">↶ Ripristina</button>`;
+    d.querySelector('button').onclick = ()=>{
+      if(confirm(`Riportare il workspace allo stato delle ${time(s.ts)}?\nI file cambiati dopo tornano indietro e quelli nuovi vengono rimossi. Prima viene presa un'istantanea dello stato attuale, quindi si può annullare.`))
+        sendWS({type:'restore', id:s.id});
+    };
+    box.appendChild(d);
+  });
+}
+function renderSettings(){
+  const optsModels = s => models.map(m=>`<option ${m===s?'selected':''}>${esc(m)}</option>`).join('');
+  $('#settings').innerHTML = `
+    <label>Workspace (cartella condivisa)<input type="text" id="s-ws" value="${esc(cfg.workspace)}"></label>
+    <label>Cartelle scrivibili (una per riga)<textarea id="s-wr" style="min-height:50px">${esc((cfg.write_roots||[]).join('\n'))}</textarea></label>
+    <label>Cartelle leggibili (una per riga)<textarea id="s-rr" style="min-height:50px">${esc((cfg.read_roots||[]).join('\n'))}</textarea></label>
+    <div class="row2">
+      <label>Turni automatici max<input type="number" id="s-turns" value="${cfg.max_auto_turns}" min="1" max="50"></label>
+      <label>Passi strumenti/turno<input type="number" id="s-steps" value="${cfg.max_tool_steps}" min="1" max="40"></label>
+    </div>
+    <label>Parla per primo (motore classico)<select id="s-first">${cfg.agents.map(a=>`<option ${a.name===cfg.first_speaker?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>
+    <label><input type="checkbox" id="s-auto" ${cfg.auto_approve_commands?'checked':''}> Approva comandi automaticamente (sconsigliato)</label>
+    ${cfg.agents.map((a,i)=>`<div class="agentcfg" style="border-color:${esc(a.color)}">
+      <b style="color:${esc(a.color)}">${esc(a.name)}</b>
+      <label>Modello<select id="a${i}-model">${optsModels(a.model)}</select></label>
+      <div class="row2">
+        <label>Contesto (num_ctx)<input type="number" id="a${i}-ctx" value="${a.num_ctx}" step="4096" min="4096" max="65536"></label>
+        <label>Temperatura<input type="number" id="a${i}-temp" value="${a.temperature}" step="0.1" min="0" max="1.5"></label>
+      </div>
+      <label>Ragionamento (think)<select id="a${i}-think">
+        <option value="null" ${a.think===null?'selected':''}>non supportato / default</option>
+        <option value="&quot;first&quot;" ${a.think==='first'?'selected':''}>solo primo passo del turno</option>
+        <option value="true" ${a.think===true?'selected':''}>sempre (lento: migliaia di token)</option>
+        <option value="false" ${a.think===false?'selected':''}>disattivo</option></select></label>
+      <label>Ruolo (prompt)<textarea id="a${i}-role">${esc(a.role)}</textarea></label>
+    </div>`).join('')}`;
+}
+function saveSettings(){
+  const lines = id => $(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const out = {workspace:$('#s-ws').value.trim(), write_roots:lines('#s-wr'), read_roots:lines('#s-rr'),
+    max_auto_turns:+$('#s-turns').value, max_tool_steps:+$('#s-steps').value,
+    first_speaker:$('#s-first').value, auto_approve_commands:$('#s-auto').checked,
+    agents: cfg.agents.map((a,i)=>({name:a.name, model:$(`#a${i}-model`).value, num_ctx:+$(`#a${i}-ctx`).value,
+      temperature:+$(`#a${i}-temp`).value, think:JSON.parse($(`#a${i}-think`).value), role:$(`#a${i}-role`).value}))};
+  sendWS({type:'update_config', cfg:out});
+}
+
+function applyCfg(c){ cfg = c; c.agents.forEach(a=>{ if(!colors[a.name]) colors[a.name]=a.color; }); renderSettings(); }
+function applyBrain(b){
+  brain = b || brain; agents = []; agentArea = {};
+  brain.nodes.forEach(n=>{ if(n.kind==='llm'){ agents.push({name:n.agent, area:n.name, model:n.model, color:n.color}); agentArea[n.agent]=n.name; if(n.color) colors[n.agent]=n.color; } });
+  if(sel && !nodeOf(sel)) sel = null;
+  drawBrain(); renderArea(); renderTabs();
+}
+function resetPanes(){ for(const k in panes){ panes[k].remove(); delete panes[k]; } for(const k in streams) delete streams[k]; pane(GROUP); agents.forEach(a=>pane(a.name)); }
+
+function connect(){
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.onopen = ()=>{ $('#conn').textContent='● connesso'; $('#conn').style.color='var(--ok)'; };
+  ws.onclose = ()=>{ $('#conn').textContent='○ disconnesso – riconnessione…'; $('#conn').style.color='var(--err)'; setTimeout(connect, 2000); };
+  ws.onmessage = ev => {
+    const m = JSON.parse(ev.data);
+    switch(m.type){
+      case 'init':
+        models = m.models; colors = {}; applyCfg(m.cfg);
+        counters = m.brain_state || counters; feed = (m.brain_state && m.brain_state.feed || []).slice().reverse();
+        st = {state:m.state, detail:m.detail, agent:m.agent, loaded_model:m.loaded_model, channel:m.channel, project:m.project};
+        applyBrain(m.brain); renderFeed();
+        resetPanes(); $('#approvals').innerHTML='';
+        m.transcript.forEach(e=>addEntry(e, false));
+        auto = m.auto || auto; props = m.proposals || props;
+        proj = m.projects || proj; renderProjects(); renderProposals();
+        renderSnaps(m.snapshots); m.approvals.forEach(renderApproval);
+        setState({}); setChannel(panes[channel] ? channel : GROUP); break;
+      case 'entry': addEntry(m.entry, true); break;
+      case 'stream_start': startStream(m.entry); break;
+      case 'delta': onDelta(m); break;
+      case 'tool_call': onTool(m,false); break;
+      case 'tool_result': onTool(m,true); break;
+      case 'state': setState(m); break;
+      case 'stats': onStats(m.stats); break;
+      case 'llm_stats': { const s=m.stats; $('#llm').textContent = `${s.model} · ${s.gen_tps} tok/s · prompt ${s.prompt_tokens} tok · contesto ${s.ctx_pct}% · ${s.wall_s}s`; break; }
+      case 'approval': renderApproval(m); if(document.body.className==='v-brain' && matchMedia('(max-width:1000px)').matches) toast('C\'è un comando da approvare nella chat.'); break;
+      case 'approval_done': { const d=document.getElementById('ap-'+m.id); if(d) d.remove(); break; }
+      case 'config': applyCfg(m.cfg); if(m.brain) applyBrain(m.brain); break;
+      case 'snapshots': renderSnaps(m.items); break;
+      case 'projects': { const r = proj.running; proj = m; renderProjects(); if(r!==proj.running) renderProposals(); break; }
+      case 'auto': { const h = auto.hold, q = auto.queue; auto = m; renderAuto(); if(h!==auto.hold || q!==auto.queue) renderProjects(); break; }
+      case 'proposals': { const ids = new Set((m.items||[]).filter(p=>p.stato==='nuova').map(p=>p.id));
+        for(const k in pdraft) if(!ids.has(k)) delete pdraft[k];
+        props = m; renderProposals(); updateBrain(); break; }
+      case 'busy': toast(m.why); if(m.text && !$('#input').value){ $('#input').value = m.text; } break;
+      case 'brain': {
+        counters = m.counters || counters; const e = m.ev;
+        if(!e.quiet){ feed.unshift(e); if(feed.length>120) feed.pop(); renderFeed(); }
+        if(e.k==='msg') fire(e.from, e.to, e.edge);
+        else if(e.k==='drop') flash(e.from, 'flash-ko');
+        else if(e.k==='gate') flash('Cervelletto', e.ok?'flash-ok':'flash-ko');
+        else if(e.k==='amigdala') flash('Amigdala', e.final==='BLOCK'?'flash-ko':'flash');
+        else if(e.area) flash(e.area);
+        updateBrain(); if(e.k!=='tool') renderArea(); break; }
+      case 'reset':
+        resetPanes(); feed = []; counters = m.brain_state || {areas:{}, edges:{}};
+        if(m.brain) applyBrain(m.brain); renderFeed(); renderArea(); setChannel(GROUP); break;
+    }
+  };
+}
+function send(){
+  const text = $('#input').value.trim(); if(!text) return;
+  sendWS({type:'message', text, target:'auto', channel: channel===GROUP ? null : channel});
+  $('#input').value='';
+}
+$('#send').onclick = send;
+$('#input').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); }});
+$('#pause').onclick = ()=>sendWS({type:'pause'});
+$('#resume').onclick = ()=>sendWS({type:'resume'});
+$('#stop').onclick = ()=>sendWS({type:'stop'});
+$('#unload').onclick = ()=>sendWS({type:'unload'});
+$('#newsess').onclick = ()=>{ if(confirm('Iniziare una nuova sessione? La chat attuale resta salvata in sessions/.')) sendWS({type:'new_session'}); };
+$('#gear').onclick = ()=>$('#drawer').classList.toggle('on');
+$('#dclose').onclick = ()=>$('#drawer').classList.remove('on');
+$('#save').onclick = saveSettings;
+pane(GROUP); setChannel(GROUP); renderArea(); renderFeed();
+connect();
+</script>
+</body>
+</html>

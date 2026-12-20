@@ -1,0 +1,31 @@
+{
+  "sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+  "unittest": "OK",
+  "benchmark": [
+    "mode,mean_verified_of_240,mean_kwh,mean_verified_per_kwh,mean_p95_seconds",
+    "fixed,170.4667,0.1277,1334.6619,657.4653",
+    "load,176.0667,0.1067,1650.4083,20.4872",
+    "adaptive,193.1,0.0954,2025.9776,152.9883",
+    "bounded,191.1333,0.0969,1972.6238,29.1465"
+  ],
+  "demo": "notebook",
+  "stale": "DEFER",
+  "synthetic": [
+    {
+      "occupied": 0,
+      "cpm": "PROPOSAL",
+      "fits_F2": true
+    },
+    {
+      "occupied": 1,
+      "cpm": "PROPOSAL",
+      "fits_F2": true
+    },
+    {
+      "occupied": 2,
+      "cpm": "PROPOSAL",
+      "fits_F2": false
+    }
+  ],
+  "low_memory": "DEFER"
+}

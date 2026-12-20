@@ -1,0 +1,6 @@
+This is a sample text for testing word statistics.
+The text contains repeated words like 'text' and 'words'.
+This is a simple test file to check word counting functionality.
+The quick brown fox jumps over the lazy dog.
+A quick brown fox is jumping over a lazy dog.
+Text processing is useful for analyzing word frequencies.

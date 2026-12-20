@@ -1,0 +1,10 @@
+{
+  "job":{"role":"review","private":true,"max_eta_s":30,"extra_mib":1024},
+  "allowed":[["desktop","qwen3:4b","review"],["notebook","llama3.2:3b","review"]],
+  "nodes":[
+    {"id":"desktop","model":"qwen3:4b","timestamp":998,"local":true,"veto":false,
+     "free_mib":4096,"wait_s":25,"profiles":{"review":{"seconds":8,"quality":0.86,"joules":1440}}},
+    {"id":"notebook","model":"llama3.2:3b","timestamp":999,"local":true,"veto":false,
+     "free_mib":2048,"wait_s":0,"profiles":{"review":{"seconds":13,"quality":0.75,"joules":1040}}}
+  ]
+}

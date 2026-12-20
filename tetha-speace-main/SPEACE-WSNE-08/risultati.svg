@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510">
+<title>Conservazione, apprendimento e sostituzione delle risposte</title>
+<rect width="1040" height="510" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#192c40">
+<text x="28" y="36" text-anchor="start" font-size="25" font-weight="600">Conservare le competenze e cambiare le risposte</text>
+<text x="28" y="64" text-anchor="start" font-size="15" font-weight="400">Ambiente variabile · dieci semi e tre politiche per seme. Ogni colonna usa una propria scala.</text>
+<text x="22" y="161" text-anchor="start" font-size="15" font-weight="600">B   Senza SI</text>
+<line x1="22" y1="194" x2="1012" y2="194" stroke="#dbe1e6" stroke-width="1"/>
+<text x="22" y="229" text-anchor="start" font-size="15" font-weight="600">S   SI sempre</text>
+<line x1="22" y1="262" x2="1012" y2="262" stroke="#dbe1e6" stroke-width="1"/>
+<text x="22" y="297" text-anchor="start" font-size="15" font-weight="600">G   SI sotto soglia</text>
+<line x1="22" y1="330" x2="1012" y2="330" stroke="#dbe1e6" stroke-width="1"/>
+<text x="22" y="365" text-anchor="start" font-size="15" font-weight="600">A   SI con rilascio</text>
+<line x1="22" y1="398" x2="1012" y2="398" stroke="#dbe1e6" stroke-width="1"/>
+<text x="195" y="103" text-anchor="start" font-size="16" font-weight="600">Rientro dopo la pausa</text>
+<text x="195" y="123" text-anchor="start" font-size="13" font-weight="400">MSE · minore è meglio</text>
+<line x1="195" y1="148" x2="365" y2="148" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="148" x2="349.85979314244037" y2="148" stroke="#1e6187" stroke-width="10"/>
+<text x="377" y="153" text-anchor="start" font-size="14" font-weight="400">0,15173</text>
+<line x1="195" y1="168" x2="365" y2="168" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="168" x2="352.4074074074074" y2="168" stroke="#ba4e23" stroke-width="10"/>
+<text x="377" y="173" text-anchor="start" font-size="14" font-weight="400">0,15423</text>
+<line x1="195" y1="216" x2="365" y2="216" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="216" x2="295.84560659180994" y2="216" stroke="#1e6187" stroke-width="10"/>
+<text x="377" y="221" text-anchor="start" font-size="14" font-weight="400">0,09881</text>
+<line x1="195" y1="236" x2="365" y2="236" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="236" x2="295.03631638416795" y2="236" stroke="#ba4e23" stroke-width="10"/>
+<text x="377" y="241" text-anchor="start" font-size="14" font-weight="400">0,09801</text>
+<line x1="195" y1="284" x2="365" y2="284" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="284" x2="301.91130635262186" y2="284" stroke="#1e6187" stroke-width="10"/>
+<text x="377" y="289" text-anchor="start" font-size="14" font-weight="400">0,10475</text>
+<line x1="195" y1="304" x2="365" y2="304" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="304" x2="291.2890135442548" y2="304" stroke="#ba4e23" stroke-width="10"/>
+<text x="377" y="309" text-anchor="start" font-size="14" font-weight="400">0,09434</text>
+<line x1="195" y1="352" x2="365" y2="352" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="352" x2="300.3236100571551" y2="352" stroke="#1e6187" stroke-width="10"/>
+<text x="377" y="357" text-anchor="start" font-size="14" font-weight="400">0,10320</text>
+<line x1="195" y1="372" x2="365" y2="372" stroke="#edf1f4" stroke-width="10"/>
+<line x1="195" y1="372" x2="292.7309203081885" y2="372" stroke="#ba4e23" stroke-width="10"/>
+<text x="377" y="377" text-anchor="start" font-size="14" font-weight="400">0,09576</text>
+<text x="473" y="103" text-anchor="start" font-size="16" font-weight="600">Nuova regola a 24 passi</text>
+<text x="473" y="123" text-anchor="start" font-size="13" font-weight="400">MSE · minore è meglio</text>
+<line x1="473" y1="148" x2="643" y2="148" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="148" x2="503.5881007135418" y2="148" stroke="#1e6187" stroke-width="10"/>
+<text x="655" y="153" text-anchor="start" font-size="14" font-weight="400">0,00637</text>
+<line x1="473" y1="168" x2="643" y2="168" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="168" x2="501.3778684115879" y2="168" stroke="#ba4e23" stroke-width="10"/>
+<text x="655" y="173" text-anchor="start" font-size="14" font-weight="400">0,00591</text>
+<line x1="473" y1="216" x2="643" y2="216" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="216" x2="604.0854443736589" y2="216" stroke="#1e6187" stroke-width="10"/>
+<text x="655" y="221" text-anchor="start" font-size="14" font-weight="400">0,02731</text>
+<line x1="473" y1="236" x2="643" y2="236" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="236" x2="601.1782397175443" y2="236" stroke="#ba4e23" stroke-width="10"/>
+<text x="655" y="241" text-anchor="start" font-size="14" font-weight="400">0,02670</text>
+<line x1="473" y1="284" x2="643" y2="284" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="284" x2="623.1236515892704" y2="284" stroke="#1e6187" stroke-width="10"/>
+<text x="655" y="289" text-anchor="start" font-size="14" font-weight="400">0,03127</text>
+<line x1="473" y1="304" x2="643" y2="304" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="304" x2="625.763177435173" y2="304" stroke="#ba4e23" stroke-width="10"/>
+<text x="655" y="309" text-anchor="start" font-size="14" font-weight="400">0,03182</text>
+<line x1="473" y1="352" x2="643" y2="352" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="352" x2="628.7863716634126" y2="352" stroke="#1e6187" stroke-width="10"/>
+<text x="655" y="357" text-anchor="start" font-size="14" font-weight="400">0,03245</text>
+<line x1="473" y1="372" x2="643" y2="372" stroke="#edf1f4" stroke-width="10"/>
+<line x1="473" y1="372" x2="630.4074074074074" y2="372" stroke="#ba4e23" stroke-width="10"/>
+<text x="655" y="377" text-anchor="start" font-size="14" font-weight="400">0,03279</text>
+<text x="751" y="103" text-anchor="start" font-size="16" font-weight="600">Sostituzione persistente</text>
+<text x="751" y="123" text-anchor="start" font-size="13" font-weight="400">Quota · maggiore è meglio</text>
+<line x1="751" y1="148" x2="921" y2="148" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="148" x2="904.0" y2="148" stroke="#1e6187" stroke-width="10"/>
+<text x="933" y="153" text-anchor="start" font-size="14" font-weight="400">90,0%</text>
+<line x1="751" y1="168" x2="921" y2="168" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="168" x2="902.1111111111111" y2="168" stroke="#ba4e23" stroke-width="10"/>
+<text x="933" y="173" text-anchor="start" font-size="14" font-weight="400">88,9%</text>
+<line x1="751" y1="216" x2="921" y2="216" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="216" x2="758.5555555555555" y2="216" stroke="#1e6187" stroke-width="10"/>
+<text x="933" y="221" text-anchor="start" font-size="14" font-weight="400">4,4%</text>
+<line x1="751" y1="236" x2="921" y2="236" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="236" x2="760.4444444444445" y2="236" stroke="#ba4e23" stroke-width="10"/>
+<text x="933" y="241" text-anchor="start" font-size="14" font-weight="400">5,6%</text>
+<line x1="751" y1="284" x2="921" y2="284" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="284" x2="751.0" y2="284" stroke="#1e6187" stroke-width="10"/>
+<text x="933" y="289" text-anchor="start" font-size="14" font-weight="400">0,0%</text>
+<line x1="751" y1="304" x2="921" y2="304" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="304" x2="751.0" y2="304" stroke="#ba4e23" stroke-width="10"/>
+<text x="933" y="309" text-anchor="start" font-size="14" font-weight="400">0,0%</text>
+<line x1="751" y1="352" x2="921" y2="352" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="352" x2="758.5555555555555" y2="352" stroke="#1e6187" stroke-width="10"/>
+<text x="933" y="357" text-anchor="start" font-size="14" font-weight="400">4,4%</text>
+<line x1="751" y1="372" x2="921" y2="372" stroke="#edf1f4" stroke-width="10"/>
+<line x1="751" y1="372" x2="758.5555555555555" y2="372" stroke="#ba4e23" stroke-width="10"/>
+<text x="933" y="377" text-anchor="start" font-size="14" font-weight="400">4,4%</text>
+<line x1="26" y1="428" x2="58" y2="428" stroke="#1e6187" stroke-width="10"/>
+<text x="70" y="433" text-anchor="start" font-size="15" font-weight="400">F · regolatore congelato</text>
+<line x1="347" y1="428" x2="379" y2="428" stroke="#ba4e23" stroke-width="10"/>
+<text x="392" y="433" text-anchor="start" font-size="15" font-weight="400">E2 · regolatore attivato da eventi</text>
+<text x="25" y="473" text-anchor="start" font-size="14" font-weight="400">Il rientro riguarda seno e differenza assoluta. I tre cambi coinvolgono prodotto e media quadratica.</text>
+<text x="25" y="495" text-anchor="start" font-size="14" font-weight="400">Una sostituzione persistente supera i criteri sia dopo 24 passi sia prima della visita successiva.</text>
+</g></svg>

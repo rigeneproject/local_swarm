@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 0.494,
+ "passed": false,
+ "wall_s": 0.0,
+ "metrics": {
+  "gen_tps_32k": 9.7,
+  "long_gen_tps_32k": 7.3,
+  "free_ram_65k_gb": 4.3,
+  "load_s": 20.6
+ },
+ "cases": [
+  {
+   "model": "inkling-2-mini:latest",
+   "ctx": 8192,
+   "load_s": 21.7,
+   "gen_tps": 10.2,
+   "gen_tokens": 300,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 8.1,
+   "gpu_pct": 99,
+   "vram_used_mb": 11862,
+   "free_ram_gb": 8.0,
+   "sample": "```python\nfrom pathlib import Path\nfrom datetime import date\nimport csv\nfrom typing import Dict\n\n\ndef total_amount_per_c"
+  },
+  {
+   "model": "inkling-2-mini:latest",
+   "ctx": 32768,
+   "load_s": 20.6,
+   "gen_tps": 9.7,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 10834,
+   "long_prompt_tps": 285.1,
+   "long_gen_tps": 7.3,
+   "size_gb": 8.7,
+   "gpu_pct": 100,
+   "vram_used_mb": 10868,
+   "free_ram_gb": 5.2,
+   "sample": ""
+  },
+  {
+   "model": "inkling-2-mini:latest",
+   "ctx": 65536,
+   "load_s": 19.6,
+   "gen_tps": 10.9,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 10834,
+   "long_prompt_tps": 283.3,
+   "long_gen_tps": 7.6,
+   "size_gb": 8.9,
+   "gpu_pct": 100,
+   "vram_used_mb": 11218,
+   "free_ram_gb": 4.3,
+   "sample": ""
+  }
+ ],
+ "timestamp": "2026-12-13T23:13:24"
+}

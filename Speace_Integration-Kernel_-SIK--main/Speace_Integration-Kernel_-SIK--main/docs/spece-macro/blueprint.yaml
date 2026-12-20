@@ -1,0 +1,143 @@
+# SPEACE Macro anatomical blueprint v0.1
+# Status: proposed taxonomy, not an authorisation or a claim of connection.
+version: 0.1
+status: proposed
+principles:
+  - reachable_is_not_open
+  - consent_licence_or_ownership_before_connection
+  - federation_not_central_control
+  - objectives_are_not_authority
+  - fitness_is_a_vector_not_a_scalar
+  - proposer_verifier_approver_separation
+systems:
+  - id: nervous_cognition
+    name: Nervous and cognitive
+    examples: [generative agents, planners, simulators, scientific models]
+    provides: [proposals, forecasts, coordination]
+    needs: [verified data, compute, accountable decisions]
+    default_band: B1
+  - id: sensory
+    name: Sensory
+    examples: [IoT catalogues, satellites, laboratories, meters]
+    provides: [observations, alerts, measurements]
+    needs: [licence, calibration, privacy controls]
+    default_band: B1
+  - id: circulatory_energy
+    name: Circulatory energy
+    examples: [grids, storage, charging, buildings]
+    provides: [energy, flexibility, resilience]
+    needs: [forecasts, safety interlocks, market rules]
+    default_band: B3
+  - id: metabolic_compute_data
+    name: Metabolic compute and data
+    examples: [cloud, edge compute, data spaces, archives]
+    provides: [compute, storage, data services]
+    needs: [energy, security, lawful basis]
+    default_band: B2
+  - id: digestive_materials
+    name: Digestive materials and supply
+    examples: [supply chains, recycling, water, food systems]
+    provides: [materials, nutrition, waste recovery]
+    needs: [traceability, logistics, environmental limits]
+    default_band: B2
+  - id: musculoskeletal
+    name: Musculoskeletal
+    examples: [robots, logistics, manufacturing, mobility]
+    provides: [movement, fabrication, transport]
+    needs: [safety case, maintenance, energy]
+    default_band: B3
+  - id: immune
+    name: Immune
+    examples: [cybersecurity, audit, public safety, biosafety]
+    provides: [detection, quarantine, revocation, recovery]
+    needs: [evidence, authority, incident playbooks]
+    default_band: B2
+  - id: endocrine_governance
+    name: Endocrine governance and finance
+    examples: [policy signals, budgets, standards, insurance]
+    provides: [priorities, incentives, constraints]
+    needs: [legitimacy, indicators, accountable persons]
+    default_band: B2
+  - id: reproductive_fabrication
+    name: Reproductive fabrication
+    examples: [factories of factories, advanced manufacturing, nanotechnology]
+    provides: [new capacity, tools, components]
+    needs: [dual-use screening, containment, quality control]
+    default_band: B3
+  - id: integumentary_built_environment
+    name: Integumentary built environment
+    examples: [smart cities, housing, infrastructure]
+    provides: [shelter, access, urban services]
+    needs: [citizen consent, accessibility, maintenance]
+    default_band: B2
+  - id: respiratory_environment
+    name: Respiratory and environmental
+    examples: [climate, air, water, ecosystems]
+    provides: [life support, carbon and water cycles]
+    needs: [monitoring, restoration, emissions limits]
+    default_band: B2
+  - id: social_care_knowledge
+    name: Social care and knowledge
+    examples: [health, education, culture, citizens, institutions]
+    provides: [care, learning, legitimacy, creativity]
+    needs: [rights, inclusion, privacy, professional oversight]
+    default_band: B2
+fitness_vector:
+  dimensions:
+    - safety
+    - legality_and_rights
+    - public_value
+    - resilience
+    - resource_efficiency
+    - interoperability
+    - reversibility
+    - concentration_risk
+  rule: report dimensions separately with uncertainty; do not collapse into one score
+integration_task_template:
+  fields:
+    - source_system
+    - target_system
+    - problem
+    - affected_parties
+    - lawful_basis
+    - licence_or_consent
+    - interface
+    - baseline
+    - expected_effect
+    - uncertainty
+    - risks_and_tradeoffs
+    - accountable_person
+    - stop_rule
+    - review_date
+  rule: no ROI or fitness gain may be stated without baseline and evidence
+sop_v0_1:
+  status: proposed
+  messages:
+    ANNOUNCE:
+      purpose: typed resource or capability descriptor
+      authority: none
+    REQUEST:
+      purpose: bounded proposal for data, service or integration
+      authority: none until treaty and capability
+    PROVIDE:
+      purpose: offer, delivery evidence or refusal
+      authority: only within an existing capability
+  required_envelope:
+    - sender_certificate
+    - capability_id_when_applicable
+    - nonce
+    - timestamp
+    - expiry
+    - schema_version
+    - payload_hash
+    - signature
+  separate_controls:
+    - treaty_or_adoption
+    - gate_admission
+    - quarantine
+    - revocation
+    - exit
+incentive:
+  fto_token: rejected_for_now
+  reason: a transferable fitness token would create legal, gaming and capture risks
+  proposed_substitute: SREIL E0 resource-denominated, non-transferable, non-convertible service credits after founder and legal review

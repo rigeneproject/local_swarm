@@ -1,0 +1,97 @@
+{
+  "experiment": "SIK-ECR-01",
+  "scenario_sha256": "d608271a73f082cbb3612607927d58177e89132f8be2a19b73341f5dc6f8f541",
+  "synthetic": true,
+  "roles": {
+    "proposer": "gptdot",
+    "verifier": "local",
+    "human_reviewer": "founder"
+  },
+  "results": [
+    {
+      "id": "messages",
+      "outcome": "proposed",
+      "missing": [],
+      "deficits": {},
+      "estimate": {
+        "cpu_seconds": 2,
+        "storage_mib": 2,
+        "cost_cents": 1
+      },
+      "check": "replay",
+      "evidence": "fixture-01",
+      "maturity": "C2"
+    },
+    {
+      "id": "memory",
+      "outcome": "proposed",
+      "missing": [],
+      "deficits": {},
+      "estimate": {
+        "cpu_seconds": 2,
+        "storage_mib": 6,
+        "cost_cents": 1
+      },
+      "check": "append",
+      "evidence": "fixture-02",
+      "maturity": "C2"
+    },
+    {
+      "id": "catalogue",
+      "outcome": "research",
+      "missing": [
+        "open-terms"
+      ],
+      "deficits": {},
+      "estimate": {
+        "cpu_seconds": 2,
+        "storage_mib": 2,
+        "cost_cents": 1
+      },
+      "check": "provenance",
+      "evidence": "fixture-03",
+      "maturity": "C1"
+    },
+    {
+      "id": "twin",
+      "outcome": "proposed",
+      "missing": [],
+      "deficits": {},
+      "estimate": {
+        "cpu_seconds": 5,
+        "storage_mib": 4,
+        "cost_cents": 2
+      },
+      "check": "accounting",
+      "evidence": "fixture-04",
+      "maturity": "C2"
+    },
+    {
+      "id": "dispatch",
+      "outcome": "blocked",
+      "missing": [
+        "messages",
+        "twin"
+      ],
+      "deficits": {
+        "cpu_seconds": 2
+      },
+      "estimate": {
+        "cpu_seconds": 3,
+        "storage_mib": 2,
+        "cost_cents": 1
+      },
+      "check": "capacity",
+      "evidence": "fixture-05",
+      "maturity": "C2"
+    }
+  ],
+  "remaining": {
+    "cpu_seconds": 1,
+    "storage_mib": 4,
+    "cost_cents": 1
+  },
+  "verification": "pending",
+  "human_review": "pending",
+  "authorises_execution": false
+}

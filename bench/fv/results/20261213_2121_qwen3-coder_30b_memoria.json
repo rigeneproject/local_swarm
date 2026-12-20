@@ -1,0 +1,29 @@
+{
+ "battery": "memoria",
+ "area": "Memoria",
+ "model": "qwen3-coder:30b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "corrette_su_10": 10
+ },
+ "wall_s": 22.9,
+ "cases": [
+  {
+   "id": "registro22",
+   "score": 1.0,
+   "detail": {
+    "corrette": 10,
+    "sbagliate": []
+   },
+   "output": "1. Il formato dei log del progetto Orione è JSON Lines.\n2. Il server gira ora sulla porta 8765.\n3. Il progetto Orione è per la ditta Ferri & Gallo.\n4. Il file creato dal Coder per il parser si chiama parser_orione.py.\n5. Nella sessione 11 erano stati superati 47 test su 52.\n6. Per i grafici è stata scelta la libreria Plotly.\n7. Il bug del timeout è stato risolto modificando il file scheduler.py.\n8. La soglia di RAM critica è fissata a 1,2 GB.\n9. La PR 31 è stata rifiutata perché mancavano i test.\n10. Il prossimo passo concordato è aggiungere l'esportazione in PDF.",
+   "gen_tps": 32.8,
+   "wall_s": 22.9,
+   "gen_tokens": 190,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:43:56"
+}

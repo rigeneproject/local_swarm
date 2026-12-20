@@ -1,0 +1,124 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "nemotron-3-nano:30b-a3b",
+ "think": false,
+ "score": 0.84,
+ "passed": true,
+ "wall_s": 241.6,
+ "metrics": {
+  "test_nascosti": "21/25",
+  "passi_medi": 9.0,
+  "errori_strumenti": 0,
+  "risposte_non_valide": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 12,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1600,
+    "secondi": 58.2,
+    "riepilogo": "**Riepilogo delle azioni svolte**\n\n1. **Creazione di `todo.py`**  \n   - Implementate le funzioni richieste: `add_task`, `list_tasks`, `complete_task` e la CLI (`add|list|done`).  \n   - Gestione di file JSON vuoto, creazione automatica del file se non esiste, e output formattato con la spunta `✓` per le attività completate.\n\n2. **Creazione di `tasks.json`**  \n   - File vuoto iniziale usato come “database” delle attività.\n\n3. **Scrittura di test unitari (`test_todo.py`)**  \n   - Test di integrazione per le tre funzioni principali: aggiunta, completamento, gestione dell’`IndexError` e comportamen",
+    "file_creati": [
+     "tasks.json",
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 0.2,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1662,
+    "secondi": 64.9,
+    "riepilogo": "",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_wordstats.py",
+     "wordstats.py"
+    ],
+    "superati": 1,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": ")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != [('ciao', 3)]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n('ciao', 3)\n\n- []\n+ [('ciao', 3)]\n\n======================================================================\nFAIL: test_order_ties (test_hidden_fv.T.test_order_ties)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_wordstats_rta0v2sb\\test_hidden_fv.py\", line 10, in test_order_ties\n    self.assertEqual(top_words(\"b a c b a\", 3), [(\"a\", 2), (\"b\", 2), (\"c\", 1)])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != [('a', 2), ('b', 2), ('c', 1)]\n\nSecond list contains 3 additional elements.\nFirst extra element 0:\n('a', 2)\n\n- []\n+ [('a', 2), ('b', 2), ('c', 1)]\n\n======================================================================\nFAIL: test_total (test_hidden_fv.T.test_total)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_wordstats_rta0v2sb\\test_hidden_fv.py\", line 6, in test_total\n    self.assertEqual(total_words(\"Uno, due; tre!\"), 3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 3\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=4)\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 1.0,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1476,
+    "secondi": 44.3,
+    "riepilogo": "Il modulo `roman.py` è stato creato con le funzioni `to_roman` e `from_roman`, e sono stati scritti test unitari in `test_roman.py`. I test sono stati eseguiti con successo, tutti sono passati.\n\n**Riepilogo:**\n- `roman.py`: implementazione delle funzioni di conversione tra numeri arabi e numeri romani, con validazione di input e controllo di forme non canoniche.\n- `test_roman.py`: suite di test che verifica il corretto funzionamento e la gestione degli errori delle funzioni.\n- Esecuzione: `python test_roman.py` ha restituito `OK`, indicando che tutti i test sono superati. \n\nSe desideri ulterio",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 6,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.025s\n\nOK\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1647,
+    "secondi": 49.0,
+    "riepilogo": "Il modulo `orders.py` è stato implementato con la funzione `totals_by_customer_month(path)` che soddisfa i requisiti richiesti. I test in `test_orders.py` verificano:\n\n1. Calcolo corretto dei totali per clienti e mesi, con arrotondamento a 2 decimali.\n2. Ignoramento delle righe con `amount` non numerico.\n3. Ignoramento delle righe con formato data non valido.\n\nTutti i test sono passati con successo (`OK`), confermando il corretto funzionamento della soluzione. \n\n**Riepilogo**:  \n- `orders.py` contiene la funzione richiesta.  \n- `test_orders.py` include 3 test che coprono casi validi, dati non ",
+    "file_creati": [
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 702,
+    "secondi": 24.3,
+    "riepilogo": "I bug principali erano:\n- `push` usava `insert(0, x)` (LIFO errato);\n- `pop` non controllava lo stack vuoto;\n- `peek` guardava l’elemento all’indice 0 invece dell’ultimo;\n- `size` restituiva `len(items)-1`;\n- `is_empty` confrontava con `None`.\n\nHo riscritto la classe per usare `append`/`pop` sull’ultimo indice, aggiungendo i controlli di eccezione richiesti. Poi ho creato `test_stack.py` con test unitari per:\n1. correttezza di `push`/`pop`;\n2. comportamento di `peek`;\n3. `size`;\n4. `is_empty`;\n5. eccezioni su `pop`/`peek` vuoti.\n\nEseguendo `python test_stack.py` tutti i 6 test passano, conferm",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T22:00:28"
+}

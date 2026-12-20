@@ -1,0 +1,57 @@
+{
+ "opzioni": {
+  "problemi": 4000,
+  "aggiornamenti": 3,
+  "forme": 3000,
+  "frazione_multiple": 0.2,
+  "freq": [
+   0.03,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.3,
+   0.15
+  ]
+ },
+ "seme": 2026,
+ "limite": 0.05,
+ "configurazioni": {
+  "T1": {
+   "aggiornamenti": 3,
+   "problemi_con_almeno_un_impulso_spurio": 0.01825,
+   "impulsi_per_problema": 0.0185
+  },
+  "T2": {
+   "aggiornamenti": 3,
+   "problemi_con_almeno_un_impulso_spurio": 0.001,
+   "impulsi_per_problema": 0.001
+  },
+  "T3": {
+   "aggiornamenti": 3,
+   "problemi_con_almeno_un_impulso_spurio": 0.0085,
+   "impulsi_per_problema": 0.00875
+  },
+  "T4": {
+   "aggiornamenti": 3,
+   "problemi_con_almeno_un_impulso_spurio": 0.01675,
+   "impulsi_per_problema": 0.01675
+  },
+  "T5": {
+   "aggiornamenti": 2,
+   "problemi_con_almeno_un_impulso_spurio": 0.011,
+   "impulsi_per_problema": 0.01125
+  },
+  "T6": {
+   "aggiornamenti": 3,
+   "problemi_con_almeno_un_impulso_spurio": 0.01825,
+   "impulsi_per_problema": 0.0185
+  }
+ }
+}

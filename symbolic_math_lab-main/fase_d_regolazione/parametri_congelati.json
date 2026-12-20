@@ -1,0 +1,39 @@
+{
+ "configurazione": "T2",
+ "genoma": {
+  "schema": "sml-genoma/0",
+  "costi": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "regolazione": {
+   "alpha": 0.5,
+   "beta": 1,
+   "soglia_base": 5,
+   "gamma": 0.5,
+   "delta": 5,
+   "refrattario": 1,
+   "top_k": 50
+  },
+  "round": [
+   10000,
+   20000,
+   40000
+  ]
+ },
+ "genoma_sha256": "b07a3fcd3fd02a8dac8d11ee9f1377ba283107d1ee04ac4905e5996ae2f3d569",
+ "taratura_sha256": "f62f4bfb67a2ae6164493d9a987e25c42967f9238f900d62d0751d3751ecccd7",
+ "congelato_il": "2026-12-05T17:06:20.706Z",
+ "nota": "Scelta con la regola della specifica (più recuperi, poi meno formule, poi numero più basso) sui 60 problemi di sviluppo. Da qui in poi i parametri non cambiano."
+}

@@ -1,0 +1,70 @@
+{
+ "timestamp": "2026-12-16T13:34:40",
+ "id": "E04",
+ "descrizione": "inkling consuma il budget con token invisibili: con 200 token risposte vuote o troncate, con 1024 no.",
+ "riprodotto": 3,
+ "prove": 3,
+ "secondi": 796.9,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "vuote_o_al_limite_200": 2,
+    "vuote_1024": 0,
+    "su": 4,
+    "token_200": [
+     160,
+     200,
+     200,
+     190
+    ],
+    "token_1024": [
+     181,
+     420,
+     155,
+     166
+    ]
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "vuote_o_al_limite_200": 2,
+    "vuote_1024": 0,
+    "su": 4,
+    "token_200": [
+     182,
+     200,
+     200,
+     190
+    ],
+    "token_1024": [
+     208,
+     248,
+     183,
+     178
+    ]
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "vuote_o_al_limite_200": 2,
+    "vuote_1024": 0,
+    "su": 4,
+    "token_200": [
+     200,
+     200,
+     173,
+     146
+    ],
+    "token_1024": [
+     208,
+     350,
+     176,
+     159
+    ]
+   }
+  }
+ ]
+}

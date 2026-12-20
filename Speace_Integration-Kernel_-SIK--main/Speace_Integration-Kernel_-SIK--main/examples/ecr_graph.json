@@ -1,0 +1,23 @@
+{
+  "experiment": "SIK-ECR-02",
+  "states": {"messages":"proposable","memory":"experimental","catalogue":"latent","twin":"proposable","dispatch":"proposable"},
+  "factors": {
+    "messages":{"U":0.5,"M":0.8,"F":0.9,"E":0.8,"C":0.2,"R":0.1},
+    "memory":{"U":0.8,"M":0.9,"F":0.9,"E":0.9,"C":0.2,"R":0.1},
+    "catalogue":{"U":0.6,"M":0.3,"F":0.4,"E":0.3,"C":0.2,"R":0.5},
+    "twin":{"U":0.7,"M":0.7,"F":0.8,"E":0.7,"C":0.5,"R":0.2},
+    "dispatch":{"U":1,"M":0.7,"F":0.8,"E":0.7,"C":0.3,"R":0.2}
+  },
+  "probabilities":{"messages":{"dispatch":0.9},"twin":{"dispatch":0.8}},
+  "nodes":{
+    "relay":{"provides":["identity","audit"],"share":{"cpu_seconds":2,"storage_mib":6,"cost_cents":1}},
+    "worker":{"provides":["fixtures"],"share":{"cpu_seconds":8,"storage_mib":10,"cost_cents":4}}
+  },
+  "cases":{
+    "baseline":{"lost":[],"percent":100},
+    "reduced":{"lost":[],"percent":60},
+    "expanded":{"lost":[],"percent":120},
+    "relay-loss":{"lost":["relay"],"percent":100},
+    "worker-loss":{"lost":["worker"],"percent":100}
+  }
+}

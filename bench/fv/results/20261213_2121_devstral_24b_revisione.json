@@ -1,0 +1,44 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "devstral:24b",
+ "think": false,
+ "score": 0.947,
+ "passed": true,
+ "metrics": {
+  "json_valido": true,
+  "bug_trovati": 9,
+  "falsi_allarmi": 0,
+  "recall": 0.9,
+  "precisione": 1.0,
+  "mancati": [
+   "status_ok"
+  ]
+ },
+ "wall_s": 61.7,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 0.9473684210526316,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 9,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [
+     "status_ok"
+    ],
+    "recall": 0.9,
+    "precisione": 1.0
+   },
+   "output": "[\n  {\"riga\": 14, \"problema\": \"Indice di partenza errato, dovrebbe essere 0\"},\n  {\"riga\": 21, \"problema\": \"Condizione errata per numero pari, dovrebbe essere n % 2 == 0\"},\n  {\"riga\": 26, \"problema\": \"Uso di lista mutabile come valore predefinito, può causare effetti collaterali\"},\n  {\"riga\": 35, \"problema\": \"Indice fuori intervallo, dovrebbe essere i < len(items)\"},\n  {\"riga\": 44, \"problema\": \"Formato data errato, dovrebbe essere %Y-%m-%d\"},\n  {\"riga\": 56, \"problema\": \"Errore di calcolo, dovrebbe essere part / total * 100\"},\n  {\"riga\": 61, \"problema\": \"Condizione sempre vera, dovrebbe essere solo user.get('is_admin', False)\"},\n  {\"riga\": 82, \"problema\": \"Indice di partenza errato, dovrebbe essere items[-n:]\"},\n  {\"riga\": 93, \"problema\": \"Manca la chiusura del file\"}\n]",
+   "gen_tps": 4.8,
+   "wall_s": 61.7,
+   "gen_tokens": 283,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-14T00:07:19",
+ "rescored": true
+}

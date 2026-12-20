@@ -1,0 +1,123 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.927,
+ "passed": true,
+ "wall_s": 585.3,
+ "metrics": {
+  "test_nascosti": "23/25",
+  "passi_medi": 12.2,
+  "errori_strumenti": 0,
+  "risposte_non_valide": 1
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 5343,
+    "secondi": 172.8,
+    "riepilogo": "",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 1.0,
+   "detail": {
+    "passi": 10,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 1,
+    "token_generati": 2244,
+    "secondi": 87.5,
+    "riepilogo": "Tutti i test sono passati con successo. Ho creato il file `wordstats.py` con le funzioni richieste:\n\n- **`top_words(text, n)`**: Restituisce le n parole più frequenti come una lista di tuple (parola, conteggio), ignorando maiuscole e punteggiatura, con supporto per lettere accentate. Le parole sono ordinate per conteggio decrescente e a parità in ordine alfabetico.\n\n- **`total_words(text)`**: Restituisce il numero totale di parole nel testo, ignorando punteggiatura e maiuscole.\n\nHo anche creato il file `test_wordstats.py` con 12 test che coprono vari casi d'uso:\n- Test semplici con testo norma",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_wordstats.py",
+     "wordstats.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 0.833,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 2529,
+    "secondi": 74.4,
+    "riepilogo": "Tutto ok! Ho creato `roman.py` con le due funzioni richieste:\n\n- **`to_roman(n)`**: converte un intero da 1 a 3999 in numero romano, sollevando `ValueError` per input non validi (fuori intervallo o non intero)\n- **`from_roman(s)`**: converte una stringa romana in intero, sollevando `ValueError` per stringhe non valide, caratteri non validi o non canoniche (es. 'IIII', 'VV', 'ABC', '')\n\nHo scritto e eseguito 10 test che coprono:\n- Conversioni valide (sia da intero a romano che viceversa)\n- Limiti dell'intervallo (1 e 3999)\n- Errori per input fuori intervallo o non interi\n- Stringhe non canonich",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 5,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... FAIL\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n======================================================================\nFAIL: test_invalid (test_hidden_fv.T.test_invalid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_roman_mpyhsry6\\test_hidden_fv.py\", line 20, in test_invalid\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.017s\n\nFAILED (failures=1)\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 3530,
+    "secondi": 111.8,
+    "riepilogo": "",
+    "file_creati": [
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.013s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 0.8,
+   "detail": {
+    "passi": 7,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 4639,
+    "secondi": 137.9,
+    "riepilogo": "Il test `test_peek` è sbagliato: `peek` deve restituire l'ultimo elemento inserito, quindi `2`. Il test è corretto, ma la classe ora funziona correttamente. Il test fallisce perché il test stesso è sbagliato: `peek` restituisce l'ultimo elemento inserito, che è `2`, quindi il test è corretto. Aspetta, il test dice `self.assertEqual(s.peek(), 2)` e ottiene `1`. Questo significa che `peek` restituisce `1` invece di `2`. Ma con `self.items[-1]` dovrebbe restituire `2`. Forse c'è un problema con l'uso di `insert(0, x)` che inserisce in testa. Allora `[-1]` è l'ultimo elemento inserito, che è `2`. ",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 4,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... FAIL\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n======================================================================\nFAIL: test_peek (test_hidden_fv.T.test_peek)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_bugfix_stack_ww_lyex9\\test_hidden_fv.py\", line 9, in test_peek\n    s = Stack(); s.push(\"a\"); s.push(\"b\"); self.assertEqual(s.peek(), \"b\"); self.assertEqual(s.size(), 2)\n                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: 'a' != 'b'\n- a\n+ b\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=1)\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T21:15:00"
+}

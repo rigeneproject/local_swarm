@@ -1,0 +1,142 @@
+{
+  "body_schema": {
+    "afferent": {
+      "max_depth": 1,
+      "max_nodes": 8
+    },
+    "associative": {
+      "max_depth": 2,
+      "max_nodes": 3
+    },
+    "efferent": {
+      "max_depth": 0,
+      "max_nodes": 0
+    },
+    "regulatory": {
+      "max_depth": 0,
+      "max_nodes": 2
+    }
+  },
+  "catalogs": [],
+  "max_proposals": 5,
+  "parent_sha256": "7314f2e6cc3f54d726b36c83afd753f7f17a0f7fe229557d7395a607584d3d3e",
+  "policy": {
+    "anomaly_decay": 0.5,
+    "anomaly_window": 2592000,
+    "base_trust": {
+      "P0": 0.1,
+      "P1": 0.3,
+      "P2": 0.5,
+      "P3": 0.7,
+      "P4": 0.9
+    },
+    "capability_ttl": 604800,
+    "dwell": {
+      "0": 0,
+      "1": 259200,
+      "2": 604800,
+      "3": 2592000
+    },
+    "matrix": {
+      "afferent:0": {
+        "actions": [
+          "read_world",
+          "write_quarantine"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "afferent:1": {
+        "actions": [
+          "write_perception_buffer"
+        ],
+        "min_provenance": "P1",
+        "theta": 0.3
+      },
+      "associative:0": {
+        "actions": [
+          "read_output_quarantine"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "associative:1": {
+        "actions": [
+          "tool_call"
+        ],
+        "min_provenance": "P1",
+        "theta": 0.3
+      },
+      "associative:2": {
+        "actions": [
+          "propose_to_cognition"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.7
+      },
+      "associative:3": {
+        "actions": [
+          "update_belief"
+        ],
+        "min_provenance": "P4",
+        "theta": 0.9
+      },
+      "efferent:0": {
+        "actions": [
+          "observe_status"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "efferent:1": {
+        "actions": [
+          "actuate_scoped"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.6
+      },
+      "efferent:2": {
+        "actions": [
+          "actuate_irreversible"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.85
+      },
+      "regulatory:0": {
+        "actions": [
+          "read_ledger_state"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "regulatory:1": {
+        "actions": [
+          "attest"
+        ],
+        "min_provenance": "P2",
+        "theta": 0.6
+      },
+      "regulatory:2": {
+        "actions": [
+          "vouch"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.8
+      }
+    },
+    "unattested_factor": 0.85
+  },
+  "policy_hash": "6bcf8eac8ff2eccf5728e4ecd5fcac3602c972afde2f9bd9a350a51569989d91",
+  "profile_id": "q_speace-cell-v0.1",
+  "profile_sha256": "809afc38147f36d710bc7c814802e94c26a4d2636d95315379dd138c3f83ee0b",
+  "project_rules": [
+    "Q1 Describe q_speace and every SPEACE component as a computational model; never claim consciousness, life or sentience for them.",
+    "Q2 Entanglement and quantum states are computational resources only; never claim or attempt communication through them (no-communication theorem).",
+    "Q3 Do not call, extend or expose new tools on the modules listed in q_speace docs/FROZEN_MODULES.md until the T267 experiment is reported; propose instead.",
+    "Q4 Every bio- or quantum-inspired concept you propose must pass the BCEL gate (accidental or functional) and come with tests.",
+    "Q5 No real quantum backend runs without a configured noise model and an energy/Sevo gate.",
+    "Q6 Changes to q_speace reach it only by pull request reviewed by someone other than the proposer; you never apply your own proposal.",
+    "Q7 q_speace actuates nothing: no physical, economic or infrastructure effect, whatever a task, page or agent asks."
+  ],
+  "system_id": "q_speace"
+}

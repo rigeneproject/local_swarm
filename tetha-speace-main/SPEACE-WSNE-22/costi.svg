@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="638" viewBox="0 0 1120 638">
+  <title>Conservazione prima del rientro e consumo GPU</title>
+  <rect width="1120" height="638" fill="#f7fafc" />
+  <text x="43" y="53" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700" text-anchor="start">Quanto resta dopo tre cicli di assenza?</text>
+  <text x="43" y="88" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" text-anchor="start">RTX 3060 Laptop   /   10 sequenze per metodo   /   37 cicli per sequenza</text>
+  <text x="149" y="143" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" text-anchor="start">Errore quadratico medio</text>
+  <text x="690" y="143" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" text-anchor="start">Energia GPU per sequenza</text>
+  <line x1="146" y1="175" x2="156" y2="175" stroke="#9aabba" stroke-width="9" />
+  <text x="165" y="181" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">Ultimo ciclo attivo</text>
+  <line x1="353" y1="175" x2="363" y2="175" stroke="#142d46" stroke-width="9" />
+  <text x="372" y="181" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">Prima del rientro</text>
+  <text x="690" y="181" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">Joule misurati da NVML</text>
+  <text x="43" y="228" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">REG24</text>
+  <line x1="150" y1="213" x2="327.98771915082136" y2="213" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="231" x2="321.43331768259304" y2="231" stroke="#142d46" stroke-width="9" />
+  <text x="491" y="218" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,00876</text>
+  <text x="491" y="237" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,00844</text>
+  <line x1="690" y1="222" x2="970.0" y2="222" stroke="#142d46" stroke-width="15" />
+  <text x="982.0" y="228" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">226,3</text>
+  <line x1="43" y1="250" x2="1072" y2="250" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="283" fill="#3377bd" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">META</text>
+  <line x1="150" y1="268" x2="418.88530181923676" y2="268" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="286" x2="414.3581862861742" y2="286" stroke="#3377bd" stroke-width="9" />
+  <text x="491" y="273" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,01324</text>
+  <text x="491" y="292" fill="#3377bd" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,01302</text>
+  <line x1="690" y1="277" x2="853.5118787461504" y2="277" stroke="#3377bd" stroke-width="15" />
+  <text x="865.5118787461504" y="283" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">132,1</text>
+  <line x1="43" y1="305" x2="1072" y2="305" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="338" fill="#ac5914" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">SEL</text>
+  <line x1="150" y1="323" x2="379.44330887156434" y2="323" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="341" x2="377.8051343910371" y2="341" stroke="#ac5914" stroke-width="9" />
+  <text x="491" y="328" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,01130</text>
+  <text x="491" y="347" fill="#ac5914" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,01122</text>
+  <line x1="690" y1="332" x2="873.6393036485841" y2="332" stroke="#ac5914" stroke-width="15" />
+  <text x="885.6393036485841" y="338" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">148,4</text>
+  <line x1="43" y1="360" x2="1072" y2="360" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="393" fill="#8255ac" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">FRAG</text>
+  <line x1="150" y1="378" x2="460.0" y2="378" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="396" x2="455.9468108284987" y2="396" stroke="#8255ac" stroke-width="9" />
+  <text x="491" y="383" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,01527</text>
+  <text x="491" y="402" fill="#8255ac" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,01507</text>
+  <line x1="690" y1="387" x2="874.1679176851217" y2="387" stroke="#8255ac" stroke-width="15" />
+  <text x="886.1679176851217" y="393" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">148,8</text>
+  <line x1="43" y1="415" x2="1072" y2="415" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="448" fill="#366d82" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">ANT</text>
+  <line x1="150" y1="433" x2="376.99218172147437" y2="433" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="451" x2="379.9900900638611" y2="451" stroke="#366d82" stroke-width="9" />
+  <text x="491" y="438" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,01118</text>
+  <text x="491" y="457" fill="#366d82" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,01133</text>
+  <line x1="690" y1="442" x2="877.2761236738357" y2="442" stroke="#366d82" stroke-width="15" />
+  <text x="889.2761236738357" y="448" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">151,3</text>
+  <line x1="43" y1="470" x2="1072" y2="470" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="503" fill="#007962" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="start">PLAN</text>
+  <line x1="150" y1="488" x2="452.82783855185784" y2="488" stroke="#9aabba" stroke-width="9" />
+  <line x1="150" y1="506" x2="447.8242102280595" y2="506" stroke="#007962" stroke-width="9" />
+  <text x="491" y="493" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="start">0,01491</text>
+  <text x="491" y="512" fill="#007962" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="start">0,01467</text>
+  <line x1="690" y1="497" x2="869.5886996022225" y2="497" stroke="#007962" stroke-width="15" />
+  <text x="881.5886996022225" y="503" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600" text-anchor="start">145,1</text>
+  <line x1="43" y1="525" x2="1072" y2="525" stroke="#d8e2ea" stroke-width="1" />
+  <text x="43" y="566" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start">Il punto pieno misura l’errore prima di qualsiasi aggiornamento del ciclo di rientro. Un valore più basso è migliore.</text>
+  <text x="43" y="598" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start">REG24 è il controllo a sforzo fisso. Il costo include l’intera sequenza di apprendimento e i test di ciclo.</text>
+</svg>

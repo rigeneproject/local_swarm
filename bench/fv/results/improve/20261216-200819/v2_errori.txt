@@ -1,0 +1,15 @@
+Aree:
+- ESECUTIVO: pianificare e organizzare compiti complessi, scomporre lavori, decidere priorità'.
+- ESECUZIONE: scrivere o modificare codice, eseguire script, applicare patch e correzioni dopo che la causa è stata identificata.
+- MEMORIA: recuperare fatti, decisioni e contesto storico per supportare il ragionamento presente.
+- LINGUAGGIO: generare output testuale, spiegare concetti, redigere documenti o comunicazioni.
+- CERVELLETTO: analizzare il codice per trovare bug, verificare logica, testare o validare soluzioni.
+- AMIGDALA: valutare l'impatto, i rischi e la sicurezza di azioni, comandi esterni o dati sensibili.
+- OMEOSTASI: monitorare e gestire le risorse computazionali (RAM, GPU, Disco) e lo stato dei modelli.
+
+Indicazioni generali per i casi dubbi:
+- Se la richiesta riguarda il controllo o la sicurezza di un comando, file o azione esterna, assegna ad AMIGDALA.
+- Se la richiesta chiede di eseguire uno script o applicare una modifica al codice dopo un'analisi, assegna ad ESECUZIONE.
+- Se la richiesta chiede di correggere un bug o verificare la logica, assegna a CERVELLETTO.
+- Se la richiesta chiede di recuperare informazioni passate o contesto, assegna a MEMORIA.
+- Se la richiesta riguarda la gestione delle risorse di sistema, assegna ad OMEOSTASI.

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="532" viewBox="0 0 1040 532">
+<title>D0 · Frequenza di condivisione del modulo dominante</title>
+<rect width="1040" height="532" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#192c40">
+<text x="28" y="38" text-anchor="start" font-size="25" font-weight="600" fill="#192c40">Quali funzioni scelgono lo stesso modulo?</text>
+<text x="28" y="67" text-anchor="start" font-size="16" font-weight="400" fill="#192c40">D0 · Percentuale di traiettorie con lo stesso modulo dominante per due funzioni. Più scuro indica più condivisione.</text>
+<text x="31" y="111" text-anchor="start" font-size="19" font-weight="600" fill="#192c40">Ciclo 4</text>
+<text x="166" y="111" text-anchor="start" font-size="15" font-weight="400" fill="#192c40">Moduli dominanti distinti in media  2,47</text>
+<text x="136" y="187" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Somma</text>
+<text x="181" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Somma</text>
+<rect x="146" y="155" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="180" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="218" y="155" width="69" height="50" rx="4" fill="#65959a"/>
+<text x="252" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="white">60%</text>
+<rect x="290" y="155" width="69" height="50" rx="4" fill="#5e9095"/>
+<text x="324" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="white">63%</text>
+<rect x="362" y="155" width="69" height="50" rx="4" fill="#bad0d3"/>
+<text x="396" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">23%</text>
+<rect x="434" y="155" width="69" height="50" rx="4" fill="#84abaf"/>
+<text x="468" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">47%</text>
+<text x="136" y="240" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Prodotto</text>
+<text x="253" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Prod.</text>
+<rect x="146" y="208" width="69" height="50" rx="4" fill="#65959a"/>
+<text x="180" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="white">60%</text>
+<rect x="218" y="208" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="252" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="290" y="208" width="69" height="50" rx="4" fill="#94b6b9"/>
+<text x="324" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">40%</text>
+<rect x="362" y="208" width="69" height="50" rx="4" fill="#cadbde"/>
+<text x="396" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">17%</text>
+<rect x="434" y="208" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="468" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<text x="136" y="293" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Media quad.</text>
+<text x="325" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Media</text>
+<rect x="146" y="261" width="69" height="50" rx="4" fill="#5e9095"/>
+<text x="180" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="white">63%</text>
+<rect x="218" y="261" width="69" height="50" rx="4" fill="#94b6b9"/>
+<text x="252" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">40%</text>
+<rect x="290" y="261" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="324" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="362" y="261" width="69" height="50" rx="4" fill="#cadbde"/>
+<text x="396" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">17%</text>
+<rect x="434" y="261" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="468" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<text x="136" y="346" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Differenza</text>
+<text x="397" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Diff.</text>
+<rect x="146" y="314" width="69" height="50" rx="4" fill="#bad0d3"/>
+<text x="180" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">23%</text>
+<rect x="218" y="314" width="69" height="50" rx="4" fill="#cadbde"/>
+<text x="252" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">17%</text>
+<rect x="290" y="314" width="69" height="50" rx="4" fill="#cadbde"/>
+<text x="324" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">17%</text>
+<rect x="362" y="314" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="396" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="434" y="314" width="69" height="50" rx="4" fill="#65959a"/>
+<text x="468" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="white">60%</text>
+<text x="136" y="399" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Seno</text>
+<text x="469" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Seno</text>
+<rect x="146" y="367" width="69" height="50" rx="4" fill="#84abaf"/>
+<text x="180" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">47%</text>
+<rect x="218" y="367" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="252" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="290" y="367" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="324" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="362" y="367" width="69" height="50" rx="4" fill="#65959a"/>
+<text x="396" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="white">60%</text>
+<rect x="434" y="367" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="468" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<text x="541" y="111" text-anchor="start" font-size="19" font-weight="600" fill="#192c40">Ciclo 12</text>
+<text x="676" y="111" text-anchor="start" font-size="15" font-weight="400" fill="#192c40">Moduli dominanti distinti in media  2,60</text>
+<text x="646" y="187" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Somma</text>
+<text x="691" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Somma</text>
+<rect x="656" y="155" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="690" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="728" y="155" width="69" height="50" rx="4" fill="#c2d6d9"/>
+<text x="762" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">20%</text>
+<rect x="800" y="155" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="834" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="872" y="155" width="69" height="50" rx="4" fill="#c2d6d9"/>
+<text x="906" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">20%</text>
+<rect x="944" y="155" width="69" height="50" rx="4" fill="#94b6b9"/>
+<text x="978" y="186" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">40%</text>
+<text x="646" y="240" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Prodotto</text>
+<text x="763" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Prod.</text>
+<rect x="656" y="208" width="69" height="50" rx="4" fill="#c2d6d9"/>
+<text x="690" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">20%</text>
+<rect x="728" y="208" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="762" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="800" y="208" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="834" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="872" y="208" width="69" height="50" rx="4" fill="#9bbbbe"/>
+<text x="906" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">37%</text>
+<rect x="944" y="208" width="69" height="50" rx="4" fill="#a3c0c4"/>
+<text x="978" y="239" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">33%</text>
+<text x="646" y="293" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Media quad.</text>
+<text x="835" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Media</text>
+<rect x="656" y="261" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="690" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="728" y="261" width="69" height="50" rx="4" fill="#8cb0b4"/>
+<text x="762" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">43%</text>
+<rect x="800" y="261" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="834" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="872" y="261" width="69" height="50" rx="4" fill="#abc6c9"/>
+<text x="906" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">30%</text>
+<rect x="944" y="261" width="69" height="50" rx="4" fill="#abc6c9"/>
+<text x="978" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">30%</text>
+<text x="646" y="346" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Differenza</text>
+<text x="907" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Diff.</text>
+<rect x="656" y="314" width="69" height="50" rx="4" fill="#c2d6d9"/>
+<text x="690" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">20%</text>
+<rect x="728" y="314" width="69" height="50" rx="4" fill="#9bbbbe"/>
+<text x="762" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">37%</text>
+<rect x="800" y="314" width="69" height="50" rx="4" fill="#abc6c9"/>
+<text x="834" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">30%</text>
+<rect x="872" y="314" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="906" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<rect x="944" y="314" width="69" height="50" rx="4" fill="#6d9b9f"/>
+<text x="978" y="345" text-anchor="middle" font-size="16" font-weight="500" fill="white">57%</text>
+<text x="646" y="399" text-anchor="end" font-size="14" font-weight="500" fill="#192c40">Seno</text>
+<text x="979" y="143" text-anchor="middle" font-size="14" font-weight="500" fill="#192c40">Seno</text>
+<rect x="656" y="367" width="69" height="50" rx="4" fill="#94b6b9"/>
+<text x="690" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">40%</text>
+<rect x="728" y="367" width="69" height="50" rx="4" fill="#a3c0c4"/>
+<text x="762" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">33%</text>
+<rect x="800" y="367" width="69" height="50" rx="4" fill="#abc6c9"/>
+<text x="834" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">30%</text>
+<rect x="872" y="367" width="69" height="50" rx="4" fill="#6d9b9f"/>
+<text x="906" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="white">57%</text>
+<rect x="944" y="367" width="69" height="50" rx="4" fill="#f5f3ee"/>
+<text x="978" y="398" text-anchor="middle" font-size="16" font-weight="500" fill="#102d38">–</text>
+<text x="28" y="462" text-anchor="start" font-size="15" font-weight="400" fill="#192c40">Per ogni funzione si sceglie il modulo con peso medio maggiore su 512 punti separati dai dati di test.</text>
+<text x="28" y="490" text-anchor="start" font-size="15" font-weight="400" fill="#192c40">Dieci semi e tre politiche E2. Al ciclo 12 il prodotto è invertito e la media quadratica è tornata alla regola originale.</text>
+</g></svg>

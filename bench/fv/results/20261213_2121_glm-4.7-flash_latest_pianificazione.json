@@ -1,0 +1,114 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.98,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 87.3,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creazione della struttura base del progetto e del file todo.json vuoto.\",\n      \"file\": [\"todo.json\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Definizione della classe TodoItem per gestire lo stato e la descrizione di un task.\",\n      \"file\": [\"todo_item.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementazione della classe TodoManager per gestire il caricamento, salvataggio e operazioni CRUD sul file JSON.\",\n      \"file\": [\"todo_manager.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creazione del modulo CLI con la funzione principale e la logica per il comando 'add'.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementazione della logica per il comando 'list' per visualizzare i task non completati.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Implementazione della logica per il comando 'done' per marcare un task come completato.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Scrittura dei test unitari per la classe TodoManager (test CRUD).\",\n      \"file\": [\"test_todo_manager.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrittura dei test unitari per la classe TodoItem (test stato).\",\n      \"file\": [\"test_todo_item.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Scrittura dei test unitari per il modulo CLI (test comandi).\",\n      \"file\": [\"test_cli.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Creazione del file __init__.py per rendere il progetto un pacchetto Python.\",\n      \"file\": [\"__init__.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il comando 'python cli.py add Comprare latte' deve creare un nuovo task nel file todo.json.\",\n    \"Il comando 'python cli.py list' deve stampare in output i task non completati con un indice numerico.\",\n    \"Il comando 'python cli.py done 1' deve aggiornare lo stato del task indicizzato 1 in 'completed' nel file todo.json.",
+   "gen_tps": 36.0,
+   "wall_s": 17.2,
+   "gen_tokens": 591,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 7,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creazione della struttura base del progetto e dipendenze (FastAPI, Uvicorn, SQLite3).\",\n      \"file\": [\"requirements.txt\", \"main.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Definizione del modello dati 'Libro' e configurazione del database SQLite iniziale.\",\n      \"file\": [\"models.py\", \"database.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementazione delle operazioni CRUD (Create, Read, Update, Delete) per i libri.\",\n      \"file\": [\"crud.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creazione degli endpoint API REST (GET, POST, PUT, DELETE) nel file principale.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Scrittura di test unitari per validare la creazione e la lettura dei libri.\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Scrittura di test unitari per validare la modifica e la cancellazione dei libri.\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Aggiornamento del file requirements.txt con le dipendenze per i test (pytest).\",\n      \"file\": [\"requirements.txt\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il server FastAPI si avvia senza errori e l'endpoint GET /books restituisce una lista vuota iniziale.\",\n    \"L'endpoint POST /books accetta un JSON con 'titolo' e 'autore' e salva il libro nel database.\",\n    \"L'endpoint GET /books/{id} restituisce il libro creato con i dati corretti.\",\n    \"L'endpoint PUT /books/{id} aggiorna il libro esistente e restituisce il record modificato.\",\n    \"L'endpoint DELETE /books/{id} rimuove il libro dal database e restituisce un messaggio di conferma.\",\n    \"Tutti i test unitari passano con il comando 'pytest'.\"\n  ]\n}\n```",
+   "gen_tps": 35.9,
+   "wall_s": 14.9,
+   "gen_tokens": 521,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "(giorn|pianific|schedul|cron|attivit\\S* pianificat)"
+    ]
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creazione della struttura base del progetto e configurazione del file requirements.txt per le dipendenze necessarie (pandas, smtplib, email.mime).\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementazione della classe 'Config' per gestire le variabili d'ambiente (SMTP server, credenziali, cartella input, cartella output).\",\n      \"file\": [\"config.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creazione della funzione 'leggi_csv' che accetta il percorso del file, utilizza pandas per caricare i dati e gestisce eventuali errori di formattazione.\",\n      \"file\": [\"csv_reader.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementazione della funzione 'calcola_totali' che raggruppa i dati per 'Cliente' e somma i valori della colonna 'Importo'.\",\n      \"file\": [\"report_generator.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Creazione della funzione 'genera_email' che formatta i dati calcolati in un corpo di testo leggibile e prepara l'oggetto del messaggio.\",\n      \"file\": [\"email_formatter.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Implementazione della funzione 'invia_email' che utilizza la libreria smtplib per connettersi al server SMTP e inviare il report.\",\n      \"file\": [\"email_sender.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Creazione del file 'main.py' che orchestrera' il flusso: carica il CSV, calcola i totali, genera l'email e invia il report.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Creazione del file 'README.md' con istruzioni per l'installazione delle dipendenze, la configurazione delle variabili d'ambiente e l'esecuzione dello script.\",\n      \"file\": [\"README.md\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Lo script riesce a leggere un file CSV valido senza generare errori di parsing.\",\n    \"Il report generato contiene la somma corretta per ogni cliente presente nel CSV",
+   "gen_tps": 35.9,
+   "wall_s": 17.2,
+   "gen_tokens": 608,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Analizzare la struttura del progetto Flask esistente per identificare i file principali (app.py, modelli, configurazioni) e le dipendenze richieste.\",\n      \"file\": [\"app.py\", \"requirements.txt\", \"config.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare un nuovo ambiente virtuale e installare FastAPI, Uvicorn e le dipendenze specifiche del progetto migrato.\",\n      \"file\": [\"requirements_new.txt\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare la struttura base del progetto FastAPI (cartelle per modelli, servizi e API) e configurare l'applicazione principale in main.py.\",\n      \"file\": [\"main.py\", \"models/\", \"services/\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Migrare la configurazione delle variabili d'ambiente e le impostazioni globali dal file config.py a un file config.py FastAPI-compatibile.\",\n      \"file\": [\"config.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Trasformare le funzioni di routing e logica di business dal file app.py in endpoint API (funzioni con decoratori @app.get/post) in main.py.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Migrare i modelli di database e le classi ORM (es. SQLAlchemy) dal file models.py a un file models.py FastAPI-compatibile.\",\n      \"file\": [\"models.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Sostituire le dipendenze Flask (es. render_template) con quelle FastAPI (es. HTMLResponse) per la gestione delle risorse statiche e dei template.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Configurare il middleware per la gestione delle sessioni e dei cookie se necessario, sostituendo il middleware di Flask.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Creare un file requirements_new.txt aggiornato con le librerie FastAPI e rimuovere quelle obsolescenti di Flask.\",\n      \"file\": [\"requirements_new.txt\"]\n    },\n    {\n      \"n\": 1",
+   "gen_tps": 35.7,
+   "wall_s": 19.2,
+   "gen_tokens": 680,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "test"
+    ]
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Installare la libreria 'bcryptjs' per la gestione sicura degli hash delle password.\",\n      \"file\": [\"package.json\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare il file di configurazione per le rotte di autenticazione e middleware di protezione.\",\n      \"file\": [\"authRoutes.js\", \"middleware/auth.js\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare il file di utility per la generazione sicura degli hash delle password.\",\n      \"file\": [\"utils/passwordUtils.js\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare il file di utility per la verifica della corrispondenza tra password e hash.\",\n      \"file\": [\"utils/passwordUtils.js\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Creare il file di utility per la generazione dei token JWT per la sessione utente.\",\n      \"file\": [\"utils/jwtUtils.js\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Implementare la rotta POST /register per la registrazione di un nuovo utente con hash della password.\",\n      \"file\": [\"authRoutes.js\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Implementare la rotta POST /login per la verifica delle credenziali e generazione del token JWT.\",\n      \"file\": [\"authRoutes.js\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiungere il middleware di protezione alle rotte che richiedono autenticazione.\",\n      \"file\": [\"middleware/auth.js\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Creare la pagina HTML del form di login con validazione dei campi.\",\n      \"file\": [\"public/login.html\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Creare la pagina HTML del form di registrazione con validazione dei campi.\",\n      \"file\": [\"public/register.html\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Aggiungere la logica JavaScript al form di login per inviare la richiesta al server.\",\n      \"file\": [\"public/login.html\"]\n    },\n    {\n      \"n\": 12,\n      \"descrizione\": \"Aggiungere la logica JavaSc",
+   "gen_tps": 35.8,
+   "wall_s": 18.7,
+   "gen_tokens": 662,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:23:42"
+}

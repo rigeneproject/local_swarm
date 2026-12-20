@@ -1,0 +1,104 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.72,
+ "passed": false,
+ "wall_s": 496.9,
+ "metrics": {
+  "test_nascosti": "19/21",
+  "passi_medi": 8.6,
+  "errori_strumenti": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "token_generati": 6197,
+    "secondi": 211.0,
+    "riepilogo": "",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 0.8,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "token_generati": 1220,
+    "secondi": 37.2,
+    "riepilogo": "Tutto ok. Ho creato `wordstats.py` con le funzioni richieste e scritto 10 test che coprono vari casi:\n\n- `total_words`: conta le parole, gestisce punteggiatura e maiuscole\n- `top_words`: restituisce le n parole più frequenti, ignorando maiuscole e punteggiatura, con ordinamento per conteggio decrescente e a parità in ordine alfabetico, e normalizza le lettere accentate\n\nTutti i test passano.",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_wordstats.py",
+     "wordstats.py"
+    ],
+    "superati": 4,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... FAIL\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n======================================================================\nFAIL: test_accents (test_hidden_fv.T.test_accents)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_wordstats_fltvzxil\\test_hidden_fv.py\", line 12, in test_accents\n    self.assertEqual(top_words(\"citt\\u00e0 citt\\u00e0 perch\\u00e9\", 1), [(\"citt\\u00e0\", 2)])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [('citta', 2)] != [('città', 2)]\n\nFirst differing element 0:\n('citta', 2)\n('città', 2)\n\n- [('citta', 2)]\n?        ^\n\n+ [('città', 2)]\n?        ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=1)\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 1.0,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "token_generati": 2127,
+    "secondi": 62.8,
+    "riepilogo": "Tutti i test sono passati con successo! Ecco un riepilogo:\n\n## Riepilogo\n\nHo creato il file `roman.py` con due funzioni:\n\n1. **`to_roman(n)`**: Converte un intero da 1 a 3999 in numero romano. Solleva `ValueError` per:\n   - Input non intero\n   - Numeri fuori dall'intervallo [1, 3999]\n\n2. **`from_roman(s)`**: Converte una stringa romana in intero. Solleva `ValueError` per:\n   - Input non stringa\n   - Stringa vuota\n   - Caratteri non validi (es. 'ABC')\n   - Stringhe non canoniche (es. 'IIII', 'VV', 'LL', 'DD', 'IC', 'XM')\n\nHo scritto 9 test che coprono:\n- Conversioni valide (da intero a romano e",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 6,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.017s\n\nOK\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 0.0,
+   "detail": {
+    "errore": "HTTPError: HTTP Error 500: Internal Server Error"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 0.8,
+   "detail": {
+    "passi": 15,
+    "errori_strumenti": 0,
+    "token_generati": 1547,
+    "secondi": 54.9,
+    "riepilogo": "Tutti i test passano. Ecco un riepilogo delle correzioni apportate:\n\n**Bug corretti in `stack.py`:**\n1. `peek()`: ora restituisce `items[-1]` (ultimo elemento) invece di `items[0]`\n2. `size()`: ora restituisce `len(self.items)` invece di `len(self.items) - 1`\n3. `is_empty()`: ora confronta con `[]` invece di `None`\n4. `pop()`: ora usa `pop(0)` per rimuovere l'elemento in testa (LIFO)\n\n**Test eseguiti:** 6 test tutti passati, che coprono:\n- push e size\n- pop con rimozione corretta\n- pop su stack vuoto (IndexError)\n- peek con ultimo elemento corretto\n- peek su stack vuoto (IndexError)\n- comporta",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 4,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... FAIL\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n======================================================================\nFAIL: test_peek (test_hidden_fv.T.test_peek)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_bugfix_stack_e3w_mtze\\test_hidden_fv.py\", line 9, in test_peek\n    s = Stack(); s.push(\"a\"); s.push(\"b\"); self.assertEqual(s.peek(), \"b\"); self.assertEqual(s.size(), 2)\n                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: 'a' != 'b'\n- a\n+ b\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=1)\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T21:01:57"
+}

@@ -1,0 +1,45 @@
+{
+ "Architetto": {
+  "turns": 1,
+  "tool_calls": 1,
+  "prompt_tokens": 3676,
+  "gen_tokens": 173,
+  "wall_s": 8.4,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Coder": {
+  "turns": 1,
+  "tool_calls": 6,
+  "prompt_tokens": 19692,
+  "gen_tokens": 931,
+  "wall_s": 37.6,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Revisore": {
+  "turns": 1,
+  "tool_calls": 4,
+  "prompt_tokens": 8998,
+  "gen_tokens": 191,
+  "wall_s": 32.6,
+  "load_s": 18.3,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Omeostasi": {
+  "turns": 0,
+  "tool_calls": 0,
+  "prompt_tokens": 0,
+  "gen_tokens": 0,
+  "wall_s": 0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0,
+  "scambi": 2,
+  "caricamenti": 0,
+  "turni": 3
+ }
+}

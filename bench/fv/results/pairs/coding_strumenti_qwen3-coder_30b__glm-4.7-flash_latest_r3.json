@@ -1,0 +1,80 @@
+{
+ "timestamp": "2026-12-14T22:22:04",
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "proponente": "qwen3-coder:30b",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": false,
+ "rep": 3,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 3,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 2,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 477.8,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "todo",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nOK\n",
+   "test_finali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nOK\n",
+   "secondi": 150.2,
+   "passi_correzione": 0
+  },
+  {
+   "id": "wordstats",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n",
+   "test_finali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n",
+   "secondi": 62.2,
+   "passi_correzione": 0
+  },
+  {
+   "id": "roman",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Test non eseguiti**: Il codice contiene un blocco `if __name__ == \"__main__\":` con assert inline, ma non utilizza la libreria `unittest` come richiesto (\"Scrivi dei test tuoi ed eseguili\" e l'esito mostra `NO TESTS RAN`). I test inline non vengono rilevati da `unittest discover`.\n2.  **Eccezione non specifica**: In `from_roman`, la verifica del formato non canonico (`if s != to_roman(total)`) solleva un `ValueError` generico senza distinguere tra errore di caratteri o errore di formato, sebbene il messaggio sia comprensibile. La specifica richiede di sollevare `ValueError` per stringhe non valide o non canoniche, ma la gestione dell'errore potrebbe essere più granulare.\n3.  **Validazione input**: In `from_roman`, la verifica `if not isinstance(s, str) or not s` non verifica esplicitamente che l'input sia una stringa non vuota, ma solleva l'errore. Sebbene funzionale, la gestione dell'errore per stringhe vuote è corretta, ma l'eccezione per input non stringa è gestita.",
+   "test_iniziali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nOK\n",
+   "test_finali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nOK\n",
+   "secondi": 113.4,
+   "passi_correzione": 3
+  },
+  {
+   "id": "orders",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Test non eseguiti**: Il codice contiene un blocco `if __name__ == \"__main__\":` che esegue i test manualmente, ma non utilizza `unittest` o `pytest`. L'esecuzione con `python -m unittest discover` non trova alcun test perché non sono stati definiti come classi `unittest.TestCase`.\n2.  **Test insufficienti**: I test sono integrati nel codice principale e non sono indipendenti. Non coprono casi limite come file mancante, intestazione errata o date fuori formato, che il requisito \"scrivi dei test tuoi ed eseguili\" implicitamente richiede per una funzione di parsing file.",
+   "test_iniziali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.018s\n\nOK\n",
+   "test_finali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.017s\n\nOK\n",
+   "secondi": 117.2,
+   "passi_correzione": 6
+  },
+  {
+   "id": "bugfix_stack",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "test_finali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "secondi": 34.8,
+   "passi_correzione": 0
+  }
+ ]
+}

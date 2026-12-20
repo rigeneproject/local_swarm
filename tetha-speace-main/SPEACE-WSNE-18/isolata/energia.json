@@ -1,0 +1,5902 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpm_sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+  "profiles": [
+    {
+      "task": 0,
+      "available": false,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.05903505416669456,
+        "joules": 1.3752083333333334
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.06437523333336988,
+        "joules": 1.13
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-0-0": {
+            "quality": 1.0,
+            "seconds": 0.05903505416669456,
+            "joules": 1.3752083333333334
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-0-0",
+        "private": true,
+        "extra_mib": 19.6572265625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9975796344659631,
+            "expected_s": 0.05903505416669456,
+            "quality": 1.0,
+            "estimated_j": 1.3752083333333334
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-0-0",
+        "mode": "adaptive"
+      }
+    },
+    {
+      "task": 0,
+      "available": true,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.05681685833333935,
+        "joules": 1.244875
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.0605628666667144,
+        "joules": 0.9876666666666667
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-0-1": {
+            "quality": 1.0,
+            "seconds": 0.05681685833333935,
+            "joules": 1.244875
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-0-1",
+        "private": true,
+        "extra_mib": 19.681640625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9976964649141898,
+            "expected_s": 0.05681685833333935,
+            "quality": 1.0,
+            "estimated_j": 1.244875
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-0-1",
+        "mode": "adaptive"
+      }
+    },
+    {
+      "task": 1,
+      "available": false,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.05778043333335366,
+        "joules": 1.2321666666666666
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.06095919999991869,
+        "joules": 1.0840833333333333
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-1-0": {
+            "quality": 1.0,
+            "seconds": 0.05778043333335366,
+            "joules": 1.2321666666666666
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-1-0",
+        "private": true,
+        "extra_mib": 19.6572265625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9976687109419552,
+            "expected_s": 0.05778043333335366,
+            "quality": 1.0,
+            "estimated_j": 1.2321666666666666
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-1-0",
+        "mode": "adaptive"
+      }
+    },
+    {
+      "task": 1,
+      "available": true,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.05769289166668538,
+        "joules": 1.2480833333333334
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.05960823333339249,
+        "joules": 1.1263333333333334
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-1-1": {
+            "quality": 1.0,
+            "seconds": 0.05769289166668538,
+            "joules": 1.2480833333333334
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-1-1",
+        "private": true,
+        "extra_mib": 19.681640625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9976663345665451,
+            "expected_s": 0.05769289166668538,
+            "quality": 1.0,
+            "estimated_j": 1.2480833333333334
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-1-1",
+        "mode": "adaptive"
+      }
+    },
+    {
+      "task": 2,
+      "available": false,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.059648437499996966,
+        "joules": 1.25525
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.06044267499995234,
+        "joules": 0.98125
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-2-0": {
+            "quality": 1.0,
+            "seconds": 0.059648437499996966,
+            "joules": 1.25525
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-2-0",
+        "private": true,
+        "extra_mib": 19.6572265625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9975990803716012,
+            "expected_s": 0.059648437499996966,
+            "quality": 1.0,
+            "estimated_j": 1.25525
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-2-0",
+        "mode": "adaptive"
+      }
+    },
+    {
+      "task": 2,
+      "available": true,
+      "profile": {
+        "quality": 1.0,
+        "seconds": 0.05758252500000557,
+        "joules": 1.3231666666666666
+      },
+      "validation": {
+        "quality": 1.0,
+        "seconds": 0.060465600000043196,
+        "joules": 1.1408333333333334
+      },
+      "node": {
+        "id": "RTX-local",
+        "model": "FG",
+        "local": true,
+        "veto": false,
+        "timestamp": 1797513760.525011,
+        "wait_s": 0,
+        "free_mib": 5068.0,
+        "profiles": {
+          "E2-SI-2-1": {
+            "quality": 1.0,
+            "seconds": 0.05758252500000557,
+            "joules": 1.3231666666666666
+          }
+        }
+      },
+      "job": {
+        "role": "E2-SI-2-1",
+        "private": true,
+        "extra_mib": 19.681640625
+      },
+      "advice": {
+        "status": "PROPOSAL",
+        "candidate": "RTX-local",
+        "ranking": [
+          {
+            "id": "RTX-local",
+            "model": "FG",
+            "score": 0.9976450856563007,
+            "expected_s": 0.05758252500000557,
+            "quality": 1.0,
+            "estimated_j": 1.3231666666666666
+          }
+        ],
+        "excluded": {},
+        "role": "E2-SI-2-1",
+        "mode": "adaptive"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "block": 0,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96160712,
+      "end_mJ": 96169022,
+      "elapsed": 0.3331863000003068,
+      "peak_bytes": 20410368,
+      "usage": [
+        {
+          "si": 0.10000002384185791,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0003613788285292685
+        },
+        {
+          "si": 0.10000001639127731,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0003994044382125139
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00038772638072259724
+        },
+        {
+          "si": 0.10000002011656761,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0004180569085292518
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0003479454608168453
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00030869385227560997
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96169022,
+      "end_mJ": 96180112,
+      "elapsed": 0.3215418000008867,
+      "peak_bytes": 20384768,
+      "usage": [
+        {
+          "si": 0.10000001639127731,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0007875479059293866
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0005966590251773596
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.000979030504822731
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0015625741798430681
+        },
+        {
+          "si": 0.10000002011656761,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              24,
+              3,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.001216125674545765
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0006326029542833567
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96180112,
+      "end_mJ": 96188230,
+      "elapsed": 0.3317709000002651,
+      "peak_bytes": 20384768,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00871732272207737
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008378359489142895
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.009151145815849304
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008127838373184204
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008123395033180714
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008238686248660088
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96188230,
+      "end_mJ": 96199271,
+      "elapsed": 0.32706270000016957,
+      "peak_bytes": 20384768,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0024019433185458183
+        },
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.001909377402625978
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020475713536143303
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0019263409776613116
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002432592213153839
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0019371386151760817
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96199271,
+      "end_mJ": 96209930,
+      "elapsed": 0.32434159999957046,
+      "peak_bytes": 20410368,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018376702209934592
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018512688111513853
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018374391365796328
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018414293881505728
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018021182622760534
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018032623920589685
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96209930,
+      "end_mJ": 96217998,
+      "elapsed": 0.3310847000002468,
+      "peak_bytes": 20410368,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 1,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              24,
+              3,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0012223932426422834
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              24,
+              3,
+              5
+            ],
+            [
+              23,
+              3,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0016094418242573738
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              26,
+              2,
+              4
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0012629330158233643
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0010774178663268685
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              22,
+              4,
+              6
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0012120469473302364
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              5,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              24,
+              3,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0014296884182840586
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96245475,
+      "end_mJ": 96253589,
+      "elapsed": 0.3271709999999075,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.015662897378206253
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.014399219304323196
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.01546740997582674
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.013288905844092369
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.013168221339583397
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.013883659616112709
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96256300,
+      "end_mJ": 96264812,
+      "elapsed": 0.3224889000002804,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00043027999345213175
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0012270467123016715
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0017405548132956028
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0004925460088998079
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0010086396941915154
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0005216707941144705
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96264812,
+      "end_mJ": 96272769,
+      "elapsed": 0.3270229999998264,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0002164382894989103
+        },
+        {
+          "si": 0.10000002384185791,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00031944719376042485
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00031720753759145737
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00022333339438773692
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0002811962622217834
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00022819537844043225
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96275524,
+      "end_mJ": 96283838,
+      "elapsed": 0.3186697999999524,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001768122659996152
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0019742499571293592
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0017061735270544887
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0020632820669561625
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0017873779870569706
+        },
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0024899160489439964
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96283838,
+      "end_mJ": 96291331,
+      "elapsed": 0.3289118000002418,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.002348128240555525
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001959441229701042
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0019628198351711035
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018639452755451202
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.002163081197068095
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018482089508324862
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96293099,
+      "end_mJ": 96298475,
+      "elapsed": 0.36214580000068963,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              0,
+              17
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0029717290308326483
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              0,
+              17
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0027352760080248117
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00284213968552649
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              0,
+              17
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002539172302931547
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              0,
+              17
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0033973967656493187
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              16,
+              0,
+              16
+            ],
+            [
+              15,
+              0,
+              17
+            ],
+            [
+              16,
+              0,
+              16
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.004377604462206364
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96313189,
+      "end_mJ": 96319805,
+      "elapsed": 0.3655300000000352,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.012126540765166283
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.01065091323107481
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.007806393317878246
+        },
+        {
+          "si": 0.10000002011656761,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.009464442729949951
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.009373041801154613
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.010436605662107468
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96319805,
+      "end_mJ": 96326556,
+      "elapsed": 0.3700247999995554,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0005122594884596765
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0005519536207430065
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000523672322742641
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000590373354498297
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006356558296829462
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006107402150519192
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96326556,
+      "end_mJ": 96333332,
+      "elapsed": 0.3574380999998539,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999997913837433,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007080270443111658
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0009020634461194277
+        },
+        {
+          "si": 0.09999997913837433,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007568467990495265
+        },
+        {
+          "si": 0.09999997913837433,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0009028245112858713
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007594744674861431
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007668393664062023
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96333332,
+      "end_mJ": 96340167,
+      "elapsed": 0.3716467999993256,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              19,
+              7,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.003155057318508625
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0034585492685437202
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.003691809019073844
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              19,
+              7,
+              6
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002720675664022565
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00321497512049973
+        },
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.004431183449923992
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96340167,
+      "end_mJ": 96347094,
+      "elapsed": 0.3530431999997745,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00043747571180574596
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00021115579875186086
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0002017552760662511
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00022026197984814644
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00017684312479104847
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00018901740259025246
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96347094,
+      "end_mJ": 96353826,
+      "elapsed": 0.3759394999997312,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002098390366882086
+        },
+        {
+          "si": 0.10000002384185791,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0016464089276269078
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0009793407516553998
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              8,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0006402126746252179
+        },
+        {
+          "si": 0.10000002011656761,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              19,
+              7,
+              6
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0008225914789363742
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              20,
+              8,
+              4
+            ],
+            [
+              20,
+              7,
+              5
+            ],
+            [
+              20,
+              7,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.000551858451217413
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96368594,
+      "end_mJ": 96375265,
+      "elapsed": 0.3968710999997711,
+      "peak_bytes": 20188160,
+      "usage": [
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              21,
+              4,
+              7
+            ],
+            [
+              28,
+              1,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00032998350798152387
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              18,
+              5,
+              9
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00018129381351172924
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              18,
+              5,
+              9
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0002064025611616671
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 1,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              26,
+              2,
+              4
+            ],
+            [
+              28,
+              1,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0009590969420969486
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              21,
+              4,
+              7
+            ],
+            [
+              29,
+              1,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0003765984729398042
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              20,
+              4,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0002815347397699952
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96375265,
+      "end_mJ": 96382139,
+      "elapsed": 0.37070719999974244,
+      "peak_bytes": 20188160,
+      "usage": [
+        {
+          "si": 0.10000000521540642,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020774106960743666
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ],
+            [
+              26,
+              2,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002417496405541897
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ],
+            [
+              20,
+              4,
+              8
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.003109140321612358
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              28,
+              1,
+              3
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002541154157370329
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              20,
+              4,
+              8
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00199731532484293
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              28,
+              1,
+              3
+            ],
+            [
+              25,
+              2,
+              5
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0033665227238088846
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96382139,
+      "end_mJ": 96388863,
+      "elapsed": 0.36225850000028004,
+      "peak_bytes": 20188160,
+      "usage": [
+        {
+          "si": 0.10000000894069672,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008721649646759033
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              28,
+              1,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.008823121897876263
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.012778675183653831
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              30,
+              0,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.010204059071838856
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.010086173191666603
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.010102078318595886
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96388863,
+      "end_mJ": 96395684,
+      "elapsed": 0.3648501000006945,
+      "peak_bytes": 20213760,
+      "usage": [
+        {
+          "si": 0.10000000894069672,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              26,
+              2,
+              4
+            ],
+            [
+              22,
+              3,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0003613346198108047
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00048461375990882516
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              26,
+              2,
+              4
+            ],
+            [
+              22,
+              3,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00048684526700526476
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00044663104927167296
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              24,
+              2,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000456050387583673
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 1,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              22,
+              3,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00026517227524891496
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96395684,
+      "end_mJ": 96402512,
+      "elapsed": 0.37128910000046744,
+      "peak_bytes": 20213760,
+      "usage": [
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              24,
+              2,
+              6
+            ],
+            [
+              20,
+              4,
+              8
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0019798772409558296
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              24,
+              2,
+              6
+            ],
+            [
+              20,
+              4,
+              8
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0019421707838773727
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              23,
+              3,
+              6
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001863755751401186
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              28,
+              1,
+              3
+            ],
+            [
+              20,
+              4,
+              8
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.002033376833423972
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0020091510377824306
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              3,
+              7
+            ],
+            [
+              25,
+              2,
+              5
+            ],
+            [
+              21,
+              4,
+              7
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018844532314687967
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96402512,
+      "end_mJ": 96409195,
+      "elapsed": 0.35035210000023653,
+      "peak_bytes": 20213760,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              19,
+              5,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0005765635287389159
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              19,
+              5,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000641278806142509
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              20,
+              4,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000703366007655859
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              19,
+              5,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006684953114017844
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              19,
+              5,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006074901903048158
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              30,
+              0,
+              2
+            ],
+            [
+              19,
+              5,
+              8
+            ],
+            [
+              31,
+              0,
+              1
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0008564572781324387
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96422430,
+      "end_mJ": 96429304,
+      "elapsed": 0.39571130000058474,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0012264411197975278
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0012779911048710346
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0009139119647443295
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.000848801399115473
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0010551558807492256
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0009991852566599846
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96429304,
+      "end_mJ": 96436217,
+      "elapsed": 0.35983870000018214,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.002038688398897648
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001934689818881452
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0019014247227460146
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001844476442784071
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0018959278240799904
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0020474684424698353
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96436217,
+      "end_mJ": 96443011,
+      "elapsed": 0.3595988999995825,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.007104998454451561
+        },
+        {
+          "si": 0.10000002011656761,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.007684294134378433
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.009849334135651588
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.009518580511212349
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.007386365905404091
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.006726858671754599
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96443011,
+      "end_mJ": 96449775,
+      "elapsed": 0.35440960000050836,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001406993018463254
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0004089576250407845
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000459114060504362
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000903301639482379
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0004399253521114588
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006084589404053986
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96449775,
+      "end_mJ": 96454844,
+      "elapsed": 0.35715409999920666,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020182982552796602
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020096302032470703
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.001900089206174016
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020911728497594595
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0023859022185206413
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              21,
+              0,
+              11
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002257085172459483
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96456489,
+      "end_mJ": 96461682,
+      "elapsed": 0.3539215000000695,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007123298710212111
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000425102305598557
+        },
+        {
+          "si": 0.10000001639127731,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006327172741293907
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0005817422061227262
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006738716037943959
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ],
+            [
+              22,
+              0,
+              10
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006418914999812841
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 1,
+      "available": false,
+      "start_mJ": 96475841,
+      "end_mJ": 96482056,
+      "elapsed": 0.37191149999944173,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.012972163036465645
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.012542531825602055
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.01061222143471241
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.011382483877241611
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.01244339533150196
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.011809682473540306
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 0,
+      "available": false,
+      "start_mJ": 96482056,
+      "end_mJ": 96488742,
+      "elapsed": 0.37679149999985384,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              22,
+              6,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.001107787131331861
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0010384432971477509
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0005906166043132544
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.002452842891216278
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              22,
+              6,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0007708687335252762
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00046695905621163547
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 2,
+      "available": true,
+      "start_mJ": 96488742,
+      "end_mJ": 96495519,
+      "elapsed": 0.3657485000003362,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0014030949678272009
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0012505324557423592
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001075338339433074
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001059297937899828
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001050556544214487
+        },
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.001087183365598321
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 0,
+      "available": true,
+      "start_mJ": 96495519,
+      "end_mJ": 96502178,
+      "elapsed": 0.3728329000005033,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00036231320700608194
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006109950481913984
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0007106673438102007
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00037342397263273597
+        },
+        {
+          "si": 0.10000000521540642,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.000715987232979387
+        },
+        {
+          "si": 0.09999999031424522,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0006226798286661506
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 2,
+      "available": false,
+      "start_mJ": 96502178,
+      "end_mJ": 96508884,
+      "elapsed": 0.36815800000022136,
+      "peak_bytes": 20612096,
+      "usage": [
+        {
+          "si": 0.10000000149011612,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              22,
+              6,
+              4
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0033678184263408184
+        },
+        {
+          "si": 0.09999999403953552,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0029169071931391954
+        },
+        {
+          "si": 0.10000001639127731,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0020573849324136972
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.0019643022678792477
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.00227753771468997
+        },
+        {
+          "si": 0.10000001266598701,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": false,
+          "created": true,
+          "error": 0.003300504758954048
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "task": 1,
+      "available": true,
+      "start_mJ": 96508884,
+      "end_mJ": 96515636,
+      "elapsed": 0.3608892000002015,
+      "peak_bytes": 20637696,
+      "usage": [
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00021974556148052216
+        },
+        {
+          "si": 0.09999998658895493,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              7,
+              2
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00013644329737871885
+        },
+        {
+          "si": 0.10000000894069672,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00011270382674410939
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0001498364144936204
+        },
+        {
+          "si": 0.09999998286366463,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.0003734202473424375
+        },
+        {
+          "si": 0.09999999776482582,
+          "fires": 0,
+          "memory": [
+            [
+              23,
+              7,
+              2
+            ],
+            [
+              23,
+              6,
+              3
+            ],
+            [
+              23,
+              6,
+              3
+            ]
+          ],
+          "reuse": true,
+          "created": false,
+          "error": 0.00022844021441414952
+        }
+      ]
+    }
+  ]
+}

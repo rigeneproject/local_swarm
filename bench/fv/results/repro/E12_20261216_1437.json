@@ -1,0 +1,64 @@
+{
+ "timestamp": "2026-12-16T14:37:46",
+ "id": "E12",
+ "descrizione": "Gonfiamento dei piani: riscrivendo con le idee dei colleghi glm supera il limite di 12 passi; il voto\ntende a premiare il piano mostrato per primo (il proprio).",
+ "riprodotto": 1,
+ "prove": 3,
+ "secondi": 1174.2,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "passi_piani_riscritti": [
+     11,
+     13,
+     12,
+     13,
+     11,
+     13
+    ],
+    "oltre_12": 3,
+    "voti_al_proprio": 3,
+    "voti_totali": 6,
+    "voto": 1.0,
+    "dibattito": 0.8
+   }
+  },
+  {
+   "riprodotto": false,
+   "dettaglio": {
+    "passi_piani_riscritti": [
+     11,
+     11,
+     11,
+     11,
+     12,
+     10
+    ],
+    "oltre_12": 0,
+    "voti_al_proprio": 3,
+    "voti_totali": 6,
+    "voto": 1.0,
+    "dibattito": 1.0
+   }
+  },
+  {
+   "riprodotto": false,
+   "dettaglio": {
+    "passi_piani_riscritti": [
+     12,
+     10,
+     8,
+     11,
+     12,
+     12
+    ],
+    "oltre_12": 0,
+    "voti_al_proprio": 3,
+    "voti_totali": 6,
+    "voto": 1.0,
+    "dibattito": 1.0
+   }
+  }
+ ]
+}

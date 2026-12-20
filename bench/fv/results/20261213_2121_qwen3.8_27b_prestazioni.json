@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "qwen3.8:27b",
+ "think": false,
+ "score": 0.552,
+ "passed": false,
+ "wall_s": 0.0,
+ "metrics": {
+  "gen_tps_32k": 12.6,
+  "long_gen_tps_32k": 4.8,
+  "free_ram_65k_gb": 11.4,
+  "load_s": 15.5
+ },
+ "cases": [
+  {
+   "model": "qwen3.8:27b",
+   "ctx": 8192,
+   "load_s": 15.3,
+   "gen_tps": 13.9,
+   "gen_tokens": 281,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 17.8,
+   "gpu_pct": 52,
+   "vram_used_mb": 11393,
+   "free_ram_gb": 15.7,
+   "sample": "```python\nimport csv\nfrom typing import Dict, Tuple\nfrom datetime import datetime\n\n\ndef parse_orders_by_customer_month(c"
+  },
+  {
+   "model": "qwen3.8:27b",
+   "ctx": 32768,
+   "load_s": 15.5,
+   "gen_tps": 12.6,
+   "gen_tokens": 281,
+   "long_prompt_tokens": 11704,
+   "long_prompt_tps": 477.0,
+   "long_gen_tps": 4.8,
+   "size_gb": 19.0,
+   "gpu_pct": 45,
+   "vram_used_mb": 11435,
+   "free_ram_gb": 13.3,
+   "sample": "```python\nimport csv\nfrom typing import Dict, Tuple\nfrom datetime import datetime\n\n\ndef parse_orders_by_customer_month(c"
+  },
+  {
+   "model": "qwen3.8:27b",
+   "ctx": 65536,
+   "load_s": 16.5,
+   "gen_tps": 11.3,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 11704,
+   "long_prompt_tps": 445.0,
+   "long_gen_tps": 5.1,
+   "size_gb": 20.8,
+   "gpu_pct": 38,
+   "vram_used_mb": 11509,
+   "free_ram_gb": 11.4,
+   "sample": "```python\nimport csv\nfrom typing import Dict, List, Tuple\nfrom datetime import datetime\n\n\ndef parse_orders_by_customer_m"
+  }
+ ],
+ "timestamp": "2026-12-13T23:42:08"
+}

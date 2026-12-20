@@ -1,0 +1,4 @@
+This is a sample text for testing the word statistics program. This text contains some repeated words to test the frequency counting.
+The program should count how many times each word appears in this text.
+It will also show the total number of words in the sample.
+Testing is important for good software development.

@@ -1,0 +1,4 @@
+Hello world! This is a test. Hello again. Test, test, test. World of Python.
+Python is great. Great! Is it great? Yes, it is.
+Testing, testing, testing, testing, testing. Python, python, PYTHON.
+This is a simple test for wordstats.

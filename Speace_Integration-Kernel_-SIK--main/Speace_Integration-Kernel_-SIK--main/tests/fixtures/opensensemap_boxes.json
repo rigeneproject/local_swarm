@@ -1,0 +1,17 @@
+[
+  {"_id": "fixture-outdoor-1", "name": "Fixture Outdoor One", "exposure": "outdoor",
+   "currentLocation": {"type": "Point", "coordinates": [12.4921, 41.8902]},
+   "sensors": [{"title": "PM2.5"}, {"title": "PM10"}, {"title": "Temperatur"}]},
+  {"_id": "fixture-outdoor-2", "name": "Fixture Outdoor Two", "exposure": "outdoor",
+   "currentLocation": {"type": "Point", "coordinates": [12.5512, 41.9101]},
+   "sensors": [{"title": "Temperatur"}, {"title": "rel. Luftfeuchte"}]},
+  {"_id": "fixture-indoor-secret-id", "name": "Fixture Private Flat", "exposure": "indoor",
+   "currentLocation": {"type": "Point", "coordinates": [12.4777, 41.9033]},
+   "sensors": [{"title": "Temperatur"}]},
+  {"_id": "fixture-mobile-secret-id", "name": "Fixture Bike", "exposure": "mobile",
+   "currentLocation": {"type": "Point", "coordinates": [12.5001, 41.8801]},
+   "sensors": [{"title": "PM10"}]},
+  {"_id": "fixture-with-creds", "name": "Fixture Leaky", "exposure": "outdoor", "password": "admin",
+   "currentLocation": {"type": "Point", "coordinates": [12.45, 41.86]},
+   "sensors": [{"title": "PM10"}]}
+]

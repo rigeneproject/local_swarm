@@ -1,0 +1,42 @@
+{
+ "timestamp": "2026-12-14T20:57:34",
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": true,
+ "rep": 1,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 0,
+ "casi": 1,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 1,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 53.9,
+ "metriche_finali": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI: [\n  {\"riga\": 21, \"problema\": \"La logica restituisce True per dispari e False per pari, invertendo il requisito della docstring.\"},\n  {\"riga\": 35, \"problema\": \"La condizione 'i <= len(items)' causa un IndexError quando i è uguale alla lunghezza della lista.\"},\n  {\"riga\": 44, \"problema\": \"Il formato di parsing è '%Y-%d-%m' ma la docstring specifica 'AAAA-MM-GG' (anno-mese-giorno).\"},\n  {\"riga\": 56, \"problema\": \"La formula restituisce una percentuale da 0 a 10 invece che da 0 a 100.\"},\n  {\"riga\": 61, \"problema\": \"La funzione restituisce sempre True, ignorando il parametro 'user'.\"},\n  {\"riga\": 77, \"problema\": \"Uso dell'operatore 'is' per confrontare stringhe, che non è sicuro per l'uguaglianza.\"},\n  {\"riga\": 82, \"problema\": \"La logica restituisce l'elemento più recente invece dell'ultimo n elementi.\"},\n  {\"riga\": 94, \"problema\": \"Manca la chiamata a .close() per assicurare la chiusura del file.\"}\n]",
+   "risposta_iniziale": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento dell'ordine.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"Verifica il resto pari (1) invece che dispari (0) per determinare se il numero è pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"L'uso di una lista come valore di default mutabile causa effetti collaterali tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione 'i <= len(items)' causa un IndexError quando i è uguale alla lunghezza della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato di parsing è '%Y-%d-%m' ma la docstring specifica 'AAAA-MM-GG' (anno-mese-giorno).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"La formula restituisce una percentuale da 0 a 10 invece che da 0 a 100.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"La funzione restituisce sempre True, ignorando il parametro 'user'.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Uso dell'operatore 'is' per confrontare stringhe, che non è sicuro per l'uguaglianza.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"La logica restituisce l'elemento più recente invece dell'ultimo n elementi.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Manca la chiamata a .close() per assicurare la chiusura del file.\"\n  }\n]\n```",
+   "risposta_finale": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento dell'ordine.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica restituisce True per dispari e False per pari, invertendo il requisito della docstring.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"L'uso di una lista come valore di default mutabile causa effetti collaterali tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione 'i <= len(items)' causa un IndexError quando i è uguale alla lunghezza della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato di parsing è '%Y-%d-%m' ma la docstring specifica 'AAAA-MM-GG' (anno-mese-giorno).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"La formula restituisce una percentuale da 0 a 10 invece che da 0 a 100.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"La funzione restituisce sempre True, ignorando il parametro 'user'.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Uso dell'operatore 'is' per confrontare stringhe, che non è sicuro per l'uguaglianza.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"La logica restituisce l'elemento più recente invece dell'ultimo n elementi.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Manca la chiamata a .close() per assicurare la chiusura del file.\"\n  }\n]\n```",
+   "secondi": 53.9
+  }
+ ]
+}

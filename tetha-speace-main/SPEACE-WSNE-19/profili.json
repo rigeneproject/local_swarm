@@ -1,0 +1,395 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpm_sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+  "profiles": [
+    {
+      "proposals": {
+        "FULL": {
+          "mse": 0.0007219899343908764,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7259996,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-0-FULL": {
+                "quality": 1.0,
+                "seconds": 0.060136369444383796,
+                "joules": 1.044375
+              }
+            }
+          },
+          "job": {
+            "role": "FG-0-FULL",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.9976528514194263,
+                "expected_s": 0.060136369444383796,
+                "quality": 1.0,
+                "estimated_j": 1.044375
+              }
+            ],
+            "excluded": {},
+            "role": "FG-0-FULL",
+            "mode": "adaptive"
+          }
+        },
+        "SIMPLE": {
+          "mse": 0.007837869687338954,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-0-SIMPLE": {
+                "quality": 1.0,
+                "seconds": 0.03282681388893454,
+                "joules": 0.6117222222222222
+              }
+            }
+          },
+          "job": {
+            "role": "FG-0-SIMPLE",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.998703548431518,
+                "expected_s": 0.03282681388893454,
+                "quality": 1.0,
+                "estimated_j": 0.6117222222222222
+              }
+            ],
+            "excluded": {},
+            "role": "FG-0-SIMPLE",
+            "mode": "adaptive"
+          }
+        },
+        "AUTO": {
+          "mse": 0.0037928542151348665,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-0-AUTO": {
+                "quality": 1.0,
+                "seconds": 0.032093601388876576,
+                "joules": 0.5271805555555555
+              }
+            }
+          },
+          "job": {
+            "role": "FG-0-AUTO",
+            "private": true,
+            "extra_mib": 21.41552734375
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.998756035809459,
+                "expected_s": 0.032093601388876576,
+                "quality": 1.0,
+                "estimated_j": 0.5271805555555555
+              }
+            ],
+            "excluded": {},
+            "role": "FG-0-AUTO",
+            "mode": "adaptive"
+          }
+        }
+      },
+      "direct": "AUTO",
+      "bounded": "AUTO"
+    },
+    {
+      "proposals": {
+        "FULL": {
+          "mse": 0.005703056189102224,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-1-FULL": {
+                "quality": 1.0,
+                "seconds": 0.06034852638888171,
+                "joules": 1.072125
+              }
+            }
+          },
+          "job": {
+            "role": "FG-1-FULL",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.9976366063157258,
+                "expected_s": 0.06034852638888171,
+                "quality": 1.0,
+                "estimated_j": 1.072125
+              }
+            ],
+            "excluded": {},
+            "role": "FG-1-FULL",
+            "mode": "adaptive"
+          }
+        },
+        "SIMPLE": {
+          "mse": 0.015452111131809134,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-1-SIMPLE": {
+                "quality": 1.0,
+                "seconds": 0.03601858333341726,
+                "joules": 0.5790972222222223
+              }
+            }
+          },
+          "job": {
+            "role": "FG-1-SIMPLE",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.998608287710555,
+                "expected_s": 0.03601858333341726,
+                "quality": 1.0,
+                "estimated_j": 0.5790972222222223
+              }
+            ],
+            "excluded": {},
+            "role": "FG-1-SIMPLE",
+            "mode": "adaptive"
+          }
+        },
+        "AUTO": {
+          "mse": 0.006906048517622467,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-1-AUTO": {
+                "quality": 1.0,
+                "seconds": 0.0435571333333529,
+                "joules": 0.83475
+              }
+            }
+          },
+          "job": {
+            "role": "FG-1-AUTO",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.9982728338197977,
+                "expected_s": 0.0435571333333529,
+                "quality": 1.0,
+                "estimated_j": 0.83475
+              }
+            ],
+            "excluded": {},
+            "role": "FG-1-AUTO",
+            "mode": "adaptive"
+          }
+        }
+      },
+      "direct": "SIMPLE",
+      "bounded": "AUTO"
+    },
+    {
+      "proposals": {
+        "FULL": {
+          "mse": 0.0023166802360113556,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-2-FULL": {
+                "quality": 1.0,
+                "seconds": 0.06059123472217228,
+                "joules": 1.029125
+              }
+            }
+          },
+          "job": {
+            "role": "FG-2-FULL",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.9976428199352583,
+                "expected_s": 0.06059123472217228,
+                "quality": 1.0,
+                "estimated_j": 1.029125
+              }
+            ],
+            "excluded": {},
+            "role": "FG-2-FULL",
+            "mode": "adaptive"
+          }
+        },
+        "SIMPLE": {
+          "mse": 0.009728325045822809,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-2-SIMPLE": {
+                "quality": 1.0,
+                "seconds": 0.03342260972224014,
+                "joules": 0.5627638888888888
+              }
+            }
+          },
+          "job": {
+            "role": "FG-2-SIMPLE",
+            "private": true,
+            "extra_mib": 21.4150390625
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.998700017201345,
+                "expected_s": 0.03342260972224014,
+                "quality": 1.0,
+                "estimated_j": 0.5627638888888888
+              }
+            ],
+            "excluded": {},
+            "role": "FG-2-SIMPLE",
+            "mode": "adaptive"
+          }
+        },
+        "AUTO": {
+          "mse": 0.004438010340284866,
+          "node": {
+            "id": "RTX-local",
+            "model": "FG",
+            "local": true,
+            "veto": false,
+            "timestamp": 1797524215.7278092,
+            "wait_s": 0,
+            "free_mib": 5066.0,
+            "profiles": {
+              "FG-2-AUTO": {
+                "quality": 1.0,
+                "seconds": 0.03342978611110286,
+                "joules": 0.5940694444444444
+              }
+            }
+          },
+          "job": {
+            "role": "FG-2-AUTO",
+            "private": true,
+            "extra_mib": 21.41552734375
+          },
+          "advice": {
+            "status": "PROPOSAL",
+            "candidate": "RTX-local",
+            "ranking": [
+              {
+                "id": "RTX-local",
+                "model": "FG",
+                "score": 0.998689370651724,
+                "expected_s": 0.03342978611110286,
+                "quality": 1.0,
+                "estimated_j": 0.5940694444444444
+              }
+            ],
+            "excluded": {},
+            "role": "FG-2-AUTO",
+            "mode": "adaptive"
+          }
+        }
+      },
+      "direct": "SIMPLE",
+      "bounded": "AUTO"
+    }
+  ]
+}

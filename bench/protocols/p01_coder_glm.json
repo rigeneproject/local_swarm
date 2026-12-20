@@ -1,0 +1,17 @@
+{
+  "nome": "p01_coder_glm",
+  "scopo": "Il Coder (area Esecuzione) con glm-4.7-flash invece di qwen3-coder: glm e' gia' il modello del Revisore, quindi con lo stesso modello per Coder e Revisore si risparmierebbe uno scambio di modello per compito.",
+  "ipotesi": "H0: A e B riescono gli stessi compiti e consumano la stessa energia netta. H1 (bilaterale): differiscono.",
+  "tipo": "prova in differita (F2-09): stesso compito registrato, stesso piano dell'Architetto, solo il Coder cambia",
+  "area": "Esecuzione",
+  "varianti": {"A": "qwen3-coder:30b", "B": "glm-4.7-flash:latest"},
+  "compiti": ["1fb7660a6ac5", "51cc7a74dcb2"],
+  "blocchi": 5,
+  "seme": 1218,
+  "unita": "compito: una coppia = lo stesso compito eseguito con A e con B nello stesso blocco",
+  "esito_primario": "verdetto del controllo dei test (TestGate) sulla copia isolata",
+  "misure_secondarie": ["joule netti della prova (fondo GPU misurato all'inizio di ogni blocco)", "secondi"],
+  "soglie": {"alfa": 0.05, "diff_min_esito": 0.3, "rapporto_energia_max": 0.8},
+  "regola": "B migliore / A migliore se McNemar esatto p < 0,05 e la differenza di tassi di successo e' almeno 0,30. Altrimenti 'B consuma meno senza esiti peggiori' se il test esatto dei segni sui joule netti da' p < 0,05, il rapporto delle mediane B/A e' al massimo 0,80 e B non fallisce piu' coppie di A. Altrimenti nessuna differenza dimostrata e il Coder resta qwen3-coder. La decisione di cambiare modello resta del Moderatore.",
+  "limiti_noti": "Due soli compiti distinti ripetuti in 5 blocchi: le coppie dello stesso compito non sono indipendenti. Con 10 coppie servono almeno 6 coppie discordanti nello stesso verso per p < 0,05. In ogni blocco la prima prova di ciascuna variante include il caricamento del suo modello (un caricamento per variante per blocco, quindi in pari fra A e B); il risparmio di scambi nello swarm reale non e' misurato qui."
+}

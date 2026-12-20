@@ -1,0 +1,42 @@
+{
+ "sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+ "memory": {
+  "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecutivo\"]": {
+   "quality": 0.95550537109375,
+   "seconds": 15.069715581717901,
+   "count": 9,
+   "joules": 470.85
+  },
+  "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecuzione\"]": {
+   "quality": 0.95550537109375,
+   "seconds": 158.81785613234388,
+   "count": 9,
+   "joules": 6682.35
+  },
+  "[\"glm-4.7-flash:latest\", \"glm-4.7-flash:latest\", \"Cervelletto\"]": {
+   "quality": 0.95550537109375,
+   "seconds": 60.682796542616416,
+   "count": 9,
+   "joules": 1818.375
+  },
+  "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Cervelletto\"]": {
+   "quality": 1.0,
+   "seconds": 70.37500000000001,
+   "joules": 2825.8779714360558,
+   "count": 3
+  },
+  "[\"glm-4.7-flash:latest\", \"glm-4.7-flash:latest\", \"Esecutivo\"]": {
+   "quality": 0.25,
+   "seconds": 44.56250000000001,
+   "joules": 1825.9518596670423,
+   "count": 3
+  },
+  "[\"glm-4.7-flash:latest\", \"glm-4.7-flash:latest\", \"Esecuzione\"]": {
+   "quality": 0.75,
+   "seconds": 85.38749999999999,
+   "joules": 3397.1186622438017,
+   "count": 3
+  }
+ },
+ "joules": "netti"
+}

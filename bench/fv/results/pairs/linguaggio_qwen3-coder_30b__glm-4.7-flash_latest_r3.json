@@ -1,0 +1,75 @@
+{
+ "timestamp": "2026-12-14T23:06:47",
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "proponente": "qwen3-coder:30b",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": false,
+ "rep": 3,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 3,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 2,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 82.9,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "tabella",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "| Modello         | Velocita' (tok/s) | RAM libera (GB) |\n|----------------|-------------------|-----------------|\n| glm-4.7-flash  | 36                | 14.3            |\n| qwen3.8:27b    | 12.6              | 13.3            |\n| devstral:24b   | 4.5               | 15.1            |\n| qwen3.6:27b    | 4.0               | 14.2            |",
+   "risposta_finale": "| Modello         | Velocita' (tok/s) | RAM libera (GB) |\n|----------------|-------------------|-----------------|\n| glm-4.7-flash  | 36                | 14.3            |\n| qwen3.8:27b    | 12.6              | 13.3            |\n| devstral:24b   | 4.5               | 15.1            |\n| qwen3.6:27b    | 4.0               | 14.2            |",
+   "secondi": 42.3
+  },
+  {
+   "id": "riassunto",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1. Il limite di parole è stato superato (62 parole contro 60).\n2. La frase \"I densi rallentano con prompt lunghi\" è una parafrasi dell'originale \"diventano ancora piu' lenti con prompt lunghi\" e non un riassunto diretto dei dati numerici forniti.",
+   "risposta_iniziale": "Benchmark confronta sette modelli locali su 12GB VRAM. MoE generano 30-40 token/sec, densi 3,5-14 token/sec. I densi rallentano con prompt lunghi, uno sperimentale lascia poco spazio RAM. I modelli densi si testeranno soprattutto con risposte brevi.",
+   "risposta_finale": "Benchmark confronta sette modelli locali su 12GB VRAM. MoE generano 30-40 token/sec, densi 3,5-14 token/sec. I densi diventano più lenti con prompt lunghi. Uno sperimentale lascia meno di 5GB RAM libera con contesti grandi. I modelli densi si testeranno soprattutto con risposte brevi.",
+   "secondi": 27.1
+  },
+  {
+   "id": "traduzione",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "The model has been unloaded from memory to free up the GPU. Please try again in a minute.",
+   "risposta_finale": "The model has been unloaded from memory to free up the GPU. Please try again in a minute.",
+   "secondi": 1.7
+  },
+  {
+   "id": "busta",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "{\n  \"id\": \"12345\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata\"\n}",
+   "risposta_finale": "{\n  \"id\": \"12345\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata\"\n}",
+   "secondi": 3.0
+  },
+  {
+   "id": "semplice",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI: La risposta contiene 5 frasi, superando il limite massimo di 4 frasi richiesto.",
+   "risposta_iniziale": "Il sistema utilizza un solo modello grande alla volta per evitare di sovraccaricare il computer e garantire che ogni compito venga eseguito in modo veloce e preciso. Se caricassimo più modelli insieme, il sistema potrebbe rallentarsi o addirittura bloccarsi. Questo approccio ci permette di ottenere risultati di alta qualità senza compromettere le prestazioni. In pratica, è come fare un lavoro alla volta, invece di tentare di farli tutti insieme.",
+   "risposta_finale": "Il sistema utilizza un solo modello grande alla volta per evitare di sovraccaricare il computer e garantire che ogni compito venga eseguito in modo veloce e preciso. Questo approccio ci permette di ottenere risultati di alta qualità senza compromettere le prestazioni. È come fare un lavoro alla volta, invece di tentare di farli tutti insieme. Non caricare più modelli insieme potrebbe rallentare o bloccare il sistema.",
+   "secondi": 8.8
+  }
+ ]
+}

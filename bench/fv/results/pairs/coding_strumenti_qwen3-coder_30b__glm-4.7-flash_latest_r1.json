@@ -1,0 +1,80 @@
+{
+ "timestamp": "2026-12-14T20:16:02",
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "proponente": "qwen3-coder:30b",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": false,
+ "rep": 1,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 2,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 3,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 593.8,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "todo",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Requisito violato**: Nel compito si richiedeva esplicitamente che `add_task(path, text)` creasse il file se non esiste. Nel codice, se il file non esiste, la funzione inizializza `tasks = []` in memoria ma non crea fisicamente il file JSON, causando un errore in `list_tasks` o `complete_task` successivi che cercano di leggere un file inesistente.\n2.  **Requisito violato**: Nel compito si richiedeva che `list_tasks(path)` restituisca la lista (vuota se il file non esiste). Nel codice, se il file non esiste, la funzione `list_tasks` restituisce `[]` (corretto), ma se il file esiste ma è corrotto (JSONDecodeError), restituisce `[]` invece di sollevare un'eccezione come fatto in `complete_task`.\n3.  **Requisito violato**: Nel compito si richiedeva che `complete_task(path, index)` sollevasse `IndexError` se l'indice non esiste. Nel codice, se il file non esiste, viene sollevato un `IndexError` (corretto), ma se il file è corrotto, viene sollevato un `IndexError` invece di un `JSONDecodeError`.\n4.  **Requisito violato**: Nel compito si richiedeva che `complete_task(path, index)` sollevasse `IndexError` se l'indice non esiste. Nel codice, viene sollevato un `IndexError` generico, ma il compito non specificava il messaggio di errore, quindi tecnicamente è accettabile, ma la gestione dell'errore di lettura del file dovrebbe essere coerente con `list_tasks`.\n5.  **Requisito violato**: Nel compito si richiedeva che `add_task(path, text)` aggiungesse un'attività non completata. Nel codice, se il file esiste ed è corrotto, viene inizializzato come lista vuota e la nuova attività viene aggiunta con `done=False` (corretto), ma il file corrotto non viene riscritto correttamente a causa del `JSONDecodeError` nel blocco `try/except` che sovrascrive il file con una lista vuota invece di correggerlo.",
+   "test_iniziali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nOK\n",
+   "test_finali": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nOK\n",
+   "secondi": 234.6,
+   "passi_correzione": 10
+  },
+  {
+   "id": "wordstats",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Test non eseguiti**: Il codice contiene un blocco `if __name__ == \"__main__\":` con print, ma non usa `unittest`. L'output \"NO TESTS RAN\" conferma che non ci sono classi `unittest.TestCase`. I test sono solo esempi di stampa, non test unitari validi.\n2.  **Pattern regex ridondante**: L'uso ripetuto del pattern complesso per trovare le parole è inefficiente e soggetto a errori. Dovrebbe essere estratto in una variabile o usato come funzione helper.\n3.  **Gestione n negativo**: La funzione `top_words` accetta `n <= 0` e restituisce `[]`, ma `total_words` non gestisce il caso di testo vuoto (restituisce `0` implicitamente, ma la gestione esplicita è buona, manca solo per `top_words` se non si vuole restituire `[]`).\n4.  **Ordinamento**: L'ordinamento per parità è corretto, ma il commento \"Usiamo una chiave...\" è ridondante con la logica.\n5.  **Dipendenza**: L'uso di `re` e `Counter` è corretto.",
+   "test_iniziali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "test_finali": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n",
+   "secondi": 119.0,
+   "passi_correzione": 5
+  },
+  {
+   "id": "roman",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1.  **Requisito violato**: Il compito richiedeva esplicitamente che `from_roman` sollevasse `ValueError` per stringhe non valide o non canoniche (es. 'IIII', 'VV', 'ABC', ''). Il codice implementa questa validazione nel blocco finale `if s != to_roman(total): raise ValueError(...)`. Tuttavia, il requisito specificava di sollevare l'eccezione *per* tesi stringhe. Il codice solleva l'eccezione *per* stringhe che *non* possono essere convertite indietro (non canoniche), il che è corretto, ma la gestione dell'input vuoto `''` nella funzione `from_roman` solleva un `ValueError` con il messaggio \"Input must be a non-empty string\". Questo non è un errore di validazione del formato romano (come richiesto), ma un errore di input generico. Sebbene funzionale, non rispetta fedelmente la specifica di validazione del formato romano.\n2.  **Requisito violato**: Il compito richiedeva di sollevare `ValueError` per stringhe non valide. Il codice gestisce i caratteri non validi (es. 'ABC') sollevando `ValueError(\"Invalid Roman numeral character\")`. Questo è corretto.\n3.  **Test incompleto**: Il test `test_from_roman_invalid` include casi come 'IL', 'IC', 'IM', 'VX', 'XD', 'CMIIII'. Il codice gestisce correttamente questi casi (sollevando ValueError per la non-canonicalità), ma il requisito del compito non richiedeva esplicitamente di testare questi casi specifici, anche se sono utili. Il requisito principale era testare 'IIII', 'VV', 'ABC', ''. Questi ultimi sono coperti.",
+   "test_iniziali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.012s\n\nOK\n",
+   "test_finali": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.014s\n\nOK\n",
+   "secondi": 152.3,
+   "passi_correzione": 6
+  },
+  {
+   "id": "orders",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.017s\n\nOK\n",
+   "test_finali": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.017s\n\nOK\n",
+   "secondi": 48.3,
+   "passi_correzione": 0
+  },
+  {
+   "id": "bugfix_stack",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "test_iniziali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "test_finali": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n",
+   "secondi": 39.6,
+   "passi_correzione": 0
+  }
+ ]
+}

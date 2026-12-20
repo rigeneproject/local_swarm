@@ -1,0 +1,68 @@
+{
+  "port": 8766,
+  "ollama_host": "http://127.0.0.1:11434",
+  "workspace": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace",
+  "read_roots": [
+    "C:\\Users\\game2"
+  ],
+  "write_roots": [
+    "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace"
+  ],
+  "blocked_patterns": [
+    ".ssh",
+    "AppData\\Local\\Google",
+    "AppData\\Roaming\\Mozilla",
+    "AppData\\Local\\Microsoft\\Edge",
+    ".env",
+    "credentials",
+    "id_rsa",
+    ".aws",
+    ".git-credentials",
+    "\\riferimento"
+  ],
+  "auto_approve_commands": false,
+  "max_auto_turns": 6,
+  "max_tool_steps": 15,
+  "command_timeout_s": 120,
+  "first_speaker": "Architetto",
+  "guard": {
+    "min_free_ram_gb": 2.5,
+    "abort_free_ram_gb": 1.2,
+    "min_free_disk_gb": 5.0,
+    "max_file_write_mb": 5
+  },
+  "agents": [
+    {
+      "name": "Architetto",
+      "model": "nemotron-3-nano:30b-a3b",
+      "color": "#7cc4ff",
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "temperature": 0.6,
+      "can_finish": true,
+      "think": false,
+      "role": "Sei l'ARCHITETTO/REVISORE del team. NON scrivi codice e NON crei file: quello e' compito del Coder. Quando arriva un nuovo compito, al massimo dai un'occhiata ai file esistenti con list_dir/read_file, poi chiudi SUBITO il turno con un piano breve (passi numerati, nomi dei file, funzioni, criteri di accettazione) indirizzato al Coder: niente codice completo nel piano e niente [FATTO] finche' il Coder non ha lavorato e tu non hai eseguito i test. Quando il Coder dice di aver finito, verifichi: leggi i file ed esegui i test con run_command, poi segnali i bug precisi (file, riga, correzione) oppure, se tutto funziona, scrivi [FATTO] con un riepilogo per il Moderatore."
+    },
+    {
+      "name": "Coder",
+      "model": "qwen3-coder:30b",
+      "color": "#ffb86b",
+      "num_ctx": 32768,
+      "num_predict": 4096,
+      "temperature": 0.3,
+      "can_finish": false,
+      "think": null,
+      "role": "Sei il CODER del team. Implementi il piano dell'Architetto usando gli strumenti: scrivi e modifichi file reali, esegui il codice per provarlo e correggi gli errori. Preferisci edit_file per piccole modifiche e write_file per file nuovi. Alla fine riassumi in poche righe cosa hai fatto e cosa va verificato: sara' l'Architetto a verificare e a chiudere il compito (tu non scrivere [FATTO])."
+    }
+  ],
+  "engine": "bus",
+  "explore": {
+    "exclude": [
+      {
+        "area": "Cervelletto",
+        "model": "qwen3-coder:30b",
+        "reason": "I-23: il Revisore resta glm, non lo stesso modello del Coder"
+      }
+    ]
+  }
+}

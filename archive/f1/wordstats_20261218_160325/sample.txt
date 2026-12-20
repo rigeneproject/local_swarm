@@ -1,0 +1,7 @@
+This is a sample text file for testing word frequency.
+The words in this file are repeated to test the word counter.
+Testing is important for good code.
+This file contains various words, some repeated multiple times.
+The word 'test' appears more than once.
+Another test to check the counting.
+Words, punctuation! Should be ignored. Testing, testing, 123.

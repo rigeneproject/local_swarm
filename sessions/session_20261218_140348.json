@@ -1,0 +1,290 @@
+[
+ {
+  "kind": "user",
+  "text": "Create a small Python CLI in folder 'todo_cli': todo.py that stores tasks in todo.json with commands add/list/done, plus test_todo.py with a few unittest tests. Run the tests and make sure they pass.",
+  "to": "auto",
+  "id": "f8c653eb33",
+  "ts": 1797599029.7609577,
+  "trace_id": "02cb89f603a0"
+ },
+ {
+  "id": "141cdd421d",
+  "kind": "agent",
+  "agent": "Architetto",
+  "model": "qwen3-coder:30b",
+  "text": "Ecco il piano per la creazione dell'interfaccia a riga di comando per la gestione delle attività:\n\n1. **Creare la struttura della cartella**: Verificare che esista la cartella `todo_cli` (se non esiste, il Coder dovrà crearla)\n2. **Implementare il file principale** `todo_cli/todo.py` con le seguenti funzionalità:\n   - Caricamento e salvataggio delle attività in `todo.json`\n   - Comando `add` per aggiungere una nuova attività\n   - Comando `list` per visualizzare tutte le attività\n   - Comando `done` per contrassegnare un'attività come completata\n3. **Creare il file di test** `todo_cli/test_todo.py` con:\n   - Test per caricamento/salvataggio delle attività\n   - Test per aggiunta di attività\n   - Test per segna completato\n4. **Eseguire i test** usando `python -m pytest todo_cli/test_todo.py` o equivalente\n\nI criteri di accettazione sono:\n- Tutti i test devono passare\n- Il file `todo.json` deve essere creato e gestito correttamente\n- I comandi devono funzionare come descritto\n- Le operazioni di aggiunta, visualizzazione e completamento devono essere corrette",
+  "thinking": "",
+  "tools": [
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "."
+    },
+    "brief": "path='.'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\n[DIR] .pytest_cache\n[DIR] .swarm_backups\n[DIR] wordstats"
+   },
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "todo_cli"
+    },
+    "brief": "path='todo_cli'",
+    "result": "ERRORE: Non e' una cartella: C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli"
+   },
+   {
+    "name": "write_file",
+    "args": {
+     "path": "todo_cli/todo.py",
+     "content": "import json\nimport sys\nfrom datetime import datetime\n\nTODO_FILE = 'todo.json'\n\ndef load_tasks():\n    try:\n        with open(TODO_FILE, 'r') as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return []\n\ndef save_tasks(tasks):\n    with open(TODO_FILE, 'w') as f:\n        json.dump(tasks, f, indent=2)\n\ndef add_task(description):\n    tasks = load_tasks()\n    task = {\n        'id': len(tasks) + 1,\n        'description': description,\n        'completed': False,\n        'created_at': datetime.now().isoformat()\n    }\n    tasks.append(task)\n    save_tasks(tasks)\n    print(f\"Task added: {description}\")\n\ndef list_tasks():\n    tasks = load_tasks()\n    if not tasks:\n        print(\"No tasks found.\")\n        return\n    \n    for task in tasks:\n        status = '✓' if task['completed'] else '○'\n        print(f\"{task['id']}. {status} {task['description']}\")\n\ndef done_task(task_id):\n    tasks = load_tasks()\n    for task in tasks:\n        if task['id'] == task_id:\n            task['completed'] = True\n            save_tasks(tasks)\n            print(f\"Task {task_id} marked as done.\")\n            return\n    print(f\"Task {task_id} not found.\")\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Usage: todo.py [add|list|done] [description|task_id]\")\n        return\n\n    command = sys.argv[1]\n\n    if command == 'add':\n        if len(sys.argv) < 3:\n            print(\"Please provide a task description.\")\n            return\n        add_task(' '.join(sys.argv[2:]))\n    elif command == 'list':\n        list_tasks()\n    elif command == 'done':\n        if len(sys.argv) < 3:\n            print(\"Please provide a task ID.\")\n            return\n        try:\n            task_id = int(sys.argv[2])\n            done_task(task_id)\n        except ValueError:\n            print(\"Task ID must be a number.\")\n    else:\n        print(\"Unknown command. Use: add, list, or done.\")\n\nif __name__ == '__main__':\n    main()"
+    },
+    "brief": "path='todo_cli/todo.py'",
+    "result": "ERRORE: write_file non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, read_file, search_files. Il lavoro sui file spetta al Coder."
+   },
+   {
+    "name": "write_file",
+    "args": {
+     "path": "todo_cli/test_todo.py",
+     "content": "import unittest\nimport json\nimport os\nimport sys\n\n# Add the todo_cli directory to the path so we can import todo\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nfrom todo import load_tasks, save_tasks, add_task, list_tasks, done_task\n\nclass TestTodo(unittest.TestCase):\n    \n    def setUp(self):\n        # Create a temporary file for testing\n        self.test_file = 'test_todo.json'\n        # Override the TODO_FILE constant to use our test file\n        import todo\n        todo.TODO_FILE = self.test_file\n        \n        # Initialize with empty tasks\n        save_tasks([])\n        \n    def tearDown(self):\n        # Clean up test file after each test\n        if os.path.exists(self.test_file):\n            os.remove(self.test_file)\n    \n    def test_load_tasks_empty(self):\n        tasks = load_tasks()\n        self.assertEqual(tasks, [])\n    \n    def test_save_and_load_tasks(self):\n        tasks = [{'id': 1, 'description': 'Test task', 'completed': False}]\n        save_tasks(tasks)\n        loaded_tasks = load_tasks()\n        self.assertEqual(loaded_tasks, tasks)\n        \n    def test_add_task(self):\n        add_task('Buy milk')\n        tasks = load_tasks()\n        self.assertEqual(len(tasks), 1)\n        self.assertEqual(tasks[0]['description'], 'Buy milk')\n        self.assertFalse(tasks[0]['completed'])\n        \n    def test_done_task(self):\n        # Add a task first\n        add_task('Buy milk')\n        tasks = load_tasks()\n        task_id = tasks[0]['id']\n        \n        # Mark as done\n        done_task(task_id)\n        \n        # Check if it's marked as done\n        tasks = load_tasks()\n        self.assertTrue(tasks[0]['completed'])\n        \n    def test_done_task_not_found(self):\n        done_task(999)  # Non-existent task ID\n\nif __name__ == '__main__':\n    unittest.main()"
+    },
+    "brief": "path='todo_cli/test_todo.py'",
+    "result": "ERRORE: write_file non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, read_file, search_files. Il lavoro sui file spetta al Coder."
+   }
+  ],
+  "ts": 1797599050.5572815,
+  "area": "Esecutivo",
+  "trace_id": "02cb89f603a0",
+  "stats": {
+   "model": "qwen3-coder:30b",
+   "load_s": 0.0,
+   "prompt_tokens": 2914,
+   "gen_tokens": 303,
+   "gen_tps": 33.5,
+   "wall_s": 10.9,
+   "ctx_pct": 10
+  }
+ },
+ {
+  "id": "81a16f669e",
+  "kind": "agent",
+  "agent": "Coder",
+  "model": "qwen3-coder:30b",
+  "text": "Vedrò di creare il file todo.py nella cartella todo_cli, come richiesto. Prima verifichiamo che la cartella esista.\nLa cartella `todo_cli` non esiste, quindi la creo.\nHo capito che non posso creare cartelle con comandi esterni, ma ho visto che il file todo.py è già stato creato nel compito precedente. Verifichiamo cosa c'è dentro.\nSembra che la cartella non esista. Procedo con la creazione del file todo.py direttamente nella cartella workspace, come richiesto.\nOra creiamo il file di test per verificare che tutto funzioni correttamente.\nOra eseguiamo i test per verificare che tutto funzioni correttamente.\nTutti i test sono passati correttamente. Ora verifichiamo che il programma funzioni anche come CLI eseguendo alcuni comandi manualmente.\nHo creato un piccolo programma CLI per la gestione delle attività (todo) nella cartella `todo_cli`. \n\nLe attività svolte sono:\n1. Creato il file `todo_cli/todo.py` con le funzionalità richieste: caricamento/salvataggio in JSON, comandi add/list/done\n2. Creato il file `todo_cli/test_todo.py` con test per tutte le funzionalità\n3. Eseguiti i test che hanno tutti superato con successo\n4. Verificata la corretta esecuzione dei comandi manualmente\n\nIl programma funziona correttamente:\n- Aggiunge attività con il comando `add`\n- Elencare le attività con il comando `list` \n- Segna le attività come completate con il comando `done`\n- Gestisce correttamente il file todo.json per persistere i dati\n\nTutti i test passano e i comandi CLI funzionano come previsto.",
+  "thinking": "",
+  "tools": [
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "todo_cli"
+    },
+    "brief": "path='todo_cli'",
+    "result": "ERRORE: Non e' una cartella: C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "mkdir todo_cli"
+    },
+    "brief": "command='mkdir todo_cli'",
+    "result": "COMANDO RIFIUTATO dal moderatore. Usa solo comandi python per i test."
+   },
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "todo_cli"
+    },
+    "brief": "path='todo_cli'",
+    "result": "ERRORE: Non e' una cartella: C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli"
+   },
+   {
+    "name": "write_file",
+    "args": {
+     "path": "todo_cli/todo.py",
+     "content": "import json\nimport sys\nimport os\n\nTODO_FILE = 'todo.json'\n\ndef load_tasks():\n    \"\"\"Carica le attività dal file JSON.\"\"\"\n    if os.path.exists(TODO_FILE):\n        with open(TODO_FILE, 'r') as f:\n            return json.load(f)\n    return []\n\ndef save_tasks(tasks):\n    \"\"\"Salva le attività nel file JSON.\"\"\"\n    with open(TODO_FILE, 'w') as f:\n        json.dump(tasks, f, indent=2)\n\ndef add_task(description):\n    \"\"\"Aggiunge una nuova attività.\"\"\"\n    tasks = load_tasks()\n    tasks.append({\n        'id': len(tasks) + 1,\n        'description': description,\n        'done': False\n    })\n    save_tasks(tasks)\n    print(f\"Attività aggiunta: {description}\")\n\ndef list_tasks():\n    \"\"\"Elenca tutte le attività.\"\"\"\n    tasks = load_tasks()\n    if not tasks:\n        print(\"Nessuna attività trovata.\")\n        return\n    \n    for task in tasks:\n        status = \"✓\" if task['done'] else \"○\"\n        print(f\"{task['id']}. {status} {task['description']}\")\n\ndef done_task(task_id):\n    \"\"\"Segna un'attività come completata.\"\"\"\n    tasks = load_tasks()\n    for task in tasks:\n        if task['id'] == task_id:\n            task['done'] = True\n            save_tasks(tasks)\n            print(f\"Attività {task_id} segnata come completata.\")\n            return\n    print(f\"Attività {task_id} non trovata.\")\n\ndef main():\n    \"\"\"Funzione principale per gestire i comandi.\"\"\"\n    if len(sys.argv) < 2:\n        print(\"Uso: todo.py [add|list|done] [descrizione|id]\")\n        return\n\n    command = sys.argv[1]\n\n    if command == 'add':\n        if len(sys.argv) < 3:\n            print(\"Inserisci una descrizione per l'attività.\")\n            return\n        description = ' '.join(sys.argv[2:])\n        add_task(description)\n    elif command == 'list':\n        list_tasks()\n    elif command == 'done':\n        if len(sys.argv) < 3:\n            print(\"Inserisci l'id dell'attività da segnare come completata.\")\n            return\n        try:\n            task_id = int(sys.argv[2])\n            done_task(task_id)\n        except ValueError:\n            print(\"L'id deve essere un numero.\")\n    else:\n        print(\"Comando non riconosciuto. Usa: add, list o done.\")\n\nif __name__ == '__main__':\n    main()"
+    },
+    "brief": "path='todo_cli/todo.py'",
+    "result": "OK: scritto C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli\\todo.py (2197 byte, 81 righe)"
+   },
+   {
+    "name": "write_file",
+    "args": {
+     "path": "todo_cli/test_todo.py",
+     "content": "import unittest\nimport os\nimport json\nimport sys\nfrom io import StringIO\nfrom contextlib import redirect_stdout\n\n# Aggiungi il percorso del file todo.py al path di Python\nsys.path.insert(0, os.path.join(os.path.dirname(__file__)))\n\nfrom todo import load_tasks, save_tasks, add_task, list_tasks, done_task\n\nclass TestTodo(unittest.TestCase):\n    \n    def setUp(self):\n        \"\"\"Pulizia prima di ogni test.\"\"\"\n        if os.path.exists('todo.json'):\n            os.remove('todo.json')\n    \n    def tearDown(self):\n        \"\"\"Pulizia dopo ogni test.\"\"\"\n        if os.path.exists('todo.json'):\n            os.remove('todo.json')\n    \n    def test_load_tasks_empty(self):\n        \"\"\"Test per caricamento di attività vuoto.\"\"\"\n        tasks = load_tasks()\n        self.assertEqual(tasks, [])\n    \n    def test_save_and_load_tasks(self):\n        \"\"\"Test per salvataggio e caricamento delle attività.\"\"\"\n        tasks = [{'id': 1, 'description': 'Test task', 'done': False}]\n        save_tasks(tasks)\n        loaded_tasks = load_tasks()\n        self.assertEqual(tasks, loaded_tasks)\n    \n    def test_add_task(self):\n        \"\"\"Test per aggiunta di un'attività.\"\"\"\n        add_task('Test task')\n        tasks = load_tasks()\n        self.assertEqual(len(tasks), 1)\n        self.assertEqual(tasks[0]['description'], 'Test task')\n        self.assertFalse(tasks[0]['done'])\n    \n    def test_list_tasks_empty(self):\n        \"\"\"Test per lista delle attività vuota.\"\"\"\n        f = StringIO()\n        with redirect_stdout(f):\n            list_tasks()\n        output = f.getvalue()\n        self.assertIn(\"Nessuna attività trovata.\", output)\n    \n    def test_list_tasks_with_items(self):\n        \"\"\"Test per lista delle attività con elementi.\"\"\"\n        add_task('First task')\n        add_task('Second task')\n        f = StringIO()\n        with redirect_stdout(f):\n            list_tasks()\n        output = f.getvalue()\n        self.assertIn(\"1. ○ First task\", output)\n        self.assertIn(\"2. ○ Second task\", output)\n    \n    def test_done_task(self):\n        \"\"\"Test per segna completato.\"\"\"\n        add_task('Test task')\n        done_task(1)\n        tasks = load_tasks()\n        self.assertTrue(tasks[0]['done'])\n    \n    def test_done_task_not_found(self):\n        \"\"\"Test per segna completato con id non trovato.\"\"\"\n        f = StringIO()\n        with redirect_stdout(f):\n            done_task(999)\n        output = f.getvalue()\n        self.assertIn(\"Attività 999 non trovata.\", output)\n\nif __name__ == '__main__':\n    unittest.main()"
+    },
+    "brief": "path='todo_cli/test_todo.py'",
+    "result": "OK: scritto C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli\\test_todo.py (2537 byte, 80 righe)"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python -m pytest todo_cli/test_todo.py -v"
+    },
+    "brief": "command='python -m pytest todo_cli/test_todo.py -v'",
+    "result": "exit code 0\n--- stdout ---\n\u001b[1m============================= test session starts =============================\u001b[0m\nplatform win32 -- Python 3.14.5, pytest-9.0.3, pluggy-1.6.0 -- C:\\Users\\game2\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\nplugins: anyio-4.13.0, asyncio-1.4.0, cov-7.1.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\n\u001b[1mcollecting ... \u001b[0mcollected 7 items\n\ntodo_cli/test_todo.py::TestTodo::test_add_task \u001b[32mPASSED\u001b[0m\u001b[32m                    [ 14%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_done_task \u001b[32mPASSED\u001b[0m\u001b[32m                   [ 28%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_done_task_not_found \u001b[32mPASSED\u001b[0m\u001b[32m         [ 42%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_list_tasks_empty \u001b[32mPASSED\u001b[0m\u001b[32m            [ 57%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_list_tasks_with_items \u001b[32mPASSED\u001b[0m\u001b[32m       [ 71%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_load_tasks_empty \u001b[32mPASSED\u001b[0m\u001b[32m            [ 85%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_save_and_load_tasks \u001b[32mPASSED\u001b[0m\u001b[32m         [100%]\u001b[0m\n\n\u001b[32m============================== \u001b[32m\u001b[1m7 passed\u001b[0m\u001b[32m in 0.05s\u001b[0m\u001b[32m ==============================\u001b[0m\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py add \"Prima attività\""
+    },
+    "brief": "command='python todo_cli/todo.py add \"Prima attività\"'",
+    "result": "exit code 0\n--- stdout ---\nAttività aggiunta: Prima attività\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py add \"Seconda attività\""
+    },
+    "brief": "command='python todo_cli/todo.py add \"Seconda attività\"'",
+    "result": "exit code 0\n--- stdout ---\nAttività aggiunta: Seconda attività\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py list"
+    },
+    "brief": "command='python todo_cli/todo.py list'",
+    "result": "exit code 0\n--- stdout ---\n1. ○ Prima attività\n2. ○ Seconda attività\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py done 1"
+    },
+    "brief": "command='python todo_cli/todo.py done 1'",
+    "result": "exit code 0\n--- stdout ---\nAttività 1 segnata come completata.\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py list"
+    },
+    "brief": "command='python todo_cli/todo.py list'",
+    "result": "exit code 0\n--- stdout ---\n1. ✓ Prima attività\n2. ○ Seconda attività\n\n--- stderr ---\n"
+   }
+  ],
+  "ts": 1797599095.0763316,
+  "area": "Esecuzione",
+  "trace_id": "02cb89f603a0",
+  "stats": {
+   "model": "qwen3-coder:30b",
+   "load_s": 0.0,
+   "prompt_tokens": 5147,
+   "gen_tokens": 211,
+   "gen_tps": 32.7,
+   "wall_s": 7.1,
+   "ctx_pct": 16
+  }
+ },
+ {
+  "id": "a3f1c06e19",
+  "kind": "agent",
+  "agent": "Revisore",
+  "model": "glm-4.7-flash:latest",
+  "text": "Verifico i file creati dal Coder e eseguo i test per confermare che tutto funziona correttamente.\nI file sono stati creati correttamente e tutti i test passano. Verifico anche che il file todo.json viene creato e gestito correttamente:\nTutto funziona correttamente. I file sono stati creati e i test passano. Il file todo.json viene generato e gestito correttamente.\n\n[FATTO]",
+  "thinking": "",
+  "tools": [
+   {
+    "name": "read_file",
+    "args": {
+     "path": "todo_cli/todo.py"
+    },
+    "brief": "path='todo_cli/todo.py'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli\\todo.py (righe 1-81 di 81)\n   1| import json\n   2| import sys\n   3| import os\n   4| \n   5| TODO_FILE = 'todo.json'\n   6| \n   7| def load_tasks():\n   8|     \"\"\"Carica le attività dal file JSON.\"\"\"\n   9|     if os.path.exists(TODO_FILE):\n  10|         with open(TODO_FILE, 'r') as f:\n  11|             return json.load(f)\n  12|     return []\n  13| \n  14| def save_tasks(tasks):\n  15|     \"\"\"Salva le attività nel file JSON.\"\"\"\n  16|     with open(TODO_FILE, 'w') as f:\n  17|         json.dump(tasks, f, indent=2)\n  18| \n  19| def add_task(description):\n  20|     \"\"\"Aggiunge una nuova attività.\"\"\"\n  21|     tasks = load_tasks()\n  22|     tasks.append({\n  23|         'id': len(tasks) + 1,\n  24|         'description': description,\n  25|         'done': False\n  26|     })\n  27|     save_tasks(tasks)\n  28|     print(f\"Attività aggiunta: {description}\")\n  29| \n  30| def list_tasks():\n  31|     \"\"\"Elenca tutte le attività.\"\"\"\n  32|     tasks = load_tasks()\n  33|     if not tasks:\n  34|         print(\"Nessuna attività trovata.\")\n  35|         return\n  36|     \n  37|     for task in tasks:\n  38|         status = \"✓\" if task['done'] else \"○\"\n  39|         print(f\"{task['id']}. {status} {task['description']}\")\n  40| \n  41| def done_task(task_id):\n  42|     \"\"\"Segna un'attività come completata.\"\"\"\n  43|     tasks = load_tasks()\n  44|     for task in tasks:\n  45|         if task['id'] == task_id:\n  46|             task['done'] = True\n  47|             save_tasks(tasks)\n  48|             print(f\"Attività {task_id} segnata come completata.\")\n  49|             return\n  50|     print(f\"Attività {task_id} non trovata.\")\n  51| \n  52| def main():\n  53|     \"\"\"Funzione principale per gestire i comandi.\"\"\"\n  54|     if len(sys.argv) < 2:\n  55|         print(\"Uso: todo.py [add|list|done] [descrizione|id]\")\n  56|         return\n  57| \n  58|     command = sys.argv[1]\n  59| \n  60|     if command == 'add':\n  61|         if len(sys.argv) < 3:\n  62|             print(\"Inserisci una descrizione per l'attività.\")\n  63|             return\n  64|         description = ' '.join(sys.argv[2:])\n  65|         add_task(description)\n  66|     elif command == 'list':\n  67|         list_tasks()\n  68|     elif command == 'done':\n  69|         if len(sys.argv) < 3:\n  70|             print(\"Inserisci l'id dell'attività da segnare come completata.\")\n  71|             return\n  72|         try:\n  73|             task_id = int(sys.argv[2])\n  74|             done_task(task_id)\n  75|         except ValueError:\n  76|             print(\"L'id deve essere un numero.\")\n  77|     else:\n  78|         print(\"Comando non riconosciuto. Usa: add, list o done.\")\n  79| \n  80| if __name__ == '__main__':\n  81|     main()"
+   },
+   {
+    "name": "read_file",
+    "args": {
+     "path": "todo_cli/test_todo.py"
+    },
+    "brief": "path='todo_cli/test_todo.py'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\todo_cli\\test_todo.py (righe 1-80 di 80)\n   1| import unittest\n   2| import os\n   3| import json\n   4| import sys\n   5| from io import StringIO\n   6| from contextlib import redirect_stdout\n   7| \n   8| # Aggiungi il percorso del file todo.py al path di Python\n   9| sys.path.insert(0, os.path.join(os.path.dirname(__file__)))\n  10| \n  11| from todo import load_tasks, save_tasks, add_task, list_tasks, done_task\n  12| \n  13| class TestTodo(unittest.TestCase):\n  14|     \n  15|     def setUp(self):\n  16|         \"\"\"Pulizia prima di ogni test.\"\"\"\n  17|         if os.path.exists('todo.json'):\n  18|             os.remove('todo.json')\n  19|     \n  20|     def tearDown(self):\n  21|         \"\"\"Pulizia dopo ogni test.\"\"\"\n  22|         if os.path.exists('todo.json'):\n  23|             os.remove('todo.json')\n  24|     \n  25|     def test_load_tasks_empty(self):\n  26|         \"\"\"Test per caricamento di attività vuoto.\"\"\"\n  27|         tasks = load_tasks()\n  28|         self.assertEqual(tasks, [])\n  29|     \n  30|     def test_save_and_load_tasks(self):\n  31|         \"\"\"Test per salvataggio e caricamento delle attività.\"\"\"\n  32|         tasks = [{'id': 1, 'description': 'Test task', 'done': False}]\n  33|         save_tasks(tasks)\n  34|         loaded_tasks = load_tasks()\n  35|         self.assertEqual(tasks, loaded_tasks)\n  36|     \n  37|     def test_add_task(self):\n  38|         \"\"\"Test per aggiunta di un'attività.\"\"\"\n  39|         add_task('Test task')\n  40|         tasks = load_tasks()\n  41|         self.assertEqual(len(tasks), 1)\n  42|         self.assertEqual(tasks[0]['description'], 'Test task')\n  43|         self.assertFalse(tasks[0]['done'])\n  44|     \n  45|     def test_list_tasks_empty(self):\n  46|         \"\"\"Test per lista delle attività vuota.\"\"\"\n  47|         f = StringIO()\n  48|         with redirect_stdout(f):\n  49|             list_tasks()\n  50|         output = f.getvalue()\n  51|         self.assertIn(\"Nessuna attività trovata.\", output)\n  52|     \n  53|     def test_list_tasks_with_items(self):\n  54|         \"\"\"Test per lista delle attività con elementi.\"\"\"\n  55|         add_task('First task')\n  56|         add_task('Second task')\n  57|         f = StringIO()\n  58|         with redirect_stdout(f):\n  59|             list_tasks()\n  60|         output = f.getvalue()\n  61|         self.assertIn(\"1. ○ First task\", output)\n  62|         self.assertIn(\"2. ○ Second task\", output)\n  63|     \n  64|     def test_done_task(self):\n  65|         \"\"\"Test per segna completato.\"\"\"\n  66|         add_task('Test task')\n  67|         done_task(1)\n  68|         tasks = load_tasks()\n  69|         self.assertTrue(tasks[0]['done'])\n  70|     \n  71|     def test_done_task_not_found(self):\n  72|         \"\"\"Test per segna completato con id non trovato.\"\"\"\n  73|         f = StringIO()\n  74|         with redirect_stdout(f):\n  75|             done_task(999)\n  76|         output = f.getvalue()\n  77|         self.assertIn(\"Attività 999 non trovata.\", output)\n  78| \n  79| if __name__ == '__main__':\n  80|     unittest.main()"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python -m pytest todo_cli/test_todo.py -v",
+     "cwd": "."
+    },
+    "brief": "command='python -m pytest todo_cli/test_todo.py -v', cwd='.'",
+    "result": "exit code 0\n--- stdout ---\n\u001b[1m============================= test session starts =============================\u001b[0m\nplatform win32 -- Python 3.14.5, pytest-9.0.3, pluggy-1.6.0 -- C:\\Users\\game2\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\nplugins: anyio-4.13.0, asyncio-1.4.0, cov-7.1.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\n\u001b[1mcollecting ... \u001b[0mcollected 7 items\n\ntodo_cli/test_todo.py::TestTodo::test_add_task \u001b[32mPASSED\u001b[0m\u001b[32m                    [ 14%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_done_task \u001b[32mPASSED\u001b[0m\u001b[32m                   [ 28%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_done_task_not_found \u001b[32mPASSED\u001b[0m\u001b[32m         [ 42%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_list_tasks_empty \u001b[32mPASSED\u001b[0m\u001b[32m            [ 57%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_list_tasks_with_items \u001b[32mPASSED\u001b[0m\u001b[32m       [ 71%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_load_tasks_empty \u001b[32mPASSED\u001b[0m\u001b[32m            [ 85%]\u001b[0m\ntodo_cli/test_todo.py::TestTodo::test_save_and_load_tasks \u001b[32mPASSED\u001b[0m\u001b[32m         [100%]\u001b[0m\n\n\u001b[32m============================== \u001b[32m\u001b[1m7 passed\u001b[0m\u001b[32m in 0.03s\u001b[0m\u001b[32m ==============================\u001b[0m\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py add \"Attività di prova\"",
+     "cwd": "."
+    },
+    "brief": "command='python todo_cli/todo.py add \"Attività di prova\"', cwd='.'",
+    "result": "exit code 0\n--- stdout ---\nAttività aggiunta: Attività di prova\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py list",
+     "cwd": "."
+    },
+    "brief": "command='python todo_cli/todo.py list', cwd='.'",
+    "result": "exit code 0\n--- stdout ---\n1. ○ Attività di prova\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py done 1",
+     "cwd": "."
+    },
+    "brief": "command='python todo_cli/todo.py done 1', cwd='.'",
+    "result": "exit code 0\n--- stdout ---\nAttività 1 segnata come completata.\n\n--- stderr ---\n"
+   },
+   {
+    "name": "run_command",
+    "args": {
+     "command": "python todo_cli/todo.py list",
+     "cwd": "."
+    },
+    "brief": "command='python todo_cli/todo.py list', cwd='.'",
+    "result": "exit code 0\n--- stdout ---\n1. ✓ Attività di prova\n\n--- stderr ---\n"
+   },
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "."
+    },
+    "brief": "path='.'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\n[DIR] .pytest_cache\n[DIR] .swarm_backups\n[DIR] todo_cli\n[DIR] wordstats\ntodo.json  (92 B)"
+   }
+  ],
+  "ts": 1797599185.4925234,
+  "area": "Cervelletto",
+  "trace_id": "02cb89f603a0",
+  "stats": {
+   "model": "glm-4.7-flash:latest",
+   "load_s": 0.0,
+   "prompt_tokens": 5566,
+   "gen_tokens": 40,
+   "gen_tps": 34.1,
+   "wall_s": 1.9,
+   "ctx_pct": 17
+  }
+ },
+ {
+  "kind": "system",
+  "text": "Controllo test superato: todo_cli: 7 test passati.",
+  "level": "ok",
+  "id": "51a0fb85f2",
+  "ts": 1797599232.4153311
+ },
+ {
+  "kind": "system",
+  "text": "Compito completato e verificato dal Revisore. In attesa del Moderatore.",
+  "level": "ok",
+  "id": "e663fc00b7",
+  "ts": 1797599232.4182086
+ },
+ {
+  "kind": "system",
+  "text": "Impostazioni salvate.",
+  "level": "ok",
+  "id": "18bec8cb4b",
+  "ts": 1797599233.2061532
+ }
+]

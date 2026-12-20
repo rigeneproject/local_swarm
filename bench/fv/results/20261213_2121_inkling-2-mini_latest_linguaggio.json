@@ -1,0 +1,93 @@
+{
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {},
+ "wall_s": 278.1,
+ "cases": [
+  {
+   "id": "tabella",
+   "score": 1.0,
+   "detail": {
+    "righe_tabella>=6": true,
+    "intestazione": true,
+    "tutti_i_modelli": true,
+    "solo_tabella": true
+   },
+   "output": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n|---|---:|---:|\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "gen_tps": 12.9,
+   "wall_s": 26.7,
+   "gen_tokens": 320,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "riassunto",
+   "score": 1.0,
+   "detail": {
+    "max_60_parole": true,
+    "cita_moe": true,
+    "cita_densi": true,
+    "cita_numeri": true
+   },
+   "output": "Sette modelli locali sono stati testati su GPU da 12 GB. I modelli MoE generano 30–40 token/s; i densi 3,5–14 token/s e rallentano con prompt lunghi. Un modello sperimentale lascia meno di 5 GB di RAM libera con contesti grandi. I densi saranno provati soprattutto in compiti con risposte brevi.",
+   "gen_tps": 7.3,
+   "wall_s": 97.3,
+   "gen_tokens": 702,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "traduzione",
+   "score": 1.0,
+   "detail": {
+    "model": true,
+    "memory": true,
+    "gpu": true,
+    "niente_italiano": true
+   },
+   "output": "The model has been unloaded from memory to free the GPU. Please try again in a minute.",
+   "gen_tps": 9.5,
+   "wall_s": 21.8,
+   "gen_tokens": 190,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "busta",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "campi_esatti": true,
+    "type_result": true,
+    "priority_1": true,
+    "from_to": true
+   },
+   "output": "{\"id\":\"msg-001\",\"from\":\"Linguaggio/redattore\",\"to\":\"Esecutivo\",\"type\":\"result\",\"priority\":1,\"content\":\"Traduzione completata.\"}",
+   "gen_tps": 10.5,
+   "wall_s": 28.5,
+   "gen_tokens": 280,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "semplice",
+   "score": 1.0,
+   "detail": {
+    "max_4_frasi": true,
+    "senza_gergo": true,
+    "cita_il_limite": true
+   },
+   "output": "Il sistema usa un solo modello grande alla volta per mantenere risposte coerenti e facili da controllare.  \nSe cambiassero continuamente, il comportamento diventerebbe meno prevedibile e più difficile da coordinare.  \nUn solo modello alla volta rende anche più semplice verificare che le risposte siano affidabili e allineate agli obiettivi.  \nQuando serve un altro tipo di capacità, il sistema può passare a un altro momento o a un altro modello, ma non li fa lavorare insieme in modo confuso.",
+   "gen_tps": 6.7,
+   "wall_s": 103.7,
+   "gen_tokens": 684,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T23:06:28"
+}

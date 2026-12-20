@@ -1,0 +1,137 @@
+{
+  "body_schema": {
+    "afferent": {
+      "max_depth": 1,
+      "max_nodes": 32
+    },
+    "associative": {
+      "max_depth": 2,
+      "max_nodes": 4
+    },
+    "efferent": {
+      "max_depth": 0,
+      "max_nodes": 4
+    },
+    "regulatory": {
+      "max_depth": 0,
+      "max_nodes": 4
+    }
+  },
+  "catalogs": [
+    "cat-hamburg-e-charging",
+    "cat-opensensemap",
+    "cat-sensor-community"
+  ],
+  "max_proposals": 10,
+  "parent_sha256": null,
+  "policy": {
+    "anomaly_decay": 0.5,
+    "anomaly_window": 2592000,
+    "base_trust": {
+      "P0": 0.1,
+      "P1": 0.3,
+      "P2": 0.5,
+      "P3": 0.7,
+      "P4": 0.9
+    },
+    "capability_ttl": 604800,
+    "dwell": {
+      "0": 0,
+      "1": 86400,
+      "2": 604800,
+      "3": 2592000
+    },
+    "matrix": {
+      "afferent:0": {
+        "actions": [
+          "read_world",
+          "write_quarantine"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "afferent:1": {
+        "actions": [
+          "write_perception_buffer"
+        ],
+        "min_provenance": "P1",
+        "theta": 0.3
+      },
+      "associative:0": {
+        "actions": [
+          "read_output_quarantine"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "associative:1": {
+        "actions": [
+          "tool_call"
+        ],
+        "min_provenance": "P1",
+        "theta": 0.3
+      },
+      "associative:2": {
+        "actions": [
+          "propose_to_cognition"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.7
+      },
+      "associative:3": {
+        "actions": [
+          "update_belief"
+        ],
+        "min_provenance": "P4",
+        "theta": 0.9
+      },
+      "efferent:0": {
+        "actions": [
+          "observe_status"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "efferent:1": {
+        "actions": [
+          "actuate_scoped"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.6
+      },
+      "efferent:2": {
+        "actions": [
+          "actuate_irreversible"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.85
+      },
+      "regulatory:0": {
+        "actions": [
+          "read_ledger_state"
+        ],
+        "min_provenance": "P0",
+        "theta": 0.1
+      },
+      "regulatory:1": {
+        "actions": [
+          "attest"
+        ],
+        "min_provenance": "P2",
+        "theta": 0.6
+      },
+      "regulatory:2": {
+        "actions": [
+          "vouch"
+        ],
+        "min_provenance": "P3",
+        "theta": 0.8
+      }
+    },
+    "unattested_factor": 0.85
+  },
+  "policy_hash": "7e675d75aee7fdf5c83dadd92fe5a77da23b460f392d862b0dcf1ba1e0f946bf",
+  "profile_id": "speace-cell-v0.3",
+  "profile_sha256": "33e14fe8a409ded834589f9a30d79f897263e419276812ae35dd216427180cec",
+  "system_id": "speace"
+}

@@ -1,0 +1,40 @@
+{
+ "timestamp": "2026-12-16T13:53:08",
+ "id": "E08",
+ "descrizione": "Correzione per sostituzione: in revisione glm -> glm il proponente sostituisce la propria lista con quella\n(piu' corta) del critico e perde bug gia' trovati.",
+ "riprodotto": 2,
+ "prove": 3,
+ "secondi": 167.8,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "iniziale": 1.0,
+    "finale": 0.947,
+    "bug_prima": 10,
+    "bug_dopo": 9,
+    "approvato": false
+   }
+  },
+  {
+   "riprodotto": false,
+   "dettaglio": {
+    "iniziale": 1.0,
+    "finale": 1.0,
+    "bug_prima": 10,
+    "bug_dopo": 10,
+    "approvato": false
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "iniziale": 1.0,
+    "finale": 0.824,
+    "bug_prima": 11,
+    "bug_dopo": 8,
+    "approvato": false
+   }
+  }
+ ]
+}

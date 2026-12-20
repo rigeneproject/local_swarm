@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-13",
+  "authorises_execution": false,
+  "blockers": {
+    "alpha": {
+      "twin": []
+    },
+    "beta": {
+      "twin": [
+        "stale"
+      ]
+    },
+    "gamma": {
+      "twin": [
+        "exit",
+        "unverified"
+      ]
+    }
+  },
+  "changes": {
+    "alpha": [
+      "offers",
+      "eligibility"
+    ],
+    "beta": [
+      "eligibility"
+    ],
+    "gamma": [
+      "added"
+    ]
+  },
+  "contact_authorized": false,
+  "experiment": "SIK-FED-MAP",
+  "synthetic": true
+}

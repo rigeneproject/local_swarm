@@ -1,0 +1,22 @@
+{
+ "Architetto": {
+  "turns": 1,
+  "tool_calls": 1,
+  "prompt_tokens": 3708,
+  "gen_tokens": 189,
+  "wall_s": 9.5,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Coder": {
+  "turns": 1,
+  "tool_calls": 6,
+  "prompt_tokens": 23032,
+  "gen_tokens": 1473,
+  "wall_s": 63.6,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ }
+}

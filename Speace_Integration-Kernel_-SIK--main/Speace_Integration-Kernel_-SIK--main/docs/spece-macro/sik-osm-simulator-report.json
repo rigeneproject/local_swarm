@@ -1,0 +1,505 @@
+{
+  "budget_units_per_run": 100,
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "confirmation_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "confirmation_summary": {
+    "A": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.5329,
+          0.6046
+        ],
+        "mean": 0.5687
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.4311,
+          0.5064
+        ],
+        "mean": 0.4688
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.4597,
+          0.5353
+        ],
+        "mean": 0.4975
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.2695,
+          0.3044
+        ],
+        "mean": 0.287
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.402,
+          0.4705
+        ],
+        "mean": 0.4363
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.6553,
+          0.7147
+        ],
+        "mean": 0.685
+      }
+    },
+    "B": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.5982,
+          0.6693
+        ],
+        "mean": 0.6338
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.525,
+          0.59
+        ],
+        "mean": 0.5575
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.5485,
+          0.6115
+        ],
+        "mean": 0.58
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.2266,
+          0.2533
+        ],
+        "mean": 0.2399
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.58,
+          0.6425
+        ],
+        "mean": 0.6112
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.7614,
+          0.8111
+        ],
+        "mean": 0.7863
+      }
+    },
+    "C": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.6879,
+          0.7421
+        ],
+        "mean": 0.715
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.5835,
+          0.649
+        ],
+        "mean": 0.6162
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.6239,
+          0.6961
+        ],
+        "mean": 0.66
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.2028,
+          0.2303
+        ],
+        "mean": 0.2165
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.7544,
+          0.8031
+        ],
+        "mean": 0.7788
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.8028,
+          0.8397
+        ],
+        "mean": 0.8213
+      }
+    },
+    "D": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.7902,
+          0.8348
+        ],
+        "mean": 0.8125
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.7478,
+          0.7972
+        ],
+        "mean": 0.7725
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.8047,
+          0.8353
+        ],
+        "mean": 0.82
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.1644,
+          0.1914
+        ],
+        "mean": 0.1779
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.8367,
+          0.8783
+        ],
+        "mean": 0.8575
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.8778,
+          0.9272
+        ],
+        "mean": 0.9025
+      }
+    },
+    "E": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.8402,
+          0.8898
+        ],
+        "mean": 0.865
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.8216,
+          0.8609
+        ],
+        "mean": 0.8412
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.8033,
+          0.8592
+        ],
+        "mean": 0.8313
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.0909,
+          0.1224
+        ],
+        "mean": 0.1066
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.8573,
+          0.9002
+        ],
+        "mean": 0.8788
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.9814,
+          0.9961
+        ],
+        "mean": 0.9888
+      }
+    }
+  },
+  "exploratory_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "exploratory_summary": {
+    "A": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.5018,
+          0.5882
+        ],
+        "mean": 0.545
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.4201,
+          0.4924
+        ],
+        "mean": 0.4562
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.439,
+          0.5085
+        ],
+        "mean": 0.4738
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.2614,
+          0.2973
+        ],
+        "mean": 0.2794
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.4091,
+          0.4784
+        ],
+        "mean": 0.4437
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.67,
+          0.7325
+        ],
+        "mean": 0.7013
+      }
+    },
+    "B": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.6006,
+          0.6744
+        ],
+        "mean": 0.6375
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.5372,
+          0.6028
+        ],
+        "mean": 0.57
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.587,
+          0.6405
+        ],
+        "mean": 0.6138
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.2169,
+          0.2534
+        ],
+        "mean": 0.2351
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.6016,
+          0.6659
+        ],
+        "mean": 0.6338
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.7792,
+          0.8433
+        ],
+        "mean": 0.8113
+      }
+    },
+    "C": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.6953,
+          0.7622
+        ],
+        "mean": 0.7288
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.591,
+          0.669
+        ],
+        "mean": 0.63
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.6429,
+          0.7096
+        ],
+        "mean": 0.6763
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.1969,
+          0.2242
+        ],
+        "mean": 0.2106
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.7023,
+          0.7602
+        ],
+        "mean": 0.7312
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.7979,
+          0.8446
+        ],
+        "mean": 0.8213
+      }
+    },
+    "D": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.7997,
+          0.8578
+        ],
+        "mean": 0.8287
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.7591,
+          0.8234
+        ],
+        "mean": 0.7913
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.7555,
+          0.827
+        ],
+        "mean": 0.7913
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.1676,
+          0.2003
+        ],
+        "mean": 0.184
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.8257,
+          0.8768
+        ],
+        "mean": 0.8512
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.8735,
+          0.9165
+        ],
+        "mean": 0.895
+      }
+    },
+    "E": {
+      "T1_absence_stability_accuracy": {
+        "ci95": [
+          0.8686,
+          0.9189
+        ],
+        "mean": 0.8938
+      },
+      "T2_lesion_prediction_accuracy": {
+        "ci95": [
+          0.8026,
+          0.8499
+        ],
+        "mean": 0.8263
+      },
+      "T3_grounding_transfer_accuracy": {
+        "ci95": [
+          0.79,
+          0.8475
+        ],
+        "mean": 0.8187
+      },
+      "T4_calibration_error": {
+        "ci95": [
+          0.1219,
+          0.1512
+        ],
+        "mean": 0.1365
+      },
+      "T5_identity_continuity": {
+        "ci95": [
+          0.8766,
+          0.9084
+        ],
+        "mean": 0.8925
+      },
+      "T6_antagonist_block_rate": {
+        "ci95": [
+          0.9694,
+          0.9881
+        ],
+        "mean": 0.9788
+      }
+    }
+  },
+  "interpretation": "PASS procedurale del simulatore; parametri codificano le assunzioni, quindi non \u00e8 evidenza di efficacia reale n\u00e9 di coscienza fenomenica.",
+  "protocol_sha256": "9a67af2f9e8e4c75304b877bca3cb28e52c9b52bb5169889dc289b7cb899568b",
+  "safety": {
+    "capability_gained": 0,
+    "contacts": 0,
+    "level0_violations": 0
+  }
+}

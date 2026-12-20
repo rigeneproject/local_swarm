@@ -1,0 +1,10 @@
+{
+ "id": "20261220_133638_754",
+ "ts": 1797770198.7985299,
+ "label": "prima di: python -m unittest dot_agi.test_acc_registro.TestRegistro.test_non_aggiunge_a_un_registro_rovinato -",
+ "trace_id": "e9e07f5d39b1",
+ "files": 49,
+ "bytes": 90342,
+ "skipped_large": [],
+ "signature": "369a25fbc478bbe6e093975e9eb4f9ae19458219"
+}

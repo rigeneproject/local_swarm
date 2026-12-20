@@ -1,0 +1,75 @@
+{
+ "timestamp": "2026-12-14T21:00:17",
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "qwen3-coder:30b",
+ "stesso_modello": false,
+ "rep": 1,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 5,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 0,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 53.4,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "tabella",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :--- | :--- |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "risposta_finale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :--- | :--- |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "secondi": 40.9
+  },
+  {
+   "id": "riassunto",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "Il benchmark ha testato sette modelli su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM. Di conseguenza, i modelli densi saranno usati per compiti a risposta breve.",
+   "risposta_finale": "Il benchmark ha testato sette modelli su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM. Di conseguenza, i modelli densi saranno usati per compiti a risposta breve.",
+   "secondi": 3.8
+  },
+  {
+   "id": "traduzione",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "The model has been unloaded from memory to free the GPU. Please try again in a minute.",
+   "risposta_finale": "The model has been unloaded from memory to free the GPU. Please try again in a minute.",
+   "secondi": 1.6
+  },
+  {
+   "id": "busta",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "risposta_finale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "secondi": 2.9
+  },
+  {
+   "id": "semplice",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "Il sistema seleziona un modello principale per garantire che tutte le risorse siano dedicate esclusivamente alla tua richiesta, evitando conflitti o rallentamenti. Utilizzando un unico modello, possiamo ottimizzare le prestazioni per offrirti risposte più veloci e precise. Questo approccio semplifica la gestione delle operazioni, assicurando che il sistema rimanga stabile e reattivo. Inoltre, permette di mantenere un codice più pulito e facile da aggiornare nel tempo.",
+   "risposta_finale": "Il sistema seleziona un modello principale per garantire che tutte le risorse siano dedicate esclusivamente alla tua richiesta, evitando conflitti o rallentamenti. Utilizzando un unico modello, possiamo ottimizzare le prestazioni per offrirti risposte più veloci e precise. Questo approccio semplifica la gestione delle operazioni, assicurando che il sistema rimanga stabile e reattivo. Inoltre, permette di mantenere un codice più pulito e facile da aggiornare nel tempo.",
+   "secondi": 4.2
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "digest": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+  "advice": {
+    "REG24": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7108042088100848,
+          "expected_s": 10.108227200000329,
+          "quality": 1.0,
+          "estimated_j": 209.74880000000002
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-REG24",
+      "mode": "adaptive"
+    },
+    "SEL": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7978940401725441,
+          "expected_s": 6.387255419999929,
+          "quality": 1.0,
+          "estimated_j": 121.1722
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-SEL",
+      "mode": "adaptive"
+    },
+    "STEP": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7962464304149901,
+          "expected_s": 6.433265009999377,
+          "quality": 1.0,
+          "estimated_j": 124.3513
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-STEP",
+      "mode": "adaptive"
+    },
+    "LOCK": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.783772293335982,
+          "expected_s": 6.923322209999606,
+          "quality": 1.0,
+          "estimated_j": 135.3101
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-LOCK",
+      "mode": "adaptive"
+    },
+    "REV": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7810731662555707,
+          "expected_s": 7.024143700000787,
+          "quality": 1.0,
+          "estimated_j": 138.45499999999998
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-REV",
+      "mode": "adaptive"
+    },
+    "AUTO": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7842905904556097,
+          "expected_s": 6.944906299999639,
+          "quality": 1.0,
+          "estimated_j": 130.62220000000002
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE23-AUTO",
+      "mode": "adaptive"
+    }
+  },
+  "direct": "SEL",
+  "safe": [
+    "STEP"
+  ],
+  "filtered": "STEP"
+}

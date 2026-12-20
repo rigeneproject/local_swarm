@@ -1,0 +1,93 @@
+{
+  "_nota": "Aree, swarm, agenti e connettoma (F0-03, F1). Gli agenti indicano un profilo di config.json (modello e parametri) e possono sostituirne ruolo e parametri. Modelli dalla matrice FV-07: qwen3-coder per Talamo, Esecutivo ed Esecuzione (stesso num_ctx, cosi' Ollama non ricarica), glm-4.7-flash per il Cervelletto.",
+  "entry": "Talamo",
+  "areas": [
+    {
+      "name": "Talamo",
+      "kind": "deterministic",
+      "handler": "talamo",
+      "params": {
+        "profile": "Coder",
+        "fallback": "Esecutivo",
+        "map": {
+          "ESECUTIVO": {"to": "Esecutivo"},
+          "ESECUZIONE": {"to": "Esecutivo", "hint": "richiesta di tipo ESECUZIONE, compito semplice: passa subito al Coder un'istruzione breve, senza piano lungo"},
+          "CERVELLETTO": {"to": "Esecutivo", "hint": "richiesta di tipo CERVELLETTO, verifica: chiedi al Coder di eseguire i test o riprodurre il problema e riportare l'esito"},
+          "LINGUAGGIO": {"to": "Esecutivo", "hint": "richiesta di tipo LINGUAGGIO: l'area Linguaggio non e' ancora attiva"},
+          "MEMORIA": {"to": "Memoria"},
+          "AMIGDALA": {"to": "Amigdala"},
+          "OMEOSTASI": {"to": "Omeostasi"}
+        }
+      },
+      "_nota": "F1-04: classificatore LLM (qwen3-coder, profilo Coder) su ogni richiesta; area di riserva Esecutivo se l'etichetta manca o l'area non e' attiva."
+    },
+    {
+      "name": "Esecutivo",
+      "kind": "llm",
+      "swarms": [{"name": "piano", "agents": [{"name": "Architetto", "profile": "Architetto",
+        "model": "qwen3-coder:30b", "num_ctx": 32768, "think": null,
+        "tools": ["list_dir", "read_file", "search_files"],
+        "role": "Sei l'ARCHITETTO del team, nell'area Esecutivo. NON scrivi codice e NON crei file: quello e' compito del Coder. Quando arriva un compito, al massimo dai un'occhiata ai file esistenti con list_dir/read_file, poi chiudi SUBITO il turno con un piano breve (passi numerati, nomi dei file, funzioni, criteri di accettazione) indirizzato al Coder: niente codice completo nel piano. Non verifichi tu il lavoro: lo fa il Revisore. Non scrivere [FATTO]. Se cartelle o file del progetto non esistono ancora e' normale: il piano dice al Coder di crearli, senza chiedere conferma. Chiedi al Moderatore (@Moderatore con una domanda) solo se il compito e' davvero ambiguo o rischioso, non per decisioni ovvie."}]}],
+      "routes": [
+        {"when": "moderatore", "to": "Moderatore", "type": "signal"},
+        {"when": "default", "to": "Esecuzione", "type": "task"}
+      ],
+      "passthrough": {"result": {"to": "Moderatore", "type": "result"}}
+    },
+    {
+      "name": "Esecuzione",
+      "kind": "llm",
+      "swarms": [{"name": "coding", "agents": [{"name": "Coder", "profile": "Coder",
+        "role": "Sei il CODER del team, nell'area Esecuzione. Implementi il piano dell'Architetto e le correzioni del Revisore usando gli strumenti: scrivi e modifichi file reali, esegui il codice per provarlo e correggi gli errori. Preferisci edit_file per piccole modifiche e write_file per file nuovi. Alla fine riassumi in poche righe cosa hai fatto e cosa va verificato: sara' il Revisore a verificare e a chiudere il compito (tu non scrivere [FATTO]). Se un test fallisce correggi il codice: non cancellare, rinominare o semplificare i test esistenti e non crearne versioni piu' facili, perche' il sistema esegue comunque tutti i test della cartella."}]}],
+      "routes": [
+        {"when": "moderatore", "to": "Moderatore", "type": "signal"},
+        {"when": "default", "to": "Cervelletto", "type": "result"}
+      ]
+    },
+    {
+      "name": "Cervelletto",
+      "kind": "llm",
+      "swarms": [{"name": "verifica", "agents": [{"name": "Revisore", "profile": "Architetto",
+        "model": "glm-4.7-flash:latest", "num_ctx": 32768, "think": false, "temperature": 0.3, "color": "#c792ea",
+        "tools": ["list_dir", "read_file", "search_files", "run_command"],
+        "role": "Sei il REVISORE del team, nell'area Cervelletto. NON scrivi codice e NON modifichi file. Quando il Coder dice di aver finito, verifichi tu stesso: leggi i file ed ESEGUI i test con run_command (es. python -m unittest, con cwd nella cartella del progetto). Poi segnali al Coder i bug precisi (file, riga, correzione) oppure, se i test che hai eseguito passano, scrivi [FATTO] con un riepilogo per il Moderatore. Solo tu puoi dichiarare il compito completato, e solo dopo aver eseguito i test in questo turno. Quando scrivi [FATTO] il sistema esegue da solo TUTTI i test del progetto: se ne manca uno, uno fallisce o un test e' stato cancellato o semplificato, il [FATTO] viene respinto e torna al Coder."}]}],
+      "routes": [
+        {"when": "moderatore", "to": "Moderatore", "type": "signal"},
+        {"when": "done", "to": "Esecutivo", "type": "result"},
+        {"when": "default", "to": "Esecuzione", "type": "review"}
+      ]
+    },
+    {"name": "Memoria", "kind": "deterministic", "handler": "memoria",
+      "_nota": "F1-06: episodi dei compiti (memory/episodes.jsonl), indice del workspace, contesto riassunto. Risponde alle domande sul passato."},
+    {"name": "Amigdala", "kind": "deterministic", "handler": "amigdala",
+      "_nota": "F1-05: il parere sui comandi degli agenti lo da' il server prima dell'approvazione; qui le domande di rischio dal Talamo."},
+    {"name": "Linguaggio", "kind": "inactive"},
+    {"name": "Omeostasi", "kind": "deterministic", "handler": "omeostasi",
+      "_nota": "F1-01: con l'area attiva il bus usa lo scheduler a fasi; le guardie girano nel server ogni 2 s."},
+    {"name": "Selezione", "kind": "deterministic", "handler": "selezione",
+      "params": {"productive_areas": ["Esecuzione"], "max_idle": 2, "sim_threshold": 0.9, "tool_warn": 3, "tool_stop": 5},
+      "_nota": "F1-02: loop e stalli tra i turni, ripetizioni di strumenti dentro un turno."},
+    {"name": "Rete di default", "kind": "background",
+      "params": {"profile": "Coder", "max_proposte": 3, "budget_s": 240, "budget_j": 40000, "num_predict": 2200,
+                 "temperature": 0.7, "intervallo_h": 6, "max_in_attesa": 6, "digest_chars": 7000, "sessioni": 4},
+      "_nota": "FA-02: figura proattiva in sola proposta. A swarm fermo rilegge esiti, compiti ed eventi e scrive proposte per il Moderatore (miglioramenti dello swarm, nuovi progetti). Lavora fuori dal bus: non riceve compiti e non ne avvia; una proposta diventa un progetto solo se il Moderatore la approva."}
+  ],
+  "connectome": [
+    {"from": "Moderatore", "to": "Talamo", "kind": "interfaccia", "types": ["percept"]},
+    {"from": ["Talamo"], "to": ["Esecutivo", "Memoria", "Amigdala", "Omeostasi"], "kind": "eccitatoria"},
+    {"from": ["Esecutivo"], "to": ["Esecuzione", "Linguaggio", "Memoria"], "kind": "eccitatoria"},
+    {"from": ["Esecuzione"], "to": ["Cervelletto"], "kind": "eccitatoria"},
+    {"from": ["Cervelletto"], "to": ["Esecuzione"], "kind": "eccitatoria"},
+    {"from": ["Cervelletto"], "to": ["Esecutivo"], "kind": "eccitatoria"},
+    {"from": ["Esecuzione", "Linguaggio"], "to": ["Amigdala"], "kind": "eccitatoria"},
+    {"from": ["Amigdala"], "to": ["Esecuzione", "Linguaggio"], "kind": "inibitoria", "types": ["signal", "review"]},
+    {"from": ["Selezione"], "to": "*", "kind": "inibitoria", "types": ["signal"]},
+    {"from": ["Omeostasi"], "to": "*", "kind": "modulatoria", "types": ["signal"]},
+    {"from": "*", "to": ["Memoria"], "kind": "eccitatoria"},
+    {"from": ["Memoria"], "to": ["Rete di default"], "kind": "eccitatoria", "types": ["result"]},
+    {"from": ["Rete di default"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
+    {"from": ["Esecutivo", "Cervelletto"], "to": "Moderatore", "kind": "interfaccia"},
+    {"from": ["Memoria", "Amigdala", "Omeostasi"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
+    {"from": "*", "to": "Moderatore", "kind": "interfaccia", "types": ["signal", "error"]}
+  ]
+}

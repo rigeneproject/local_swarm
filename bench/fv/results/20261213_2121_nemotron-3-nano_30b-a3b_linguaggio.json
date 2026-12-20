@@ -1,0 +1,93 @@
+{
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "model": "nemotron-3-nano:30b-a3b",
+ "think": false,
+ "score": 0.883,
+ "passed": true,
+ "metrics": {},
+ "wall_s": 16.2,
+ "cases": [
+  {
+   "id": "tabella",
+   "score": 1.0,
+   "detail": {
+    "righe_tabella>=6": true,
+    "intestazione": true,
+    "tutti_i_modelli": true,
+    "solo_tabella": true
+   },
+   "output": "| Modello               | Velocita' (tok/s) | RAM libera (GB) |\n|-----------------------|-------------------|-----------------|\n| glm-4.7-flash         | 36                | 14.3            |\n| qwen3.8:27b           | 12.6              | 13.3            |\n| devstral:24b          | 4.5               | 15.1            |\n| qwen3.6:27b           | 4.0               | 14.2            |",
+   "gen_tps": 37.3,
+   "wall_s": 4.5,
+   "gen_tokens": 126,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "riassunto",
+   "score": 0.75,
+   "detail": {
+    "max_60_parole": false,
+    "cita_moe": true,
+    "cita_densi": true,
+    "cita_numeri": true
+   },
+   "output": "I benchmark su scheda da 12 GB mostrano che i modelli MoE, attivando solo una parte dei parametri, producono 30‑40 token al secondo, mentre i modelli densi, che usano tutti i parametri, scendono a 3,5‑14 token al secondo e rallentano con prompt lunghi. Un modello sperimentale lascia meno di 5 GB di RAM libera con contesti grandi, quindi i densi saranno testati soprattutto in compiti a risposta breve.",
+   "gen_tps": 36.9,
+   "wall_s": 4.2,
+   "gen_tokens": 117,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "traduzione",
+   "score": 1.0,
+   "detail": {
+    "model": true,
+    "memory": true,
+    "gpu": true,
+    "niente_italiano": true
+   },
+   "output": "The model has been evicted from memory to free the GPU. Please try again in one minute.",
+   "gen_tps": 37.7,
+   "wall_s": 1.5,
+   "gen_tokens": 22,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "busta",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "campi_esatti": true,
+    "type_result": true,
+    "priority_1": true,
+    "from_to": true
+   },
+   "output": "{\n  \"id\": \"Linguaggio/redattore\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}",
+   "gen_tps": 37.5,
+   "wall_s": 2.6,
+   "gen_tokens": 62,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "semplice",
+   "score": 0.667,
+   "detail": {
+    "max_4_frasi": true,
+    "senza_gergo": true,
+    "cita_il_limite": false
+   },
+   "output": "Il sistema usa un solo modello grande alla volta perché è più semplice e veloce da gestire.  \nUn modello unico evita di dover coordinare più parti diverse, riducendo i tempi di risposta.  \nIn questo modo il sistema può rispondere a più richieste contemporaneamente senza rallentare.  \nL’uso di un singolo modello rende anche più facile l’aggiornamento e la manutenzione.",
+   "gen_tps": 37.2,
+   "wall_s": 3.4,
+   "gen_tokens": 92,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T22:01:00"
+}

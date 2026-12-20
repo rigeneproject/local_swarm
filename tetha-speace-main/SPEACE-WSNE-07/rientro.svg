@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="510" viewBox="0 0 950 510">
+<title>Errore al rientro e intervalli bootstrap al 95%</title>
+<rect width="950" height="510" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#192c40">
+<text x="30" y="36" text-anchor="start" font-size="24" font-weight="600">Errore al rientro dopo 16 visite senza ripasso</text>
+<text x="30" y="65" text-anchor="start" font-size="15" font-weight="400">MSE sulle due funzioni sospese in prove separate. Le barre indicano gli intervalli bootstrap al 95%.</text>
+<line x1="222.0" y1="97" x2="222.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="222.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,00</text>
+<line x1="328.0" y1="97" x2="328.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="328.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,02</text>
+<line x1="434.0" y1="97" x2="434.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="434.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,04</text>
+<line x1="540.0" y1="97" x2="540.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="540.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,06</text>
+<line x1="646.0" y1="97" x2="646.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="646.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,08</text>
+<line x1="752.0" y1="97" x2="752.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="752.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,10</text>
+<line x1="858.0" y1="97" x2="858.0" y2="433" stroke="#dbe1e6" stroke-width="1"/>
+<text x="858.0" y="456" text-anchor="middle" font-size="14" font-weight="400">0,12</text>
+<line x1="395.46027009344346" y1="97" x2="395.46027009344346" y2="433" stroke="#ba651f" stroke-width="2"/>
+<text x="395.46027009344346" y="89" text-anchor="middle" font-size="13" font-weight="600">Prima della pausa</text>
+<text x="28" y="125" text-anchor="start" font-size="15" font-weight="600">E2 da solo</text>
+<line x1="610.7924934995051" y1="120" x2="780.2259862404317" y2="120" stroke="#175d8e" stroke-width="3"/>
+<circle cx="690.3185796688001" cy="120" r="6" fill="#175d8e"/>
+<text x="922" y="125" text-anchor="end" font-size="15" font-weight="600">0,08836</text>
+<text x="28" y="167" text-anchor="start" font-size="15" font-weight="600">EWC</text>
+<line x1="396.88438274354365" y1="162" x2="467.34043237543665" y2="162" stroke="#175d8e" stroke-width="3"/>
+<circle cx="431.84882351942366" cy="162" r="6" fill="#175d8e"/>
+<text x="922" y="167" text-anchor="end" font-size="15" font-weight="600">0,03959</text>
+<text x="28" y="209" text-anchor="start" font-size="15" font-weight="400">EWC permutata</text>
+<line x1="471.33417106567265" y1="204" x2="519.2810301951442" y2="204" stroke="#7b8998" stroke-width="3"/>
+<circle cx="496.59591520018876" cy="204" r="6" fill="#7b8998"/>
+<text x="922" y="209" text-anchor="end" font-size="15" font-weight="600">0,05181</text>
+<text x="28" y="251" text-anchor="start" font-size="15" font-weight="600">Synaptic Intelligence</text>
+<line x1="363.17569876076107" y1="246" x2="414.7336748679906" y2="246" stroke="#00796b" stroke-width="3"/>
+<circle cx="387.4851906117983" cy="246" r="6" fill="#00796b"/>
+<text x="922" y="251" text-anchor="end" font-size="15" font-weight="600">0,03122</text>
+<text x="28" y="293" text-anchor="start" font-size="15" font-weight="400">SI permutata</text>
+<line x1="433.13708128190285" y1="288" x2="464.8172768505756" y2="288" stroke="#7b8998" stroke-width="3"/>
+<circle cx="450.12567305130267" cy="288" r="6" fill="#7b8998"/>
+<text x="922" y="293" text-anchor="end" font-size="15" font-weight="600">0,04304</text>
+<text x="28" y="335" text-anchor="start" font-size="15" font-weight="600">Plasticità locale</text>
+<line x1="504.7985949174811" y1="330" x2="575.8626341192673" y2="330" stroke="#175d8e" stroke-width="3"/>
+<circle cx="540.8805905046563" cy="330" r="6" fill="#175d8e"/>
+<text x="922" y="335" text-anchor="end" font-size="15" font-weight="600">0,06017</text>
+<text x="28" y="377" text-anchor="start" font-size="15" font-weight="400">Locale permutata</text>
+<line x1="488.74538724279654" y1="372" x2="562.2290098312466" y2="372" stroke="#7b8998" stroke-width="3"/>
+<circle cx="522.708946424226" cy="372" r="6" fill="#7b8998"/>
+<text x="922" y="377" text-anchor="end" font-size="15" font-weight="600">0,05674</text>
+<text x="28" y="419" text-anchor="start" font-size="15" font-weight="400">Uniforme</text>
+<line x1="607.1046492483777" y1="414" x2="738.0323140366623" y2="414" stroke="#7b8998" stroke-width="3"/>
+<circle cx="670.8780089343588" cy="414" r="6" fill="#7b8998"/>
+<text x="922" y="419" text-anchor="end" font-size="15" font-weight="600">0,08469</text>
+<text x="28" y="491" text-anchor="start" font-size="14" font-weight="400">La linea arancione indica la MSE media comune prima della sospensione. Valori inferiori sono migliori.</text>
+</g></svg>

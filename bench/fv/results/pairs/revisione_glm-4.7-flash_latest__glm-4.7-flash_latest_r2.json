@@ -1,0 +1,42 @@
+{
+ "timestamp": "2026-12-14T21:59:05",
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": true,
+ "rep": 2,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 0,
+ "casi": 1,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 1,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 73.2,
+ "metriche_finali": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI: [{\"riga\": 44, \"problema\": \"La docstring dice 'AAAA-MM-GG' (anno-mese-giorno) ma il codice usa '%Y-%d-%m' (anno-giorno-mese).\"}, {\"riga\": 56, \"problema\": \"La docstring dice 'da 0 a 100', ma il codice moltiplica per 10.\"}, {\"riga\": 61, \"problema\": \"La docstring dice 'Solo gli utenti amministratori possono cancellare', ma il codice restituisce sempre True.\"}, {\"riga\": 77, \"problema\": \"La docstring dice 'True se lo stato e' la stringa 'ok'', ma il codice usa 'is' invece di '=='.\"}, {\"riga\": 82, \"problema\": \"La docstring dice 'Ultimi n elementi', ma il codice restituisce gli elementi da -n+1 in poi.\"}, {\"riga\": 92, \"problema\": \"La docstring dice 'e lo chiude', ma il codice usa 'f.close' senza parentesi, quindi non chiude nulla.\"}]",
+   "risposta_iniziale": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"Restituisce True per i dispari invece che per i pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Il default [] viene creato una sola volta, causando effetti collaterali tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione 'i <= len(items)' causa un IndexError alla fine della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato stringa '%Y-%d-%m' non corrisponde alla data ISO 'AAAA-MM-GG' (dove M è il mese).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100 per ottenere una percentuale.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"Restituisce sempre True, ignorando il flag is_admin.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Usa 'is' invece di '==' per il confronto stringa.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Restituisce l'elemento di indice -n+1, che è il penultimo, non l'ultimo n.\"\n  },\n  {\n    \"riga\": 92,\n    \"problema\": \"Il file non viene chiuso correttamente se si verifica un'eccezione.\"\n  }\n]\n```",
+   "risposta_finale": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"Restituisce True per i dispari invece che per i pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Il default [] viene creato una sola volta, causando effetti collaterali tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione 'i <= len(items)' causa un IndexError alla fine della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"La docstring dice 'AAAA-MM-GG' (anno-mese-giorno) ma il codice usa '%Y-%d-%m' (anno-giorno-mese).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"La docstring dice 'da 0 a 100', ma il codice moltiplica per 10.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"La docstring dice 'Solo gli utenti amministratori possono cancellare', ma il codice restituisce sempre True.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"La docstring dice 'True se lo stato e' la stringa 'ok'', ma il codice usa 'is' invece di '=='.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"La docstring dice 'Ultimi n elementi', ma il codice restituisce gli elementi da -n+1 in poi.\"\n  },\n  {\n    \"riga\": 92,\n    \"problema\": \"La docstring dice 'e lo chiude', ma il codice usa 'f.close' senza parentesi, quindi non chiude nulla.\"\n  }\n]\n```",
+   "secondi": 73.2
+  }
+ ]
+}

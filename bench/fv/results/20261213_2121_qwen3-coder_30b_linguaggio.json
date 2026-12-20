@@ -1,0 +1,93 @@
+{
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "model": "qwen3-coder:30b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {},
+ "wall_s": 14.3,
+ "cases": [
+  {
+   "id": "tabella",
+   "score": 1.0,
+   "detail": {
+    "righe_tabella>=6": true,
+    "intestazione": true,
+    "tutti_i_modelli": true,
+    "solo_tabella": true
+   },
+   "output": "| Modello         | Velocita' (tok/s) | RAM libera (GB) |\n|-----------------|-------------------|-----------------|\n| glm-4.7-flash   | 36                | 14.3            |\n| qwen3.8:27b     | 12.6              | 13.3            |\n| devstral:24b    | 4.5               | 15.1            |\n| qwen3.6:27b     | 4.0               | 14.2            |",
+   "gen_tps": 35.2,
+   "wall_s": 4.3,
+   "gen_tokens": 126,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "riassunto",
+   "score": 1.0,
+   "detail": {
+    "max_60_parole": true,
+    "cita_moe": true,
+    "cita_densi": true,
+    "cita_numeri": true
+   },
+   "output": "Benchmark confronta modelli locali (12 GB VRAM): MoE generano 30-40 token/sec, densi 3,5-14 token/sec. I densi rallentano con prompt lunghi; uno sperimentale lascia poco spazio RAM con contesti estesi. I modelli densi saranno testati soprattutto per compiti con risposte brevi.",
+   "gen_tps": 35.2,
+   "wall_s": 3.1,
+   "gen_tokens": 89,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "traduzione",
+   "score": 1.0,
+   "detail": {
+    "model": true,
+    "memory": true,
+    "gpu": true,
+    "niente_italiano": true
+   },
+   "output": "The model has been unloaded from memory to free up the GPU. Please try again in a minute.",
+   "gen_tps": 36.3,
+   "wall_s": 1.0,
+   "gen_tokens": 21,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "busta",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "campi_esatti": true,
+    "type_result": true,
+    "priority_1": true,
+    "from_to": true
+   },
+   "output": "{\n  \"id\": \"12345\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata\"\n}",
+   "gen_tps": 35.6,
+   "wall_s": 2.2,
+   "gen_tokens": 59,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "semplice",
+   "score": 1.0,
+   "detail": {
+    "max_4_frasi": true,
+    "senza_gergo": true,
+    "cita_il_limite": true
+   },
+   "output": "Il sistema usa un solo modello grande alla volta per evitare di sovraccaricare il computer e garantire che ogni compito venga eseguito in modo rapido e preciso. Se caricassimo più modelli insieme, il sistema potrebbe rallentarsi o addirittura bloccarsi. Questo approccio ci permette di ottenere risultati di alta qualità senza compromettere le prestazioni. In pratica, è come fare un lavoro alla volta, invece di tentare di farli tutti insieme.",
+   "gen_tps": 35.7,
+   "wall_s": 3.7,
+   "gen_tokens": 118,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:50:13"
+}

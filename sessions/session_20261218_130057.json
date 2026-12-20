@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "user",
+  "text": "Create a small Python CLI in folder 'todo_cli': todo.py that stores tasks in todo.json with commands add/list/done, plus test_todo.py with a few unittest tests. Run the tests and make sure they pass.",
+  "to": "auto",
+  "id": "172f3609b3",
+  "ts": 1797595258.0805726,
+  "trace_id": "966b53760a1b"
+ },
+ {
+  "kind": "system",
+  "text": "RAM critica (1.0 GB liberi): generazione interrotta per evitare blocchi. Chiudi altre app e riprova.",
+  "level": "error",
+  "id": "c76f5d6713",
+  "ts": 1797595258.2226624
+ },
+ {
+  "kind": "system",
+  "text": "Conversazione interrotta dal Moderatore.",
+  "level": "warn",
+  "id": "dc9657d9ca",
+  "ts": 1797595258.2234821
+ },
+ {
+  "kind": "system",
+  "text": "Impostazioni salvate.",
+  "level": "ok",
+  "id": "f65e0b1eab",
+  "ts": 1797595258.8396661
+ }
+]

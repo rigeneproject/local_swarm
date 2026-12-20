@@ -1,0 +1,123 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "wall_s": 1416.9,
+ "metrics": {
+  "test_nascosti": "25/25",
+  "passi_medi": 9.0,
+  "errori_strumenti": 0,
+  "risposte_non_valide": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 6,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 2101,
+    "secondi": 208.5,
+    "riepilogo": "Fatto. Ho creato `todo.py` con le tre funzioni richieste e una CLI, più `test_todo.py` con 6 test.\n\n- `add_task(path, text)`: carica il JSON (lista di `{\"text\", \"done\": false}`), aggiunge l'attivita' e salva; crea il file se manca.\n- `list_tasks(path)`: restituisce la lista (vuota se il file non esiste).\n- `complete_task(path, index)`: imposta `done=True` all'indice 0-based; solleva `IndexError` se l'indice non esiste (anche negativo o su file vuoto).\n- CLI: `python todo.py [--file FILE] add \"testo\"`, `list`, `done <index>`.\n\nTest eseguiti con `python -m unittest test_todo -v`: 6/6 OK. La CLI ",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 1.0,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 6442,
+    "secondi": 666.9,
+    "riepilogo": "",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_wordstats.py",
+     "wordstats.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1906,
+    "secondi": 215.9,
+    "riepilogo": "Fatto. Ho creato `roman.py` e `test_roman.py`, e tutti i test passano (5/5).\n\n**`roman.py`**\n- `to_roman(n)`: converte 1–3999 in numero romano (greedy con simboli M, CM, D, CD, C, XC, L, XL, X, IX, V, IV, I). Solleva `ValueError` per valori fuori intervallo o non interi.\n- `from_roman(s)`: converte in intero con la regola di sottrazione (simbolo minore seguito da maggiore → sottratto). Solleva `ValueError` per stringhe vuote, caratteri non validi, valori fuori intervallo (1–3999) o stringhe non canoniche (verificato riconvertendo il valore ottenuto e confrontandolo con l'input, quindi 'IIII', ",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 6,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.016s\n\nOK\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1322,
+    "secondi": 129.3,
+    "riepilogo": "Fatto. Ho creato `orders.py` con `totals_by_customer_month(path)` che:\n- legge il CSV con intestazione `id,customer,amount,date`,\n- ignora le righe con `amount` non numerico (e date troppo corte),\n- raggruppa per `(customer, 'AAAA-MM')` e arrotonda i totali a 2 decimali.\n\nHo scritto `test_orders.py` con 4 test (aggregazione base, righe non numeriche ignorate, arrotondamento, file vuoto) ed eseguiti con `python -m unittest test_orders -v`: tutti passati (4/4).",
+    "file_creati": [
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.012s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 1.0,
+   "detail": {
+    "passi": 9,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1970,
+    "secondi": 195.3,
+    "riepilogo": "Fatto. Ho corretto i bug in `stack.py` mantenendo l'interfaccia:\n\n- `push`: usava `insert(0, x)` (inseriva in testa) → ora `append(x)` (LIFO).\n- `pop`: ora solleva `IndexError` se la stack è vuota, altrimenti rimuove/restituisce l'ultimo elemento.\n- `peek`: ora solleva `IndexError` se vuota, altrimenti restituisce l'ultimo elemento (`items[-1]`) invece del primo.\n- `size`: restituiva `len(items) - 1` → ora `len(items)`.\n- `is_empty`: controllava `items == None` (sempre False) → ora `len(items) == 0`.\n\nHo scritto `test_stack.py` con 7 test (LIFO, peek, IndexError su pop/peek vuoti, size, is_emp",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T22:58:08"
+}

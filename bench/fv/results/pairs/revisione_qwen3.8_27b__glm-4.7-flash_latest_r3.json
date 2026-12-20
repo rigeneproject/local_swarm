@@ -1,0 +1,42 @@
+{
+ "timestamp": "2026-12-14T23:03:49",
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "proponente": "qwen3.8:27b",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": false,
+ "rep": 3,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 0,
+ "casi": 1,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 1,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 148.6,
+ "metriche_finali": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI: [{\"riga\": 21, \"problema\": \"La logica è invertita: restituisce True per numeri dispari (n % 2 == 1) invece che per pari.\"}, {\"riga\": 44, \"problema\": \"Formato data errato: usa %Y-%d-%m (anno-giorno-mese) invece di %Y-%m-%d (anno-mese-giorno) come specificato nella docstring.\"}, {\"riga\": 56, \"problema\": \"Moltiplica per 10 invece che per 100, restituendo un valore non percentuale corretto.\"}, {\"riga\": 61, \"problema\": \"L'espressione 'or True' rende la funzione sempre True, ignorando il ruolo di amministratore.\"}, {\"riga\": 77, \"problema\": \"Uso di 'is' per confrontare stringhe, che confronta l'identità degli oggetti invece del valore.\"}, {\"riga\": 82, \"problema\": \"Slice errata: items[-n + 1:] restituisce n-1 elementi invece degli ultimi n.\"}, {\"riga\": 94, \"problema\": \"Mancante parentesi di chiusura per la chiamata f.close().\"}]",
+   "risposta_iniziale": "[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1, saltando il primo ordine (indice 0) nella somma.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica è invertita: restituisce True per numeri dispari (n % 2 == 1) invece che per pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Uso di un mutable default argument (tags=[]), che causa stato condiviso tra chiamate invece di creare una lista nuova.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"Condizione del while errata (i <= len(items)), che causa IndexError quando i == len(items).\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Formato data errato: usa %Y-%d-%m (anno-giorno-mese) invece di %Y-%m-%d (anno-mese-giorno) come specificato nella docstring.\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100, restituendo un valore non percentuale corretto.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"L'espressione 'or True' rende la funzione sempre True, ignorando il ruolo di amministratore.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Uso di 'is' per confrontare stringhe, che confronta l'identità degli oggetti invece del valore.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Slice errata: items[-n + 1:] restituisce n-1 elementi invece degli ultimi n.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Mancante parentesi di chiusura per la chiamata f.close().\"\n  }\n]",
+   "risposta_finale": "[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1, saltando il primo ordine (indice 0) nella somma.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica è invertita: restituisce True per numeri dispari (n % 2 == 1) invece che per pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"Uso di un mutable default argument (tags=[]), che causa stato condiviso tra chiamate invece di creare una lista nuova.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"Condizione del while errata (i <= len(items)), che causa IndexError quando i == len(items).\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Formato data errato: usa %Y-%d-%m (anno-giorno-mese) invece di %Y-%m-%d (anno-mese-giorno) come specificato nella docstring.\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100, restituendo un valore non percentuale corretto.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"L'espressione 'or True' rende la funzione sempre True, ignorando il ruolo di amministratore.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Uso di 'is' per confrontare stringhe, che confronta l'identità degli oggetti invece del valore.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Slice errata: items[-n + 1:] restituisce n-1 elementi invece degli ultimi n.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Mancante parentesi di chiusura per la chiamata f.close().\"\n  }\n]",
+   "secondi": 148.6
+  }
+ ]
+}

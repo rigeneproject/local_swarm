@@ -1,0 +1,6 @@
+This is a sample text file for testing the word statistics program.
+The program should count words and find the most frequent ones.
+This text contains some repeated words like "the", "words", and "program".
+We will test with various words to ensure the counting works correctly.
+The quick brown fox jumps over the lazy dog.
+Programming is fun and programming is powerful.

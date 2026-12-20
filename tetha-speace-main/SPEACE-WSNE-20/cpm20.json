@@ -1,0 +1,92 @@
+{
+  "digest": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+  "advice": {
+    "REG24": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.6654926605641707,
+          "expected_s": 12.117965209999966,
+          "quality": 1.0,
+          "estimated_j": 296.14199999999994
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE20-REG24",
+      "mode": "adaptive"
+    },
+    "REG-A": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.698157635747971,
+          "expected_s": 10.43618233000052,
+          "quality": 1.0,
+          "estimated_j": 253.4056
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE20-REG-A",
+      "mode": "adaptive"
+    },
+    "CAL-A": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.6962520162153018,
+          "expected_s": 10.534723499999382,
+          "quality": 1.0,
+          "estimated_j": 255.31229999999996
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE20-CAL-A",
+      "mode": "adaptive"
+    },
+    "ARB": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.70422852163694,
+          "expected_s": 10.137680270001146,
+          "quality": 1.0,
+          "estimated_j": 246.21280000000002
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE20-ARB",
+      "mode": "adaptive"
+    },
+    "META": {
+      "status": "PROPOSAL",
+      "candidate": "RTX-local",
+      "ranking": [
+        {
+          "id": "RTX-local",
+          "model": "FG",
+          "score": 0.7779256044161179,
+          "expected_s": 6.89618696999969,
+          "quality": 1.0,
+          "estimated_j": 166.79119999999998
+        }
+      ],
+      "excluded": {},
+      "role": "WSNE20-META",
+      "mode": "adaptive"
+    }
+  },
+  "direct": "META",
+  "filtered": "META"
+}

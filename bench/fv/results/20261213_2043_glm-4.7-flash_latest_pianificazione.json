@@ -1,0 +1,114 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.98,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 99.0,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 11,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creazione della struttura base del progetto e del file todo.json vuoto.\",\n      \"file\": [\"todo.json\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Definizione della classe TodoItem per gestire lo stato e il testo dell'attività.\",\n      \"file\": [\"todo_item.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementazione della classe TodoManager per gestire il caricamento, salvataggio e operazioni CRUD.\",\n      \"file\": [\"todo_manager.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creazione del modulo CLI per gestire l'input utente e l'output a terminale.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Integrazione della logica CLI con TodoManager per implementare il comando 'add'.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Integrazione della logica CLI con TodoManager per implementare il comando 'list'.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Integrazione della logica CLI con TodoManager per implementare il comando 'done'.\",\n      \"file\": [\"cli.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Creazione del file __init__.py per rendere il progetto un pacchetto Python.\",\n      \"file\": [\"__init__.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Scrittura del file main.py come punto di ingresso per l'esecuzione della CLI.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Scrittura del file test_todo_manager.py per testare le funzionalità di salvataggio e caricamento.\",\n      \"file\": [\"test_todo_manager.py\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Scrittura del file test_cli.py per testare l'input e l'output dei comandi.\",\n      \"file\": [\"test_cli.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il comando 'python main.py add Completare il task' deve creare una nuova attività in todo.json.\",\n    \"Il comando 'python main.py list' deve stampare tutte le",
+   "gen_tps": 38.5,
+   "wall_s": 35.4,
+   "gen_tokens": 626,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura base del progetto e configurare il file requirements.txt con le dipendenze FastAPI, Uvicorn e SQLite.\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare il modulo di configurazione per la connessione al database SQLite e l'inizializzazione dello schema.\",\n      \"file\": [\"database.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Definire il modello Pydantic per la richiesta e la risposta (DTO) e il modello SQLAlchemy per la mappatura del database.\",\n      \"file\": [\"models.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare le operazioni CRUD (Create, Read, Update, Delete) all'interno di un modulo di repository.\",\n      \"file\": [\"crud.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Creare le rotte API REST per gestire i libri (GET, POST, PUT, DELETE) e collegarle al database.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare il file di configurazione per i test e configurare il client HTTP per le chiamate API.\",\n      \"file\": [\"conftest.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Scrivere il test per l'inizializzazione del database e la creazione di un libro.\",\n      \"file\": [\"test_books.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrivere il test per la lettura di tutti i libri e la lettura di un singolo libro tramite ID.\",\n      \"file\": [\"test_books.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Scrivere il test per la modifica di un libro esistente.\",\n      \"file\": [\"test_books.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Scrivere il test per la cancellazione di un libro.\",\n      \"file\": [\"test_books.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il server FastAPI deve avviarsi senza errori e esporre le rotte /books, /books/{id}, /books/create, /books/{id}/update, /books/{id}/delete.\",\n    \"I test automatici devono passare tutti con successo (",
+   "gen_tps": 38.4,
+   "wall_s": 16.0,
+   "gen_tokens": 599,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 5,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "(giorn|pianific|schedul|cron|attivit\\S* pianificat)"
+    ]
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creazione della struttura della cartella per ospitare lo script, i dati e le configurazioni.\",\n      \"file\": [\"README.md\", \"config.json\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Scrittura dello script principale (main.py) che legge il file CSV dalla cartella condivisa, calcola i totali per cliente e invia l'email.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Definizione del file di configurazione (config.json) per memorizzare le credenziali email e il percorso della cartella.\",\n      \"file\": [\"config.json\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creazione di un file CSV di esempio (data.csv) con colonne 'Cliente', 'Importo' e 'Data' per testare la logica di parsing.\",\n      \"file\": [\"data.csv\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Scrittura di uno script di test (test_report.py) per verificare la correttezza del calcolo dei totali senza inviare email.\",\n      \"file\": [\"test_report.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Lo script legge correttamente il file CSV e genera un report sommando gli importi per ogni cliente.\",\n    \"Il report viene inviato via email con un formato leggibile (es. testo o HTML) e senza errori di connessione.\"\n  ]\n}\n```",
+   "gen_tps": 38.2,
+   "wall_s": 9.8,
+   "gen_tokens": 365,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Analisi dello stato attuale: Identificare tutte le rotte, le dipendenze e la struttura delle risorse statiche nel progetto Flask.\",\n      \"file\": [\"requirements.txt\", \"app.py\", \"routes/*.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Installazione delle dipendenze FastAPI: Aggiornare requirements.txt con le librerie necessarie (fastapi, uvicorn, sqlalchemy, etc.) e rimuovere quelle obsolette (flask, flask_sqlalchemy).\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creazione del file principale FastAPI: Sostituire app.py con un nuovo file che inizializza l'applicazione FastAPI e configura il server di sviluppo.\",\n      \"file\": [\"app.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Migrazione dei modelli ORM: Convertire i modelli SQLAlchemy esistenti (se presenti) per essere compatibili con il motore di database configurato in FastAPI.\",\n      \"file\": [\"models.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Trasformazione delle rotte: Riscrivere le funzioni di vista Flask in endpoint FastAPI (funzioni che accettano Request e Response, usando Pydantic per i modelli di input).\",\n      \"file\": [\"routes/*.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Configurazione delle risorse statiche: Configurare il percorso per i file statici (CSS, JS, immagini) affinché siano accessibili via FastAPI.\",\n      \"file\": [\"app.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Migrazione delle configurazioni: Spostare le variabili di configurazione (chiavi API, URL database) in un file di configurazione dedicato o in variabili d'ambiente.\",\n      \"file\": [\"config.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Test delle rotte: Utilizzare strumenti come 'curl' o 'httpie' per verificare che tutti gli endpoint rispondano con lo stesso codice HTTP e i dati attesi del progetto originale.\",\n      \"file\": [\"test_routes.sh\"]\n    },\n    {\n      \"n\": 9,\n      ",
+   "gen_tps": 38.5,
+   "wall_s": 20.3,
+   "gen_tokens": 775,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 9,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "test"
+    ]
+   },
+   "output": "```json\n{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Verificare la struttura del progetto e identificare i file principali (es. package.json, index.html, server.js) per capire se l'app è client-side o server-side.\",\n      \"file\": [\"package.json\", \"index.html\", \"server.js\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Installare le librerie necessarie per l'hashing (es. bcrypt per Node.js o crypto-js per il browser) e configurare il file package.json.\",\n      \"file\": [\"package.json\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare o aggiornare il file di configurazione per definire le rotte API (es. /api/login, /api/register) se non esistono già.\",\n      \"file\": [\"server.js\", \"routes.js\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare la funzione di registrazione che genera l'hash della password e la salva nel database (es. MongoDB, PostgreSQL) insieme all'username.\",\n      \"file\": [\"server.js\", \"authController.js\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementare la funzione di login che riceve le credenziali, recupera l'utente dal database e confronta l'hash della password inserita con quello salvato.\",\n      \"file\": [\"server.js\", \"authController.js\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare la pagina HTML del form di login con i campi per username e password.\",\n      \"file\": [\"login.html\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Creare la pagina HTML del form di registrazione con i campi per username e password.\",\n      \"file\": [\"register.html\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiungere il codice JavaScript nel file login.html per gestire l'invio del form, chiamare l'endpoint API di login e gestire la risposta (es. salvare il token JWT o gestire errori).\",\n      \"file\": [\"login.html\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Aggiungere il codice JavaScript nel file register.html per gestire l'invio del form, chiamare l'endpoint API di registrazione e gestire la ri",
+   "gen_tps": 38.2,
+   "wall_s": 17.5,
+   "gen_tokens": 662,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T20:53:40"
+}

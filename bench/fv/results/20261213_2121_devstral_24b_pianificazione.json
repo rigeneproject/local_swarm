@@ -1,0 +1,110 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "devstral:24b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 497.9,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura di base del progetto\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare il comando add\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementare il comando list\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare il comando done\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Salvare i dati su todo.json\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare i test per il comando add\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Creare i test per il comando list\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Creare i test per il comando done\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Verificare il salvataggio su todo.json\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Eseguire i test e correggere eventuali errori\",\n      \"file\": [\"test_todo.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Tutti i comandi (add, list, done) devono funzionare correttamente.\",\n    \"I dati devono essere salvati e letti correttamente da todo.json.\",\n    \"Tutti i test devono passare senza errori.\"\n  ]\n}",
+   "gen_tps": 4.8,
+   "wall_s": 89.1,
+   "gen_tokens": 424,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Configurare il progetto FastAPI\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Configurare il database SQLite\",\n      \"file\": [\"database.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare il modello del libro\",\n      \"file\": [\"models.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare lo schema del libro\",\n      \"file\": [\"schemas.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Creare le operazioni CRUD per il libro\",\n      \"file\": [\"crud.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare le rotte API per il libro\",\n      \"file\": [\"routes.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Configurare i test automatici\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Scrivere i test per la creazione di un libro\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Scrivere i test per la lettura di un libro\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Scrivere i test per la modifica di un libro\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Scrivere i test per la cancellazione di un libro\",\n      \"file\": [\"test_main.py\"]\n    },\n    {\n      \"n\": 12,\n      \"descrizione\": \"Eseguire i test automatici\",\n      \"file\": [\"test_main.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Tutte le operazioni CRUD (creazione, lettura, modifica, cancellazione) devono funzionare correttamente.\",\n    \"I test automatici devono passare senza errori.\"\n  ]\n}",
+   "gen_tps": 4.8,
+   "wall_s": 102.8,
+   "gen_tokens": 493,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare uno script Python che legge un file CSV da una cartella condivisa.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Aggiungere la funzionalità per calcolare i totali per cliente.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Configurare l'invio di un report via email.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Impostare un cron job per eseguire lo script ogni giorno.\",\n      \"file\": [\"cron_job.sh\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Testare lo script per assicurarsi che legga correttamente il CSV.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Testare la funzionalità di calcolo dei totali per cliente.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Testare l'invio del report via email.\",\n      \"file\": [\"script.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Verificare che il cron job esegua correttamente lo script ogni giorno.\",\n      \"file\": [\"cron_job.sh\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Lo script legge correttamente il file CSV dalla cartella condivisa.\",\n    \"Il report inviato via email contiene i totali corretti per ogni cliente.\"\n  ]\n}",
+   "gen_tps": 4.8,
+   "wall_s": 80.4,
+   "gen_tokens": 384,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare un nuovo progetto FastAPI\",\n      \"file\": [\"requirements.txt\", \"main.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Installare le dipendenze necessarie per FastAPI\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Configurare il file di configurazione di FastAPI\",\n      \"file\": [\"config.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Mappare le rotte di Flask a FastAPI\",\n      \"file\": [\"routes.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Convertire le funzioni di gestione delle rotte di Flask a FastAPI\",\n      \"file\": [\"routes.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Configurare la gestione degli errori in FastAPI\",\n      \"file\": [\"exceptions.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Configurare la gestione delle sessioni e degli utenti in FastAPI\",\n      \"file\": [\"auth.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Testare le rotte per assicurarsi che funzionino come in Flask\",\n      \"file\": [\"test_routes.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Configurare il server di sviluppo per FastAPI\",\n      \"file\": [\"server.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Configurare il server di produzione per FastAPI\",\n      \"file\": [\"production_server.py\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Eseguire test di integrazione per assicurarsi che tutto funzioni correttamente\",\n      \"file\": [\"integration_tests.py\"]\n    },\n    {\n      \"n\": 12,\n      \"descrizione\": \"Documentare le modifiche e aggiornare la documentazione del progetto\",\n      \"file\": [\"README.md\", \"docs/\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Tutte le rotte di Flask sono state correttamente mappate e funzionano in FastAPI.\",\n    \"Il comportamento delle rotte in FastAPI è identico a quello delle rotte in Flask.\"\n  ]\n}",
+   "gen_tps": 4.8,
+   "wall_s": 115.2,
+   "gen_tokens": 551,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare una tabella per gli utenti nel database\",\n      \"file\": [\"database_schema.sql\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Aggiungere un modulo di registrazione utente\",\n      \"file\": [\"register.html\", \"register.js\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementare la logica di hash della password\",\n      \"file\": [\"auth.js\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Aggiungere un modulo di login utente\",\n      \"file\": [\"login.html\", \"login.js\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementare la logica di autenticazione\",\n      \"file\": [\"auth.js\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Aggiungere la gestione delle sessioni utente\",\n      \"file\": [\"session.js\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Testare la registrazione e il login\",\n      \"file\": [\"test_auth.js\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiungere la gestione degli errori\",\n      \"file\": [\"error_handling.js\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Aggiornare l'interfaccia utente per mostrare lo stato di login\",\n      \"file\": [\"index.html\", \"index.js\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Aggiungere la possibilità di logout\",\n      \"file\": [\"logout.js\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Testare il logout\",\n      \"file\": [\"test_auth.js\"]\n    },\n    {\n      \"n\": 12,\n      \"descrizione\": \"Documentare il codice e le nuove funzionalità\",\n      \"file\": [\"README.md\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Gli utenti possono registrarsi con una password che viene salvata in forma hashata nel database.\",\n    \"Gli utenti possono effettuare il login con la loro password e accedere alle funzionalità riservate.\"\n  ]\n}",
+   "gen_tps": 4.8,
+   "wall_s": 110.4,
+   "gen_tokens": 528,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T23:54:16"
+}

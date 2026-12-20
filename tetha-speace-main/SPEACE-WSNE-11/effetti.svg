@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+  <rect width="100%" height="100%" fill="#f7f9fc" />
+  <text x="30" y="40" fill="#102946" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" text-anchor="start">Che cosa cambia attivando la SI su un blocco?</text>
+  <text x="30" y="70" fill="#48627e" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="start">WSNE-11    /    Rete dinamica    /    Differenze medie sui quattro contesti di ciascun blocco</text>
+  <text x="30" y="171" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="start">Nucleo</text>
+  <text x="30" y="253" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="start">Moduli</text>
+  <text x="30" y="335" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="start">Instradatore</text>
+  <text x="325" y="115" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="middle">MSE globale</text>
+  <line x1="325" y1="132" x2="325" y2="366" stroke="#9baec0" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="195" y1="161" x2="455" y2="161" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="255.2564309910573" y1="161" x2="296.96858629680867" y2="161" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="274.96972446370114" cy="161" r="7" fill="#087967" stroke="white" />
+  <text x="325" y="189" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,00748</text>
+  <line x1="195" y1="243" x2="455" y2="243" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="202.0" y1="243" x2="287.8596095402733" y2="243" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="246.61756941104233" cy="243" r="7" fill="#087967" stroke="white" />
+  <text x="325" y="271" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,01172</text>
+  <line x1="195" y1="325" x2="455" y2="325" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="275.317667160542" y1="325" x2="313.1597208925411" y2="325" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="294.87791995395145" cy="325" r="7" fill="#087967" stroke="white" />
+  <text x="325" y="353" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,00450</text>
+  <text x="625" y="115" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="middle">MSE al rientro</text>
+  <line x1="625" y1="132" x2="625" y2="366" stroke="#9baec0" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="495" y1="161" x2="755" y2="161" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="522.2307950005711" y1="161" x2="569.854719407053" y2="161" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="544.4723440248306" cy="161" r="7" fill="#087967" stroke="white" />
+  <text x="625" y="189" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,07096</text>
+  <line x1="495" y1="243" x2="755" y2="243" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="502.0" y1="243" x2="564.3799253110191" y2="243" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="534.3548550238995" cy="243" r="7" fill="#087967" stroke="white" />
+  <text x="625" y="271" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,07987</text>
+  <line x1="495" y1="325" x2="755" y2="325" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="560.6476047719033" y1="325" x2="597.1708056525227" y2="325" stroke="#087967" stroke-width="4" stroke-linecap="round" />
+  <circle cx="579.5056876206156" cy="325" r="7" fill="#087967" stroke="white" />
+  <text x="625" y="353" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-0,04009</text>
+  <text x="925" y="115" fill="#102946" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Persistenza in punti %</text>
+  <line x1="925" y1="132" x2="925" y2="366" stroke="#9baec0" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="795" y1="161" x2="1055" y2="161" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="894.25" y1="161" x2="908.1506849315068" y2="161" stroke="#ae4724" stroke-width="4" stroke-linecap="round" />
+  <circle cx="901.4109589041096" cy="161" r="7" fill="#ae4724" stroke="white" />
+  <text x="925" y="189" fill="#ae4724" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-15,6</text>
+  <line x1="795" y1="243" x2="1055" y2="243" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="802.0" y1="243" x2="819.2705479452055" y2="243" stroke="#ae4724" stroke-width="4" stroke-linecap="round" />
+  <circle cx="810.4246575342465" cy="243" r="7" fill="#ae4724" stroke="white" />
+  <text x="925" y="271" fill="#ae4724" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-75,6</text>
+  <line x1="795" y1="325" x2="1055" y2="325" stroke="#dee6ed" stroke-width="1" stroke-linecap="round" />
+  <line x1="907.7294520547945" y1="325" x2="918.2602739726027" y2="325" stroke="#ae4724" stroke-width="4" stroke-linecap="round" />
+  <circle cx="913.2054794520548" cy="325" r="7" fill="#ae4724" stroke="white" />
+  <text x="925" y="353" fill="#ae4724" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="middle">-7,8</text>
+  <text x="30" y="395" fill="#48627e" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start">La linea verticale indica zero. Le scale sono indipendenti. Le barre mostrano gli intervalli bootstrap al 95%.</text>
+  <text x="30" y="423" fill="#087967" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start">Favorevole</text>
+  <text x="210" y="423" fill="#ae4724" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start">Sfavorevole</text>
+  <text x="410" y="423" fill="#576c89" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start">Intervallo che comprende zero</text>
+</svg>

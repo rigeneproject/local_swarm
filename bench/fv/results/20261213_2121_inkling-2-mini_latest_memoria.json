@@ -1,0 +1,29 @@
+{
+ "battery": "memoria",
+ "area": "Memoria",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "corrette_su_10": 10
+ },
+ "wall_s": 117.3,
+ "cases": [
+  {
+   "id": "registro22",
+   "score": 1.0,
+   "detail": {
+    "corrette": 10,
+    "sbagliate": []
+   },
+   "output": "1. JSON Lines\n2. 8765\n3. Ferri & Gallo\n4. parser_orione.py\n5. 47 superati su 52\n6. Plotly\n7. scheduler.py (riga 212)\n8. 1,2 GB\n9. Mancano i test\n10. Aggiungere l'esportazione in PDF",
+   "gen_tps": 7.7,
+   "wall_s": 117.3,
+   "gen_tokens": 593,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T22:22:06"
+}

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbolic Math Lab Fase B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Piano: stesso banco di prova delle Fasi precedenti. In alto la formula trovata e l'esito, poi ricerca, confronto con la Fase A, mappe, protocollo e test. Blu = formula, arancio = rete. */
+:root{--bg:#f3f5f6;--surface:#ffffff;--line:#d5dbdf;--ink:#16242b;--muted:#5b6b73;--pos:#0b6e8a;--neg:#c2571a;--good:#1f7a4d;--bad:#b3261e;
+--sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10181c;--surface:#18232a;--line:#2c3b44;--ink:#e4ecef;--muted:#93a4ad;--pos:#4fb6d3;--neg:#ef9255;--good:#5cc48f;--bad:#f0837b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10181c;--surface:#18232a;--line:#2c3b44;--ink:#e4ecef;--muted:#93a4ad;--pos:#4fb6d3;--neg:#ef9255;--good:#5cc48f;--bad:#f0837b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+h1{font-size:24px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:500 14px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--pos)}button:disabled{opacity:.5;cursor:default}button[aria-pressed="true"]{background:var(--pos);border-color:var(--pos);color:var(--surface)}
+:focus-visible{outline:2px solid var(--pos);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--pos)}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;font:600 12px var(--sans);padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--good)}.pill.no{color:var(--bad)}.pill.wait{color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+th{font:600 12px var(--sans);color:var(--muted)}td.l,th.l{text-align:left;font-family:var(--sans);font-size:14px}td.f{text-align:left}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--mono);fill:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top p{margin:4px 0 0;color:var(--muted);max-width:65ch}
+.found{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:820px){.found{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font:500 19px var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .big{font:500 26px var(--mono);overflow-wrap:anywhere;display:block;margin:2px 0}
+.stat span.sub{display:block;color:var(--muted);font:12px var(--mono)}
+</style>
+<header class="top">
+  <h1>Symbolic Math Lab · Fase B</h1>
+  <p>Il motore cerca fra tutte le formule costruibili con poche primitive esatte quella che spiega meglio 200 punti, con il minor numero di simboli. Supera la prova solo se la formula trovata equivale a quella attesa anche lontano dai dati.</p>
+</header>
+<div class="found">
+  <div class="stat"><small>Formula trovata</small><span class="big" id="sFormula">–</span><span class="sub" id="sExpected"></span></div>
+  <div class="stat"><small>Esito</small><span id="sVerdict" class="pill wait">ricerca in corso</span><span class="sub" id="sFn" style="margin-top:6px"></span><span class="sub" id="sEq"></span></div>
+  <div class="stat"><small>Complessità e punteggio</small><b id="sNodes">–</b><span class="sub" id="sJ"></span><span class="sub" id="sTime"></span></div>
+</div>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
+.ctl label{display:block;font-weight:500;margin-bottom:4px}
+#seed{font:14px var(--mono);width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
+progress{width:180px;height:8px;accent-color:var(--pos)}
+</style>
+<section class="panel">
+  <h2>Funzione da scoprire</h2>
+  <div class="ctl">
+    <div><div class="row" id="fnBtns"></div></div>
+    <div><label for="seed">Seme</label><input id="seed" type="number" min="1" max="99999" step="1" value="1"></div>
+    <div><button id="bRun" type="button">Ripeti la ricerca</button></div>
+    <div><progress id="prog" max="1" value="0" aria-label="Avanzamento"></progress> <span class="num hint" id="progT" style="margin:0"></span></div>
+  </div>
+  <p class="hint">Il motore riceve solo i 200 punti e i valori della funzione, gli stessi della Fase A con lo stesso seme. Non conosce la formula attesa: quella serve solo alla verifica finale. La media quadratica richiede qualche secondo e circa 450 MB di memoria, le altre funzioni meno di un secondo.</p>
+</section>
+
+<style>
+tr.sel td{background:color-mix(in srgb,var(--pos) 10%,transparent)}
+#tree{max-width:520px}
+#tree text{fill:var(--ink);font-size:13px}
+</style>
+<div class="two">
+  <section class="panel">
+    <h2>Ricerca per numero di nodi</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Nodi</th><th>Formule nuove</th><th class="l">Migliore a questa dimensione</th><th>MSE su 200 punti</th><th>J (bit)</th></tr></thead>
+      <tbody id="levels"><tr><td class="l" colspan="5">Ricerca in corso…</td></tr></tbody>
+    </table></div>
+    <p class="hint" id="stopMsg"></p>
+    <p class="hint">Ogni riga è una dimensione esplorata per intero, o fino alla formula esatta. «Formule nuove» conta quelle che calcolano qualcosa di diverso da tutte le precedenti: i doppioni, come x₂ + x₁ dopo x₁ + x₂, sono scartati. La riga evidenziata ha il J più basso.</p>
+  </section>
+  <section class="panel">
+    <h2>Albero sintattico della formula trovata</h2>
+    <svg id="tree" viewBox="0 0 520 300" role="img" aria-label="Albero sintattico della formula trovata"></svg>
+    <p class="hint">Ogni cerchio è un nodo: un'operazione, una variabile o una costante. Il numero di nodi è la complessità C(f) del criterio.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Confronto con la Fase A sulla stessa griglia di prova</h2>
+  <div class="scroll"><table>
+    <thead><tr><th class="l">Modello</th><th>Dimensione</th><th>MAE</th><th>RMSE</th><th>Errore max</th><th class="l">Soglie Fase A</th><th>RMSE fuori [0,1]</th><th>Errore max fuori [0,1]</th></tr></thead>
+    <tbody id="cmp"><tr><td class="l" colspan="8">In attesa della ricerca e dell'addestramento delle reti…</td></tr></tbody>
+  </table></div>
+  <p class="hint">Stessi 200 punti, stessa griglia 41×41 su [0,1]², stesse soglie e stessi punti fuori dominio della Fase A. La dimensione è il numero di nodi per la formula e il numero di pesi per gli altri modelli.</p>
+</section>
+
+<style>
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.maps canvas{width:100%;max-width:280px;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:4px;cursor:crosshair;touch-action:none}
+.maps b{display:block;font-weight:500;margin-bottom:6px}
+.maps small{display:block;color:var(--muted);font:12px var(--mono);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin-top:8px}
+.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+.field label{display:flex;justify-content:space-between;font-weight:500;margin-top:10px}
+</style>
+<section class="panel">
+  <h2>Dentro e fuori dal dominio dei dati</h2>
+  <div class="maps">
+    <div><b>Funzione vera</b><canvas id="mTrue" width="246" height="246" aria-label="Mappa della funzione vera"></canvas><small id="mTrueL"></small></div>
+    <div><b>Formula trovata</b><canvas id="mFor" width="246" height="246" aria-label="Mappa della formula trovata"></canvas><small>stessa scala</small></div>
+    <div><b>Errore della formula</b><canvas id="mErrF" width="246" height="246" aria-label="Mappa dell'errore della formula"></canvas><small id="mErrFL"></small></div>
+    <div><b>Errore della rete 2-16-16-1</b><canvas id="mErrN" width="246" height="246" aria-label="Mappa dell'errore della rete della Fase A"></canvas><small id="mErrNL"></small></div>
+  </div>
+  <p class="hint">Ogni mappa copre x₁ (orizzontale) e x₂ (verticale) da −0,5 a 1,5. Il riquadro tratteggiato è il quadrato [0,1]² dei dati, segnati sulla prima mappa. Le due mappe d'errore usano la stessa scala. Tocca una mappa per spostare la sezione qui sotto.</p>
+</section>
+
+<div class="two">
+  <section class="panel">
+    <h2>Sezione a x₂ fisso</h2>
+    <svg id="slice" viewBox="0 0 520 250" role="img" aria-label="Valori veri e previsti lungo x1"></svg>
+    <div class="key"><span><i class="sw" style="background:var(--ink);height:5px;opacity:.35"></i>funzione vera</span><span><i class="sw" style="background:var(--pos)"></i>formula trovata</span><span><i class="sw" style="background:var(--neg)"></i>rete 2-16-16-1</span><span><i class="sw" style="background:var(--muted)"></i>regressione lineare</span></div>
+    <div class="field"><label for="px2">x₂ della sezione <span class="num" id="px2V"></span></label><input type="range" id="px2" min="-0.5" max="1.5" step="0.01" value="0.5"></div>
+    <p class="hint">La fascia chiara è l'intervallo [0,1] dei dati. Quando la formula è esatta, la sua linea copre quella della funzione vera.</p>
+  </section>
+  <section class="panel">
+    <h2>Protocollo fissato prima della ricerca</h2>
+    <style>dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}dt{color:var(--muted)}dd{margin:0}</style>
+    <dl id="proto"></dl>
+    <p class="hint">Due limiti dichiarati. La potenza è ridotta al quadrato e le costanti sono solo 2 e π: una funzione che richiede altre costanti non è raggiungibile. I dati sono senza rumore: con dati rumorosi il criterio di arresto andrebbe ridefinito.</p>
+  </section>
+</div>
+
+<style>
+.checks{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.checks small{color:var(--muted);font:12px var(--mono)}
+#json{width:100%;height:180px;font:12px/1.4 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;resize:vertical}
+</style>
+<section class="panel">
+  <h2>Test automatici</h2>
+  <h3 style="margin-top:0">Controlli del codice</h3>
+  <ul class="checks" id="checks"></ul>
+  <h3>Batteria di scoperta: 5 funzioni × 3 semi</h3>
+  <div class="row"><button id="bSuite" type="button">Esegui la batteria</button><span class="hint" id="suiteMsg" style="margin:0">Uno o due minuti. Una scoperta è verificata solo se la formula trovata equivale a quella attesa con tutti e tre i semi.</span></div>
+  <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th class="l">Funzione</th><th class="l">Formula attesa</th><th class="l">Seme 1</th><th class="l">Seme 2</th><th class="l">Seme 3</th><th class="l">Scoperta</th><th class="l">Rete 2-16-16-1 (Fase A)</th></tr></thead>
+    <tbody id="suite"><tr><td class="l" colspan="7">Non ancora eseguita.</td></tr></tbody>
+  </table></div>
+  <h3>Risultati in JSON</h3>
+  <textarea id="json" readonly aria-label="Risultati in formato JSON"></textarea>
+  <div class="row" style="margin-top:8px"><button id="bCopy" type="button">Copia il JSON</button><button id="bDown" type="button" hidden>Scarica il file JSON</button><span class="hint" id="copyMsg" style="margin:0">Contiene protocollo, controlli, corsa mostrata e, se eseguita, la batteria.</span></div>
+</section>
+</div>
+
+<script id="core">
+// Nucleo numerico del Math Lab, Fase A. Nessun accesso alla pagina: si può eseguire e verificare da solo.
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var FUNCS=[
+ {id:'somma',nome:'Somma normalizzata',formula:'(x₁ + x₂) / 2',f:function(a,b){return (a+b)/2}},
+ {id:'prodotto',nome:'Prodotto',formula:'x₁ · x₂',f:function(a,b){return a*b}},
+ {id:'media_quadratica',nome:'Media quadratica',formula:'√((x₁² + x₂²) / 2)',f:function(a,b){return Math.sqrt((a*a+b*b)/2)}},
+ {id:'differenza_assoluta',nome:'Differenza assoluta',formula:'|x₁ − x₂|',f:function(a,b){return Math.abs(a-b)}},
+ {id:'seno',nome:'Seno del prodotto',formula:'sin(π · x₁ · x₂)',f:function(a,b){return Math.sin(Math.PI*a*b)}}
+];
+// Protocollo: fissato prima di qualunque addestramento ed esportato nel JSON.
+var PROTO={n_train:200,test_griglia:41,test_dominio:[0,1],extra_griglia:41,extra_dominio:[-0.5,1.5],
+ ottimizzatore:'Adam a lotto intero',lr:0.01,decadimento_lr:'lineare fino a zero sui passi totali',beta1:0.9,beta2:0.999,eps:1e-8,passi:3000,
+ attivazione_nascosta:'tanh',uscita:'lineare',perdita:'errore quadratico medio',inizializzazione:'Xavier uniforme, bias 0',
+ soglia_rmse_frazione_sd:0.05,soglia_max_frazione_intervallo:0.05,semi_batteria:[1,2,3],scarto_seme_pesi:1000,
+ revisione:'Tasso e passi scelti su un insieme di convalida separato (semi 9001 e seguenti), non sulla griglia di prova. Il decadimento lineare del tasso è stato aggiunto dopo una prima corsa di prova: con tasso costante Adam produceva un picco di perdita all ultimo passo e il risultato cambiava fra implementazioni. La scelta è stata confermata sulla convalida. Soglie mai modificate.'};
+function randomPoints(seed,n){var r=mulberry32(seed),X=new Float64Array(2*n);for(var i=0;i<2*n;i++)X[i]=r();return X}
+function gridPoints(lo,hi,m){var X=new Float64Array(2*m*m),k=0;for(var i=0;i<m;i++)for(var j=0;j<m;j++){X[k++]=lo+(hi-lo)*j/(m-1);X[k++]=lo+(hi-lo)*i/(m-1)}return X}
+function targets(fn,X){var n=X.length/2,Y=new Float64Array(n);for(var i=0;i<n;i++)Y[i]=fn(X[2*i],X[2*i+1]);return Y}
+function initNet(sizes,seed){
+  var r=mulberry32(seed),net={sizes:sizes,W:[],b:[],a:[]};
+  for(var l=1;l<sizes.length;l++){var fi=sizes[l-1],fo=sizes[l],lim=Math.sqrt(6/(fi+fo)),W=new Float64Array(fi*fo);
+    for(var k=0;k<W.length;k++)W[k]=(2*r()-1)*lim;
+    net.W.push(W);net.b.push(new Float64Array(fo));net.a.push(new Float64Array(fo))}
+  return net;
+}
+function nParams(net){var n=0;for(var l=0;l<net.W.length;l++)n+=net.W[l].length+net.b[l].length;return n}
+function fwd(net,x1,x2){            // lascia le attivazioni in net.a[l]; restituisce l'uscita
+  var L=net.W.length,prev=null;
+  for(var l=0;l<L;l++){var W=net.W[l],b=net.b[l],a=net.a[l],fo=a.length,fi=net.sizes[l];
+    for(var o=0;o<fo;o++){var z=b[o];
+      if(l===0)z+=W[o*2]*x1+W[o*2+1]*x2; else for(var i=0;i<fi;i++)z+=W[o*fi+i]*prev[i];
+      a[o]=l===L-1?z:Math.tanh(z)}
+    prev=a}
+  return prev[0];
+}
+function lossGrad(net,X,Y,g){        // MSE e gradiente (accumulato in g.W, g.b)
+  var L=net.W.length,n=Y.length,loss=0,l,o,i;
+  for(l=0;l<L;l++){g.W[l].fill(0);g.b[l].fill(0)}
+  for(var s=0;s<n;s++){var x1=X[2*s],x2=X[2*s+1],e=fwd(net,x1,x2)-Y[s];loss+=e*e;
+    g.d[L-1][0]=2*e/n;
+    for(l=L-1;l>=0;l--){var fo=net.a[l].length,fi=net.sizes[l],d=g.d[l],W=net.W[l],gW=g.W[l],gb=g.b[l],pa=l>0?net.a[l-1]:null,pd=l>0?g.d[l-1]:null;
+      if(pd)pd.fill(0);
+      for(o=0;o<fo;o++){var dz=d[o];gb[o]+=dz;
+        if(l===0){gW[o*2]+=dz*x1;gW[o*2+1]+=dz*x2}
+        else for(i=0;i<fi;i++){gW[o*fi+i]+=dz*pa[i];pd[i]+=dz*W[o*fi+i]}}
+      if(pd)for(i=0;i<fi;i++)pd[i]*=1-pa[i]*pa[i]}
+  }
+  return loss/n;
+}
+function makeTrainer(net,X,Y){
+  var z=function(){return {W:net.W.map(function(w){return new Float64Array(w.length)}),b:net.b.map(function(w){return new Float64Array(w.length)})}};
+  var g=z(),m=z(),v=z(),t=0;g.d=net.a.map(function(a){return new Float64Array(a.length)});
+  function upd(p,gp,mp,vp,c1,c2,lr){for(var k=0;k<p.length;k++){mp[k]=PROTO.beta1*mp[k]+(1-PROTO.beta1)*gp[k];vp[k]=PROTO.beta2*vp[k]+(1-PROTO.beta2)*gp[k]*gp[k];
+    p[k]-=lr*(mp[k]/c1)/(Math.sqrt(vp[k]/c2)+PROTO.eps)}}
+  return {grad:g,step:function(){var loss=lossGrad(net,X,Y,g);t++;var c1=1-Math.pow(PROTO.beta1,t),c2=1-Math.pow(PROTO.beta2,t),lr=PROTO.decadimento_lr?PROTO.lr*(1-(t-1)/PROTO.passi):PROTO.lr;
+    for(var l=0;l<net.W.length;l++){upd(net.W[l],g.W[l],m.W[l],v.W[l],c1,c2,lr);upd(net.b[l],g.b[l],m.b[l],v.b[l],c1,c2,lr)}return loss}};
+}
+function predictNet(net,X){var n=X.length/2,P=new Float64Array(n);for(var i=0;i<n;i++)P[i]=fwd(net,X[2*i],X[2*i+1]);return P}
+function linFit(X,Y){               // minimi quadrati y = c0 + c1 x1 + c2 x2, equazioni normali
+  var n=Y.length,A=[[0,0,0],[0,0,0],[0,0,0]],B=[0,0,0],i,j,k;
+  for(i=0;i<n;i++){var r=[1,X[2*i],X[2*i+1]];for(j=0;j<3;j++){B[j]+=r[j]*Y[i];for(k=0;k<3;k++)A[j][k]+=r[j]*r[k]}}
+  for(i=0;i<3;i++){var p=i;for(j=i+1;j<3;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;
+    var t=A[i];A[i]=A[p];A[p]=t;var tb=B[i];B[i]=B[p];B[p]=tb;
+    for(j=i+1;j<3;j++){var f=A[j][i]/A[i][i];for(k=i;k<3;k++)A[j][k]-=f*A[i][k];B[j]-=f*B[i]}}
+  var c=[0,0,0];for(i=2;i>=0;i--){var s=B[i];for(k=i+1;k<3;k++)s-=A[i][k]*c[k];c[i]=s/A[i][i]}
+  return c;
+}
+function predictLin(c,X){var n=X.length/2,P=new Float64Array(n);for(var i=0;i<n;i++)P[i]=c[0]+c[1]*X[2*i]+c[2]*X[2*i+1];return P}
+function metrics(P,Y,mask){var n=0,a=0,q=0,mx=0;for(var i=0;i<Y.length;i++){if(mask&&!mask[i])continue;var e=Math.abs(P[i]-Y[i]);n++;a+=e;q+=e*e;if(e>mx)mx=e}
+  return {mae:a/n,rmse:Math.sqrt(q/n),max:mx,n:n}}
+function spread(Y){var n=Y.length,m=0,lo=Infinity,hi=-Infinity,i;for(i=0;i<n;i++){m+=Y[i];if(Y[i]<lo)lo=Y[i];if(Y[i]>hi)hi=Y[i]}m/=n;var q=0;for(i=0;i<n;i++)q+=(Y[i]-m)*(Y[i]-m);
+  return {media:m,sd:Math.sqrt(q/n),min:lo,max:hi,intervallo:hi-lo}}
+function thresholds(fn){            // dipendono solo dalla funzione e dalla griglia di prova: nessun modello coinvolto
+  var Yt=targets(fn,gridPoints(PROTO.test_dominio[0],PROTO.test_dominio[1],PROTO.test_griglia)),s=spread(Yt);
+  return {sd_test:s.sd,intervallo_test:s.intervallo,rmse_max:PROTO.soglia_rmse_frazione_sd*s.sd,errore_max:PROTO.soglia_max_frazione_intervallo*s.intervallo}}
+function outsideMask(X){var n=X.length/2,M=new Uint8Array(n),e=1e-9;for(var i=0;i<n;i++){var a=X[2*i],b=X[2*i+1];M[i]=(a<-e||a>1+e||b<-e||b>1+e)?1:0}return M}
+function setupRun(fi,seed){          // prepara dati e modelli di una corsa; l'addestramento avviene a passi
+  var fn=FUNCS[fi].f,Xtr=randomPoints(seed,PROTO.n_train),Ytr=targets(fn,Xtr);
+  var Xte=gridPoints(PROTO.test_dominio[0],PROTO.test_dominio[1],PROTO.test_griglia),Xex=gridPoints(PROTO.extra_dominio[0],PROTO.extra_dominio[1],PROTO.extra_griglia);
+  var big=initNet([2,16,16,1],seed+PROTO.scarto_seme_pesi),small=initNet([2,4,1],seed+PROTO.scarto_seme_pesi);
+  return {fi:fi,seed:seed,fn:fn,Xtr:Xtr,Ytr:Ytr,Xte:Xte,Yte:targets(fn,Xte),Xex:Xex,Yex:targets(fn,Xex),exMask:outsideMask(Xex),
+    big:big,small:small,tBig:makeTrainer(big,Xtr,Ytr),tSmall:makeTrainer(small,Xtr,Ytr),lin:linFit(Xtr,Ytr),lossBig:[],lossSmall:[],done:0};
+}
+function advance(run,k){for(var i=0;i<k&&run.done<PROTO.passi;i++){run.lossBig.push(run.tBig.step());run.lossSmall.push(run.tSmall.step());run.done++}return run.done>=PROTO.passi}
+function evaluate(run){
+  var th=thresholds(run.fn),out={};
+  [['rete_2_16_16_1',function(X){return predictNet(run.big,X)},nParams(run.big)],['rete_2_4_1',function(X){return predictNet(run.small,X)},nParams(run.small)],['regressione_lineare',function(X){return predictLin(run.lin,X)},3]].forEach(function(m){
+    var te=metrics(m[1](run.Xte),run.Yte),ex=metrics(m[1](run.Xex),run.Yex,run.exMask);
+    out[m[0]]={parametri:m[2],test:te,fuori_dominio:ex,supera_rmse:te.rmse<=th.rmse_max,supera_errore_max:te.max<=th.errore_max,superato:te.rmse<=th.rmse_max&&te.max<=th.errore_max}});
+  var ord=['regressione_lineare','rete_2_4_1','rete_2_16_16_1'],best=null;for(var i=0;i<3;i++)if(out[ord[i]].superato){best=ord[i];break}
+  return {funzione:FUNCS[run.fi].id,seme:run.seed,soglie:th,modelli:out,modello_piu_semplice_che_supera:best,
+    perdita_finale:{rete_2_16_16_1:run.lossBig[run.lossBig.length-1],rete_2_4_1:run.lossSmall[run.lossSmall.length-1]}};
+}
+function selfChecks(){               // controlli del codice, indipendenti dai risultati
+  var out=[],r=mulberry32(12345),a=r(),b=r();
+  out.push({nome:'Generatore casuale riproducibile',ok:mulberry32(12345)()===a&&a!==b,dettaglio:'primo valore con seme 12345: '+a});
+  var X=randomPoints(7,20),Y=targets(FUNCS[4].f,X),net=initNet([2,16,16,1],9),tr=makeTrainer(net,X,Y),g=tr.grad;lossGrad(net,X,Y,g);
+  var worst=0,h=1e-6;[[net.W[0],g.W[0]],[net.W[1],g.W[1]],[net.W[2],g.W[2]],[net.b[0],g.b[0]],[net.b[1],g.b[1]],[net.b[2],g.b[2]]].forEach(function(pr){
+    var p=pr[0],an=Array.from(pr[1]),tmp={W:net.W.map(function(w){return new Float64Array(w.length)}),b:net.b.map(function(w){return new Float64Array(w.length)}),d:g.d};
+    for(var k=0;k<p.length;k+=Math.max(1,Math.floor(p.length/8))){var o=p[k];p[k]=o+h;var lp=lossGrad(net,X,Y,tmp);p[k]=o-h;var lm=lossGrad(net,X,Y,tmp);p[k]=o;worst=Math.max(worst,Math.abs((lp-lm)/(2*h)-an[k]))}});
+  out.push({nome:'Gradiente della retropropagazione uguale alle differenze finite',ok:worst<1e-7,dettaglio:'scarto massimo '+worst.toExponential(2)});
+  var r1=setupRun(1,5),r2=setupRun(1,5);advance(r1,30);advance(r2,30);
+  out.push({nome:'Stesso seme, stesso risultato',ok:r1.lossBig[29]===r2.lossBig[29]&&r1.big.W[1][7]===r2.big.W[1][7],dettaglio:'perdita al passo 30: '+r1.lossBig[29]});
+  var te=r1.Xte,tr2=r1.Xtr,dmin=Infinity;for(var i=0;i<tr2.length;i+=2)for(var j=0;j<te.length;j+=2){var d=Math.hypot(tr2[i]-te[j],tr2[i+1]-te[j+1]);if(d<dmin)dmin=d}
+  out.push({nome:'Nessun punto di prova fra i punti di addestramento (seme 5)',ok:dmin>0,dettaglio:'distanza minima '+dmin.toExponential(2)});
+  var r0=setupRun(0,5),ml=metrics(predictLin(r0.lin,r0.Xte),r0.Yte);
+  out.push({nome:'La regressione lineare riproduce una funzione lineare',ok:ml.max<1e-12,dettaglio:'errore massimo sulla somma '+ml.max.toExponential(2)});
+  var mm=metrics(new Float64Array([1,2,4]),new Float64Array([1,0,0]));
+  out.push({nome:'Metriche corrette su un caso calcolato a mano',ok:Math.abs(mm.mae-2)<1e-15&&Math.abs(mm.rmse-Math.sqrt(20/3))<1e-15&&mm.max===4,dettaglio:'MAE 2, RMSE √(20/3), massimo 4'});
+  return out;
+}
+
+// Motore di regressione simbolica della Fase B. Enumerazione dal basso per numero di nodi, con scarto dei doppioni semantici.
+var SYM=['x1','x2','2','pi','sqrt','abs','sin','cos','sq','add','sub','mul','div']; // 0-3 terminali, 4-8 unari, 9-12 binari
+var PB={terminali:['x₁','x₂','2','π'],unari:['√','| |','sin','cos','quadrato'],binari:['+','−','·','/'],
+ punti_sonda:24,nodi_max:8,espressioni_max:1500000,valore_assoluto_max:1e6,costanti_fino_a_nodi:3,
+ bit_per_nodo:Math.log2(13),errore_numerico:1e-9,equivalenza:{punti:2000,dominio:[-3,3],seme:424242,tolleranza:1e-9},
+ criterio:'J = (N/2)·log2(MSE + ε²) + nodi·log2(13), in bit; N = 200, ε = 1e-9',
+ arresto:'La ricerca procede per numero di nodi crescente e si ferma alla prima formula con MSE ≤ ε² sui 200 punti: nessuna formula più lunga può avere J minore.'};
+function applyU(op,v){switch(op){case 4:return Math.sqrt(v);case 5:return Math.abs(v);case 6:return Math.sin(v);case 7:return Math.cos(v);default:return v*v}}
+function applyB(op,a,b){switch(op){case 9:return a+b;case 10:return a-b;case 11:return a*b;default:return a/b}}
+function evalTree(t,x1,x2){var o=t.op;if(o===0)return x1;if(o===1)return x2;if(o===2)return 2;if(o===3)return Math.PI;
+  return o<9?applyU(o,evalTree(t.a,x1,x2)):applyB(o,evalTree(t.a,x1,x2),evalTree(t.b,x1,x2))}
+function treeSize(t){return t.op<4?1:t.op<9?1+treeSize(t.a):1+treeSize(t.a)+treeSize(t.b)}
+function show(t){                    // stampa infissa con le sole parentesi necessarie
+  var o=t.op;if(o<4)return ['x₁','x₂','2','π'][o];
+  if(o===4)return '√('+show(t.a)+')';if(o===5)return '|'+show(t.a)+'|';if(o===6)return 'sin('+show(t.a)+')';if(o===7)return 'cos('+show(t.a)+')';
+  if(o===8)return (t.a.op<4?show(t.a):'('+show(t.a)+')')+'²';
+  var prec=function(q){return q<9?3:q<11?1:2},p=prec(o),a=show(t.a),b=show(t.b);
+  if(prec(t.a.op)<p)a='('+a+')';
+  if(prec(t.b.op)<p||(prec(t.b.op)===p&&(o===10||o===12)))b='('+b+')';
+  return a+[' + ',' − ','·',' / '][o-9]+b;
+}
+function mseTree(t,X,Y){var n=Y.length,q=0;for(var i=0;i<n;i++){var e=evalTree(t,X[2*i],X[2*i+1])-Y[i];q+=e*e}return q/n}
+function scoreJ(mse,nodes,n){return n/2*Math.log2(mse+PB.errore_numerico*PB.errore_numerico)+nodes*PB.bit_per_nodo}
+function search(X,Y,onLevel){
+  var K=PB.punti_sonda,n=Y.length,cap=1<<16,vals=new Float64Array(cap*K),op=new Uint8Array(cap),L=new Int32Array(cap),R=new Int32Array(cap),cnt=0;
+  var seen=new Set(),start=[0,0],tmp=new Float64Array(K),tried=0,levels=[],exact=null,stop=null,eps2=PB.errore_numerico*PB.errore_numerico;
+  function grow(){cap*=2;var v=new Float64Array(cap*K);v.set(vals);vals=v;var o=new Uint8Array(cap);o.set(op);op=o;var l=new Int32Array(cap);l.set(L);L=l;var r=new Int32Array(cap);r.set(R);R=r}
+  function tree(id){var o=op[id];return o<4?{op:o}:o<9?{op:o,a:tree(L[id])}:{op:o,a:tree(L[id]),b:tree(R[id])}}
+  var best;                                   // i 5 migliori del livello sui punti sonda
+  function tryAdd(o,l,r,size){
+    tried++;var lo=Infinity,hi=-Infinity,h1=0x811c9dc5|0,h2=0x1b873593|0,q=0,i,v;
+    for(i=0;i<K;i++){v=tmp[i];if(!(v<=PB.valore_assoluto_max&&v>=-PB.valore_assoluto_max))return;if(v<lo)lo=v;if(v>hi)hi=v;
+      var z=Math.round(v*1e7),zl=z%4294967296,zh=(z-zl)/4294967296;h1=Math.imul(h1^zl,0x01000193)^zh;h2=Math.imul(h2^zh,0x85ebca6b)+zl|0;h2^=h2>>>13;
+      var e=v-Y[i];q+=e*e}
+    if(hi-lo<1e-9&&size>PB.costanti_fino_a_nodi)return;
+    var key=(h1>>>0)*2097152+(h2>>>11);if(seen.has(key))return;seen.add(key);
+    if(cnt===cap)grow();vals.set(tmp,cnt*K);op[cnt]=o;L[cnt]=l;R[cnt]=r;q/=K;
+    if(best.length<5||q<best[best.length-1].q){best.push({q:q,id:cnt});best.sort(function(a,b){return a.q-b.q});if(best.length>5)best.pop()}
+    cnt++;
+    if(q<=eps2&&!exact){var t=tree(cnt-1),m=mseTree(t,X,Y);if(m<=eps2)exact={tree:t,mse:m,nodi:size}}
+  }
+  for(var size=1;size<=PB.nodi_max&&!exact&&!stop;size++){
+    start[size]=cnt;best=[];var i,j,k,u,b;
+    if(size===1){for(u=0;u<4;u++){for(k=0;k<K;k++)tmp[k]=u===0?X[2*k]:u===1?X[2*k+1]:u===2?2:Math.PI;tryAdd(u,-1,-1,1)}}
+    else{
+      for(i=start[size-1];i<start[size]&&!exact;i++)for(u=4;u<9;u++){for(k=0;k<K;k++)tmp[k]=applyU(u,vals[i*K+k]);tryAdd(u,i,-1,size)}
+      for(var sl=1;sl<=size-2&&!exact;sl++){var sr=size-1-sl,a0=start[sl],a1=start[sl+1],b0=start[sr],b1=start[sr+1];
+        for(i=a0;i<a1&&!exact;i++){for(j=b0;j<b1;j++){
+          for(b=9;b<13;b++){if((b===9||b===11)&&(sl>sr||(sl===sr&&i>j)))continue;
+            var bi=i*K,bj=j*K;for(k=0;k<K;k++)tmp[k]=applyB(b,vals[bi+k],vals[bj+k]);tryAdd(b,i,j,size)}}
+          if(cnt>PB.espressioni_max){stop='limite di espressioni raggiunto';break}}
+        if(stop)break}
+    }
+    start[size+1]=cnt;
+    var cand=best.map(function(c){var t=tree(c.id);return {tree:t,mse:mseTree(t,X,Y)}}).sort(function(a,b){return a.mse-b.mse})[0];
+    if(exact)cand={tree:exact.tree,mse:exact.mse};
+    var lv={nodi:size,nuove:cnt-start[size],totale:cnt,provate:tried,migliore:cand?{formula:show(cand.tree),albero:cand.tree,mse:cand.mse,J:scoreJ(cand.mse,size,n)}:null};
+    levels.push(lv);if(onLevel)onLevel(lv);
+  }
+  var sel=null;levels.forEach(function(l){if(l.migliore&&(!sel||l.migliore.J<sel.J))sel={formula:l.migliore.formula,albero:l.migliore.albero,mse:l.migliore.mse,J:l.migliore.J,nodi:l.nodi}});
+  return {livelli:levels,selezionata:sel,esatta_trovata:!!exact,arresto:exact?'formula con errore entro ε trovata a '+exact.nodi+' nodi':(stop||'esplorate tutte le formule fino a '+PB.nodi_max+' nodi'),espressioni_tenute:cnt,espressioni_provate:tried};
+}
+function equivalent(tree,fn){        // identità numerica su punti indipendenti e dominio largo: non è una dimostrazione simbolica
+  var E=PB.equivalenza,r=mulberry32(E.seme),worst=0,bad=0;
+  for(var i=0;i<E.punti;i++){var a=E.dominio[0]+(E.dominio[1]-E.dominio[0])*r(),b=E.dominio[0]+(E.dominio[1]-E.dominio[0])*r(),y=fn(a,b),p=evalTree(tree,a,b),d=Math.abs(p-y)/Math.max(1,Math.abs(y));
+    if(!(d<=E.tolleranza))bad++;if(d>worst||d!==d)worst=d!==d?Infinity:d}
+  return {equivalente:bad===0,punti_fuori_tolleranza:bad,scarto_massimo:worst};
+}
+
+// Una corsa completa della Fase B: ricerca simbolica, poi i tre modelli della Fase A sugli stessi dati.
+function formulaMetrics(tree,run){
+  var n=run.Yte.length,P=new Float64Array(n),i;for(i=0;i<n;i++)P[i]=evalTree(tree,run.Xte[2*i],run.Xte[2*i+1]);
+  var m=run.Yex.length,Q=new Float64Array(m);for(i=0;i<m;i++)Q[i]=evalTree(tree,run.Xex[2*i],run.Xex[2*i+1]);
+  return {test:metrics(P,run.Yte),fuori_dominio:metrics(Q,run.Yex,run.exMask)};
+}
+function runOne(fi,seed,post){
+  var run=setupRun(fi,seed),t0=Date.now();
+  var res=search(run.Xtr,run.Ytr,function(l){post({t:'level',nodi:l.nodi,nuove:l.nuove,totale:l.totale})});
+  var ms=Date.now()-t0,sel=res.selezionata,th=thresholds(run.fn),fm=formulaMetrics(sel.albero,run),eq=equivalent(sel.albero,run.fn);
+  while(!advance(run,300))post({t:'train',fatto:run.done/PROTO.passi});
+  var evA=evaluate(run);
+  return {funzione:FUNCS[fi].id,seme:seed,formula_attesa:FUNCS[fi].formula,soglie:th,
+    ricerca:{livelli:res.livelli.map(function(l){return {nodi:l.nodi,formule_nuove:l.nuove,formule_tenute:l.totale,formule_provate:l.provate,migliore:l.migliore&&{formula:l.migliore.formula,mse_addestramento:l.migliore.mse,J_bit:l.migliore.J}}}),
+      selezionata:{formula:sel.formula,nodi:sel.nodi,mse_addestramento:sel.mse,J_bit:sel.J,albero:sel.albero},arresto:res.arresto,formule_tenute:res.espressioni_tenute,formule_provate:res.espressioni_provate,millisecondi:ms},
+    equivalenza:eq,recuperata:eq.equivalente,
+    formula:{nodi:sel.nodi,test:fm.test,fuori_dominio:fm.fuori_dominio,supera_rmse:fm.test.rmse<=th.rmse_max,supera_errore_max:fm.test.max<=th.errore_max,
+      superato:fm.test.rmse<=th.rmse_max&&fm.test.max<=th.errore_max,esatta_fuori_dominio:fm.fuori_dominio.max<=PB.errore_numerico},
+    fase_a:evA.modelli,_rete:{sizes:run.big.sizes,W:run.big.W,b:run.big.b},_lin:run.lin};
+}
+function selfChecksB(){
+  var out=[],T=function(op,a,b){return {op:op,a:a,b:b}},x1={op:0},x2={op:1},due={op:2};
+  var rms=T(4,T(12,T(9,T(8,x1),T(8,x2)),due)),v=evalTree(rms,3,4);
+  out.push({nome:'Valutazione di un albero costruito a mano',ok:Math.abs(v-Math.sqrt(12.5))<1e-15,dettaglio:'√((3² + 4²) / 2) = '+v});
+  out.push({nome:'Stampa della formula con le parentesi giuste',ok:show(rms)==='√((x₁² + x₂²) / 2)'&&show(T(10,x1,T(9,x2,due)))==='x₁ − (x₂ + 2)'&&treeSize(rms)===8,dettaglio:show(rms)+' ha '+treeSize(rms)+' nodi'});
+  var prod=T(11,x1,x2),dbl=T(12,T(9,prod,prod),due),absp=T(11,T(5,x1),x2),e1=equivalent(dbl,FUNCS[1].f),e2=equivalent(absp,FUNCS[1].f);
+  out.push({nome:'Equivalenza: (x₁·x₂ + x₁·x₂) / 2 accettata come x₁·x₂',ok:e1.equivalente,dettaglio:'scarto massimo '+e1.scarto_massimo.toExponential(1)});
+  out.push({nome:'Equivalenza: |x₁|·x₂ respinta, perché coincide con x₁·x₂ solo per x₁ ≥ 0',ok:!e2.equivalente,dettaglio:e2.punti_fuori_tolleranza+' punti su '+PB.equivalenza.punti+' fuori tolleranza'});
+  out.push({nome:'Criterio J: a parità di errore vince la formula più corta, e una formula esatta lunga batte una approssimata corta',ok:scoreJ(0,5,200)<scoreJ(0,8,200)&&scoreJ(0,8,200)<scoreJ(1e-4,1,200),dettaglio:'J(esatta, 8 nodi) = '+scoreJ(0,8,200).toFixed(1)+' bit; J(MSE 1e-4, 1 nodo) = '+scoreJ(1e-4,1,200).toFixed(1)+' bit'});
+  var X=randomPoints(11,200),Y=new Float64Array(200);for(var i=0;i<200;i++)Y[i]=Math.cos(X[2*i])-X[2*i+1];
+  var r=search(X,Y),eq=equivalent(r.selezionata.albero,function(a,b){return Math.cos(a)-b});
+  out.push({nome:'La ricerca ritrova una formula di controllo fuori dalle cinque: cos(x₁) − x₂',ok:eq.equivalente&&r.selezionata.nodi===4,dettaglio:'trovata '+r.selezionata.formula+' con '+r.selezionata.nodi+' nodi'});
+  return out;
+}
+
+
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var V={fi:0,seed:1,rec:null,net:null,x1:0.5,x2:0.5,busy:false,suite:null,checks:null,levels:[]};
+var NAMES={rete_2_16_16_1:'Rete 2-16-16-1',rete_2_4_1:'Rete 2-4-1',regressione_lineare:'Regressione lineare'};
+function f(v,d){return v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fe(v){return v<1e-4?(v===0?'0':v.toExponential(1).replace('.',',')):f(v,4)}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function rgb(hex){var n=parseInt(hex.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
+function mix(A,B,u){return 'rgb('+[0,1,2].map(function(q){return Math.round(A[q]+(B[q]-A[q])*u)}).join(',')+')'}
+function div(u){u=Math.max(0,Math.min(1,u));var a=rgb(css('--neg')),m=rgb(css('--surface')),b=rgb(css('--pos'));return u<.5?mix(a,m,u*2):mix(m,b,(u-.5)*2)}
+function el(tag,attrs,text){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function pill(ok,yes,no){return '<span class="pill '+(ok?'ok':'no')+'">'+(ok?yes:no)+'</span>'}
+
+// --- esecuzione fuori dal filo principale, con ripiego se il browser non lo consente
+var worker=null,pending=null;
+try{var src=$('core').textContent+'\nonmessage=function(e){var r=runOne(e.data.fi,e.data.seed,function(m){postMessage(m)});postMessage({t:"done",rec:r})};';
+  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  worker.onmessage=function(e){if(!pending)return;if(e.data.t==='done'){var p=pending;pending=null;p.done(e.data.rec)}else pending.tick(e.data)};
+  worker.onerror=function(){worker=null;if(pending){var p=pending;pending=null;execMain(p)}};
+}catch(_){worker=null}
+function execMain(p){setTimeout(function(){p.done(runOne(p.fi,p.seed,function(){}))},30)}
+function exec(fi,seed,tick,done){var p={fi:fi,seed:seed,tick:tick,done:done};if(worker){pending=p;worker.postMessage({fi:fi,seed:seed})}else execMain(p)}
+
+// --- parti fisse: comandi, protocollo, controlli
+FUNCS.forEach(function(F,i){var b=document.createElement('button');b.type='button';b.textContent=F.nome;b.title=F.formula;b.dataset.fi=i;$('fnBtns').appendChild(b)});
+$('proto').innerHTML=[['Dati',PROTO.n_train+' punti casuali in [0,1]², senza rumore, gli stessi della Fase A'],
+ ['Primitive','variabili x₁, x₂ · costanti 2, π · unarie √, | |, sin, cos, quadrato · binarie +, −, ·, /'],
+ ['Ricerca','tutte le formule per numero di nodi crescente, fino a '+PB.nodi_max+' nodi o '+f(PB.espressioni_max,0)+' formule distinte'],
+ ['Doppioni','due formule con gli stessi valori su '+PB.punti_sonda+' punti dei dati contano come una; scartate quelle non definite o oltre 10⁶'],
+ ['Punteggio','J = (N/2)·log₂(MSE + ε²) + nodi·log₂(13) bit, con N = 200 e ε = 10⁻⁹. Ogni nodo costa log₂(13) ≈ 3,70 bit perché i simboli sono 13'],
+ ['Arresto','alla prima formula con MSE ≤ ε² sui 200 punti: nessuna formula più lunga può avere J minore'],
+ ['Verifica','equivalenza numerica con la formula attesa su '+f(PB.equivalenza.punti,0)+' punti indipendenti in [−3, 3]², entro 10⁻⁹. È una prova numerica, non una dimostrazione simbolica'],
+ ['Confronto','reti e regressione della Fase A, riaddestrate qui sugli stessi punti']]
+ .map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+V.checks=selfChecksB().concat(selfChecks());
+$('checks').innerHTML=V.checks.map(function(c){return '<li>'+pill(c.ok,'superato','fallito')+'<span>'+c.nome+'</span><small>'+c.dettaglio+'</small></li>'}).join('');
+
+function setBusy(b){V.busy=b;['bRun','bSuite','seed'].forEach(function(id){$(id).disabled=b});document.querySelectorAll('#fnBtns button').forEach(function(x){x.disabled=b})}
+function start(){
+  setBusy(true);V.rec=null;V.net=null;V.levels=[];
+  $('sVerdict').className='pill wait';$('sVerdict').textContent='ricerca in corso';$('sFormula').textContent='–';$('sExpected').textContent='attesa: '+FUNCS[V.fi].formula;
+  $('sFn').textContent=FUNCS[V.fi].nome+', seme '+V.seed;$('sEq').textContent='';$('sNodes').textContent='–';$('sJ').textContent='';$('sTime').textContent='';$('prog').value=0;
+  document.querySelectorAll('#fnBtns button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.fi===V.fi?'true':'false')});
+  exec(V.fi,V.seed,function(m){
+    if(m.t==='level'){$('prog').value=0.6*m.nodi/PB.nodi_max;$('progT').textContent=m.nodi+' nodi: '+f(m.totale,0)+' formule distinte'}
+    else{$('prog').value=0.6+0.4*m.fatto;$('progT').textContent='reti della Fase A: '+Math.round(m.fatto*100)+'%'}
+  },function(rec){V.rec=rec;V.net={sizes:rec._rete.sizes,W:rec._rete.W,b:rec._rete.b,a:rec._rete.b.map(function(b){return new Float64Array(b.length)})};
+    $('prog').value=1;$('progT').textContent='completato';setBusy(false);renderAll();writeJson()});
+}
+function renderAll(){
+  var r=V.rec,s=r.ricerca.selezionata;
+  $('sFormula').textContent=s.formula;
+  $('sVerdict').className='pill '+(r.recuperata?'ok':'no');$('sVerdict').textContent=r.recuperata?'formula recuperata':'formula non recuperata';
+  $('sEq').textContent=r.recuperata?'equivalente su '+f(PB.equivalenza.punti,0)+' punti, scarto max '+fe(r.equivalenza.scarto_massimo):r.equivalenza.punti_fuori_tolleranza+' punti su '+PB.equivalenza.punti+' fuori tolleranza';
+  $('sNodes').textContent=s.nodi+' nodi';$('sJ').textContent='J = '+f(s.J_bit,1)+' bit';$('sTime').textContent=f(r.ricerca.formule_provate,0)+' formule provate in '+f(r.ricerca.millisecondi/1000,1)+' s';
+  $('levels').innerHTML=r.ricerca.livelli.map(function(l){var m=l.migliore;return '<tr'+(l.nodi===s.nodi?' class="sel"':'')+'><td>'+l.nodi+'</td><td>'+f(l.formule_nuove,0)+'</td><td class="f">'+(m?m.formula:'–')+'</td><td>'+(m?fe(m.mse_addestramento):'–')+'</td><td>'+(m?f(m.J_bit,1):'–')+'</td></tr>'}).join('');
+  $('stopMsg').textContent='Arresto: '+r.ricerca.arresto+'.';
+  var fm=r.formula,rows=[['Formula trovata',fm.nodi+' nodi',fm]].concat(['rete_2_16_16_1','rete_2_4_1','regressione_lineare'].map(function(k){return [NAMES[k],r.fase_a[k].parametri+' pesi',r.fase_a[k]]}));
+  $('cmp').innerHTML=rows.map(function(x){var m=x[2];return '<tr><td class="l">'+x[0]+'</td><td>'+x[1]+'</td><td>'+fe(m.test.mae)+'</td><td style="color:var(--'+(m.supera_rmse?'good':'bad')+')">'+fe(m.test.rmse)+'</td><td style="color:var(--'+(m.supera_errore_max?'good':'bad')+')">'+fe(m.test.max)+'</td><td class="l">'+pill(m.superato,'superate','non superate')+'</td><td>'+fe(m.fuori_dominio.rmse)+'</td><td>'+fe(m.fuori_dominio.max)+'</td></tr>'}).join('');
+  drawTree(s.albero);renderProbe();
+}
+// --- albero
+function drawTree(t){
+  var svg=$('tree');svg.textContent='';var leaves=0,depth=0,LAB=['x₁','x₂','2','π','√','| |','sin','cos','( )²','+','−','·','/'];
+  (function lay(n,d){if(d>depth)depth=d;if(n.op<4){n._x=leaves++;}else if(n.op<9){lay(n.a,d+1);n._x=n.a._x}else{lay(n.a,d+1);lay(n.b,d+1);n._x=(n.a._x+n.b._x)/2}n._d=d})(t,0);
+  var W=520,H=300,X=function(x){return leaves>1?50+x*(W-100)/(leaves-1):W/2},Y=function(d){return depth>0?30+d*(H-60)/depth:H/2},ink=css('--ink');
+  (function edges(n){[n.a,n.b].forEach(function(c){if(c){svg.appendChild(el('line',{x1:X(n._x),y1:Y(n._d),x2:X(c._x),y2:Y(c._d),stroke:css('--line'),'stroke-width':2}));edges(c)}})})(t);
+  (function nodes(n){var leaf=n.op<4;svg.appendChild(el('circle',{cx:X(n._x),cy:Y(n._d),r:18,fill:css('--surface'),stroke:leaf?ink:css('--pos'),'stroke-width':leaf?1.2:2}));
+    svg.appendChild(el('text',{x:X(n._x),y:Y(n._d)+5,'text-anchor':'middle'},LAB[n.op]));if(n.a)nodes(n.a);if(n.b)nodes(n.b)})(t);
+}
+// --- mappe e sezione
+var MC=6;
+function drawMap(id,vals,color,dots){
+  var c=$(id),g=c.getContext('2d'),m=PROTO.extra_griglia;g.clearRect(0,0,c.width,c.height);
+  for(var i=0;i<m;i++)for(var j=0;j<m;j++){g.fillStyle=color(vals[i*m+j]);g.fillRect(j*MC,(m-1-i)*MC,MC,MC)}
+  var P=function(v){return (v+0.5)/2*(m-1)*MC+MC/2},ink=css('--ink');
+  g.strokeStyle=ink;g.lineWidth=1.5;g.setLineDash([5,4]);g.strokeRect(P(0),c.height-P(1),P(1)-P(0),P(1)-P(0));g.setLineDash([]);
+  if(dots){g.fillStyle=ink;for(var s=0;s<dots.length;s+=2){g.beginPath();g.arc(P(dots[s]),c.height-P(dots[s+1]),1.3,0,7);g.fill()}}
+  var py=c.height-P(V.x2);g.lineWidth=1;g.strokeStyle=ink;g.setLineDash([2,3]);g.beginPath();g.moveTo(0,py);g.lineTo(c.width,py);g.stroke();g.setLineDash([]);
+}
+function renderProbe(){
+  $('px2V').textContent=f(V.x2,2);$('px2').value=V.x2;if(!V.rec)return;
+  var fn=FUNCS[V.fi].f,tree=V.rec.ricerca.selezionata.albero,Xex=gridPoints(PROTO.extra_dominio[0],PROTO.extra_dominio[1],PROTO.extra_griglia),n=Xex.length/2;
+  var Yt=new Float64Array(n),Yf=new Float64Array(n),Ef=new Float64Array(n),En=new Float64Array(n),i;
+  for(i=0;i<n;i++){var a=Xex[2*i],b=Xex[2*i+1];Yt[i]=fn(a,b);Yf[i]=evalTree(tree,a,b);Ef[i]=Math.abs(Yf[i]-Yt[i]);En[i]=Math.abs(fwd(V.net,a,b)-Yt[i])}
+  var s=spread(Yt),col=function(v){return v!==v?css('--muted'):div((v-s.min)/(s.intervallo||1))},cap=5*V.rec.soglie.errore_max,surf=rgb(css('--surface')),bad=rgb(css('--bad')),ecol=function(e){return e!==e?css('--muted'):mix(surf,bad,Math.min(1,e/cap))};
+  drawMap('mTrue',Yt,col,randomPoints(V.rec.seme,PROTO.n_train));drawMap('mFor',Yf,col);drawMap('mErrF',Ef,ecol);drawMap('mErrN',En,ecol);
+  $('mTrueL').textContent='arancio '+f(s.min,2)+' · blu '+f(s.max,2);var et='bianco 0 · rosso pieno da '+f(cap,2);$('mErrFL').textContent=et;$('mErrNL').textContent=et;
+  drawSlice(fn,tree);
+}
+function drawSlice(fn,tree){
+  var svg=$('slice');svg.textContent='';var n=101,xs=[],S={t:[],f:[],b:[],l:[]},lo=Infinity,hi=-Infinity,lin=V.rec._lin;
+  for(var i=0;i<n;i++){var x=-0.5+2*i/(n-1);xs.push(x);S.t.push(fn(x,V.x2));S.f.push(evalTree(tree,x,V.x2));S.b.push(fwd(V.net,x,V.x2));S.l.push(lin[0]+lin[1]*x+lin[2]*V.x2)}
+  ['t','f','b','l'].forEach(function(k){S[k].forEach(function(v){if(v===v){if(v<lo)lo=v;if(v>hi)hi=v}})});var pad=(hi-lo)*0.06||0.1;lo-=pad;hi+=pad;
+  var X0=46,W=460,Y0=10,H=200,X=function(x){return X0+(x+0.5)/2*W},Y=function(v){return Y0+H-(v-lo)/(hi-lo)*H};
+  svg.appendChild(el('rect',{x:X(0),y:Y0,width:X(1)-X(0),height:H,fill:css('--pos'),opacity:.08}));
+  [lo+pad,(lo+hi)/2,hi-pad].forEach(function(v){svg.appendChild(el('line',{x1:X0,x2:X0+W,y1:Y(v),y2:Y(v),stroke:css('--line')}));svg.appendChild(el('text',{x:X0-6,y:Y(v)+4,'text-anchor':'end'},f(v,2)))});
+  [-0.5,0,0.5,1,1.5].forEach(function(x){svg.appendChild(el('text',{x:X(x),y:Y0+H+16,'text-anchor':'middle'},f(x,1)))});
+  svg.appendChild(el('text',{x:X0+W,y:Y0+H+32,'text-anchor':'end'},'x₁'));
+  [['l','--muted',1.5,'4 3',1],['b','--neg',1.8,'',1],['t','--ink',5,'',.3],['f','--pos',2,'',1]].forEach(function(c){var d='',pen=false;
+    S[c[0]].forEach(function(v,i){if(v!==v){pen=false;return}d+=(pen?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:css(c[1]),'stroke-width':c[2],'stroke-dasharray':c[3],opacity:c[4],'stroke-linejoin':'round'}))});
+}
+// --- batteria
+function runSuite(){
+  if(V.busy)return;setBusy(true);var jobs=[];FUNCS.forEach(function(F,fi){PROTO.semi_batteria.forEach(function(s){jobs.push([fi,s])})});var res=[],k=0;
+  (function next(){
+    if(k>=jobs.length){V.suite=res;renderSuite();setBusy(false);$('suiteMsg').textContent='Batteria completata: '+jobs.length+' corse.';writeJson();return}
+    $('suiteMsg').textContent='Corsa '+(k+1)+' di '+jobs.length+': '+FUNCS[jobs[k][0]].nome+', seme '+jobs[k][1]+'…';
+    exec(jobs[k][0],jobs[k][1],function(){},function(rec){res.push(rec);k++;next()});
+  })();
+}
+function renderSuite(){
+  $('suite').innerHTML=FUNCS.map(function(F){var rs=V.suite.filter(function(e){return e.funzione===F.id}),all=rs.every(function(e){return e.recuperata}),na=rs.filter(function(e){return e.fase_a.rete_2_16_16_1.superato}).length;
+    return '<tr><td class="l">'+F.nome+'</td><td class="f">'+F.formula+'</td>'+rs.map(function(e){return '<td class="f">'+pill(e.recuperata,'sì','no')+'<br>'+e.ricerca.selezionata.formula+'</td>'}).join('')+
+      '<td class="l">'+pill(all,'verificata','non verificata')+'</td><td class="l">soglie superate con '+na+' semi su '+rs.length+'</td></tr>'}).join('');
+}
+function clean(rec){var o={};for(var k in rec)if(k.charAt(0)!=='_')o[k]=rec[k];return o}
+function writeJson(){
+  var agg=V.suite?FUNCS.map(function(F){var rs=V.suite.filter(function(e){return e.funzione===F.id});return {funzione:F.id,formula_attesa:F.formula,formule_trovate:rs.map(function(e){return e.ricerca.selezionata.formula}),semi_recuperati:rs.filter(function(e){return e.recuperata}).length,semi_totali:rs.length,scoperta_verificata:rs.every(function(e){return e.recuperata}),
+    fase_a_rete_2_16_16_1_semi_superati:rs.filter(function(e){return e.fase_a.rete_2_16_16_1.superato}).length}}):null;
+  $('json').value=JSON.stringify({esperimento:'Symbolic Math Lab, Fase B',generato:new Date().toISOString(),ambiente:navigator.userAgent,protocollo_fase_b:PB,protocollo_fase_a:PROTO,
+    controlli_codice:V.checks,corsa_mostrata:V.rec?clean(V.rec):null,batteria:V.suite?{riepilogo:agg,corse:V.suite.map(clean)}:null},null,1);
+}
+// --- comandi
+$('fnBtns').onclick=function(e){var b=e.target.closest('button');if(!b||V.busy)return;V.fi=+b.dataset.fi;start()};
+$('bRun').onclick=function(){if(V.busy)return;var s=Math.round(+$('seed').value);if(!(s>=1&&s<=99999)){s=1;$('seed').value=1}V.seed=s;start()};
+$('seed').onchange=function(){$('bRun').onclick()};
+$('px2').oninput=function(){V.x2=+this.value;renderProbe()};
+['mTrue','mFor','mErrF','mErrN'].forEach(function(id){var c=$(id),on=false,set=function(e){var r=c.getBoundingClientRect();V.x2=Math.round((Math.min(1,Math.max(0,1-(e.clientY-r.top)/r.height))*2-0.5)*100)/100;renderProbe()};
+  c.addEventListener('pointerdown',function(e){on=true;try{c.setPointerCapture(e.pointerId)}catch(_){ }set(e)});c.addEventListener('pointermove',function(e){if(on)set(e)});
+  ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){on=false})})});
+$('bSuite').onclick=runSuite;
+$('bCopy').onclick=function(){var m=$('copyMsg');navigator.clipboard.writeText($('json').value).then(function(){m.textContent='JSON copiato negli appunti.'},function(){$('json').select();m.textContent='Copia automatica negata dal browser: il testo è selezionato, premi Ctrl+C.'})};
+if(location.protocol==='file:'){$('bDown').hidden=false;$('bDown').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('json').value],{type:'application/json'}));a.download='symbolic_math_lab_fase_b_risultati.json';a.click()}}
+function redraw(){if(V.rec){drawTree(V.rec.ricerca.selezionata.albero);renderProbe()}}
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+renderProbe();writeJson();start();
+window.__lab={V:V,usesWorker:function(){return !!worker}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+ "timestamp": "2026-12-14T22:01:50",
+ "battery": "linguaggio",
+ "area": "Linguaggio",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "qwen3-coder:30b",
+ "stesso_modello": false,
+ "rep": 2,
+ "iniziale": 1.0,
+ "finale": 1.0,
+ "guadagno": 0.0,
+ "superata_iniziale": true,
+ "superata_finale": true,
+ "approvati": 4,
+ "casi": 5,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 1,
+ "migliorati": 0,
+ "peggiorati": 0,
+ "secondi": 76.2,
+ "metriche_finali": {},
+ "cases": [
+  {
+   "id": "tabella",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :---: | :---: |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "risposta_finale": "| Modello | Velocita' (tok/s) | RAM libera (GB) |\n| :--- | :---: | :---: |\n| glm-4.7-flash | 36 | 14.3 |\n| qwen3.8:27b | 12.6 | 13.3 |\n| devstral:24b | 4.5 | 15.1 |\n| qwen3.6:27b | 4.0 | 14.2 |",
+   "secondi": 40.9
+  },
+  {
+   "id": "riassunto",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "Il benchmark ha testato sette modelli su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM. Di conseguenza, i modelli densi saranno usati per compiti con risposte brevi.",
+   "risposta_finale": "Il benchmark ha testato sette modelli su scheda 12 GB. I MoE generano 30-40 token/s, mentre i densi scendono tra 3,5 e 14 token/s, rallentando con prompt lunghi. Un modello sperimentale occupa oltre 5 GB di RAM. Di conseguenza, i modelli densi saranno usati per compiti con risposte brevi.",
+   "secondi": 3.8
+  },
+  {
+   "id": "traduzione",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": false,
+   "critica": "OBIEZIONI:\n1. La traduzione non è fedele al testo originale: \"scaricato dalla memoria\" non significa \"downloaded from memory\", ma piuttosto \"rimosso dalla memoria\" o \"spostato dalla memoria\".\n2. L'uso di \"downloaded\" è inappropriato nel contesto tecnico dato che il modello è già presente e viene semplicemente spostato.\n3. La frase \"Please try again in one minute\" è corretta, ma il problema principale è nella traduzione della prima parte del messaggio.",
+   "risposta_iniziale": "The model has been downloaded from memory to free up the GPU. Please try again in one minute.",
+   "risposta_finale": "The model has been removed from memory to free up the GPU. Please try again in one minute.",
+   "secondi": 25.0
+  },
+  {
+   "id": "busta",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "risposta_finale": "```json\n{\n  \"id\": \"msg-001\",\n  \"from\": \"Linguaggio/redattore\",\n  \"to\": \"Esecutivo\",\n  \"type\": \"result\",\n  \"priority\": 1,\n  \"content\": \"Traduzione completata.\"\n}\n```",
+   "secondi": 2.9
+  },
+  {
+   "id": "semplice",
+   "iniziale": 1.0,
+   "finale": 1.0,
+   "approvato": true,
+   "critica": "APPROVATO",
+   "risposta_iniziale": "Il sistema seleziona un unico modello per garantire prestazioni costanti e stabili. Utilizzando un solo modello, evitiamo conflitti interni che potrebbero rallentare le risposte. Questa scelta semplifica la gestione delle risorse per assicurare un'esperienza utente fluida. Inoltre, permette di ottimizzare l'efficienza operativa senza complessità aggiuntive.",
+   "risposta_finale": "Il sistema seleziona un unico modello per garantire prestazioni costanti e stabili. Utilizzando un solo modello, evitiamo conflitti interni che potrebbero rallentare le risposte. Questa scelta semplifica la gestione delle risorse per assicurare un'esperienza utente fluida. Inoltre, permette di ottimizzare l'efficienza operativa senza complessità aggiuntive.",
+   "secondi": 3.6
+  }
+ ]
+}

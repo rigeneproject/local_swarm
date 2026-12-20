@@ -1,0 +1,6 @@
+This is a sample text for testing the word statistics program.
+The program should count words and show the most frequent ones.
+This text contains some repeated words like "the", "words", and "program".
+We are testing how the program handles punctuation and capitalization.
+The quick brown fox jumps over the lazy dog.
+A quick brown fox is jumping over a lazy dog.

@@ -1,0 +1,8 @@
+Aree:
+- ESECUTIVO: pianificare e organizzare compiti complessi, scomporre lavori, decidere priorita'.
+- ESECUZIONE: scrivere o modificare codice e file, eseguire script, applicare modifiche manuali sugli asset (come fix o correzioni).
+- MEMORIA: recuperare informazioni passate, riassumere contesti storici e sessioni precedenti.
+- LINGUAGGIO: generare testo, tradurre, riscrivere, preparare comunicazioni, elaborare prompt esterni.
+- CERVELLETTO: analizzare log, verificare errori, testare logica, debuggare e trovare cause di bug.
+- AMIGDALA: valutare sicurezza, rischi e impatto di azioni, comandi, file e richieste esterne prima dell'esecuzione.
+- OMEOSTASI: monitorare e gestire risorse hardware, caricare o scaricare modelli e controllare disponibilità di memoria.

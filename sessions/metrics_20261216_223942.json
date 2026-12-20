@@ -1,0 +1,32 @@
+{
+ "Architetto": {
+  "turns": 1,
+  "tool_calls": 0,
+  "prompt_tokens": 1570,
+  "gen_tokens": 1274,
+  "wall_s": 40.0,
+  "load_s": 0,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Coder": {
+  "turns": 1,
+  "tool_calls": 7,
+  "prompt_tokens": 34344,
+  "gen_tokens": 1792,
+  "wall_s": 83.9,
+  "load_s": 17.6,
+  "errors": 0,
+  "dropped": 0
+ },
+ "Revisore": {
+  "turns": 1,
+  "tool_calls": 0,
+  "prompt_tokens": 3428,
+  "gen_tokens": 180,
+  "wall_s": 35.5,
+  "load_s": 21.9,
+  "errors": 0,
+  "dropped": 0
+ }
+}

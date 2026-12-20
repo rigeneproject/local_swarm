@@ -1,0 +1,40 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "nemotron-3-nano:30b-a3b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "wall_s": 15.8,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 10,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [],
+    "recall": 1.0,
+    "precisione": 1.0
+   },
+   "output": "[\n  {\"riga\": 14, \"problema\": \"Indice fuori range: il ciclo parte da 1 e usa orders[i], quindi l'elemento all'indice 0 non viene considerato.\"},\n  {\"riga\": 21, \"problema\": \"Logica invertita: la funzione restituisce True quando n è dispari, ma il nome suggerisce di verificare se è pari.\"},\n  {\"riga\": 26, \"problema\": \"Argumento mutabile predefinito: la lista predefinita è condivisa tra chiamate successive, causando effetti collaterali.\"},\n  {\"riga\": 35, \"problema\": \"Condizione di terminazione errata: il ciclo continua fino a i <= len(items), quindi tenta di accedere a items[len(items)] fuori dall'intervallo.\"},\n  {\"riga\": 44, \"problema\": \"Formato di data errato: il pattern di parsing usa %d per il giorno e %m per il mese, ma dovrebbe usare %m e %d rispettivamente.\"},\n  {\"riga\": 56, \"problema\": \"Calcolo percentuale errato: moltiplica per 10 invece di 100, quindi restituisce una percentuale 10 volte più piccola.\"},\n  {\"riga\": 61, \"problema\": \"Logica errata: restituisce True anche per utenti non amministratori a causa dell'uso di `or True`.\"},\n  {\"riga\": 77, \"problema\": \"Confronto di identità errato: usa `is` invece di `==` per confrontare stringhe.\"},\n  {\"riga\": 82, \"problema\": \"Indice negativo errato: `items[-n + 1:]` restituisce tutti gli elementi quando n=1; l'indice di inizio dovrebbe essere `-n`.\"},\n  {\"riga\": 94, \"problema\": \"File non chiuso correttamente: il file viene aperto ma non chiuso, lasciando una risorsa aperta.\"}\n]",
+   "gen_tps": 36.6,
+   "wall_s": 15.8,
+   "gen_tokens": 464,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T22:00:44",
+ "rescored": true
+}

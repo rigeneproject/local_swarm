@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="556" viewBox="0 0 1020 556">
+  <rect x="0" y="0" width="1020" height="556" fill="#f8fafc" />
+  <text x="34" y="44" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="26" text-anchor="start" font-weight="700">Quanti cambi di regola durano fino alla visita successiva?</text>
+  <text x="34" y="77" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="400">WSNE-13    /    90 cambi per configurazione    /    10 semi × 3 politiche × 3 eventi</text>
+  <rect x="34" y="103" width="17" height="17" fill="#087466" />
+  <text x="60" y="117" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Persistenti</text>
+  <rect x="262" y="103" width="17" height="17" fill="#d16a2a" />
+  <text x="288" y="117" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Persi dopo il successo</text>
+  <rect x="560" y="103" width="17" height="17" fill="#dce4ef" />
+  <text x="586" y="117" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Senza successo a 24 passi</text>
+  <text x="34" y="177" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">DA</text>
+  <text x="78" y="177" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Controllo dinamico</text>
+  <rect x="241" y="154" width="322" height="34" fill="#087466" />
+  <text x="402.0" y="177" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">46</text>
+  <rect x="563" y="154" width="294" height="34" fill="#d16a2a" />
+  <text x="710.0" y="177" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">42</text>
+  <rect x="857" y="154" width="14" height="34" fill="#dce4ef" />
+  <text x="906" y="177" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">46 / 90</text>
+  <text x="34" y="236" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">RI</text>
+  <text x="78" y="236" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Immediato</text>
+  <rect x="241" y="213" width="168" height="34" fill="#087466" />
+  <text x="325.0" y="236" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">24</text>
+  <rect x="409" y="213" width="427" height="34" fill="#d16a2a" />
+  <text x="622.5" y="236" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">61</text>
+  <rect x="836" y="213" width="35" height="34" fill="#dce4ef" />
+  <text x="853.5" y="236" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">5</text>
+  <text x="906" y="236" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">24 / 90</text>
+  <text x="34" y="295" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">RP</text>
+  <text x="78" y="295" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Progressivo</text>
+  <rect x="241" y="272" width="119" height="34" fill="#087466" />
+  <text x="300.5" y="295" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">17</text>
+  <rect x="360" y="272" width="483" height="34" fill="#d16a2a" />
+  <text x="601.5" y="295" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">69</text>
+  <rect x="843" y="272" width="28" height="34" fill="#dce4ef" />
+  <text x="857.0" y="295" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">4</text>
+  <text x="906" y="295" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">17 / 90</text>
+  <text x="34" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">RD</text>
+  <text x="78" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Differito</text>
+  <rect x="241" y="331" width="280" height="34" fill="#087466" />
+  <text x="381.0" y="354" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">40</text>
+  <rect x="521" y="331" width="336" height="34" fill="#d16a2a" />
+  <text x="689.0" y="354" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">48</text>
+  <rect x="857" y="331" width="14" height="34" fill="#dce4ef" />
+  <text x="906" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">40 / 90</text>
+  <text x="34" y="413" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">RA</text>
+  <text x="78" y="413" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Adattivo</text>
+  <rect x="241" y="390" width="105" height="34" fill="#087466" />
+  <text x="293.5" y="413" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">15</text>
+  <rect x="346" y="390" width="497" height="34" fill="#d16a2a" />
+  <text x="594.5" y="413" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">71</text>
+  <rect x="843" y="390" width="28" height="34" fill="#dce4ef" />
+  <text x="857.0" y="413" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">4</text>
+  <text x="906" y="413" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">15 / 90</text>
+  <text x="34" y="472" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" text-anchor="start" font-weight="700">FG</text>
+  <text x="78" y="472" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Moduli fissi</text>
+  <rect x="241" y="449" width="630" height="34" fill="#087466" />
+  <text x="556.0" y="472" fill="white" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" font-weight="700">90</text>
+  <rect x="871" y="449" width="0" height="34" fill="#d16a2a" />
+  <rect x="871" y="449" width="0" height="34" fill="#dce4ef" />
+  <text x="906" y="472" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="start" font-weight="700">90 / 90</text>
+  <text x="34" y="532" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="start" font-weight="400">Un cambio persistente soddisfa i criteri sia dopo 24 aggiornamenti sia prima del successivo riaddestramento.</text>
+</svg>

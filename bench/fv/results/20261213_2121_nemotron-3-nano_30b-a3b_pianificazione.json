@@ -1,0 +1,110 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "nemotron-3-nano:30b-a3b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 71.5,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 6,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto con i file principali: todo.py, todo.json e test_todo.py\",\n      \"file\": [\"todo.py\", \"todo.json\", \"test_todo.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare la funzione add_task nel file todo.py per aggiungere nuove attività al file JSON\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementare la funzione list_tasks nel file todo.py per visualizzare tutte le attività salvate\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare la funzione done_task nel file todo.py per contrassegnare un'attività come completata\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Scrivere i test unitari in test_todo.py per verificare il corretto funzionamento di add, list e done\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Eseguire i test con python -m unittest per confermare che tutti i casi di test passino\",\n      \"file\": [\"test_todo.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il file todo.json viene creato automaticamente al primo utilizzo del CLI\",\n    \"I test unitari devono superare tutti i controlli di funzionalità implementati\"\n  ]\n}",
+   "gen_tps": 37.1,
+   "wall_s": 10.8,
+   "gen_tokens": 360,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 12,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto con cartelle separate per codice, test e configurazioni\",\n      \"file\": [\"README.md\", \"requirements.txt\", \"app/\", \"__init__.py\", \"app/main.py\", \"app/database.py\", \"app/models.py\", \"app/schemas.py\", \"tests/\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Definire lo schema del modello Libro e configurare il database SQLite\",\n      \"file\": [\"app/models.py\", \"app/database.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare gli endpoint REST per CRUD (Create, Read, Update, Delete) usando FastAPI\",\n      \"file\": [\"app/main.py\", \"app/schemas.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare le operazioni di database con SQLAlchemy nel file database.py\",\n      \"file\": [\"app/database.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Scrivere test automatici per tutti gli endpoint CRUD utilizzando pytest\",\n      \"file\": [\"tests/test_main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Configurare il file requirements.txt con le dipendenze necessarie\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Aggiungere script di esecuzione per avviare l'API e i test\",\n      \"file\": [\"run.sh\", \"run_tests.sh\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Implementare la gestione degli errori e validazioni nei modelli\",\n      \"file\": [\"app/schemas.py\", \"app/main.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Documentare l'API con Swagger UI integrato in FastAPI\",\n      \"file\": [\"app/main.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Configurare il file .gitignore per escludere file non necessari\",\n      \"file\": [\".gitignore\"]\n    },\n    {\n      \"n\": 11,\n      \"descrizione\": \"Aggiungere un file Dockerfile per containerizzare l'applicazione\",\n      \"file\": [\"Dockerfile\"]\n    },\n    {\n      \"n\": 12,\n      \"descrizione\": \"Verificare la corretta esecuzione dell'API e dei test in locale\",\n      \"file\": [\"run.sh\"",
+   "gen_tps": 36.8,
+   "wall_s": 19.1,
+   "gen_tokens": 663,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 5,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la cartella 'shared' e posizionare un esempio di CSV 'clienti.csv' con intestazione 'Cliente,Importo'\",\n      \"file\": [\"shared/clienti.csv\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Scrivere lo script Python 'report_clienti.py' che legge il CSV, calcola i totali per cliente e salva il risultato in 'report.txt'\",\n      \"file\": [\"report_clienti.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Configurare un cron job giornaliero che esegue lo script alle 08:00 e registra l'output in 'cron.log'\",\n      \"file\": [\"crontab.txt\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare un file 'email_config.json' con le credenziali SMTP e destinatario per l'invio della mail\",\n      \"file\": [\"email_config.json\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Modificare lo script per leggere 'email_config.json', inviare il report via email e gestire eventuali errori\",\n      \"file\": [\"report_clienti.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il file 'shared/clienti.csv' esiste e contiene almeno 3 righe con dati di esempio\",\n    \"Eseguendo 'python report_clienti.py' viene generato 'report.txt' con i totali per cliente corretti\",\n    \"Il cron job è attivo e il file 'cron.log' mostra l'ultimo run senza errori\",\n    \"L'email di report viene inviata correttamente con l'allegato 'report.txt' al destinatario specificato\"\n  ]\n}",
+   "gen_tps": 36.7,
+   "wall_s": 12.3,
+   "gen_tokens": 414,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 6,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Analisi del progetto Flask esistente: identificare tutte le rotte, i middleware, i template Jinja2 e le dipendenze.\",\n      \"file\": [\"app.py\", \"requirements.txt\", \"templates/\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creare un nuovo progetto FastAPI con struttura simile: definire le stesse rotte con FastAPI, mantenere i template Jinja2 e configurare l'ambiente.\",\n      \"file\": [\"main.py\", \"requirements.txt\", \"templates/\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Migrare le rotte da Flask a FastAPI: convertire le view functions in endpoint FastAPI, gestire i parametri e le risposte.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Aggiornare il file requirements.txt con le dipendenze di FastAPI (fastapi, uvicorn) e rimuovere quelle non più necessarie (es. flask).\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Configurare l'avvio dell'applicazione con uvicorn e verificare che le rotte funzionino correttamente.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Testare le rotte migrate per assicurarsi che il comportamento sia identico a quello originale (risposte, parametri, errori).\",\n      \"file\": [\"main.py\", \"tests/\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Tutte le rotte originali di Flask sono implementate in FastAPI con lo stesso percorso e comportamento.\",\n    \"L'applicazione FastAPI avvia correttamente con uvicorn e risponde alle richieste come prima.\"\n  ]\n}",
+   "gen_tps": 36.7,
+   "wall_s": 13.0,
+   "gen_tokens": 440,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Analisi dei requisiti di sicurezza e definizione dello schema di hashing (es. bcrypt, Argon2).\",\n      \"file\": [\"docs/requirements.md\", \"docs/security_policy.md\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Creazione del modulo di registrazione/accesso nella UI (HTML + CSS).\",\n      \"file\": [\"src/components/AuthForm.jsx\", \"src/components/AuthForm.css\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Implementazione della logica di hashing e verifica delle password nel backend (Node.js/Express).\",\n      \"file\": [\"src/routes/auth.js\", \"src/utils/passwordHasher.js\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Aggiunta di endpoint API per registrazione e login con gestione di token JWT.\",\n      \"file\": [\"src/api/auth.js\", \"src/middleware/authMiddleware.js\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Configurazione del database per memorizzare gli hash delle password e i salt (se necessari).\",\n      \"file\": [\"src/models/User.js\", \"src/migrations/20241001_add_user_table.sql\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Implementazione di middleware di protezione delle rotte (es. protezione CSRF, rate limiting).\",\n      \"file\": [\"src/middleware/rateLimiter.js\", \"src/middleware/csrfProtection.js\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Scrittura di test unitari e di integrazione per le funzionalità di registrazione e login.\",\n      \"file\": [\"tests/unit/auth.test.js\", \"tests/integration/auth.integration.test.js\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiornamento della documentazione del progetto con esempi di utilizzo e linee guida di sicurezza.\",\n      \"file\": [\"docs/auth_usage.md\", \"docs/security_best_practices.md\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il modulo di login/registrazione è funzionante e consente l'accesso solo a utenti con password correttamente hashata.\",\n    \"Tutti i test automatizzati passano e la copertura di codice per le funzionalità di autentica",
+   "gen_tps": 36.8,
+   "wall_s": 16.3,
+   "gen_tokens": 563,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:56:26"
+}

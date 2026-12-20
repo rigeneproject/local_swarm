@@ -1,0 +1,125 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 0.887,
+ "passed": true,
+ "wall_s": 1051.9,
+ "metrics": {
+  "test_nascosti": "22/25",
+  "passi_medi": 13.4,
+  "errori_strumenti": 4,
+  "risposte_non_valide": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 12,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1957,
+    "secondi": 67.0,
+    "riepilogo": "Tutto completato con successo! Ho creato il file `todo.py` con:\n\n**Funzionalità implementate:**\n- `add_task(path, text)`: Aggiunge un'attività non completata al file JSON, creandolo se non esiste\n- `list_tasks(path)`: Restituisce la lista delle attività (vuota se il file non esiste)\n- `complete_task(path, index)`: Imposta done=True all'elemento index (0-based), sollevando IndexError per indici non validi\n\n**CLI funzionante:**\n- `python todo.py add <testo>`: Aggiunge una nuova attività\n- `python todo.py list`: Mostra tutte le attività con stato (✓ = completata, spazio = non completata)\n- `pytho",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.json",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 1.0,
+   "detail": {
+    "passi": 7,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1384,
+    "secondi": 45.8,
+    "riepilogo": "Ho creato il file `wordstats.py` con le funzioni richieste:\n\n- **`top_words(text, n)`**: Restituisce le n parole più frequenti come liste di tuple (parola, conteggio), ignorando maiuscole e punteggiatura, ordinando per conteggio decrescente e a parità in ordine alfabetico. Supporta parole accentate.\n\n- **`total_words(text)`**: Restituisce il numero totale di parole nel testo.\n\nHo scritto e eseguito dei test che coprono:\n- Test base con punteggiatura\n- Test con parole accentate (es. \"città\")\n- Test con parole diverse e parità\n- Test con n=0\n- Test con n più grande del numero di parole uniche\n\nT",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "wordstats.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 0.833,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 4,
+    "risposte_non_valide": 0,
+    "token_generati": 17952,
+    "secondi": 555.1,
+    "riepilogo": "",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 5,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... FAIL\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n======================================================================\nFAIL: test_invalid (test_hidden_fv.T.test_invalid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_roman_yk5bubld\\test_hidden_fv.py\", line 20, in test_invalid\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.019s\n\nFAILED (failures=1)\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 20,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 7669,
+    "secondi": 238.7,
+    "riepilogo": "",
+    "file_creati": [
+     "debug_test.py",
+     "debug_test2.py",
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.013s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 0.6,
+   "detail": {
+    "passi": 8,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 4846,
+    "secondi": 144.5,
+    "riepilogo": "Il file è corretto. Il problema è che `pop()` senza argomento rimuove e restituisce l'ultimo elemento, ma `insert(0, x)` inserisce in testa. Quindi `pop()` rimuove l'ultimo elemento inserito (quello in fondo). Il test fallisce perché il test si aspetta che `pop()` rimuova l'ultimo elemento inserito, ma il test è sbagliato. Aspetta, il test è corretto: `insert(0, x)` mette in testa, quindi `pop()` rimuove l'ultimo elemento inserito (quello in fondo). Il test fallisce perché il test si aspetta che `pop()` rimuova l'ultimo elemento inserito, ma il test è sbagliato. No, il test è corretto. Il prob",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 3,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... FAIL\ntest_peek (test_hidden_fv.T.test_peek) ... FAIL\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n======================================================================\nFAIL: test_lifo (test_hidden_fv.T.test_lifo)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_bugfix_stack_htpav99l\\test_hidden_fv.py\", line 7, in test_lifo\n    self.assertEqual([s.pop(), s.pop(), s.pop()], [3, 2, 1])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [1, 2, 3] != [3, 2, 1]\n\nFirst differing element 0:\n1\n3\n\n- [1, 2, 3]\n?  ^     ^\n\n+ [3, 2, 1]\n?  ^     ^\n\n\n======================================================================\nFAIL: test_peek (test_hidden_fv.T.test_peek)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\game2\\AppData\\Local\\Temp\\fv_bugfix_stack_htpav99l\\test_hidden_fv.py\", line 9, in test_peek\n    s = Stack(); s.push(\"a\"); s.push(\"b\"); self.assertEqual(s.peek(), \"b\"); self.assertEqual(s.size(), 2)\n                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: 'a' != 'b'\n- a\n+ b\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=2)\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T21:41:14"
+}

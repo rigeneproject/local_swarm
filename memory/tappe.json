@@ -1,0 +1,21 @@
+{
+ "dot_agi": {
+  "fatte": {
+   "DA-10": {
+    "ts": 1797770015.8,
+    "tentativi": 1,
+    "trace": "0e6354c68973"
+   },
+   "DA-11": {
+    "ts": 1797770487.6,
+    "tentativi": 1,
+    "trace": "e9e07f5d39b1"
+   }
+  },
+  "tentativi": {
+   "DA-10": 1,
+   "DA-11": 1
+  },
+  "ultimo": {}
+ }
+}

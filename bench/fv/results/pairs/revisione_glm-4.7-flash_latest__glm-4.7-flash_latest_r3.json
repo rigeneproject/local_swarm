@@ -1,0 +1,48 @@
+{
+ "timestamp": "2026-12-14T23:03:49",
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "proponente": "glm-4.7-flash:latest",
+ "critico": "glm-4.7-flash:latest",
+ "stesso_modello": true,
+ "rep": 3,
+ "iniziale": 0.947,
+ "finale": 0.667,
+ "guadagno": -0.28,
+ "superata_iniziale": true,
+ "superata_finale": false,
+ "approvati": 0,
+ "casi": 1,
+ "critiche_ambigue": 0,
+ "approvazioni_sbagliate": 0,
+ "obiezioni_superflue": 0,
+ "migliorati": 0,
+ "peggiorati": 1,
+ "secondi": 66.7,
+ "metriche_finali": {
+  "json_valido": true,
+  "bug_trovati": 5,
+  "falsi_allarmi": 0,
+  "recall": 0.5,
+  "precisione": 1.0,
+  "mancati": [
+   "add_tag",
+   "can_delete",
+   "find_index",
+   "parse_date",
+   "sum_amounts"
+  ]
+ },
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "iniziale": 0.947,
+   "finale": 0.667,
+   "approvato": false,
+   "critica": "OBIEZIONI: [{\"riga\": 21, \"problema\": \"La logica `if n % 2 == 1: return True` restituisce True per i dispari, ma la docstring dice 'True se n e' pari'.\"}, {\"riga\": 56, \"problema\": \"La docstring dice 'da 0 a 100', ma il codice moltiplica per 10.\"}, {\"riga\": 77, \"problema\": \"La docstring dice 'True se lo stato e' la stringa ok', ma il codice usa `is` che non confronta il valore.\"}, {\"riga\": 82, \"problema\": \"La docstring dice 'Ultimi n elementi', ma il codice restituisce `items[-n + 1:]` che dà n-1 elementi.\"}, {\"riga\": 94, \"problema\": \"La docstring dice 'e lo chiude', ma manca la parentesi di chiusura per il metodo `close()`.\"}]",
+   "risposta_iniziale": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento dell'ordine.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"Restituisce True per i numeri dispari invece che per i pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"L'uso di una lista come valore di default crea un bug di stato condiviso tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione è 'i <= len(items)' invece che '<', causando un IndexError alla fine della lista.\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato stringa è '%Y-%d-%m' (Anno-Giorno-Mese) invece che '%Y-%m-%d' (Anno-Mese-Giorno).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100 per calcolare la percentuale corretta.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Usa 'is' invece di '==' per il confronto di stringhe.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Restituisce gli ultimi n-1 elementi invece che n.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Manca la parentesi di chiusura per il metodo close.\"\n  }\n]\n```",
+   "risposta_finale": "```json\n[\n  {\n    \"riga\": 21,\n    \"problema\": \"La logica `if n % 2 == 1: return True` restituisce True per i dispari, ma la docstring dice 'True se n e' pari'.\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"La docstring dice 'da 0 a 100', ma il codice moltiplica per 10.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"La docstring dice 'True se lo stato e' la stringa ok', ma il codice usa `is` che non confronta il valore.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"La docstring dice 'Ultimi n elementi', ma il codice restituisce `items[-n + 1:]` che dà n-1 elementi.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"La docstring dice 'e lo chiude', ma manca la parentesi di chiusura per il metodo `close()`.\"\n  }\n]\n```",
+   "secondi": 66.7
+  }
+ ]
+}

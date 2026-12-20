@@ -1,0 +1,6 @@
+This is a sample text file for testing word statistics.
+The text contains various words, some repeated.
+This file is used to test the word counting functionality.
+Words, punctuation, and capitalization should be handled properly.
+The quick brown fox jumps over the lazy dog.
+Another line with words and more words.

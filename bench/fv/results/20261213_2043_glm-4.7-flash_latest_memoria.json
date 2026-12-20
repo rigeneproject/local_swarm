@@ -1,0 +1,29 @@
+{
+ "battery": "memoria",
+ "area": "Memoria",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "corrette_su_10": 10
+ },
+ "wall_s": 40.0,
+ "cases": [
+  {
+   "id": "registro22",
+   "score": 1.0,
+   "detail": {
+    "corrette": 10,
+    "sbagliate": []
+   },
+   "output": "1. JSON Lines\n2. 8765\n3. Ferri & Gallo\n4. parser_orione.py\n5. 47\n6. Plotly\n7. scheduler.py\n9. Mancano i test\n8. 1,2 GB\n10. Aggiungere l'esportazione in PDF",
+   "gen_tps": 33.8,
+   "wall_s": 40.0,
+   "gen_tokens": 69,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T20:52:01"
+}

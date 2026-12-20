@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speace-integration-kernel"
+version = "0.2.0"
+description = "SPEACE Integration Kernel (SIK): gate, capabilities, belief channel, revocation, ecosystem map and catalogue-only discovery for connecting SPEACE instances to legitimately open IoT sources"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Roberto De Biase" }]
+dependencies = []
+
+[project.optional-dependencies]
+ed25519 = ["cryptography>=42,<51"]
+
+[tool.setuptools.packages.find]
+include = ["sik*", "transport*", "sreil*"]

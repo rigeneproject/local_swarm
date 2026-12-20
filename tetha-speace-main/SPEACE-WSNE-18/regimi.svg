@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="668" viewBox="0 0 1060 668">
+  <rect x="0" y="0" width="1060" height="668" fill="#f7fafc" rx="3" />
+  <text x="30" y="40" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700">Che probabilità riceve la funzione che cambierà?</text>
+  <text x="30" y="70" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Previsioni REG registrate prima degli esempi del ciclo, sulle traiettorie MIX. Media di 30 prove per flusso.</text>
+  <text x="30" y="110" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700">Sequenza strutturata</text>
+  <rect x="95" y="138" width="308" height="166" fill="#e1eef4" rx="3" />
+  <text x="107" y="131" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">Periodo 3</text>
+  <rect x="405" y="138" width="308" height="166" fill="#e8eee9" rx="3" />
+  <text x="417" y="131" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">Persistenza</text>
+  <rect x="715" y="138" width="308" height="166" fill="#e1eef4" rx="3" />
+  <text x="727" y="131" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">Ritorno del periodo 3</text>
+  <line x1="95" y1="248.67000000000002" x2="1023" y2="248.67000000000002" stroke="#b45d16" stroke-width="2" stroke-linecap="round" />
+  <text x="34" y="143" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">100%</text>
+  <text x="34" y="253.67000000000002" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">33%</text>
+  <text x="34" y="309" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">0%</text>
+  <text x="103" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">8</text>
+  <text x="134" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">9</text>
+  <text x="165" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">10</text>
+  <text x="196" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">11</text>
+  <text x="227" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">12</text>
+  <text x="258" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">13</text>
+  <text x="289" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">14</text>
+  <text x="320" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">15</text>
+  <text x="351" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">16</text>
+  <text x="382" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">17</text>
+  <text x="413" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">18</text>
+  <text x="444" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">19</text>
+  <text x="475" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">20</text>
+  <text x="506" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">21</text>
+  <text x="537" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">22</text>
+  <text x="568" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">23</text>
+  <text x="599" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">24</text>
+  <text x="630" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">25</text>
+  <text x="661" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">26</text>
+  <text x="692" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">27</text>
+  <text x="723" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">28</text>
+  <text x="754" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">29</text>
+  <text x="785" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">30</text>
+  <text x="816" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">31</text>
+  <text x="847" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">32</text>
+  <text x="878" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">33</text>
+  <text x="909" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">34</text>
+  <text x="940" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">35</text>
+  <text x="971" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">36</text>
+  <text x="1002" y="325" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">37</text>
+  <line x1="110" y1="249.03555555555556" x2="141" y2="252.9286507936508" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="141" y1="252.9286507936508" x2="172" y2="264.377380952381" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="172" y1="264.377380952381" x2="203" y2="233.10087301587302" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="203" y1="233.10087301587302" x2="234" y2="234.15813492063495" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="234" y1="234.15813492063495" x2="265" y2="225.64225108225108" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="265" y1="225.64225108225108" x2="296" y2="164.77378787878786" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="296" y1="164.77378787878786" x2="327" y2="154.6" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="327" y1="154.6" x2="358" y2="154.6" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="358" y1="154.6" x2="389" y2="154.6" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="389" y1="154.6" x2="420" y2="211.04" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="420" y1="211.04" x2="451" y2="275.31888888888886" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="451" y1="275.31888888888886" x2="482" y2="234.75428571428571" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="482" y1="234.75428571428571" x2="513" y2="154.6" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="513" y1="154.6" x2="544" y2="162.42571428571426" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="544" y1="162.42571428571426" x2="575" y2="162.03047619047618" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="575" y1="162.03047619047618" x2="606" y2="168.7890476190476" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="606" y1="168.7890476190476" x2="637" y2="161.63523809523807" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="637" y1="161.63523809523807" x2="668" y2="161.35857142857142" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="668" y1="161.35857142857142" x2="699" y2="154.6" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="699" y1="154.6" x2="730" y2="295.7" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="730" y1="295.7" x2="761" y2="242.78420634920636" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="761" y1="242.78420634920636" x2="792" y2="254.07484126984127" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="792" y1="254.07484126984127" x2="823" y2="260.14174603174604" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="823" y1="260.14174603174604" x2="854" y2="249.0739814814815" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="854" y1="249.0739814814815" x2="885" y2="217.86883597883593" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="885" y1="217.86883597883593" x2="916" y2="158.20984126984126" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="916" y1="158.20984126984126" x2="947" y2="157.68285714285713" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="947" y1="157.68285714285713" x2="978" y2="167.32007936507935" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <line x1="978" y1="167.32007936507935" x2="1009" y2="167.94587301587302" stroke="#047568" stroke-width="2" stroke-linecap="round" />
+  <circle cx="110" cy="249.03555555555556" r="4" fill="#047568" />
+  <circle cx="141" cy="252.9286507936508" r="4" fill="#047568" />
+  <circle cx="172" cy="264.377380952381" r="4" fill="#047568" />
+  <circle cx="203" cy="233.10087301587302" r="4" fill="#047568" />
+  <circle cx="234" cy="234.15813492063495" r="4" fill="#047568" />
+  <circle cx="265" cy="225.64225108225108" r="4" fill="#047568" />
+  <circle cx="296" cy="164.77378787878786" r="4" fill="#047568" />
+  <circle cx="327" cy="154.6" r="4" fill="#047568" />
+  <circle cx="358" cy="154.6" r="4" fill="#047568" />
+  <circle cx="389" cy="154.6" r="4" fill="#047568" />
+  <circle cx="420" cy="211.04" r="4" fill="#047568" />
+  <circle cx="451" cy="275.31888888888886" r="4" fill="#047568" />
+  <circle cx="482" cy="234.75428571428571" r="4" fill="#047568" />
+  <circle cx="513" cy="154.6" r="4" fill="#047568" />
+  <circle cx="544" cy="162.42571428571426" r="4" fill="#047568" />
+  <circle cx="575" cy="162.03047619047618" r="4" fill="#047568" />
+  <circle cx="606" cy="168.7890476190476" r="4" fill="#047568" />
+  <circle cx="637" cy="161.63523809523807" r="4" fill="#047568" />
+  <circle cx="668" cy="161.35857142857142" r="4" fill="#047568" />
+  <circle cx="699" cy="154.6" r="4" fill="#047568" />
+  <circle cx="730" cy="295.7" r="4" fill="#047568" />
+  <circle cx="761" cy="242.78420634920636" r="4" fill="#047568" />
+  <circle cx="792" cy="254.07484126984127" r="4" fill="#047568" />
+  <circle cx="823" cy="260.14174603174604" r="4" fill="#047568" />
+  <circle cx="854" cy="249.0739814814815" r="4" fill="#047568" />
+  <circle cx="885" cy="217.86883597883593" r="4" fill="#047568" />
+  <circle cx="916" cy="158.20984126984126" r="4" fill="#047568" />
+  <circle cx="947" cy="157.68285714285713" r="4" fill="#047568" />
+  <circle cx="978" cy="167.32007936507935" r="4" fill="#047568" />
+  <circle cx="1009" cy="167.94587301587302" r="4" fill="#047568" />
+  <text x="30" y="385" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700">Sequenza casuale</text>
+  <rect x="95" y="413" width="308" height="166" fill="#e8eee9" rx="3" />
+  <rect x="405" y="413" width="308" height="166" fill="#e8eee9" rx="3" />
+  <rect x="715" y="413" width="308" height="166" fill="#e8eee9" rx="3" />
+  <line x1="95" y1="523.67" x2="1023" y2="523.67" stroke="#b45d16" stroke-width="2" stroke-linecap="round" />
+  <text x="34" y="418" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">100%</text>
+  <text x="34" y="528.67" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">33%</text>
+  <text x="34" y="584" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">0%</text>
+  <text x="103" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">8</text>
+  <text x="134" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">9</text>
+  <text x="165" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">10</text>
+  <text x="196" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">11</text>
+  <text x="227" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">12</text>
+  <text x="258" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">13</text>
+  <text x="289" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">14</text>
+  <text x="320" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">15</text>
+  <text x="351" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">16</text>
+  <text x="382" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">17</text>
+  <text x="413" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">18</text>
+  <text x="444" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">19</text>
+  <text x="475" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">20</text>
+  <text x="506" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">21</text>
+  <text x="537" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">22</text>
+  <text x="568" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">23</text>
+  <text x="599" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">24</text>
+  <text x="630" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">25</text>
+  <text x="661" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">26</text>
+  <text x="692" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">27</text>
+  <text x="723" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">28</text>
+  <text x="754" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">29</text>
+  <text x="785" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">30</text>
+  <text x="816" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">31</text>
+  <text x="847" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">32</text>
+  <text x="878" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">33</text>
+  <text x="909" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">34</text>
+  <text x="940" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">35</text>
+  <text x="971" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">36</text>
+  <text x="1002" y="600" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="13" font-weight="400">37</text>
+  <line x1="110" y1="524.588888888889" x2="141" y2="524.8523809523809" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="141" y1="524.8523809523809" x2="172" y2="524.635" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="172" y1="524.635" x2="203" y2="533.9878703703704" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="203" y1="533.9878703703704" x2="234" y2="518.2025" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="234" y1="518.2025" x2="265" y2="508.7769696969697" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="265" y1="508.7769696969697" x2="296" y2="524.0125" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="296" y1="524.0125" x2="327" y2="507.1730769230769" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="327" y1="507.1730769230769" x2="358" y2="525.4946428571428" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="358" y1="525.4946428571428" x2="389" y2="516.4041666666667" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="389" y1="516.4041666666667" x2="420" y2="533.35" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="420" y1="533.35" x2="451" y2="512.8997222222222" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="451" y1="512.8997222222222" x2="482" y2="523.2428835978836" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="482" y1="523.2428835978836" x2="513" y2="529.7621164021164" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="513" y1="529.7621164021164" x2="544" y2="514.3884523809523" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="544" y1="514.3884523809523" x2="575" y2="521.4522354497354" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="575" y1="521.4522354497354" x2="606" y2="518.6339682539683" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="606" y1="518.6339682539683" x2="637" y2="538.8712566137566" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="637" y1="538.8712566137566" x2="668" y2="519.2850132275132" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="668" y1="519.2850132275132" x2="699" y2="529.1088756613757" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="699" y1="529.1088756613757" x2="730" y2="530.1101455026455" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="730" y1="530.1101455026455" x2="761" y2="527.8276455026455" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="761" y1="527.8276455026455" x2="792" y2="527.1282936507937" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="792" y1="527.1282936507937" x2="823" y2="524.9446031746031" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="823" y1="524.9446031746031" x2="854" y2="516.6281349206349" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="854" y1="516.6281349206349" x2="885" y2="527.0360714285714" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="885" y1="527.0360714285714" x2="916" y2="519.9426455026455" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="916" y1="519.9426455026455" x2="947" y2="523.908201058201" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="947" y1="523.908201058201" x2="978" y2="522.0121560846561" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <line x1="978" y1="522.0121560846561" x2="1009" y2="514.240238095238" stroke="#345aa0" stroke-width="2" stroke-linecap="round" />
+  <circle cx="110" cy="524.588888888889" r="4" fill="#345aa0" />
+  <circle cx="141" cy="524.8523809523809" r="4" fill="#345aa0" />
+  <circle cx="172" cy="524.635" r="4" fill="#345aa0" />
+  <circle cx="203" cy="533.9878703703704" r="4" fill="#345aa0" />
+  <circle cx="234" cy="518.2025" r="4" fill="#345aa0" />
+  <circle cx="265" cy="508.7769696969697" r="4" fill="#345aa0" />
+  <circle cx="296" cy="524.0125" r="4" fill="#345aa0" />
+  <circle cx="327" cy="507.1730769230769" r="4" fill="#345aa0" />
+  <circle cx="358" cy="525.4946428571428" r="4" fill="#345aa0" />
+  <circle cx="389" cy="516.4041666666667" r="4" fill="#345aa0" />
+  <circle cx="420" cy="533.35" r="4" fill="#345aa0" />
+  <circle cx="451" cy="512.8997222222222" r="4" fill="#345aa0" />
+  <circle cx="482" cy="523.2428835978836" r="4" fill="#345aa0" />
+  <circle cx="513" cy="529.7621164021164" r="4" fill="#345aa0" />
+  <circle cx="544" cy="514.3884523809523" r="4" fill="#345aa0" />
+  <circle cx="575" cy="521.4522354497354" r="4" fill="#345aa0" />
+  <circle cx="606" cy="518.6339682539683" r="4" fill="#345aa0" />
+  <circle cx="637" cy="538.8712566137566" r="4" fill="#345aa0" />
+  <circle cx="668" cy="519.2850132275132" r="4" fill="#345aa0" />
+  <circle cx="699" cy="529.1088756613757" r="4" fill="#345aa0" />
+  <circle cx="730" cy="530.1101455026455" r="4" fill="#345aa0" />
+  <circle cx="761" cy="527.8276455026455" r="4" fill="#345aa0" />
+  <circle cx="792" cy="527.1282936507937" r="4" fill="#345aa0" />
+  <circle cx="823" cy="524.9446031746031" r="4" fill="#345aa0" />
+  <circle cx="854" cy="516.6281349206349" r="4" fill="#345aa0" />
+  <circle cx="885" cy="527.0360714285714" r="4" fill="#345aa0" />
+  <circle cx="916" cy="519.9426455026455" r="4" fill="#345aa0" />
+  <circle cx="947" cy="523.908201058201" r="4" fill="#345aa0" />
+  <circle cx="978" cy="522.0121560846561" r="4" fill="#345aa0" />
+  <circle cx="1009" cy="514.240238095238" r="4" fill="#345aa0" />
+  <text x="30" y="637" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Asse orizzontale in cicli. La linea arancione indica la probabilità uniforme di 1/3.</text>
+</svg>

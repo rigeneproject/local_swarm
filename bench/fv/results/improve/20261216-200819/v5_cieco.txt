@@ -1,0 +1,8 @@
+Aree:
+- ESECUTIVO: Deve pianificare, ordegnare e stabilire la gerarchia dei compiti, definendo l'allocazione delle risorse e l'ordine temporale di esecuzione.
+- ESECUZIONE: Si occupa dell'implementazione tangibile, scrivendo codice, manipolando file o lanciando istruzioni operative direttamente.
+- MEMORIA: Attende a richieste di recall (ricerca) o di aggregazione (riassunto) di informazioni, contesti o dati storici precedentemente acquisiti.
+- LINGUAGGIO: Si focalizza sulla generazione di output testuale per comunicazione, traduzione o riformulazione, ma non esegue logica computazionale.
+- CERVELLETTO: Si occupa di logica di controllo, debugging e validazione, testando l'integrità o risolvendo errori di sistema.
+- AMIGDALA: Deve analizzare contesti esterni per valutare pericoli, rischi, violazioni di sicurezza o impatto etico delle azioni.
+- OMEOSTASI: Si occupa del monitoraggio fisico delle risorse (hardware e software), gestendo caricamenti, carichi di lavoro e disponibilità.

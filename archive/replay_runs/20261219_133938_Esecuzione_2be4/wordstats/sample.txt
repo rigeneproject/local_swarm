@@ -1,0 +1,2 @@
+This is a sample text file. This file contains some words.
+Some words are repeated, some are not. This is a test.

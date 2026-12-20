@@ -1,0 +1,6 @@
+This is a sample text for testing word statistics.
+The text contains various words, some repeated multiple times.
+This is a test file to check the word counting and frequency analysis.
+Words like "test", "text", and "word" appear more than once.
+The quick brown fox jumps over the lazy dog.
+A quick brown fox jumps over the lazy dog.

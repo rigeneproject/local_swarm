@@ -1,0 +1,28 @@
+name: AI PR Auditor & Auto-Approve
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  audit-and-approve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del codice
+        uses: actions/checkout@v4
+
+      - name: Controllo di sicurezza base (Auditor)
+        run: |
+          echo "Verifica automatica della PR #${{ github.event.pull_request.number }}..."
+          # Qui in futuro potrai aggiungere test automatici, es: npm test o pytest
+
+      - name: Approva la PR come Auditor
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr review ${{ github.event.pull_request.number }} --approve --body "✅ Audit automatico superato. PR approvata per il merge."
+

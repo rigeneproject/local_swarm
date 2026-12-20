@@ -1,0 +1,3 @@
+This is a sample text for testing word statistics.
+The text contains various words, some repeated.
+This text is just a sample for testing purposes.

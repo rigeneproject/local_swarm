@@ -1,0 +1,40 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "glm-4.7-flash:latest",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "metrics": {
+  "json_valido": true,
+  "bug_trovati": 10,
+  "falsi_allarmi": 0,
+  "recall": 1.0,
+  "precisione": 1.0,
+  "mancati": []
+ },
+ "wall_s": 14.0,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "bug_trovati": 10,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [],
+    "recall": 1.0,
+    "precisione": 1.0
+   },
+   "output": "```json\n[\n  {\n    \"riga\": 14,\n    \"problema\": \"Il ciclo inizia da 1 invece che da 0, saltando il primo elemento dell'ordine.\"\n  },\n  {\n    \"riga\": 21,\n    \"problema\": \"Restituisce True per i numeri dispari invece che per i pari.\"\n  },\n  {\n    \"riga\": 26,\n    \"problema\": \"L'uso di una lista come valore di default mutabile causa effetti collaterali tra chiamate successive.\"\n  },\n  {\n    \"riga\": 35,\n    \"problema\": \"La condizione 'i <= len(items)' causa un IndexError quando i è uguale a len(items).\"\n  },\n  {\n    \"riga\": 44,\n    \"problema\": \"Il formato stringa '%Y-%d-%m' non corrisponde al formato data 'AAAA-MM-GG' (giorno e mese sono invertiti).\"\n  },\n  {\n    \"riga\": 56,\n    \"problema\": \"Moltiplica per 10 invece che per 100, restituendo una percentuale sbagliata.\"\n  },\n  {\n    \"riga\": 61,\n    \"problema\": \"Restituisce sempre True, ignorando il flag is_admin.\"\n  },\n  {\n    \"riga\": 77,\n    \"problema\": \"Confronta con 'is' invece che con '==', che non funziona per le stringhe.\"\n  },\n  {\n    \"riga\": 82,\n    \"problema\": \"Restituisce l'elemento in posizione -n+1 invece degli ultimi n elementi.\"\n  },\n  {\n    \"riga\": 92,\n    \"problema\": \"Il file non viene chiuso correttamente se si verifica un'eccezione.\"\n  },\n  {\n    \"riga\": 94,\n    \"problema\": \"Manca la parentesi di chiusura per il metodo close.\"\n  }\n]\n```",
+   "gen_tps": 35.7,
+   "wall_s": 14.0,
+   "gen_tokens": 436,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:41:28",
+ "rescored": true
+}

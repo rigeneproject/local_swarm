@@ -1,0 +1,3 @@
+This is a sample text file. This file contains some sample text for testing.
+The text includes words, punctuation, and repeated words like sample and text.
+This is a test file with sample data for word statistics.

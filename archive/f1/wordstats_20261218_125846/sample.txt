@@ -1,0 +1,5 @@
+This is a sample text file for testing word frequency counting.
+The text contains various words, some repeated multiple times.
+This file helps to test the word statistics functionality.
+Words like 'the', 'file', and 'test' appear more than once.
+The goal is to count how many times each word appears.

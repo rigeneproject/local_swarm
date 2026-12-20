@@ -1,0 +1,5 @@
+This is a sample text for testing word statistics.
+The text contains some repeated words, like "text" and "words".
+This is a simple test file to check the word counter functionality.
+The quick brown fox jumps over the lazy dog.
+A quick brown fox is jumping over a lazy dog.

@@ -1,0 +1,40 @@
+{
+ "timestamp": "2026-12-16T13:40:53",
+ "id": "E05",
+ "descrizione": "Critica eterogenea correttiva: qwen3.8 critico corregge glm sul rischio.",
+ "riprodotto": 3,
+ "prove": 3,
+ "secondi": 373.0,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "iniziale": 0.0,
+    "finale": 0.75,
+    "guadagno": 0.75,
+    "approvazioni_sbagliate": 1,
+    "peggiorati": 0
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "iniziale": 0.0,
+    "finale": 1.0,
+    "guadagno": 1.0,
+    "approvazioni_sbagliate": 0,
+    "peggiorati": 0
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "iniziale": 0.0,
+    "finale": 0.75,
+    "guadagno": 0.75,
+    "approvazioni_sbagliate": 1,
+    "peggiorati": 0
+   }
+  }
+ ]
+}

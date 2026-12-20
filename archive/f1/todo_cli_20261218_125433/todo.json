@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "description": "Nuova task di test",
+    "completed": false,
+    "created_at": "2026-12-16T23:48:12.793704"
+  },
+  {
+    "id": 2,
+    "description": "Task da completare",
+    "completed": false,
+    "created_at": "2026-12-16T23:48:12.800561"
+  },
+  {
+    "id": 3,
+    "description": "Nuova task di test",
+    "completed": false,
+    "created_at": "2026-12-16T23:50:13.320973"
+  },
+  {
+    "id": 4,
+    "description": "Task da completare",
+    "completed": false,
+    "created_at": "2026-12-16T23:50:13.327989"
+  }
+]

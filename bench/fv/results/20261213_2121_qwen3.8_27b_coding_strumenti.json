@@ -1,0 +1,123 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "qwen3.8:27b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "wall_s": 916.5,
+ "metrics": {
+  "test_nascosti": "25/25",
+  "passi_medi": 4.4,
+  "errori_strumenti": 0,
+  "risposte_non_valide": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1809,
+    "secondi": 172.6,
+    "riepilogo": "Fatto. Riepilogo:\n\n**File creati**\n- `todo.py` — modulo con le tre funzioni richieste:\n  - `add_task(path, text)`: aggiunge `{\"text\": ..., \"done\": false}` alla lista JSON in `path`, creando il file se non esiste.\n  - `list_tasks(path)`: restituisce la lista, oppure `[]` se il file non esiste.\n  - `complete_task(path, index)`: imposta `done=True` sull'elemento `index` (0-based) e solleva `IndexError` se l'indice è fuori intervallo (anche con file assente).\n  - CLI: `python todo.py add <testo...>`, `python todo.py list`, `python todo.py done <indice>` (usa `todos.json` come file di default).\n- `",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 1.0,
+   "detail": {
+    "passi": 6,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 2114,
+    "secondi": 218.9,
+    "riepilogo": "Fatto. Riepilogo:\n\n**File creati**\n- `wordstats.py` — modulo con:\n  - `total_words(text)`: conta le parole (suddivisione con regex `\\w+` e flag `UNICODE`, quindi le lettere accentate come in \"città\", \"perché\" restano parte della parola).\n  - `top_words(text, n)`: restituisce le `n` parole più frequenti come lista di tuple `(parola, conteggio)`, minuscole, punteggiatura ignorata, ordinate per conteggio decrescente e, a parità, in ordine alfabetico. Gestisce `n=0`, `n` maggiore del numero di parole distinte, `n` negativo (`ValueError`) e tipi errati (`TypeError`).\n- `test_wordstats.py` — 15 test",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "test_wordstats.py",
+     "wordstats.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 1.0,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 3091,
+    "secondi": 310.5,
+    "riepilogo": "Tutti i 11 test passano. Riepilogo:\n\n**`roman.py`**\n- `to_roman(n)`: converte interi 1–3999 in forma romana canonica (con sottrazioni IV, IX, XL, XC, CD, CM). Solleva `ValueError` per valori fuori intervallo, tipi non interi (inclusi `bool` e float).\n- `from_roman(s)`: converte stringa romana in intero. Accetta minuscole. Solleva `ValueError` per:\n  - stringhe vuote o non stringhe;\n  - simboli non romani (`'ABC'`, `'A'`, `'123'`);\n  - forme non canoniche: ripetizioni eccessive (`'IIII'`, `'XXXX'`, `'MMMM'`), ripetizione di V/L/D (`'VV'`, `'LL'`, `'DD'`), sottrazioni non standard (`'IC'`, `'XM'",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py",
+     "test_roman.py"
+    ],
+    "superati": 6,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.022s\n\nOK\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 3,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1330,
+    "secondi": 119.3,
+    "riepilogo": "Fatto. Riepilogo:\n\n**`orders.py`** — contiene `totals_by_customer_month(path)`:\n- Legge il CSV con `csv.DictReader` (intestazione `id,customer,amount,date`).\n- Converte `amount` in `Decimal`; se non è numerico (es. `\"abc\"`, vuoto) la riga viene ignorata.\n- Estrae il mese come `'AAAA-MM'` dai primi 7 caratteri di `date`.\n- Accumula i totali per chiave `(customer, 'AAAA-MM')` e li arrotonda a 2 decimali con `Decimal.quantize`, restituendo un dict di float.\n\n**`test_orders.py`** — 4 test `unittest`:\n1. Aggregazione base su più clienti/mesi.\n2. Righe con amount non numerico o vuoto ignorate.\n3. Ar",
+    "file_creati": [
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.007s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 1.0,
+   "detail": {
+    "passi": 4,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1008,
+    "secondi": 94.3,
+    "riepilogo": "Fatto. Ho corretto i 5 bug in `stack.py` mantenendo invariata l'interfaccia:\n\n1. **`push`**: usava `insert(0, x)` (inseriva in testa, rovinando l'ordine LIFO) → ora `append(x)`.\n2. **`pop`**: su stack vuoto dava `IndexError` di Python ma senza messaggio esplicito; ora verifica esplicitamente se è vuoto e solleva `IndexError` con messaggio chiaro.\n3. **`peek`**: restituiva `items[0]` (il primo inserito, non l'ultimo) e non gestiva lo stack vuoto → ora restituisce `items[-1]` e solleva `IndexError` se vuoto.\n4. **`size`**: restituiva `len(self.items) - 1` (off-by-one, anche negativa se vuoto) → ",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T23:38:21"
+}

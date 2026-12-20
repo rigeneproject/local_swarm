@@ -1,0 +1,4 @@
+This is a sample text file for testing the word statistics program.
+The program should count words and ignore punctuation and case.
+This is another line with some repeated words like "the" and "words".
+Sample text file with various words to test word counting.

@@ -1,0 +1,9 @@
+# WSNE-11 · Piano precedente alle prove
+
+Ripetere il calendario WSNE-10 su dieci nuovi semi 1401–1410 (cinque rotazioni e inverse), tre politiche E2 51–53, dodici cicli e cinque regole. Conservare maturazione M3-D, memoria, allarmi, test e misure. Confronti appaiati per seme dopo media delle politiche. Intervalli bootstrap descrittivi 95%, 10000 ricampionamenti con seme 2026. Nessuna ottimizzazione sui test.
+
+Sulla rete dinamica D incrociare tutti gli otto stati spento/acceso delle penalità di nucleo, cinque moduli e instradatore, in quest’ordine. D000 equivale a D0, D111 a DG. Moltiplicare il gradiente SI dopo la normalizzazione globale senza ridistribuzione. Mantenere la stessa maturazione delle mappe. Aggiungere D1w1, D1ww, Dw1w e Dwww con w = 0,1. Dwww controlla l’effetto dell’attenuazione uniforme. Confrontare anche DL (solo dominante rinormalizzato) e le reti fisse FG, FL, F1w (instradatore assente).
+
+1. Stimare per ogni blocco l’effetto medio di attivarlo sulle quattro coppie del fattoriale. Riportare anche gli effetti condizionati per identificare interazioni. MSE globale ID cicli 5–12, rientro prima del ripasso al ciclo 8 e quota di sostituzioni persistenti secondo WSNE-10.
+2. Ipotesi principale di compromesso per D1w1, D1ww e Dw1w. Richiedere simultaneamente MSE globale inferiore a D111 di almeno il 10% con almeno sette vittorie su dieci, rientro al massimo 0,005 sopra D111 e almeno 81 sostituzioni persistenti su 90. Confrontare con Dwww per distinguere il beneficio dalla sola riduzione di intensità.
+3. Controllo F1w rispetto a FG e FL. Confronti secondari su oblio, generalizzazione esterna, cambi individuali e specializzazione finale. La massa effettiva della penalità varia fra condizioni. I 90 eventi per gruppo sono correlati. Studio esplorativo senza correzioni multiple.

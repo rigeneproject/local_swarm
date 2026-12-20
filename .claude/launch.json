@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "swarm",
+      "runtimeExecutable": "C:\\Users\\game2\\Desktop\\swarm_ai\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["C:\\Users\\game2\\Desktop\\swarm_ai\\swarm\\server.py"],
+      "port": 8766
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+This is a sample text file. This file contains some words.
+Some words are repeated, and some are unique.
+The word 'this' appears multiple times, as does 'words'.
+We will count how many times each word appears in this file.

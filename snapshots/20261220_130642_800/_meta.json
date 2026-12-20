@@ -1,0 +1,10 @@
+{
+ "id": "20261220_130642_800",
+ "ts": 1797768402.836027,
+ "label": "prima di: python -m unittest discover -s dot_agi -p \"test_acc_genoma.py\" -v",
+ "trace_id": "1378721e87f5",
+ "files": 42,
+ "bytes": 78551,
+ "skipped_large": [],
+ "signature": "d841b678c209022b769dee41bce1bc0af403acff"
+}

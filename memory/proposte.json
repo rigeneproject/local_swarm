@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "seq": 3,
+ "items": [
+  {
+   "tipo": "swarm",
+   "titolo": "Miglioramento del controllo automatico dei test",
+   "motivo": "Il controllo automatico ha fallito in un caso (conv_temp) e non ha fornito informazioni chiare su quale file contenga funzioni test_ non corrispondenti alle unittest eseguite.",
+   "fonti": [
+    "E:4"
+   ],
+   "modifica": "Modificare l'area di controllo automatico per identificare e segnalare esplicitamente i file con discrepanze tra funzioni test_ e unittest eseguite, inclusa la possibilità di distinguere tra test superati e falliti.",
+   "misura": "Verificare che il messaggio agli agenti includa nome del file e tipo di errore (es. 'test_ non corrispondente in cifrario.py') e che i test vengano eseguiti correttamente per tutti i progetti.",
+   "id": "p001",
+   "stato": "nuova",
+   "ts": 1797767356.6,
+   "ciclo": "c001",
+   "fonti_testo": {
+    "E:4": "In 1 controlli respinti tutti i test eseguiti passavano: il controllo ha trovato piu' funzioni test_ nei file di quante unittest ne abbia eseguite, e il messaggio agli agenti non dice in quale file"
+   }
+  },
+  {
+   "tipo": "progetto",
+   "titolo": "Analisi statistica della complessità dei progetti",
+   "motivo": "Gli esiti mostrano variazione significativa nella durata e nei turni tra i progetti, suggerendo la necessità di un progetto che analizzi le caratteristiche quantitative dei compiti.",
+   "fonti": [
+    "E:1",
+    "E:5"
+   ],
+   "cartella": "stat_complessita",
+   "consegna": "Creare un progetto Python che analizzi i dati storici dei compiti per calcolare statistiche sulla complessità, come media turni e tempo di esecuzione. Il progetto deve includere:\n- Un modulo 'analisi.py' con funzioni: \n  - media_turni(progetti): calcola la media di turni per i progetti\n  - durata_media(progetti): calcola la durata media in secondi\n  - complessita(progetti): restituisce un punteggio complessità (es. somma turni * durata)\n- Un file 'test_analisi.py' con test unittest che verificano i valori calcolati per almeno 3 progetti.\nIl progetto deve essere eseguibile con python -m unittest.",
+   "id": "p002",
+   "stato": "nuova",
+   "ts": 1797767356.6,
+   "ciclo": "c001",
+   "fonti_testo": {
+    "E:1": "Turni: Architetto 11 (media 18 s), Coder 15 (media 141 s), Revisore 15 (media 64 s)",
+    "E:5": "Esiti dei compiti: result da Esecutivo 8, limite turni 2, signal da Selezione 1"
+   }
+  },
+  {
+   "tipo": "swarm",
+   "titolo": "Ottimizzazione del feedback in caso di loop del Revisore",
+   "motivo": "Il Revisore ha ripetuto lo stesso messaggio senza cambiare il workspace, causando un blocco del compito.",
+   "fonti": [
+    "E:6"
+   ],
+   "modifica": "Aggiungere una regola nell'area di controllo che rilevi quando il Revisore ripete lo stesso messaggio per piú di 3 turni consecutivi e invii un comando al Moderatore per interrompere il compito.",
+   "misura": "Verificare che, in caso di loop, il sistema invii un messaggio al Moderatore e non blocchi l'esecuzione del compito per più di 5 minuti.",
+   "id": "p003",
+   "stato": "nuova",
+   "ts": 1797767356.6,
+   "ciclo": "c001",
+   "fonti_testo": {
+    "E:6": "Selezione ha fermato 1 volte: loop: Revisore ripete lo stesso messaggio senza cambiare il workspace"
+   }
+  }
+ ],
+ "cycles": [
+  {
+   "ts": 1797767313.0,
+   "trigger": "moderatore",
+   "esito": "ok",
+   "proposte": 3,
+   "scartate": [],
+   "lette": 3,
+   "secondi": 43.6,
+   "tokens": 699,
+   "prompt_tokens": 1870,
+   "model": "qwen3-coder:30b",
+   "gross_j": 1836,
+   "id": "c001"
+  }
+ ]
+}

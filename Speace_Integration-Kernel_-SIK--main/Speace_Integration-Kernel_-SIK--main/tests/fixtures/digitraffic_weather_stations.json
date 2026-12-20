@@ -1,0 +1,105 @@
+{
+ "type": "FeatureCollection",
+ "dataUpdatedTime": "2026-12-08T08:00:00Z",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1001,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.6559,
+     60.2055,
+     0.0
+    ]
+   },
+   "properties": {
+    "id": 1001,
+    "name": "vt1_Espoo_Fixture",
+    "collectionStatus": "GATHERING",
+    "state": "OK",
+    "dataUpdatedTime": "2026-12-08T08:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1002,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.4651,
+     65.0121,
+     0.0
+    ]
+   },
+   "properties": {
+    "id": 1002,
+    "name": "vt4_Oulu_Fixture",
+    "collectionStatus": "GATHERING",
+    "state": "OK",
+    "dataUpdatedTime": "2026-12-08T08:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1003,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.4385,
+     60.1238,
+     0.0
+    ]
+   },
+   "properties": {
+    "id": 1003,
+    "name": "kt51_Kirkkonummi_Fixture",
+    "collectionStatus": "GATHERING",
+    "state": "OK",
+    "dataUpdatedTime": "2026-12-08T08:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1004,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.761,
+     61.4978,
+     0.0
+    ]
+   },
+   "properties": {
+    "id": 1004,
+    "name": "vt3_Removed_Fixture",
+    "collectionStatus": "REMOVED_TEMPORARILY",
+    "state": "OK",
+    "dataUpdatedTime": "2026-12-08T08:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "1005/../evil",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0,
+     60.0
+    ]
+   },
+   "properties": {
+    "name": "Bad Id Fixture",
+    "collectionStatus": "GATHERING"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": true,
+   "properties": {
+    "name": "Bool Id Fixture",
+    "collectionStatus": "GATHERING"
+   }
+  }
+ ]
+}

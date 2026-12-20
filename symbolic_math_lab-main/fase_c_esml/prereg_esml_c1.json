@@ -1,0 +1,127 @@
+{
+  "study_id": "PREREG-ESML-C1",
+  "study": "Evolutionary Symbolic Math Lab (Fase C): strategia di ricerca evoluta contro genoma iniziale, ricerca esaustiva e ricerca casuale a pari costo",
+  "stato": "congelata",
+  "congelata_il": "2026-12-05T14:39:57Z",
+  "protocollo": "PREREG_ESML_C1.md",
+  "parametri": {
+    "id": "PREREG-ESML-C1",
+    "distribuzione_iid": {
+      "nodi": [
+        5,
+        11
+      ],
+      "prob_unario": 0.3,
+      "terminali": [
+        0.35,
+        0.35,
+        0.2,
+        0.1
+      ],
+      "unari": [
+        0.25,
+        0.1,
+        0.2,
+        0.05,
+        0.4
+      ],
+      "binari": [
+        0.35,
+        0.2,
+        0.35,
+        0.1
+      ]
+    },
+    "distribuzione_alterata": {
+      "nodi": [
+        5,
+        11
+      ],
+      "prob_unario": 0.3,
+      "terminali": [
+        0.3,
+        0.3,
+        0.1,
+        0.3
+      ],
+      "unari": [
+        0.1,
+        0.3,
+        0.2,
+        0.35,
+        0.05
+      ],
+      "binari": [
+        0.15,
+        0.35,
+        0.15,
+        0.35
+      ]
+    },
+    "semi": {
+      "addestramento": 2026120501,
+      "prova_iid": 2026120502,
+      "prova_alterata": 2026120503,
+      "evoluzione": [
+        1101,
+        1102,
+        1103,
+        1104,
+        1105
+      ],
+      "ricerca_casuale": [
+        2201,
+        2202,
+        2203,
+        2204,
+        2205
+      ],
+      "permutazioni": 31337
+    },
+    "problemi_per_insieme": 60,
+    "budget_prova": 200000,
+    "evoluzione": {
+      "budget_addestramento": 20000,
+      "generazioni": 30,
+      "figli": 6,
+      "prob_mutazione": 0.15384615384615385
+    },
+    "permutazioni": 100000,
+    "alfa": 0.05
+  },
+  "costanti_motore": {
+    "punti": 200,
+    "punti_sonda": 24,
+    "eps": 1e-9,
+    "valore_max": 1000000,
+    "costo_min": 1,
+    "costo_max": 4,
+    "costo_iniziale": 2,
+    "livello_max": 64
+  },
+  "bracci": [
+    "A: genoma iniziale uniforme",
+    "B: ricerca esaustiva della Fase B entro il budget",
+    "C: genoma evoluto (1+λ), 5 corse",
+    "D: migliore fra genomi casuali a pari costo di apprendimento, 5 corse"
+  ],
+  "esito_primario": "recuperi funzionali in-domain sulla prova IID entro il budget",
+  "esiti_secondari": [
+    "equivalenza su [-3,3]^2",
+    "recupero sintattico",
+    "prova con distribuzione alterata",
+    "costi e pareggio"
+  ],
+  "unita_statistica": "problema di prova (60 per insieme); punteggio di C e D = frazione delle 5 corse",
+  "test": "scambio di segno appaiato sui 60 problemi, due code, correzione di Holm sui tre confronti, alfa 0,05",
+  "file_sha256": {
+    "src/core.js": "1adf2d5cdb13d7fff3132220a55f5b4df697b6b7f29c57aa22d4d4d5b8e87a05",
+    "src/engine.js": "2cea7164ac2e72ca6f8432a2292e49572c7c34573dca9b5d7d62030f37ea4db6",
+    "src/enginec.js": "a5fa3edd0c0c67218144500742534ab96740685d97a325ce0d44b99dad703337",
+    "src/config.js": "ca59ac7475609ed6f4894d4f9d5f31606a7aa0129a9270532ec0f806c8570215",
+    "run_c.js": "c93665ec93fd61fb6c074f2d6c65ca4c99da322d60b2fbabe39fb5b61226b5c7",
+    "load.js": "0412ead5e43fc771a54fff3c9eda3be995e08e947210c7cdd7ee5bbf413f8752",
+    "PREREG_ESML_C1.md": "d1f91d323709d5823bdf1c9e2ebccac77394dc002aae373b1bb0b43965d628d8"
+  },
+  "prereg_sha256": "2e081864df5430003b0b82697f4a26bd2734491ebfc31f28635391bb2e072925"
+}

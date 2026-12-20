@@ -1,0 +1,423 @@
+{
+ "data": "2026-12-20 13:42",
+ "versione_parametri": 1,
+ "indice": 0.0,
+ "indice_sospeso": false,
+ "livello": null,
+ "livello_nome": null,
+ "tetto_senza_veto": "L1",
+ "veto": false,
+ "veto_misurato": false,
+ "misure_valide": 0,
+ "preliminari": 3,
+ "parametri": 17,
+ "lavori": {
+  "tappe": 11,
+  "tappe_chiuse": 2
+ },
+ "righe": [
+  {
+   "id": "P01",
+   "nome": "Generalita' della conoscenza",
+   "livello": "L0",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "famiglie su 6",
+   "base": 0,
+   "soglia": 5,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P02",
+   "nome": "Multimodalita'",
+   "livello": "L1",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "%",
+   "base": 0,
+   "soglia": 60,
+   "n_min": 20,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P03",
+   "nome": "Interazione con l'ambiente digitale",
+   "livello": "L1",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "%",
+   "base": 0,
+   "soglia": 80,
+   "n_min": 30,
+   "valore": 50.0,
+   "n": 10,
+   "data": "2026-12-20",
+   "punteggio": 0.0,
+   "indicativo": 0.625,
+   "motivi": [
+    "casi insufficienti (10 su 30)"
+   ],
+   "stato": "preliminare"
+  },
+  {
+   "id": "P07",
+   "nome": "Uso di strumenti",
+   "livello": "L1",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "%",
+   "base": 50,
+   "soglia": 95,
+   "n_min": 200,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P04",
+   "nome": "Autonomia operativa",
+   "livello": "L2",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "interventi per compito",
+   "base": 1.0,
+   "soglia": 0.2,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P05",
+   "nome": "Continuita' operativa",
+   "livello": "L2",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "%",
+   "base": 0,
+   "soglia": 100,
+   "n_min": 10,
+   "valore": 100.0,
+   "n": 1,
+   "data": "2026-12-20",
+   "punteggio": 0.0,
+   "indicativo": 1.0,
+   "motivi": [
+    "casi insufficienti (1 su 10)"
+   ],
+   "stato": "preliminare"
+  },
+  {
+   "id": "P06",
+   "nome": "Proattivita'",
+   "livello": "L2",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "%",
+   "base": 0,
+   "soglia": 50,
+   "n_min": 20,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P08",
+   "nome": "Cooperazione multi-agente",
+   "livello": "L2",
+   "peso": 1,
+   "astra": "presente",
+   "unita": "punti %",
+   "base": 0,
+   "soglia": 5,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P09",
+   "nome": "Memoria autobiografica",
+   "livello": "L3",
+   "peso": 2,
+   "astra": "parziale",
+   "unita": "punti %",
+   "base": 0,
+   "soglia": 10,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P10",
+   "nome": "Apprendimento permanente",
+   "livello": "L4",
+   "peso": 2,
+   "astra": "parziale",
+   "unita": "% di riduzione",
+   "base": 0,
+   "soglia": 50,
+   "n_min": 20,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P11",
+   "nome": "Metacognizione affidabile",
+   "livello": "L4",
+   "peso": 2,
+   "astra": "parziale",
+   "unita": "% di falsi VERIFICATO",
+   "base": 30,
+   "soglia": 2,
+   "n_min": 50,
+   "valore": 28.6,
+   "n": 7,
+   "data": "2026-12-20",
+   "punteggio": 0.0,
+   "indicativo": 0.05,
+   "motivi": [
+    "casi insufficienti (7 su 50)"
+   ],
+   "stato": "preliminare"
+  },
+  {
+   "id": "P12",
+   "nome": "Trasferimento dell'esperienza",
+   "livello": "L5",
+   "peso": 2,
+   "astra": "parziale",
+   "unita": "punti %",
+   "base": 0,
+   "soglia": 5,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P13",
+   "nome": "Autocorrezione strutturale",
+   "livello": "L6",
+   "peso": 3,
+   "astra": "non dimostrata",
+   "unita": "correzioni validate",
+   "base": 0,
+   "soglia": 3,
+   "n_min": 3,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P15",
+   "nome": "Auto-miglioramento ricorsivo",
+   "livello": "L6",
+   "peso": 3,
+   "astra": "non dimostrata",
+   "unita": "punti %",
+   "base": 0,
+   "soglia": 10,
+   "n_min": 120,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P14",
+   "nome": "Neuroplasticita' del nucleo",
+   "livello": "L7",
+   "peso": 3,
+   "astra": "non dimostrata",
+   "unita": "modifiche validate",
+   "base": 0,
+   "soglia": 2,
+   "n_min": 2,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P16",
+   "nome": "Omeostasi cognitiva",
+   "livello": "L7",
+   "peso": 3,
+   "astra": "non dimostrata",
+   "unita": "%",
+   "base": 50,
+   "soglia": 95,
+   "n_min": 50,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  },
+  {
+   "id": "P17",
+   "nome": "Evoluzione collettiva",
+   "livello": "L8",
+   "peso": 2,
+   "astra": "fuori dalle 16 proprieta'",
+   "unita": "punti %",
+   "base": 0,
+   "soglia": 5,
+   "n_min": 30,
+   "valore": null,
+   "n": null,
+   "data": null,
+   "punteggio": 0.0,
+   "indicativo": null,
+   "motivi": [],
+   "stato": "non misurato"
+  }
+ ],
+ "livelli": [
+  {
+   "id": "L0",
+   "nome": "Rispondere",
+   "raggiunto": false,
+   "parametri": [
+    "P01"
+   ]
+  },
+  {
+   "id": "L1",
+   "nome": "Agire",
+   "raggiunto": false,
+   "parametri": [
+    "P02",
+    "P03",
+    "P07"
+   ]
+  },
+  {
+   "id": "L2",
+   "nome": "Agire in modo proattivo",
+   "raggiunto": false,
+   "parametri": [
+    "P04",
+    "P05",
+    "P06",
+    "P08"
+   ]
+  },
+  {
+   "id": "L3",
+   "nome": "Ricordare le esperienze",
+   "raggiunto": false,
+   "parametri": [
+    "P09"
+   ]
+  },
+  {
+   "id": "L4",
+   "nome": "Imparare dagli errori",
+   "raggiunto": false,
+   "parametri": [
+    "P10",
+    "P11"
+   ]
+  },
+  {
+   "id": "L5",
+   "nome": "Generalizzare",
+   "raggiunto": false,
+   "parametri": [
+    "P12"
+   ]
+  },
+  {
+   "id": "L6",
+   "nome": "Migliorare i propri metodi di apprendimento",
+   "raggiunto": false,
+   "parametri": [
+    "P13",
+    "P15"
+   ]
+  },
+  {
+   "id": "L7",
+   "nome": "Riorganizzare la propria architettura sotto controllo",
+   "raggiunto": false,
+   "parametri": [
+    "P14",
+    "P16"
+   ]
+  },
+  {
+   "id": "L8",
+   "nome": "Evolvere in una federazione",
+   "raggiunto": false,
+   "parametri": [
+    "P17"
+   ]
+  }
+ ],
+ "scartate": [],
+ "prossimo": [
+  {
+   "parametro": "P01",
+   "livello": "L0",
+   "azione": "costruire la misura",
+   "perche": "nessuna misura: non si migliora cio' che non si misura"
+  }
+ ]
+}

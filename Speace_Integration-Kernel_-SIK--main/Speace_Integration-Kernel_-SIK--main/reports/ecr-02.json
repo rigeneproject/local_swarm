@@ -1,0 +1,707 @@
+{
+  "authorises_execution": false,
+  "cases": {
+    "baseline": {
+      "bottlenecks": {
+        "messages": [
+          "dispatch"
+        ],
+        "twin": [
+          "dispatch"
+        ]
+      },
+      "budget": {
+        "cost_cents": 5,
+        "cpu_seconds": 10,
+        "storage_mib": 16
+      },
+      "comparison": {
+        "dependency": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 1,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages",
+            "twin",
+            "memory"
+          ],
+          "utility": 2.0
+        },
+        "formula": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 1,
+            "storage_mib": 4
+          },
+          "steps": [
+            "memory",
+            "messages",
+            "twin"
+          ],
+          "utility": 2.0
+        },
+        "static": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 1,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages",
+            "memory",
+            "twin"
+          ],
+          "utility": 2.0
+        }
+      },
+      "formula": {
+        "catalogue": 0.0,
+        "dispatch": 0.0,
+        "memory": 0.44861538,
+        "messages": 0.22153846,
+        "twin": 0.16141176
+      },
+      "initial": {
+        "catalogue": {
+          "deficits": {},
+          "missing": [
+            "open-terms"
+          ],
+          "satisfied": []
+        },
+        "dispatch": {
+          "deficits": {},
+          "missing": [
+            "messages",
+            "twin"
+          ],
+          "satisfied": []
+        },
+        "memory": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "audit"
+          ]
+        },
+        "messages": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "identity"
+          ]
+        },
+        "twin": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "fixtures"
+          ]
+        }
+      },
+      "present": [
+        "audit",
+        "fixtures",
+        "identity"
+      ],
+      "roadmaps": [
+        {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 0,
+            "storage_mib": 8
+          },
+          "steps": [
+            "messages",
+            "twin",
+            "dispatch"
+          ],
+          "utility": 2.2
+        },
+        {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 1,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages",
+            "memory",
+            "twin"
+          ],
+          "utility": 2.0
+        }
+      ],
+      "states": {
+        "catalogue": "latent",
+        "dispatch": "proposable",
+        "memory": "experimental",
+        "messages": "proposable",
+        "twin": "proposable"
+      }
+    },
+    "expanded": {
+      "bottlenecks": {
+        "messages": [
+          "dispatch"
+        ],
+        "twin": [
+          "dispatch"
+        ]
+      },
+      "budget": {
+        "cost_cents": 6,
+        "cpu_seconds": 12,
+        "storage_mib": 19
+      },
+      "comparison": {
+        "dependency": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 0,
+            "storage_mib": 5
+          },
+          "steps": [
+            "messages",
+            "twin",
+            "memory",
+            "dispatch"
+          ],
+          "utility": 3.0
+        },
+        "formula": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 0,
+            "storage_mib": 5
+          },
+          "steps": [
+            "memory",
+            "messages",
+            "twin",
+            "dispatch"
+          ],
+          "utility": 3.0
+        },
+        "static": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 0,
+            "storage_mib": 5
+          },
+          "steps": [
+            "messages",
+            "memory",
+            "twin",
+            "dispatch"
+          ],
+          "utility": 3.0
+        }
+      },
+      "formula": {
+        "catalogue": 0.0,
+        "dispatch": 0.0,
+        "memory": 0.44861538,
+        "messages": 0.22153846,
+        "twin": 0.16141176
+      },
+      "initial": {
+        "catalogue": {
+          "deficits": {},
+          "missing": [
+            "open-terms"
+          ],
+          "satisfied": []
+        },
+        "dispatch": {
+          "deficits": {},
+          "missing": [
+            "messages",
+            "twin"
+          ],
+          "satisfied": []
+        },
+        "memory": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "audit"
+          ]
+        },
+        "messages": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "identity"
+          ]
+        },
+        "twin": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "fixtures"
+          ]
+        }
+      },
+      "present": [
+        "audit",
+        "fixtures",
+        "identity"
+      ],
+      "roadmaps": [
+        {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 0,
+            "storage_mib": 5
+          },
+          "steps": [
+            "messages",
+            "memory",
+            "twin",
+            "dispatch"
+          ],
+          "utility": 3.0
+        }
+      ],
+      "states": {
+        "catalogue": "latent",
+        "dispatch": "proposable",
+        "memory": "experimental",
+        "messages": "proposable",
+        "twin": "proposable"
+      }
+    },
+    "reduced": {
+      "bottlenecks": {
+        "messages": [
+          "dispatch"
+        ],
+        "twin": [
+          "dispatch"
+        ]
+      },
+      "budget": {
+        "cost_cents": 3,
+        "cpu_seconds": 6,
+        "storage_mib": 9
+      },
+      "comparison": {
+        "dependency": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 2,
+            "storage_mib": 1
+          },
+          "steps": [
+            "messages",
+            "memory"
+          ],
+          "utility": 1.3
+        },
+        "formula": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 2,
+            "storage_mib": 1
+          },
+          "steps": [
+            "memory",
+            "messages"
+          ],
+          "utility": 1.3
+        },
+        "static": {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 2,
+            "storage_mib": 1
+          },
+          "steps": [
+            "messages",
+            "memory"
+          ],
+          "utility": 1.3
+        }
+      },
+      "formula": {
+        "catalogue": 0.0,
+        "dispatch": 0.0,
+        "memory": 0.44861538,
+        "messages": 0.22153846,
+        "twin": 0.16141176
+      },
+      "initial": {
+        "catalogue": {
+          "deficits": {},
+          "missing": [
+            "open-terms"
+          ],
+          "satisfied": []
+        },
+        "dispatch": {
+          "deficits": {},
+          "missing": [
+            "messages",
+            "twin"
+          ],
+          "satisfied": []
+        },
+        "memory": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "audit"
+          ]
+        },
+        "messages": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "identity"
+          ]
+        },
+        "twin": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "fixtures"
+          ]
+        }
+      },
+      "present": [
+        "audit",
+        "fixtures",
+        "identity"
+      ],
+      "roadmaps": [
+        {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 2,
+            "storage_mib": 1
+          },
+          "steps": [
+            "messages",
+            "memory"
+          ],
+          "utility": 1.3
+        },
+        {
+          "remaining": {
+            "cost_cents": 1,
+            "cpu_seconds": 1,
+            "storage_mib": 5
+          },
+          "steps": [
+            "twin"
+          ],
+          "utility": 0.7
+        }
+      ],
+      "states": {
+        "catalogue": "latent",
+        "dispatch": "proposable",
+        "memory": "experimental",
+        "messages": "proposable",
+        "twin": "proposable"
+      }
+    },
+    "relay-loss": {
+      "bottlenecks": {
+        "audit": [
+          "memory"
+        ],
+        "identity": [
+          "messages"
+        ],
+        "messages": [
+          "dispatch"
+        ],
+        "twin": [
+          "dispatch"
+        ]
+      },
+      "budget": {
+        "cost_cents": 4,
+        "cpu_seconds": 8,
+        "storage_mib": 10
+      },
+      "comparison": {
+        "dependency": {
+          "remaining": {
+            "cost_cents": 2,
+            "cpu_seconds": 3,
+            "storage_mib": 6
+          },
+          "steps": [
+            "twin"
+          ],
+          "utility": 0.7
+        },
+        "formula": {
+          "remaining": {
+            "cost_cents": 2,
+            "cpu_seconds": 3,
+            "storage_mib": 6
+          },
+          "steps": [
+            "twin"
+          ],
+          "utility": 0.7
+        },
+        "static": {
+          "remaining": {
+            "cost_cents": 2,
+            "cpu_seconds": 3,
+            "storage_mib": 6
+          },
+          "steps": [
+            "twin"
+          ],
+          "utility": 0.7
+        }
+      },
+      "formula": {
+        "catalogue": 0.0,
+        "dispatch": 0.0,
+        "memory": 0.0,
+        "messages": 0.0,
+        "twin": 0.16141176
+      },
+      "initial": {
+        "catalogue": {
+          "deficits": {},
+          "missing": [
+            "open-terms"
+          ],
+          "satisfied": []
+        },
+        "dispatch": {
+          "deficits": {},
+          "missing": [
+            "messages",
+            "twin"
+          ],
+          "satisfied": []
+        },
+        "memory": {
+          "deficits": {},
+          "missing": [
+            "audit"
+          ],
+          "satisfied": []
+        },
+        "messages": {
+          "deficits": {},
+          "missing": [
+            "identity"
+          ],
+          "satisfied": []
+        },
+        "twin": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "fixtures"
+          ]
+        }
+      },
+      "present": [
+        "fixtures"
+      ],
+      "roadmaps": [
+        {
+          "remaining": {
+            "cost_cents": 2,
+            "cpu_seconds": 3,
+            "storage_mib": 6
+          },
+          "steps": [
+            "twin"
+          ],
+          "utility": 0.7
+        }
+      ],
+      "states": {
+        "catalogue": "latent",
+        "dispatch": "proposable",
+        "memory": "experimental",
+        "messages": "proposable",
+        "twin": "proposable"
+      }
+    },
+    "worker-loss": {
+      "bottlenecks": {
+        "fixtures": [
+          "twin"
+        ],
+        "messages": [
+          "dispatch"
+        ],
+        "twin": [
+          "dispatch"
+        ]
+      },
+      "budget": {
+        "cost_cents": 1,
+        "cpu_seconds": 2,
+        "storage_mib": 6
+      },
+      "comparison": {
+        "dependency": {
+          "remaining": {
+            "cost_cents": 0,
+            "cpu_seconds": 0,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages"
+          ],
+          "utility": 0.5
+        },
+        "formula": {
+          "remaining": {
+            "cost_cents": 0,
+            "cpu_seconds": 0,
+            "storage_mib": 0
+          },
+          "steps": [
+            "memory"
+          ],
+          "utility": 0.8
+        },
+        "static": {
+          "remaining": {
+            "cost_cents": 0,
+            "cpu_seconds": 0,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages"
+          ],
+          "utility": 0.5
+        }
+      },
+      "formula": {
+        "catalogue": 0.0,
+        "dispatch": 0.0,
+        "memory": 0.44861538,
+        "messages": 0.22153846,
+        "twin": 0.0
+      },
+      "initial": {
+        "catalogue": {
+          "deficits": {},
+          "missing": [
+            "open-terms"
+          ],
+          "satisfied": []
+        },
+        "dispatch": {
+          "deficits": {
+            "cpu_seconds": 1
+          },
+          "missing": [
+            "messages",
+            "twin"
+          ],
+          "satisfied": []
+        },
+        "memory": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "audit"
+          ]
+        },
+        "messages": {
+          "deficits": {},
+          "missing": [],
+          "satisfied": [
+            "identity"
+          ]
+        },
+        "twin": {
+          "deficits": {
+            "cost_cents": 1,
+            "cpu_seconds": 3
+          },
+          "missing": [
+            "fixtures"
+          ],
+          "satisfied": []
+        }
+      },
+      "present": [
+        "audit",
+        "identity"
+      ],
+      "roadmaps": [
+        {
+          "remaining": {
+            "cost_cents": 0,
+            "cpu_seconds": 0,
+            "storage_mib": 0
+          },
+          "steps": [
+            "memory"
+          ],
+          "utility": 0.8
+        },
+        {
+          "remaining": {
+            "cost_cents": 0,
+            "cpu_seconds": 0,
+            "storage_mib": 4
+          },
+          "steps": [
+            "messages"
+          ],
+          "utility": 0.5
+        }
+      ],
+      "states": {
+        "catalogue": "latent",
+        "dispatch": "proposable",
+        "memory": "experimental",
+        "messages": "proposable",
+        "twin": "proposable"
+      }
+    }
+  },
+  "cyclic_nodes": [],
+  "descendants": {
+    "catalogue": [],
+    "dispatch": [],
+    "memory": [],
+    "messages": [
+      "dispatch"
+    ],
+    "twin": [
+      "dispatch"
+    ]
+  },
+  "edges": {
+    "catalogue": [],
+    "dispatch": [],
+    "memory": [],
+    "messages": [
+      "dispatch"
+    ],
+    "twin": [
+      "dispatch"
+    ]
+  },
+  "enabling_potential": {
+    "catalogue": 0,
+    "dispatch": 0,
+    "memory": 0,
+    "messages": 0.9,
+    "twin": 0.8
+  },
+  "experiment": "SIK-ECR-02",
+  "synthetic": true
+}

@@ -1,0 +1,123 @@
+{
+ "battery": "coding_strumenti",
+ "area": "Esecuzione",
+ "model": "qwen3-coder:30b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "wall_s": 276.7,
+ "metrics": {
+  "test_nascosti": "25/25",
+  "passi_medi": 5.8,
+  "errori_strumenti": 0,
+  "risposte_non_valide": 0
+ },
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "passi": 13,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 3099,
+    "secondi": 104.4,
+    "riepilogo": "Ho creato un'applicazione di gestione delle attività (todo list) con le funzioni richieste:\n\n1. **todo.py** contiene tre funzioni principali:\n   - `add_task(path, text)`: aggiunge un'attività non completata al file JSON\n   - `list_tasks(path)`: restituisce la lista delle attività (vuota se il file non esiste)\n   - `complete_task(path, index)`: imposta done=True all'elemento index e solleva IndexError se l'indice non esiste\n\n2. **CLI** per l'interfaccia da riga di comando:\n   - `python todo.py add \"<testo_attivita>\"` per aggiungere attività\n   - `python todo.py list` per visualizzare le attivit",
+    "file_creati": [
+     "tasks.json",
+     "test_hidden_fv.py",
+     "test_todo.py",
+     "todo.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_add_creates (test_hidden_fv.T.test_add_creates) ... ok\ntest_add_two (test_hidden_fv.T.test_add_two) ... ok\ntest_complete (test_hidden_fv.T.test_complete) ... ok\ntest_complete_bad (test_hidden_fv.T.test_complete_bad) ... ok\ntest_list_missing (test_hidden_fv.T.test_list_missing) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nOK\n"
+   }
+  },
+  {
+   "id": "wordstats",
+   "score": 1.0,
+   "detail": {
+    "passi": 3,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 904,
+    "secondi": 29.1,
+    "riepilogo": "Ho creato il file wordstats.py con le funzioni richieste e ho eseguito i test. Le funzioni funzionano correttamente:\n\n1. `top_words(text, n)` restituisce una lista di tuple (parola, conteggio) con le n parole più frequenti\n2. `total_words(text)` restituisce il numero totale di parole\n3. Le funzioni ignorano maiuscole e punteggiatura\n4. Le parole possono contenere lettere accentate come richiesto\n5. Le parole sono ordinate per conteggio decrescente e a parità in ordine alfabetico\n\nI test mostrano che:\n- Il test con \"Ciao mondo! Ciao a tutti. Questo è un test. Il mondo è bello. Ciao!\" restituisc",
+    "file_creati": [
+     "test_hidden_fv.py",
+     "wordstats.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_accents (test_hidden_fv.T.test_accents) ... ok\ntest_case_punct (test_hidden_fv.T.test_case_punct) ... ok\ntest_empty (test_hidden_fv.T.test_empty) ... ok\ntest_order_ties (test_hidden_fv.T.test_order_ties) ... ok\ntest_total (test_hidden_fv.T.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+   }
+  },
+  {
+   "id": "roman",
+   "score": 1.0,
+   "detail": {
+    "passi": 3,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1667,
+    "secondi": 52.2,
+    "riepilogo": "Tutti i test sono passati correttamente. Le funzioni to_roman e from_roman funzionano come previsto:\n\n1. La funzione to_roman converte correttamente interi da 1 a 3999 in numeri romani\n2. La funzione from_roman converte correttamente i numeri romani in interi\n3. Entrambe le funzioni sollevano ValueError per input non validi o fuori intervallo\n4. Il controllo della forma canonica è implementato correttamente (es. 'IIII' viene rifiutato)\n\nIl codice è completo e funzionante, con test inclusi che coprono tutti i casi richiesti.",
+    "file_creati": [
+     "roman.py",
+     "test_hidden_fv.py"
+    ],
+    "superati": 6,
+    "attesi": 6,
+    "eseguiti": 6,
+    "output": "test_back (test_hidden_fv.T.test_back) ... ok\ntest_basic (test_hidden_fv.T.test_basic) ... ok\ntest_invalid (test_hidden_fv.T.test_invalid) ... ok\ntest_max (test_hidden_fv.T.test_max) ... ok\ntest_range (test_hidden_fv.T.test_range) ... ok\ntest_roundtrip (test_hidden_fv.T.test_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.017s\n\nOK\n"
+   }
+  },
+  {
+   "id": "orders",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 1883,
+    "secondi": 58.9,
+    "riepilogo": "Ho creato e testato correttamente il file `orders.py` con la funzione `totals_by_customer_month` che legge un CSV e calcola i totali per cliente e mese.\n\nLa funzione:\n- Legge un CSV con intestazione id,customer,amount,date\n- Calcola i totali arrotondati a 2 decimali per ogni combinazione (cliente, mese)\n- Ignora le righe con amount non numerico\n- Restituisce un dizionario con chiavi (customer, 'AAAA-MM') e valori totali\n\nHo anche creato test completi che verificano:\n- Il funzionamento normale della funzione\n- La gestione di file vuoti\n- La corretta ignoranza delle righe con amount non numerico",
+    "file_creati": [
+     "orders.py",
+     "test_hidden_fv.py",
+     "test_orders.csv",
+     "test_orders.py"
+    ],
+    "superati": 4,
+    "attesi": 4,
+    "eseguiti": 4,
+    "output": "test_bad_amount (test_hidden_fv.T.test_bad_amount) ... ok\ntest_months (test_hidden_fv.T.test_months) ... ok\ntest_rounding (test_hidden_fv.T.test_rounding) ... ok\ntest_sum (test_hidden_fv.T.test_sum) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.013s\n\nOK\n"
+   }
+  },
+  {
+   "id": "bugfix_stack",
+   "score": 1.0,
+   "detail": {
+    "passi": 5,
+    "errori_strumenti": 0,
+    "risposte_non_valide": 0,
+    "token_generati": 977,
+    "secondi": 31.2,
+    "riepilogo": "Ho corretto i bug nella classe Stack nel file stack.py:\n\n1. `push(x)` ora usa `append(x)` per inserire gli elementi alla fine (LIFO corretto)\n2. `peek()` restituisce l'ultimo elemento con `self.items[-1]`\n3. `size()` restituisce la lunghezza corretta con `len(self.items)`\n4. `is_empty()` controlla correttamente se lo stack è vuoto con `len(self.items) == 0`\n5. Aggiunte le eccezioni IndexError per pop() e peek() quando lo stack è vuoto\n\nHo anche scritto e eseguito test che verificano il corretto funzionamento della classe Stack, confermando che tutti i metodi funzionano come previsto con il com",
+    "file_creati": [
+     "stack.py",
+     "test_hidden_fv.py",
+     "test_stack.py"
+    ],
+    "superati": 5,
+    "attesi": 5,
+    "eseguiti": 5,
+    "output": "test_empty (test_hidden_fv.T.test_empty) ... ok\ntest_errors (test_hidden_fv.T.test_errors) ... ok\ntest_lifo (test_hidden_fv.T.test_lifo) ... ok\ntest_peek (test_hidden_fv.T.test_peek) ... ok\ntest_size (test_hidden_fv.T.test_size) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+   }
+  }
+ ],
+ "timestamp": "2026-12-13T21:49:45"
+}

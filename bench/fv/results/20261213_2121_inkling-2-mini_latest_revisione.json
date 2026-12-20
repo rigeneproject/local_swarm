@@ -1,0 +1,46 @@
+{
+ "battery": "revisione",
+ "area": "Cervelletto",
+ "model": "inkling-2-mini:latest",
+ "think": false,
+ "score": 0.889,
+ "passed": true,
+ "metrics": {
+  "json_valido": false,
+  "bug_trovati": 8,
+  "falsi_allarmi": 0,
+  "recall": 0.8,
+  "precisione": 1.0,
+  "mancati": [
+   "last_n",
+   "save_report"
+  ]
+ },
+ "wall_s": 222.1,
+ "cases": [
+  {
+   "id": "ordini_10bug",
+   "score": 0.888888888888889,
+   "detail": {
+    "json_valido": false,
+    "bug_trovati": 8,
+    "bug_totali": 10,
+    "falsi_allarmi": 0,
+    "mancati": [
+     "last_n",
+     "save_report"
+    ],
+    "recall": 0.8,
+    "precisione": 1.0
+   },
+   "output": "[{\"riga\": 14, \"problema\": \"range(1, len(orders)) salta il primo ordine; deve essere range(len(orders))\"}, {\"riga\": 21, \"problema\": \"is_even restituisce True per i numeri dispari; la condizione va invertita (n % 2 == 0)\"}, {\"riga\": 26, \"problema\": \"default mutabile tags=[]; deve essere None con creazione di una lista nuova\"}, {\"riga\": 35, \"problema\": \"while i <= len(items) causa IndexError quando target assente; deve essere i < len(items)\"}, {\"riga\": 44, \"problema\": \"formato strptime sbagliato per AAAA-MM-GG; deve essere \\\"%Y-%m-%d\\\"\"}, {\"riga\": 56, \"problema\": \"moltiplica per 10 invece di 100; la percentuale va da 0 a 100\"}, {\"riga\": 61, \"problema\": \"'or True' rende la funzione sempre True; deve restituire solo user.get(\\\"is_admin\\\", False)\"}, {\"riga\": 77, \"problema\": \"confronto stringa con 'is' invece di '==",
+   "gen_tps": 9.4,
+   "wall_s": 222.1,
+   "gen_tokens": 2048,
+   "thinking_chars": 0,
+   "done_reason": "length"
+  }
+ ],
+ "timestamp": "2026-12-13T23:01:50",
+ "rescored": true
+}

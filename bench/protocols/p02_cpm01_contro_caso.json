@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "nome": "p02_cpm01_contro_caso",
+  "scopo": "Controllo casuale a pari costo (F2-14): il modello che CPM01 propone per il Coder (area Esecuzione) e' meglio di un modello scelto a caso fra i candidati, con lo stesso numero di prove? CPM01 e' in osservazione: prima di fidarsi del suo parere serve sapere se batte il caso.",
+  "ipotesi": "H0: la scelta di CPM01 riesce quanto una scelta a caso fra i candidati. H1 (due code): riesce di piu' oppure di meno.",
+  "tipo": "prova in differita (F2-09): stesso compito registrato, stesso piano dell'Architetto, solo il Coder cambia. Tabella completa: in ogni blocco ogni compito e' eseguito una volta con ogni candidato; la politica e il caso si valutano sulle stesse prove.",
+  "area": "Esecuzione",
+  "varianti": {"A": "qwen3-coder:30b", "B": "glm-4.7-flash:latest"},
+  "compiti": ["1fb7660a6ac5", "51cc7a74dcb2"],
+  "blocchi": 12,
+  "seme": 1219,
+  "unita": "compito in un blocco (24 unita'): per ogni unita' l'esito di ogni candidato",
+  "primario": "controllo_casuale",
+  "controllo_casuale": {
+    "primaria": "primo_turno",
+    "politiche": {
+      "primo_turno": {"tipo": "cpm01", "caricato": "qwen3-coder:30b", "nota": "situazione reale del primo turno del Coder: e' appena passato l'Architetto, in memoria c'e' qwen3-coder"},
+      "correzione": {"tipo": "cpm01", "caricato": "glm-4.7-flash:latest", "nota": "situazione reale di un turno di correzione del Coder: e' appena passato il Revisore, in memoria c'e' glm"}
+    },
+    "scelta": "il parere di CPM01 si calcola alla registrazione su una copia della memoria fatta in quel momento, e resta scritto nel registro: non puo' dipendere dai dati di questa campagna",
+    "controllo": "per ogni unita' un candidato estratto a caso, uniforme e indipendente; distribuzione esatta dei successi",
+    "pari_costo": "politica e caso usano una prova per unita'; si riportano joule netti totali, joule per successo e punto di pareggio"
+  },
+  "esito_primario": "verdetto del controllo dei test (TestGate) sulla copia isolata",
+  "misure_secondarie": ["confronto A-B con la regola di p01 (McNemar esatto a due code, test esatto dei segni sui joule netti)", "joule netti e secondi per prova", "joule per successo della politica e del caso", "punto di pareggio del costo delle prove F2-09"],
+  "soglie": {"alfa": 0.05, "diff_min_esito": 0.3, "rapporto_energia_max": 0.8},
+  "regola": "Test esatto contro la scelta a caso, due code con alfa 0,05 (0,025 per coda). La politica primaria (primo_turno) e' 'meglio del caso' se P(caso >= politica) < 0,025, 'peggio del caso' se P(caso <= politica) < 0,025, altrimenti 'non distinguibile dal caso'. La politica 'correzione' e' descrittiva: con due candidati, se sceglie il modello opposto il suo test e' lo specchio del primario, non un secondo test indipendente, e non si corregge con Holm. Il confronto A-B e' secondario. Punto di pareggio = costo delle prove di apprendimento F2-09 diviso (joule per successo del caso meno joule per successo della politica); 'mai' se la politica non costa meno per successo. Nessun cambio di configurazione deriva da questa campagna: CPM01 resta in osservazione e la decisione resta del Moderatore.",
+  "previsioni": "Scritte prima delle misure, dal pilota p01 (solo A 0,6; solo B 0,1; entrambi 0,1; nessuno 0,2). 1) primo_turno: CPM01 sceglie A (qwen3-coder) e risulta 'meglio del caso', con probabilita' circa 85%. 2) correzione: se CPM01 sceglie B (glm), risulta 'peggio del caso' con la stessa probabilita' (test speculare). 3) Tasso di successo di A intorno al 70%, di B intorno al 20%. 4) Energia netta: nessuna differenza dimostrata fra A e B. 5) Il punto di pareggio della politica A contro il caso e' dell'ordine di 10 successi.",
+  "potenza": "Stimata per simulazione (4000 repliche) con le frequenze del pilota p01, a 0,025 per coda: 0,85 con 24 unita' (0,75 con 20; 0,63 con 16; 0,35 con 10). Per questo 12 blocchi.",
+  "limiti_noti": "Due soli compiti distinti ripetuti in 12 blocchi: le unita' non sono indipendenti e il risultato vale per questi due compiti, non per i compiti in generale. Con due candidati il controllo casuale coincide con il test dei segni a una coda sul confronto A-B: e' una replica confermativa di p01 con piu' potenza e sorgenti congelati, non un'informazione indipendente da quel confronto. Nelle prove in differita il Coder non puo' eseguire i test e correggersi, quindi i tassi sono piu' bassi che nei compiti reali. I dati di p01 sono serviti a scegliere il numero di blocchi e a scrivere le previsioni; l'analisi usa solo le prove nuove. Ollama puo' aggiornarsi da solo: la versione e' scritta su ogni riga, l'impronta dei modelli e' congelata.",
+  "sorgenti": [
+    "bench/campaign.py",
+    "bench/explore.py",
+    "swarm/core/__init__.py",
+    "swarm/core/advisor.py",
+    "swarm/core/campaign.py",
+    "swarm/core/energy.py",
+    "swarm/core/explore.py",
+    "swarm/core/homeostasis.py",
+    "swarm/core/snapshot.py",
+    "swarm/core/stats.py",
+    "swarm/core/testgate.py",
+    "swarm/monitor.py",
+    "swarm/tools.py",
+    "swarm/vendor/cpm01/cpm.py"
+  ]
+}

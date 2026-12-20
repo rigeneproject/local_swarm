@@ -1,0 +1,5 @@
+This is a sample text file for testing the word statistics program.
+The program should count words and ignore punctuation and capitalization.
+This is a test file with some repeated words like test, file, and word.
+Another line with more words to analyze.
+Testing, testing, one, two, three, four, five.

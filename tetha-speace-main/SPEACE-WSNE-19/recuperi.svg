@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="436" viewBox="0 0 1060 436">
+  <rect x="0" y="0" width="1060" height="436" fill="#f5f8fa" rx="3" />
+  <text x="34" y="46" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700">Energia e precisione dei recuperi</text>
+  <text x="34" y="78" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400">RTX 3060 Laptop   /   4 stati di verifica   /   144 visite per strategia   /   valori medi</text>
+  <text x="221" y="130" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Energia GPU (J)</text>
+  <text x="652" y="130" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Errore quadratico medio</text>
+  <text x="34" y="177" fill="#466881" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">24 passi</text>
+  <rect x="221" y="158" width="298.73841666666664" height="24" fill="#466881" rx="3" />
+  <text x="530.7384166666666" y="177" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">1,052</text>
+  <rect x="652" y="158" width="86.30704952065571" height="24" fill="#466881" rx="3" />
+  <text x="749.3070495206557" y="177" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,00320</text>
+  <text x="34" y="231" fill="#007866" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">AUTO</text>
+  <rect x="221" y="212" width="175.19644444444447" height="24" fill="#007866" rx="3" />
+  <text x="407.19644444444447" y="231" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,617</text>
+  <rect x="652" y="212" width="131.03734725518734" height="24" fill="#007866" rx="3" />
+  <text x="794.0373472551873" y="231" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,00485</text>
+  <text x="34" y="285" fill="#aa502b" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">SIMPLE</text>
+  <rect x="221" y="266" width="169.09044444444444" height="24" fill="#aa502b" rx="3" />
+  <text x="401.0904444444444" y="285" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,595</text>
+  <rect x="652" y="266" width="267.78778071638953" height="24" fill="#aa502b" rx="3" />
+  <text x="930.7877807163895" y="285" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,00992</text>
+  <text x="34" y="339" fill="#aa502b" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Punteggio CPM</text>
+  <rect x="221" y="320" width="170.4512777777778" height="24" fill="#aa502b" rx="3" />
+  <text x="402.4512777777778" y="339" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,600</text>
+  <rect x="652" y="320" width="251.00746925454587" height="24" fill="#aa502b" rx="3" />
+  <text x="914.0074692545459" y="339" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">0,00930</text>
+  <line x1="873.3070495206557" y1="143" x2="873.3070495206557" y2="362" stroke="#142f48" stroke-width="2" stroke-linecap="round" />
+  <text x="34" y="401" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Valori più bassi sono preferibili su entrambi gli assi.</text>
+  <text x="652" y="401" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Linea scura  ·  limite di errore 0,00820</text>
+</svg>

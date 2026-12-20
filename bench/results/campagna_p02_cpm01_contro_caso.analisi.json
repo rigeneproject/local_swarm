@@ -1,0 +1,71 @@
+{
+  "protocollo": "p02_cpm01_contro_caso",
+  "protocollo_sha256": "a8eb06ef8b43c02fe7b258f03b20f77870c934a8a5fc45e5aa49d8768b1cce29",
+  "blocchi_completi": 12,
+  "blocchi_mancanti": [],
+  "coppie": 24,
+  "compiti_distinti": 2,
+  "esito": {
+    "n": 24,
+    "a_ok": 14,
+    "b_ok": 3,
+    "solo_a": 13,
+    "solo_b": 2,
+    "diff": -0.458,
+    "p": 0.0074
+  },
+  "energia_netta_j": {
+    "n": 24,
+    "mediana_a": 2460.2,
+    "mediana_b": 3206.9,
+    "media_diff": 678.9,
+    "rapporto_mediane": 1.303,
+    "p": 0.2519,
+    "esatto": false
+  },
+  "secondi": {
+    "n": 24,
+    "mediana_a": 64.1,
+    "mediana_b": 81.2,
+    "media_diff": 13.6,
+    "rapporto_mediane": 1.268,
+    "p": 0.257,
+    "esatto": false
+  },
+  "potenza": "servono almeno 6 coppie discordanti nello stesso verso per p < 0.05",
+  "decisione": "politica primo_turno (A): meglio del caso",
+  "regola": "Test esatto contro la scelta a caso, due code con alfa 0,05 (0,025 per coda). La politica primaria (primo_turno) e' 'meglio del caso' se P(caso >= politica) < 0,025, 'peggio del caso' se P(caso <= politica) < 0,025, altrimenti 'non distinguibile dal caso'. La politica 'correzione' e' descrittiva: con due candidati, se sceglie il modello opposto il suo test e' lo specchio del primario, non un secondo test indipendente, e non si corregge con Holm. Il confronto A-B e' secondario. Punto di pareggio = costo delle prove di apprendimento F2-09 diviso (joule per successo del caso meno joule per successo della politica); 'mai' se la politica non costa meno per successo. Nessun cambio di configurazione deriva da questa campagna: CPM01 resta in osservazione e la decisione resta del Moderatore.",
+  "controllo_casuale": {
+    "primo_turno": {
+      "n": 24,
+      "politica_ok": 14,
+      "caso_atteso": 8.5,
+      "p_sopra": 0.0037,
+      "p_sotto": 0.9995,
+      "scelta": "A",
+      "primaria": true,
+      "politica_j": 74583,
+      "caso_j_atteso": 82730,
+      "j_per_successo_politica": 5327,
+      "j_per_successo_caso": 9733,
+      "pareggio_successi": 9.3,
+      "esito": "meglio del caso"
+    },
+    "correzione": {
+      "n": 24,
+      "politica_ok": 3,
+      "caso_atteso": 8.5,
+      "p_sopra": 0.9995,
+      "p_sotto": 0.0037,
+      "scelta": "B",
+      "primaria": false,
+      "politica_j": 90877,
+      "caso_j_atteso": 82730,
+      "j_per_successo_politica": 30292,
+      "j_per_successo_caso": 9733,
+      "pareggio_successi": null,
+      "esito": "peggio del caso"
+    }
+  },
+  "confronto_secondario": "A migliore"
+}

@@ -1,0 +1,218 @@
+{
+ "fixture_pages": [
+  {
+   "@iot.count": 5,
+   "@iot.nextLink": "https://iot.hamburg.de/v1.1/Things?$skip=3&$top=3",
+   "value": [
+    {
+     "@iot.id": 101,
+     "name": "Fixture Ladestation Rathaus",
+     "description": "Ladestation",
+     "properties": {
+      "assetID": "A101"
+     },
+     "Locations": [
+      {
+       "location": {
+        "type": "Point",
+        "coordinates": [
+         9.993,
+         53.5503
+        ]
+       }
+      }
+     ],
+     "Datastreams": [
+      {
+       "name": "E-Ladepunkt 0",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      },
+      {
+       "name": "E-Ladepunkt 1",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      }
+     ]
+    },
+    {
+     "@iot.id": 102,
+     "name": "Fixture Ladestation Hafen",
+     "description": "Ladestation",
+     "properties": {
+      "assetID": "A102"
+     },
+     "Locations": [
+      {
+       "location": {
+        "type": "Point",
+        "coordinates": [
+         9.9661,
+         53.5432
+        ]
+       }
+      }
+     ],
+     "Datastreams": [
+      {
+       "name": "E-Ladepunkt 0",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      },
+      {
+       "name": "E-Ladepunkt 1",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      }
+     ]
+    },
+    {
+     "@iot.id": 103,
+     "name": "Fixture Private Wallbox Secretname",
+     "description": "Ladestation",
+     "properties": {
+      "note": "privat"
+     },
+     "Locations": [
+      {
+       "location": {
+        "type": "Point",
+        "coordinates": [
+         10.0101,
+         53.5701
+        ]
+       }
+      }
+     ],
+     "Datastreams": [
+      {
+       "name": "E-Ladepunkt 0",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@iot.nextLink": "https://elsewhere.example/v1.1/Things?$skip=6",
+   "value": [
+    {
+     "@iot.id": 104,
+     "name": "Fixture Ladestation Altona",
+     "description": "Ladestation",
+     "properties": {
+      "assetID": "A104"
+     },
+     "Locations": [
+      {
+       "location": {
+        "type": "Point",
+        "coordinates": [
+         9.9352,
+         53.5509
+        ]
+       }
+      }
+     ],
+     "Datastreams": [
+      {
+       "name": "E-Ladepunkt 0",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      },
+      {
+       "name": "E-Ladepunkt 1",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      }
+     ]
+    },
+    {
+     "@iot.id": "1)/../../evil",
+     "name": "Fixture Bad Id"
+    }
+   ]
+  },
+  {
+   "value": [
+    {
+     "@iot.id": 999,
+     "name": "Fixture Never Fetched",
+     "description": "Ladestation",
+     "properties": {
+      "assetID": "A999"
+     },
+     "Locations": [
+      {
+       "location": {
+        "type": "Point",
+        "coordinates": [
+         10.1,
+         53.6
+        ]
+       }
+      }
+     ],
+     "Datastreams": [
+      {
+       "name": "E-Ladepunkt 0",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      },
+      {
+       "name": "E-Ladepunkt 1",
+       "properties": {
+        "serviceName": "HH_STA_E-Ladestationen",
+        "layerName": "Status_E-Ladepunkt"
+       },
+       "ObservedProperty": {
+        "name": "Status"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

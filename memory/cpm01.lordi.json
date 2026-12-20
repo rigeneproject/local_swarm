@@ -1,0 +1,23 @@
+{
+ "sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238",
+ "memory": {
+  "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecutivo\"]": {
+   "quality": 0.9208984375,
+   "seconds": 18.410774005576968,
+   "joules": 1062.7683837890627,
+   "count": 7
+  },
+  "[\"qwen3-coder:30b\", \"qwen3-coder:30b\", \"Esecuzione\"]": {
+   "quality": 0.9208984375,
+   "seconds": 136.95047725457698,
+   "joules": 7941.279467773438,
+   "count": 7
+  },
+  "[\"glm-4.7-flash:latest\", \"glm-4.7-flash:latest\", \"Cervelletto\"]": {
+   "quality": 0.9208984375,
+   "seconds": 68.60504800261697,
+   "joules": 3371.9755859374995,
+   "count": 7
+  }
+ }
+}

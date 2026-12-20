@@ -1,0 +1,1 @@
+require('./load.js');const t0=Date.now();const c=selfChecksC();console.log(c.map(x=>(x.ok?'OK   ':'FAIL ')+x.nome+' — '+x.dettaglio).join('\n'));console.log((Date.now()-t0)+'ms');process.exit(c.every(x=>x.ok)?0:1);

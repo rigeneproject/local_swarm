@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "swarm/core/envelope.schema.json",
+  "title": "Busta del messaggio tra aree",
+  "description": "Formato unico dei messaggi sul bus (documento di ingegneria, Protocollo di comunicazione). Validata da swarm/core/envelope.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "trace_id", "ts", "from", "to", "type", "content"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "trace_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "parent_id": {"type": ["string", "null"], "pattern": "^[0-9a-f]{12}$"},
+    "ts": {"type": "number", "minimum": 0},
+    "from": {"type": "string", "pattern": "^[A-Za-z][\\w-]*(/[\\w-]+){0,2}$"},
+    "to": {"type": "string", "pattern": "^[A-Za-z][\\w-]*(/[\\w-]+){0,2}$"},
+    "type": {"enum": ["percept", "intent", "plan", "task", "action", "result", "review", "signal", "memory", "error"]},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 3},
+    "salience": {"type": "number", "minimum": 0, "maximum": 1},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {"type": "integer", "minimum": 1},
+        "seconds": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "content": {"type": ["string", "object"]},
+    "artifacts": {"type": "array", "items": {"type": "string"}, "maxItems": 200}
+  }
+}

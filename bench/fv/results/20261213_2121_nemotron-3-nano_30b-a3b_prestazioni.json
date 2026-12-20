@@ -1,0 +1,63 @@
+{
+ "battery": "prestazioni",
+ "area": "Omeostasi",
+ "model": "nemotron-3-nano:30b-a3b",
+ "think": false,
+ "score": 1.0,
+ "passed": true,
+ "wall_s": 151.9,
+ "metrics": {
+  "gen_tps_32k": 37.1,
+  "long_gen_tps_32k": 36.9,
+  "free_ram_65k_gb": 10.0,
+  "load_s": 20.5
+ },
+ "cases": [
+  {
+   "model": "nemotron-3-nano:30b-a3b",
+   "ctx": 8192,
+   "load_s": 20.5,
+   "gen_tps": 36.6,
+   "gen_tokens": 300,
+   "long_prompt_tokens": null,
+   "long_prompt_tps": null,
+   "long_gen_tps": null,
+   "size_gb": 25.6,
+   "gpu_pct": 40,
+   "vram_used_mb": 10862,
+   "free_ram_gb": 10.7,
+   "sample": "Here's a Python function that parses a CSV file of orders and returns total amounts per customer per month, with type hi"
+  },
+  {
+   "model": "nemotron-3-nano:30b-a3b",
+   "ctx": 32768,
+   "load_s": 20.5,
+   "gen_tps": 37.1,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 10907,
+   "long_prompt_tps": 525.3,
+   "long_gen_tps": 36.9,
+   "size_gb": 25.8,
+   "gpu_pct": 40,
+   "vram_used_mb": 11052,
+   "free_ram_gb": 10.4,
+   "sample": "Here's a Python function that parses a CSV file of orders and returns total amounts per customer per month, with proper "
+  },
+  {
+   "model": "nemotron-3-nano:30b-a3b",
+   "ctx": 65536,
+   "load_s": 20.7,
+   "gen_tps": 35.9,
+   "gen_tokens": 300,
+   "long_prompt_tokens": 10907,
+   "long_prompt_tps": 515.9,
+   "long_gen_tps": 35.3,
+   "size_gb": 26.0,
+   "gpu_pct": 39,
+   "vram_used_mb": 10850,
+   "free_ram_gb": 10.0,
+   "sample": "Here's a Python function that parses a CSV file of orders and returns total amounts per customer per month, with type hi"
+  }
+ ],
+ "timestamp": "2026-12-13T22:04:01"
+}

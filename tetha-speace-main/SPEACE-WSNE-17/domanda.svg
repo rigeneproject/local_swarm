@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="774" viewBox="0 0 1060 774">
+  <rect x="0" y="0" width="1060" height="774" fill="#f7fafc" rx="3" />
+  <text x="30" y="40" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700">Come cambia la previsione quando si invertono le priorità?</text>
+  <text x="30" y="72" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">REV    /    Previsione media di META prima di ricevere gli esempi, per il compito inizialmente più richiesto</text>
+  <line x1="95" y1="298" x2="990" y2="298" stroke="#d5dee9" stroke-width="1" stroke-linecap="round" />
+  <text x="35" y="303" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">0%</text>
+  <line x1="95" y1="248.0" x2="990" y2="248.0" stroke="#d5dee9" stroke-width="1" stroke-linecap="round" />
+  <text x="35" y="253.0" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">25%</text>
+  <line x1="95" y1="198.0" x2="990" y2="198.0" stroke="#d5dee9" stroke-width="1" stroke-linecap="round" />
+  <text x="35" y="203.0" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">50%</text>
+  <line x1="95" y1="148.0" x2="990" y2="148.0" stroke="#d5dee9" stroke-width="1" stroke-linecap="round" />
+  <text x="35" y="153.0" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">75%</text>
+  <line x1="95" y1="98" x2="990" y2="98" stroke="#d5dee9" stroke-width="1" stroke-linecap="round" />
+  <text x="35" y="103" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">100%</text>
+  <text x="105" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">8</text>
+  <rect x="98" y="158.0" width="28" height="140.0" fill="#b7d3ec" rx="3" />
+  <text x="175" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">9</text>
+  <rect x="168" y="198.0" width="28" height="100.0" fill="#b7d3ec" rx="3" />
+  <text x="245" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">10</text>
+  <rect x="238" y="198.0" width="28" height="100.0" fill="#b7d3ec" rx="3" />
+  <text x="315" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">11</text>
+  <rect x="308" y="118.0" width="28" height="180.0" fill="#b7d3ec" rx="3" />
+  <text x="385" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">12</text>
+  <rect x="378" y="158.0" width="28" height="140.0" fill="#b7d3ec" rx="3" />
+  <text x="455" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">13</text>
+  <rect x="448" y="138.0" width="28" height="160.0" fill="#b7d3ec" rx="3" />
+  <text x="525" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">14</text>
+  <rect x="518" y="298.0" width="28" height="0.0" fill="#b7d3ec" rx="3" />
+  <text x="595" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">15</text>
+  <rect x="588" y="298.0" width="28" height="0.0" fill="#b7d3ec" rx="3" />
+  <text x="665" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">16</text>
+  <rect x="658" y="278.0" width="28" height="20.0" fill="#b7d3ec" rx="3" />
+  <text x="735" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">17</text>
+  <rect x="728" y="258.0" width="28" height="40.0" fill="#b7d3ec" rx="3" />
+  <text x="805" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">18</text>
+  <rect x="798" y="278.0" width="28" height="20.0" fill="#b7d3ec" rx="3" />
+  <text x="875" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">19</text>
+  <rect x="868" y="298.0" width="28" height="0.0" fill="#b7d3ec" rx="3" />
+  <text x="945" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">20</text>
+  <rect x="938" y="258.0" width="28" height="40.0" fill="#b7d3ec" rx="3" />
+  <line x1="95" y1="158.0" x2="497.0" y2="158.0" stroke="#b45d16" stroke-width="2" stroke-linecap="round" />
+  <line x1="497.0" y1="158.0" x2="497.0" y2="278.0" stroke="#b45d16" stroke-width="2" stroke-linecap="round" />
+  <line x1="497.0" y1="278.0" x2="969" y2="278.0" stroke="#b45d16" stroke-width="2" stroke-linecap="round" />
+  <line x1="112" y1="263.39707395833335" x2="182" y2="233.50809807291665" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="182" y1="233.50809807291665" x2="252" y2="221.08026374739583" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="252" y1="221.08026374739583" x2="322" y2="213.00217143580727" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="322" y1="213.00217143580727" x2="392" y2="179.75141143327477" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="392" y1="179.75141143327477" x2="462" y2="172.13841743162857" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="462" y1="172.13841743162857" x2="532" y2="160.18997133055856" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="532" y1="160.18997133055856" x2="602" y2="208.42348136486308" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="602" y1="208.42348136486308" x2="672" y2="239.77526288716098" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="672" y1="239.77526288716098" x2="742" y2="253.15392087665464" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="742" y1="253.15392087665464" x2="812" y2="254.8500485698255" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="812" y1="254.8500485698255" x2="882" y2="262.9525315703866" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <line x1="882" y1="262.9525315703866" x2="952" y2="275.2191455207513" stroke="#047568" stroke-width="3" stroke-linecap="round" />
+  <circle cx="112" cy="263.39707395833335" r="4" fill="#047568" />
+  <circle cx="182" cy="233.50809807291665" r="4" fill="#047568" />
+  <circle cx="252" cy="221.08026374739583" r="4" fill="#047568" />
+  <circle cx="322" cy="213.00217143580727" r="4" fill="#047568" />
+  <circle cx="392" cy="179.75141143327477" r="4" fill="#047568" />
+  <circle cx="462" cy="172.13841743162857" r="4" fill="#047568" />
+  <circle cx="532" cy="160.18997133055856" r="4" fill="#047568" />
+  <circle cx="602" cy="208.42348136486308" r="4" fill="#047568" />
+  <circle cx="672" cy="239.77526288716098" r="4" fill="#047568" />
+  <circle cx="742" cy="253.15392087665464" r="4" fill="#047568" />
+  <circle cx="812" cy="254.8500485698255" r="4" fill="#047568" />
+  <circle cx="882" cy="262.9525315703866" r="4" fill="#047568" />
+  <circle cx="952" cy="275.2191455207513" r="4" fill="#047568" />
+  <text x="992" y="321" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400">Ciclo</text>
+  <rect x="94" y="342" width="22" height="10" fill="#047568" rx="3" />
+  <text x="124" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Previsione</text>
+  <rect x="317" y="342" width="22" height="10" fill="#b7d3ec" rx="3" />
+  <text x="347" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Frequenza osservata</text>
+  <rect x="619" y="342" width="22" height="10" fill="#b45d16" rx="3" />
+  <text x="649" y="354" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400">Probabilità generatrice</text>
+  <text x="30" y="403" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Errore al ritorno della regola, prima del riaddestramento</text>
+  <text x="30" y="439" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">Strategia</text>
+  <text x="209" y="439" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">REV   ·   priorità invertite</text>
+  <text x="643" y="439" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">IID   ·   domanda equiprobabile</text>
+  <text x="30" y="476" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">UTIL</text>
+  <rect x="210" y="459" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="459" width="266.16066816148015" height="21" fill="#047568" rx="3" />
+  <text x="496" y="476" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,08206</text>
+  <rect x="643" y="459" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="459" width="251.6599694306412" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="476" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07759</text>
+  <text x="30" y="513" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">COST</text>
+  <rect x="210" y="496" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="496" width="239.20841562486282" height="21" fill="#047568" rx="3" />
+  <text x="496" y="513" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07375</text>
+  <rect x="643" y="496" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="496" width="230.77577291125047" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="513" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07115</text>
+  <text x="30" y="550" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">MIX</text>
+  <rect x="210" y="533" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="533" width="226.169037194901" height="21" fill="#047568" rx="3" />
+  <text x="496" y="550" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,06973</text>
+  <rect x="643" y="533" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="533" width="202.7566631850644" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="550" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,06251</text>
+  <text x="30" y="587" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">PRED</text>
+  <rect x="210" y="570" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="570" width="270.0" height="21" fill="#047568" rx="3" />
+  <text x="496" y="587" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,08324</text>
+  <rect x="643" y="570" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="570" width="250.86849317399617" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="587" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07734</text>
+  <text x="30" y="624" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">FIX</text>
+  <rect x="210" y="607" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="607" width="254.52681385227012" height="21" fill="#047568" rx="3" />
+  <text x="496" y="624" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07847</text>
+  <rect x="643" y="607" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="607" width="223.77171138730097" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="624" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,06899</text>
+  <text x="30" y="661" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">META</text>
+  <rect x="210" y="644" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="644" width="242.25860434266286" height="21" fill="#047568" rx="3" />
+  <text x="496" y="661" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07469</text>
+  <rect x="643" y="644" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="644" width="227.16845570849165" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="661" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07004</text>
+  <text x="30" y="698" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">MCP</text>
+  <rect x="210" y="681" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="210" y="681" width="238.91738300074582" height="21" fill="#047568" rx="3" />
+  <text x="496" y="698" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,07366</text>
+  <rect x="643" y="681" width="270" height="21" fill="#e1e9ef" rx="3" />
+  <rect x="643" y="681" width="218.7441293319833" height="21" fill="#345aa0" rx="3" />
+  <text x="929" y="698" fill="#142f48" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">0,06744</text>
+  <text x="30" y="747" fill="#52677c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400">MSE media sui 390 ritorni per strategia e flusso. Le barre partono da zero e condividono la stessa scala.</text>
+</svg>

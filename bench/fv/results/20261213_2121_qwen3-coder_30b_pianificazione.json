@@ -1,0 +1,112 @@
+{
+ "battery": "pianificazione",
+ "area": "Esecutivo",
+ "model": "qwen3-coder:30b",
+ "think": false,
+ "score": 0.99,
+ "passed": true,
+ "metrics": {
+  "piani_json_validi": "5/5"
+ },
+ "wall_s": 72.5,
+ "cases": [
+  {
+   "id": "todo",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 10,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura base del progetto con file main.py, todo.py e test_todo.py\",\n      \"file\": [\"main.py\", \"todo.py\", \"test_todo.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare la classe TodoList in todo.py con metodi per aggiungere, elencare e completare task\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Aggiungere il salvataggio su file JSON in todo.py usando il modulo json\",\n      \"file\": [\"todo.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare la logica della CLI in main.py con argparse per gestire i comandi add, list e done\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Testare il comportamento di base della classe TodoList con unittest in test_todo.py\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Aggiungere test per il salvataggio e il caricamento da file JSON\",\n      \"file\": [\"test_todo.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Implementare il comando 'add' nella CLI per aggiungere nuovi task\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Implementare il comando 'list' nella CLI per visualizzare i task\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 9,\n      \"descrizione\": \"Implementare il comando 'done' nella CLI per completare un task\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 10,\n      \"descrizione\": \"Aggiungere test per i comandi della CLI con unittest\",\n      \"file\": [\"test_todo.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Il programma deve poter aggiungere task tramite il comando 'add' e salvarli in todo.json\",\n    \"Il programma deve poter elencare i task tramite il comando 'list' e completarli con 'done'\"\n  ]\n}",
+   "gen_tps": 35.4,
+   "wall_s": 16.1,
+   "gen_tokens": 535,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "api_libri",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare la struttura del progetto con i file principali: main.py, models.py, database.py e tests.py\",\n      \"file\": [\"main.py\", \"models.py\", \"database.py\", \"tests.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare il modello SQLAlchemy per la tabella dei libri con campi: id, titolo, autore, anno_pubblicazione e isbn\",\n      \"file\": [\"models.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Configurare la connessione al database SQLite in database.py usando SQLAlchemy\",\n      \"file\": [\"database.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare le route FastAPI per i metodi CRUD: GET /books, GET /books/{id}, POST /books, PUT /books/{id}, DELETE /books/{id}\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Implementare la logica di business per le operazioni CRUD nel file main.py\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Aggiungere validazione dei dati con Pydantic per i modelli di input e output\",\n      \"file\": [\"models.py\", \"main.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Scrivere test automatici per tutte le route CRUD in tests.py usando pytest e testclient\",\n      \"file\": [\"tests.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Eseguire i test per verificare che tutte le operazioni CRUD funzionino correttamente\",\n      \"file\": [\"tests.py\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"L'API deve rispondere con status code 200 per richieste GET valide e 201 per POST\",\n    \"I test automatici devono coprire almeno il 80% del codice e passare tutti senza errori\"\n  ]\n}",
+   "gen_tps": 35.4,
+   "wall_s": 14.5,
+   "gen_tokens": 500,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "report_csv",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare uno script Python che legga un file CSV da una cartella condivisa\",\n      \"file\": [\"read_csv.py\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare la logica per calcolare i totali per cliente dal CSV\",\n      \"file\": [\"calculate_totals.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Configurare l'invio di email tramite SMTP in Python\",\n      \"file\": [\"send_email.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Creare un file di configurazione per le impostazioni dell'email e del percorso della cartella condivisa\",\n      \"file\": [\"config.json\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Integrare tutti i moduli in un unico script principale che esegue il processo completo\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Testare lo script con un file CSV di esempio per verificare il calcolo dei totali\",\n      \"file\": [\"test_data.csv\", \"main.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Verificare che l'email venga inviata correttamente con i dati calcolati\",\n      \"file\": [\"send_email.py\", \"main.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Implementare la pianificazione giornaliera dell'esecuzione dello script usando cron (Linux) o Task Scheduler (Windows)\",\n      \"file\": [\"scheduler.sh\", \"scheduler.bat\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Lo script deve leggere correttamente il file CSV dalla cartella condivisa e calcolare i totali per cliente\",\n    \"Lo script deve inviare un'email con il report dei totali per cliente ogni giorno\"\n  ]\n}",
+   "gen_tps": 35.2,
+   "wall_s": 13.6,
+   "gen_tokens": 465,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "migrazione",
+   "score": 1.0,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 1.0,
+    "concetti_mancanti": []
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare un nuovo ambiente virtuale per il progetto FastAPI e installare le dipendenze necessarie come fastapi, uvicorn, pydantic.\",\n      \"file\": [\"requirements.txt\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Analizzare il file di configurazione Flask per identificare tutte le rotte e i metodi HTTP utilizzati.\",\n      \"file\": [\"app.py\", \"routes.py\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare un nuovo file principale FastAPI che importi le rotte dal vecchio progetto Flask.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Convertire ogni route Flask in una corrispondente funzione FastAPI utilizzando i decoratori @app.get(), @app.post(), ecc.\",\n      \"file\": [\"main.py\", \"routes.py\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Adattare i parametri delle route per adattarli alla sintassi di FastAPI, gestendo eventuali differenze tra Flask e FastAPI.\",\n      \"file\": [\"main.py\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Migrare le funzioni di gestione degli errori e i middleware da Flask a FastAPI.\",\n      \"file\": [\"main.py\", \"middleware.py\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Verificare che tutte le rotte rispondano come prima, testando manualmente o tramite script di test.\",\n      \"file\": [\"test_routes.py\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Aggiornare il file di configurazione per il server FastAPI e assicurarsi che l'applicazione si avvii correttamente.\",\n      \"file\": [\"uvicorn_config.py\", \"run.sh\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"Tutte le rotte Flask devono essere disponibili in FastAPI con lo stesso comportamento\",\n    \"L'applicazione FastAPI deve avviarsi correttamente e rispondere alle richieste HTTP come il vecchio progetto Flask\"\n  ]\n}",
+   "gen_tps": 35.2,
+   "wall_s": 15.2,
+   "gen_tokens": 526,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "id": "login",
+   "score": 0.95,
+   "detail": {
+    "json_valido": true,
+    "n_passi": 8,
+    "passi_ok": true,
+    "campi_ok": true,
+    "criteri_ok": true,
+    "copertura": 0.75,
+    "concetti_mancanti": [
+     "test"
+    ]
+   },
+   "output": "{\n  \"passi\": [\n    {\n      \"n\": 1,\n      \"descrizione\": \"Creare una tabella utenti nel database per memorizzare username, email e password hashata.\",\n      \"file\": [\"database/schema.sql\"]\n    },\n    {\n      \"n\": 2,\n      \"descrizione\": \"Implementare una funzione di hashing della password utilizzando bcrypt.\",\n      \"file\": [\"src/utils/passwordHasher.js\"]\n    },\n    {\n      \"n\": 3,\n      \"descrizione\": \"Creare una route per la registrazione degli utenti che salva l'utente con password hashata.\",\n      \"file\": [\"src/routes/auth.js\"]\n    },\n    {\n      \"n\": 4,\n      \"descrizione\": \"Implementare una route di login che verifica le credenziali confrontando la password hashata.\",\n      \"file\": [\"src/routes/auth.js\"]\n    },\n    {\n      \"n\": 5,\n      \"descrizione\": \"Aggiungere un middleware per autenticare le richieste e verificare la sessione utente.\",\n      \"file\": [\"src/middleware/authMiddleware.js\"]\n    },\n    {\n      \"n\": 6,\n      \"descrizione\": \"Creare una pagina di login con form HTML e validazione client-side.\",\n      \"file\": [\"src/views/login.html\"]\n    },\n    {\n      \"n\": 7,\n      \"descrizione\": \"Aggiornare il layout della pagina per mostrare il menu utente dopo il login.\",\n      \"file\": [\"src/views/layout.html\"]\n    },\n    {\n      \"n\": 8,\n      \"descrizione\": \"Implementare la gestione delle sessioni utente con Express Session.\",\n      \"file\": [\"src/app.js\"]\n    }\n  ],\n  \"criteri_accettazione\": [\n    \"L'utente deve poter registrarsi e la password deve essere salvata in forma hashata nel database\",\n    \"Dopo il login, l'utente deve essere rediretto alla pagina protetta e la sessione deve essere mantenuta\"\n  ]\n}",
+   "gen_tps": 35.1,
+   "wall_s": 13.1,
+   "gen_tokens": 451,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "timestamp": "2026-12-13T21:45:09"
+}

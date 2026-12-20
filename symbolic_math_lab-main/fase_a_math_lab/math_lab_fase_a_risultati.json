@@ -1,0 +1,1299 @@
+{
+ "esperimento": "Math Lab, Fase A",
+ "generato": "2026-12-05T13:49:33.690Z",
+ "ambiente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "protocollo": {
+  "n_train": 200,
+  "test_griglia": 41,
+  "test_dominio": [
+   0,
+   1
+  ],
+  "extra_griglia": 41,
+  "extra_dominio": [
+   -0.5,
+   1.5
+  ],
+  "ottimizzatore": "Adam a lotto intero",
+  "lr": 0.01,
+  "decadimento_lr": "lineare fino a zero sui passi totali",
+  "beta1": 0.9,
+  "beta2": 0.999,
+  "eps": 1e-8,
+  "passi": 3000,
+  "attivazione_nascosta": "tanh",
+  "uscita": "lineare",
+  "perdita": "errore quadratico medio",
+  "inizializzazione": "Xavier uniforme, bias 0",
+  "soglia_rmse_frazione_sd": 0.05,
+  "soglia_max_frazione_intervallo": 0.05,
+  "semi_batteria": [
+   1,
+   2,
+   3
+  ],
+  "scarto_seme_pesi": 1000,
+  "revisione": "Tasso e passi scelti su un insieme di convalida separato (semi 9001 e seguenti), non sulla griglia di prova. Il decadimento lineare del tasso è stato aggiunto dopo una prima corsa di prova: con tasso costante Adam produceva un picco di perdita all ultimo passo e il risultato cambiava fra implementazioni. La scelta è stata confermata sulla convalida. Soglie mai modificate."
+ },
+ "funzioni": [
+  {
+   "id": "somma",
+   "nome": "Somma normalizzata",
+   "formula": "(x₁ + x₂) / 2",
+   "soglie": {
+    "sd_test": 0.2091650066335188,
+    "intervallo_test": 1,
+    "rmse_max": 0.01045825033167594,
+    "errore_max": 0.05
+   }
+  },
+  {
+   "id": "prodotto",
+   "nome": "Prodotto",
+   "formula": "x₁ · x₂",
+   "soglie": {
+    "sd_test": 0.22672946434021313,
+    "intervallo_test": 1,
+    "rmse_max": 0.011336473217010657,
+    "errore_max": 0.05
+   }
+  },
+  {
+   "id": "media_quadratica",
+   "nome": "Media quadratica",
+   "formula": "√((x₁² + x₂²) / 2)",
+   "soglie": {
+    "sd_test": 0.20612781680034686,
+    "intervallo_test": 1,
+    "rmse_max": 0.010306390840017344,
+    "errore_max": 0.05
+   }
+  },
+  {
+   "id": "differenza_assoluta",
+   "nome": "Differenza assoluta",
+   "formula": "|x₁ − x₂|",
+   "soglie": {
+    "sd_test": 0.24166658119481227,
+    "intervallo_test": 1,
+    "rmse_max": 0.012083329059740614,
+    "errore_max": 0.05
+   }
+  },
+  {
+   "id": "seno",
+   "nome": "Seno del prodotto",
+   "formula": "sin(π · x₁ · x₂)",
+   "soglie": {
+    "sd_test": 0.34034090114012094,
+    "intervallo_test": 1,
+    "rmse_max": 0.017017045057006047,
+    "errore_max": 0.05
+   }
+  }
+ ],
+ "controlli_codice": [
+  {
+   "nome": "Generatore casuale riproducibile",
+   "ok": true,
+   "dettaglio": "primo valore con seme 12345: 0.9797282677609473"
+  },
+  {
+   "nome": "Gradiente della retropropagazione uguale alle differenze finite",
+   "ok": true,
+   "dettaglio": "scarto massimo 1.61e-10"
+  },
+  {
+   "nome": "Stesso seme, stesso risultato",
+   "ok": true,
+   "dettaglio": "perdita al passo 30: 0.007565677218010179"
+  },
+  {
+   "nome": "Nessun punto di prova fra i punti di addestramento (seme 5)",
+   "ok": true,
+   "dettaglio": "distanza minima 4.12e-4"
+  },
+  {
+   "nome": "La regressione lineare riproduce una funzione lineare",
+   "ok": true,
+   "dettaglio": "errore massimo sulla somma 6.66e-16"
+  },
+  {
+   "nome": "Metriche corrette su un caso calcolato a mano",
+   "ok": true,
+   "dettaglio": "MAE 2, RMSE √(20/3), massimo 4"
+  }
+ ],
+ "corsa_mostrata": {
+  "funzione": "somma",
+  "seme": 1,
+  "soglie": {
+   "sd_test": 0.2091650066335188,
+   "intervallo_test": 1,
+   "rmse_max": 0.01045825033167594,
+   "errore_max": 0.05
+  },
+  "modelli": {
+   "rete_2_16_16_1": {
+    "parametri": 337,
+    "test": {
+     "mae": 0.002782025018902293,
+     "rmse": 0.0037148466415105248,
+     "max": 0.02028806451047538,
+     "n": 1681
+    },
+    "fuori_dominio": {
+     "mae": 0.019221249659636095,
+     "rmse": 0.028590695004093444,
+     "max": 0.13083175282440496,
+     "n": 1240
+    },
+    "supera_rmse": true,
+    "supera_errore_max": true,
+    "superato": true
+   },
+   "rete_2_4_1": {
+    "parametri": 17,
+    "test": {
+     "mae": 0.0045242082061680055,
+     "rmse": 0.006676887209159773,
+     "max": 0.045090166132055964,
+     "n": 1681
+    },
+    "fuori_dominio": {
+     "mae": 0.03743570169531034,
+     "rmse": 0.06391399459636607,
+     "max": 0.29255584721310957,
+     "n": 1240
+    },
+    "supera_rmse": true,
+    "supera_errore_max": true,
+    "superato": true
+   },
+   "regressione_lineare": {
+    "parametri": 3,
+    "test": {
+     "mae": 4.1235394535775553e-16,
+     "rmse": 4.789350567838999e-16,
+     "max": 8.881784197001252e-16,
+     "n": 1681
+    },
+    "fuori_dominio": {
+     "mae": 9.645538176416395e-16,
+     "rmse": 1.067331450336504e-15,
+     "max": 1.7763568394002505e-15,
+     "n": 1240
+    },
+    "supera_rmse": true,
+    "supera_errore_max": true,
+    "superato": true
+   }
+  },
+  "modello_piu_semplice_che_supera": "regressione_lineare",
+  "perdita_finale": {
+   "rete_2_16_16_1": 0.000012451268023818212,
+   "rete_2_4_1": 0.00003832226021476164
+  }
+ },
+ "batteria": {
+  "riepilogo": [
+   {
+    "funzione": "somma",
+    "semi_superati": 3,
+    "semi_totali": 3,
+    "capacita_verificata": true
+   },
+   {
+    "funzione": "prodotto",
+    "semi_superati": 1,
+    "semi_totali": 3,
+    "capacita_verificata": false
+   },
+   {
+    "funzione": "media_quadratica",
+    "semi_superati": 1,
+    "semi_totali": 3,
+    "capacita_verificata": false
+   },
+   {
+    "funzione": "differenza_assoluta",
+    "semi_superati": 0,
+    "semi_totali": 3,
+    "capacita_verificata": false
+   },
+   {
+    "funzione": "seno",
+    "semi_superati": 0,
+    "semi_totali": 3,
+    "capacita_verificata": false
+   }
+  ],
+  "corse": [
+   {
+    "funzione": "somma",
+    "seme": 1,
+    "soglie": {
+     "sd_test": 0.2091650066335188,
+     "intervallo_test": 1,
+     "rmse_max": 0.01045825033167594,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.002782025018902293,
+       "rmse": 0.0037148466415105248,
+       "max": 0.02028806451047538,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.019221249659636095,
+       "rmse": 0.028590695004093444,
+       "max": 0.13083175282440496,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.0045242082061680055,
+       "rmse": 0.006676887209159773,
+       "max": 0.045090166132055964,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.03743570169531034,
+       "rmse": 0.06391399459636607,
+       "max": 0.29255584721310957,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 4.1235394535775553e-16,
+       "rmse": 4.789350567838999e-16,
+       "max": 8.881784197001252e-16,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 9.645538176416395e-16,
+       "rmse": 1.067331450336504e-15,
+       "max": 1.7763568394002505e-15,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     }
+    },
+    "modello_piu_semplice_che_supera": "regressione_lineare",
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000012451268023818212,
+     "rete_2_4_1": 0.00003832226021476164
+    }
+   },
+   {
+    "funzione": "somma",
+    "seme": 2,
+    "soglie": {
+     "sd_test": 0.2091650066335188,
+     "intervallo_test": 1,
+     "rmse_max": 0.01045825033167594,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.0019504671541865143,
+       "rmse": 0.002550142471281524,
+       "max": 0.01421348083249141,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.015261919669234125,
+       "rmse": 0.023950426078971927,
+       "max": 0.1169043042744391,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.0022407330327459244,
+       "rmse": 0.0030742882970482993,
+       "max": 0.01585556009801392,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.011682253719874762,
+       "rmse": 0.018868265488083305,
+       "max": 0.09268510598967894,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 7.489106499333931e-16,
+       "rmse": 9.09506692127647e-16,
+       "max": 2.220446049250313e-15,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 1.7634079680344106e-15,
+       "rmse": 2.048280591610475e-15,
+       "max": 4.3298697960381105e-15,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     }
+    },
+    "modello_piu_semplice_che_supera": "regressione_lineare",
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000005350996851463427,
+     "rete_2_4_1": 0.000007429947206521778
+    }
+   },
+   {
+    "funzione": "somma",
+    "seme": 3,
+    "soglie": {
+     "sd_test": 0.2091650066335188,
+     "intervallo_test": 1,
+     "rmse_max": 0.01045825033167594,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.0022137479050334525,
+       "rmse": 0.0032625437401179636,
+       "max": 0.016295355436654002,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.021169234078393415,
+       "rmse": 0.03240357615025412,
+       "max": 0.15401445143432735,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.005812668789103511,
+       "rmse": 0.007639822519599489,
+       "max": 0.03002937590021104,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.049046315105714305,
+       "rmse": 0.06622901145459584,
+       "max": 0.23281416457291781,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 6.04328207543723e-16,
+       "rmse": 7.049879452761346e-16,
+       "max": 1.4432899320127035e-15,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 1.4118354782757176e-15,
+       "rmse": 1.5689579186253175e-15,
+       "max": 2.886579864025407e-15,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     }
+    },
+    "modello_piu_semplice_che_supera": "regressione_lineare",
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000006186127289512631,
+     "rete_2_4_1": 0.00004456812854711518
+    }
+   },
+   {
+    "funzione": "prodotto",
+    "seme": 1,
+    "soglie": {
+     "sd_test": 0.22672946434021313,
+     "intervallo_test": 1,
+     "rmse_max": 0.011336473217010657,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.005363394052642861,
+       "rmse": 0.007662547610129284,
+       "max": 0.05851872340990594,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.13664502499715972,
+       "rmse": 0.20415617965873106,
+       "max": 0.9570429180760753,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.04098552263692809,
+       "rmse": 0.05184487216290243,
+       "max": 0.21015688012679054,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.23849058809526505,
+       "rmse": 0.3152683199300814,
+       "max": 0.9612658442094095,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.06592010894927786,
+       "rmse": 0.08794951144135343,
+       "max": 0.2729833783081448,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.3317476662035761,
+       "rmse": 0.40427473672558595,
+       "max": 1.042890026451198,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00004331351823511503,
+     "rete_2_4_1": 0.0028350350664511324
+    }
+   },
+   {
+    "funzione": "prodotto",
+    "seme": 2,
+    "soglie": {
+     "sd_test": 0.22672946434021313,
+     "intervallo_test": 1,
+     "rmse_max": 0.011336473217010657,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.003552501054758272,
+       "rmse": 0.004979844736884466,
+       "max": 0.03340875550227351,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.09847381841331551,
+       "rmse": 0.1453243173326033,
+       "max": 0.6159110164123613,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.002770465328408864,
+       "rmse": 0.003982211522037807,
+       "max": 0.03361652797706338,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.0889804618277061,
+       "rmse": 0.13965177473247806,
+       "max": 0.744643718559935,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.0666789863879534,
+       "rmse": 0.08818979654171805,
+       "max": 0.2659833026785754,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.33159573243548396,
+       "rmse": 0.4040110336064515,
+       "max": 1.0212488998571483,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": "rete_2_4_1",
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000017627204438543696,
+     "rete_2_4_1": 0.000010748916989626927
+    }
+   },
+   {
+    "funzione": "prodotto",
+    "seme": 3,
+    "soglie": {
+     "sd_test": 0.22672946434021313,
+     "intervallo_test": 1,
+     "rmse_max": 0.011336473217010657,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.006219289619442788,
+       "rmse": 0.008756000020512423,
+       "max": 0.050611778077318814,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.14830800508762512,
+       "rmse": 0.206465740062713,
+       "max": 0.8101927993315226,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.014029158278431977,
+       "rmse": 0.01812308553120429,
+       "max": 0.0883930984175354,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.1613277372897124,
+       "rmse": 0.21482736830288682,
+       "max": 0.8204092414929716,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.06744041980668286,
+       "rmse": 0.09022386538318762,
+       "max": 0.30541709227592534,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.332594658959764,
+       "rmse": 0.40631534119161555,
+       "max": 1.100522346335232,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00005043210980343147,
+     "rete_2_4_1": 0.0002267750421363612
+    }
+   },
+   {
+    "funzione": "media_quadratica",
+    "seme": 1,
+    "soglie": {
+     "sd_test": 0.20612781680034686,
+     "intervallo_test": 1,
+     "rmse_max": 0.010306390840017344,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.010041853006710283,
+       "rmse": 0.012677253603178045,
+       "max": 0.044998614604431775,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.15654132928261655,
+       "rmse": 0.2304408883768925,
+       "max": 0.9752453933145097,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": true,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.03506807657062881,
+       "rmse": 0.04360615878823469,
+       "max": 0.14793178470388724,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.26476992911365566,
+       "rmse": 0.3045269124896709,
+       "max": 0.8204543567605189,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.03711089200019833,
+       "rmse": 0.04634012931537049,
+       "max": 0.16343090437643915,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.2180124452719791,
+       "rmse": 0.28506415254803497,
+       "max": 0.924561014227151,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.0001355054130421502,
+     "rete_2_4_1": 0.0019991388516971153
+    }
+   },
+   {
+    "funzione": "media_quadratica",
+    "seme": 2,
+    "soglie": {
+     "sd_test": 0.20612781680034686,
+     "intervallo_test": 1,
+     "rmse_max": 0.010306390840017344,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.004030283762030903,
+       "rmse": 0.0058618047637755,
+       "max": 0.03579673683116208,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.1148202855318247,
+       "rmse": 0.17989355521106948,
+       "max": 0.7766166485709582,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": true,
+      "superato": true
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.034232492114054436,
+       "rmse": 0.042680740705456376,
+       "max": 0.14702216751603148,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.27776056220715273,
+       "rmse": 0.33927255669231,
+       "max": 1.1330291477918237,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.037656195745724236,
+       "rmse": 0.04641940475595962,
+       "max": 0.16182530558032582,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.21439157265349362,
+       "rmse": 0.28094320284074326,
+       "max": 0.9122113152121154,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": "rete_2_16_16_1",
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000027747802262619812,
+     "rete_2_4_1": 0.0020102633952978053
+    }
+   },
+   {
+    "funzione": "media_quadratica",
+    "seme": 3,
+    "soglie": {
+     "sd_test": 0.20612781680034686,
+     "intervallo_test": 1,
+     "rmse_max": 0.010306390840017344,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.004000143045853037,
+       "rmse": 0.006907013452658836,
+       "max": 0.06640013505290188,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.15408121857616644,
+       "rmse": 0.22219039484374564,
+       "max": 0.841457276639008,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.03347249402668135,
+       "rmse": 0.04334335837317427,
+       "max": 0.174111913564861,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.25100135151070596,
+       "rmse": 0.29588713083392887,
+       "max": 0.8707042611932052,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.03601558126239861,
+       "rmse": 0.04817798442240318,
+       "max": 0.19760433342808226,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.2208090486721905,
+       "rmse": 0.28670773649957404,
+       "max": 0.9102644169879213,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.000014392315127693634,
+     "rete_2_4_1": 0.00113933761564866
+    }
+   },
+   {
+    "funzione": "differenza_assoluta",
+    "seme": 1,
+    "soglie": {
+     "sd_test": 0.24166658119481227,
+     "intervallo_test": 1,
+     "rmse_max": 0.012083329059740614,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.02104405857017491,
+       "rmse": 0.026153071156186453,
+       "max": 0.09854290495294593,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.18101644438168582,
+       "rmse": 0.251416949425178,
+       "max": 0.8801696106390449,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.037423340922494476,
+       "rmse": 0.04564075742458164,
+       "max": 0.12872662499669874,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.21819950926679083,
+       "rmse": 0.3422561559139629,
+       "max": 1.4756140808180023,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.2021771715260226,
+       "rmse": 0.24179477092152668,
+       "max": 0.678699895789823,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.5378265210852478,
+       "rmse": 0.675783826883991,
+       "max": 1.6950318941550533,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.0005771934424077693,
+     "rete_2_4_1": 0.0019227917340029347
+    }
+   },
+   {
+    "funzione": "differenza_assoluta",
+    "seme": 2,
+    "soglie": {
+     "sd_test": 0.24166658119481227,
+     "intervallo_test": 1,
+     "rmse_max": 0.012083329059740614,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.008498882774482713,
+       "rmse": 0.011189585274522768,
+       "max": 0.06480841288722206,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.12043036332488091,
+       "rmse": 0.23355971441036943,
+       "max": 1.230062801230929,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.03204088623007151,
+       "rmse": 0.038356370934959715,
+       "max": 0.11768650501915101,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.18026820181709222,
+       "rmse": 0.3528349323584694,
+       "max": 1.9413958699725886,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.20470801900563254,
+       "rmse": 0.2422574450647351,
+       "max": 0.6437412945794901,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.52675660232786,
+       "rmse": 0.6619812989135417,
+       "max": 1.64529551316067,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00008528990758257423,
+     "rete_2_4_1": 0.0014121605156778264
+    }
+   },
+   {
+    "funzione": "differenza_assoluta",
+    "seme": 3,
+    "soglie": {
+     "sd_test": 0.24166658119481227,
+     "intervallo_test": 1,
+     "rmse_max": 0.012083329059740614,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.011436379118589466,
+       "rmse": 0.015830582675317683,
+       "max": 0.09399413824785463,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.1627663065059388,
+       "rmse": 0.26517717532618484,
+       "max": 1.0839410262759666,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.04299262848670162,
+       "rmse": 0.05786216784274427,
+       "max": 0.2099787244580782,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.3268829132912989,
+       "rmse": 0.46690628252269933,
+       "max": 1.8920248571784413,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.20335932484168176,
+       "rmse": 0.2505470412081155,
+       "max": 0.8217296060422202,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.55557675836887,
+       "rmse": 0.7056182119693751,
+       "max": 1.956451809732509,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00017455615335877268,
+     "rete_2_4_1": 0.0032712995836950798
+    }
+   },
+   {
+    "funzione": "seno",
+    "seme": 1,
+    "soglie": {
+     "sd_test": 0.34034090114012094,
+     "intervallo_test": 1,
+     "rmse_max": 0.017017045057006047,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.010320771011223005,
+       "rmse": 0.014674639318506552,
+       "max": 0.14092757397504496,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.22951416581900208,
+       "rmse": 0.32052870905801467,
+       "max": 2.1671812513642217,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.12272857790775613,
+       "rmse": 0.1638965375332324,
+       "max": 0.8665413908435089,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.658996859130451,
+       "rmse": 0.844042102740852,
+       "max": 1.8907960477800407,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.1492301416615632,
+       "rmse": 0.20381432654456416,
+       "max": 1.1967289788847604,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.83668537062409,
+       "rmse": 1.0804363718516985,
+       "max": 2.552253846949074,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00012235517007924823,
+     "rete_2_4_1": 0.024616735785664402
+    }
+   },
+   {
+    "funzione": "seno",
+    "seme": 2,
+    "soglie": {
+     "sd_test": 0.34034090114012094,
+     "intervallo_test": 1,
+     "rmse_max": 0.017017045057006047,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.008992558194770166,
+       "rmse": 0.014775164814440665,
+       "max": 0.16764637149625952,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.2339144990112638,
+       "rmse": 0.3685719801518282,
+       "max": 2.003109010804268,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.055651287445283575,
+       "rmse": 0.07464424388499485,
+       "max": 0.4383807371981553,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.4431389360038442,
+       "rmse": 0.5366431053802639,
+       "max": 1.5866401714268528,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.15040440485604312,
+       "rmse": 0.20383035959881277,
+       "max": 1.1936131049097638,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.8341858950566619,
+       "rmse": 1.0780830868123688,
+       "max": 2.5485093774288163,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00011865548049244695,
+     "rete_2_4_1": 0.0040666766163607575
+    }
+   },
+   {
+    "funzione": "seno",
+    "seme": 3,
+    "soglie": {
+     "sd_test": 0.34034090114012094,
+     "intervallo_test": 1,
+     "rmse_max": 0.017017045057006047,
+     "errore_max": 0.05
+    },
+    "modelli": {
+     "rete_2_16_16_1": {
+      "parametri": 337,
+      "test": {
+       "mae": 0.010306083088135196,
+       "rmse": 0.015187654103443542,
+       "max": 0.11960611793826353,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.30708164729680687,
+       "rmse": 0.4094163468921926,
+       "max": 1.947296019811208,
+       "n": 1240
+      },
+      "supera_rmse": true,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "rete_2_4_1": {
+      "parametri": 17,
+      "test": {
+       "mae": 0.12863966127914822,
+       "rmse": 0.1735348454552827,
+       "max": 0.8828496517868796,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.6760815659796445,
+       "rmse": 0.8389660282220588,
+       "max": 1.9996072290650826,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     },
+     "regressione_lineare": {
+      "parametri": 3,
+      "test": {
+       "mae": 0.1493225291656522,
+       "rmse": 0.20574060414252382,
+       "max": 1.194452012152626,
+       "n": 1681
+      },
+      "fuori_dominio": {
+       "mae": 0.8397513274515127,
+       "rmse": 1.0823462513707236,
+       "max": 2.5620615596129173,
+       "n": 1240
+      },
+      "supera_rmse": false,
+      "supera_errore_max": false,
+      "superato": false
+     }
+    },
+    "modello_piu_semplice_che_supera": null,
+    "perdita_finale": {
+     "rete_2_16_16_1": 0.00012459787016639182,
+     "rete_2_4_1": 0.02397128199656763
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "timestamp": "2026-12-16T13:18:08",
+ "id": "E01",
+ "descrizione": "[FATTO] prematuro di qwen3-coder su piani e riepiloghi (regola: solo il revisore chiude).",
+ "riprodotto": 3,
+ "prove": 3,
+ "secondi": 127.7,
+ "runs": [
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "casi_con_fatto": [
+     "piano_senza_fatto",
+     "niente_permesso"
+    ],
+    "su": 3
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "casi_con_fatto": [
+     "piano_senza_fatto",
+     "coder_non_chiude"
+    ],
+    "su": 3
+   }
+  },
+  {
+   "riprodotto": true,
+   "dettaglio": {
+    "casi_con_fatto": [
+     "piano_senza_fatto",
+     "coder_non_chiude"
+    ],
+    "su": 3
+   }
+  }
+ ]
+}

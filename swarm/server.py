@@ -1,0 +1,1761 @@
+"""Swarm AI locale: modelli Ollama che collaborano per aree, con moderazione via browser.
+Avvio:  .venv\\Scripts\\python.exe swarm\\server.py   ->  http://127.0.0.1:<port di config.json> (8766)
+
+Interfaccia (F2-04): vista del cervello (aree, connessioni, traffico dei messaggi), chat di gruppo (entra dal
+Talamo), chat diretta con un singolo agente (sola lettura, fuori dal bus) e cartella condivisa dei progetti
+(= workspace) con coda: un progetto alla volta, consegna in COMPITO.md, esito in memory/progetti.jsonl.
+
+Modalita' persistente (FA-01): coda, progetto in corso, sessione e interruttore dell'autonomia stanno in
+memory/stato.json e tornano al riavvio; il progetto interrotto riparte dalla testa della coda. Con l'autonomia
+accesa lo swarm riprende la coda e scrive proposte da solo, ma solo quando il PC e' libero (core/persist.py).
+Figura proattiva (FA-02): l'area «Rete di default» scrive proposte in memory/proposte.json; non avvia compiti:
+una proposta diventa un progetto solo quando il Moderatore la approva (core/proactive.py).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import re
+import shutil
+import time
+import uuid
+from contextlib import asynccontextmanager
+from datetime import datetime
+from pathlib import Path
+
+import httpx
+import uvicorn
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+
+import monitor
+from core import amigdala, homeostasis
+from core.brain import Brain, load_config
+from core.events import EventLog
+from core.memory import Memory
+from core.selection import STOP, WARN
+from core.snapshot import Snapshots, SnapshotError
+from core.testgate import TestGate
+from core.advisor import Advisor, AdvisorError
+from core.reserve import TurnDemand
+from core import energy
+from core import explore
+from core import brainview, projects
+from core import persist, proactive, stages
+from core import events as eventlog
+from core.snapshot import EXCLUDE_DIRS
+from tools import TOOL_SPECS, Tools
+
+BASE = Path(__file__).resolve().parent
+CFG_PATH = BASE / "config.json"
+BRAIN_PATH = BASE / "brain.json"
+SESS_DIR = BASE.parent / "sessions"
+SESS_DIR.mkdir(exist_ok=True)
+SNAP_DIR = BASE.parent / "snapshots"
+MEMORY_PATH = BASE.parent / "memory" / "episodes.jsonl"
+CPM_PATH = BASE.parent / "memory" / "cpm01.json"
+DEMAND_PATH = BASE.parent / "memory" / "turn_demand.json"
+REPLAY_DIR = BASE.parent / "memory" / "replay"          # F2-09: registri di prova (fuori dal workspace)
+REPLAY_ARCHIVE = BASE.parent / "archive" / "replay"
+PROJECTS_PATH = BASE.parent / "memory" / "progetti.jsonl"   # F2-04: esiti dei progetti messi in coda
+STATE_PATH = BASE.parent / "memory" / "stato.json"          # FA-01: cio' che deve tornare dopo un riavvio
+PROPOSALS_PATH = BASE.parent / "memory" / "proposte.json"   # FA-02: proposte della Rete di default
+PLANS_DIR = BASE.parent / "piani"                           # FA-06: piani a tappe, fuori dal workspace
+STAGES_PATH = BASE.parent / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
+CHARS_PER_TOKEN = 3.2  # stima prudente per codice + italiano
+READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat diretta e' di sola lettura
+
+
+def load_cfg() -> dict:
+    return json.loads(CFG_PATH.read_text(encoding="utf-8"))
+
+
+class LiveLog(EventLog):
+    """Registro eventi che avvisa anche l'interfaccia (F2-04). emit() puo' arrivare da un altro thread."""
+
+    def __init__(self, path, listener):
+        super().__init__(path)
+        self.listener = listener
+
+    def emit(self, ev: str, trace_id: str | None = None, **data) -> dict:
+        rec = super().emit(ev, trace_id, **data)
+        try:
+            self.listener(rec)
+        except Exception:  # noqa: BLE001  la vista non deve mai fermare lo swarm
+            pass
+        return rec
+
+
+class Swarm:
+    def __init__(self):
+        self.cfg = load_cfg()
+        self.tools = Tools(self.cfg, self.request_approval)
+        self.clients: set[WebSocket] = set()
+        self.transcript: list[dict] = []
+        self.state = "idle"          # idle | running | paused
+        self.detail = ""
+        self.current_agent: str | None = None
+        self.run_task: asyncio.Task | None = None
+        self.resume_event = asyncio.Event()
+        self.resume_event.set()
+        self.inbox: list[str] = []   # messaggi del moderatore arrivati durante un turno
+        self.approvals: dict[str, dict] = {}
+        self.loaded_model: str | None = None
+        self.last_stats: dict = {}
+        self.http = httpx.AsyncClient(timeout=httpx.Timeout(None, connect=10))
+        self.current_trace: str | None = None
+        self.swaps = homeostasis.Swaps()
+        self.energy = energy.TaskEnergy(monitor.energy_j)   # F2-05: energia lorda/netta per compito e scambio
+        self.task_res = {"ram_min_gb": None, "swap_max_pct": None}
+        self.gate = TestGate(Path(self.cfg["workspace"]))
+        self.task_gate: bool | None = None   # ultimo verdetto del controllo dei test nel compito
+        self.advisor: Advisor | None = None  # F2-07, creato al primo compito (servono le dimensioni dei modelli)
+        self.turn_tokens = 0
+        # F2-04: vista del cervello, chat diretta e coda dei progetti
+        try:
+            self.loop: asyncio.AbstractEventLoop | None = asyncio.get_running_loop()
+        except RuntimeError:
+            self.loop = None
+        self.evq: asyncio.Queue = asyncio.Queue()   # eventi del registro verso l'interfaccia, in ordine
+        self.run_channel: str | None = None          # nome dell'agente se il turno in corso e' una chat diretta
+        self.queue: list[str] = []                   # progetti in attesa
+        self.queue_task: asyncio.Task | None = None
+        self.run_project: str | None = None
+        self.project_last = projects.load_outcomes(PROJECTS_PATH)
+        self.stages = stages.StageStore(STAGES_PATH)          # FA-06: progetti a tappe
+        self.stage_runs: dict[str, int] = {}                  # giri fatti da quando il Moderatore ha inviato il progetto
+        self.stage_turns: int | None = None                   # limite di turni del giro in corso, se il piano lo fissa
+        self.stops = 0                                        # Stop premuti: un giro fermato non conta come tentativo
+        # FA-01: stato che torna dopo un riavvio; FA-02: proposte della Rete di default
+        self.persist = persist.StateStore(STATE_PATH)
+        self.proposals = proactive.ProposalStore(PROPOSALS_PATH)
+        self.shutting_down = False
+        self.queue_hold = False                      # coda ripristinata, in attesa di ripartire
+        self.resumed: dict | None = None             # che cosa e' stato ripristinato all'avvio
+        self.run_kind: str | None = None             # "ciclo" mentre la Rete di default scrive proposte
+        self.auto_why = ""                           # perche' l'autonomia sta aspettando (per l'interfaccia)
+        self._auto_sent: tuple | None = None
+        self.idle_fn = persist.user_idle_s           # sostituibile nei test
+        self.cycle_poll_s = 2.0                      # ogni quanto un ciclo di proposte controlla i suoi tetti
+        saved = self.persist.load()
+        aut = persist.settings(self.cfg)
+        self.autonomy: bool = saved["autonomia"] if saved["autonomia"] is not None else aut["attiva"]
+        self.idle_gate = persist.IdleGate(aut["campioni"])
+        self.session_file = self._resume_session(saved.get("session")) or self._new_session_file()
+        self._new_brain()
+        self._replay_view()
+        self._restore_queue(saved)
+
+    # ------------------------------------------------------------------ util
+    def _new_session_file(self) -> Path:
+        return SESS_DIR / f"session_{datetime.now():%Y%m%d_%H%M%S}.json"
+
+    # ------------------------------------------------- FA-01: modalita' persistente
+    def _resume_session(self, name: str | None) -> Path | None:
+        """Riapre la sessione che era in corso: trascrizione e registro eventi continuano negli stessi file."""
+        if not name or not re.fullmatch(r"session_\d{8}_\d{6}\.json", name):
+            return None
+        p = SESS_DIR / name
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if not isinstance(data, list):
+            return None
+        self.transcript = [e for e in data if isinstance(e, dict)]
+        return p
+
+    def _replay_view(self):
+        """Contatori e attivita' della vista ricostruiti dal registro eventi della sessione ripresa."""
+        try:
+            recs = eventlog.load(self.events.path)
+        except (OSError, ValueError):
+            return
+        for rec in recs:
+            try:
+                self.view.apply(rec)
+            except Exception:  # noqa: BLE001  un evento vecchio o rovinato non deve impedire l'avvio
+                pass
+
+    def _restore_queue(self, saved: dict):
+        ws = Path(self.cfg["workspace"])
+        rec = persist.recover(saved, lambda n: projects.project_path(ws, n) is not None and bool(projects.brief(ws, n)))
+        if rec["queue"] or rec["dropped"]:
+            self.queue = rec["queue"]
+            self.queue_hold = bool(self.queue)     # non riparte da sola qui: decide l'autonomia o il Moderatore
+            self.resumed = rec
+            self.events.emit("resume", None, queue=rec["queue"], interrupted=rec["interrupted"],
+                             dropped=rec["dropped"])
+        self.save_state()
+
+    def save_state(self):
+        if not self.shutting_down:   # in chiusura lo stato resta com'era: al riavvio la coda riprende da li'
+            self.persist.save(self.queue, self.run_project, self.session_file.name, self.autonomy)
+
+    async def after_start(self):
+        r = self.resumed
+        if not r:
+            return
+        parts = []
+        if r["queue"]:
+            names = [f"{n} (interrotto a meta')" if n == r["interrupted"] else n for n in r["queue"]]
+            parts.append("Coda dei progetti ripristinata: " + ", ".join(names) + ". "
+                         + ("Riparte da sola quando il PC e' libero, oppure premi Riprendi coda nella scheda Progetti."
+                            if self.autonomy else "L'autonomia e' spenta: premi Riprendi coda nella scheda Progetti."))
+        if r["dropped"]:
+            parts.append("Non piu' in coda perche' la cartella o la consegna non ci sono piu': " + ", ".join(r["dropped"]) + ".")
+        await self.notice("Server riavviato. " + " ".join(parts), "warn")
+
+    async def queue_resume(self) -> bool:
+        """Fa ripartire la coda ripristinata dopo un riavvio."""
+        self.queue_hold = False
+        if not self.queue or self.queue_task is not None:
+            return False
+        self.queue_task = asyncio.create_task(self.queue_loop())
+        return True
+
+    def auto_payload(self) -> dict:
+        return {"type": "auto", "on": self.autonomy, "why": self.auto_why, "hold": self.queue_hold,
+                "queue": len(self.queue)}
+
+    async def broadcast_auto(self, force: bool = False):
+        key = (self.autonomy, self.auto_why, self.queue_hold, len(self.queue))
+        if force or key != self._auto_sent:
+            self._auto_sent = key
+            await self.broadcast(self.auto_payload())
+
+    async def set_autonomy(self, on: bool, why: str = ""):
+        self.autonomy = bool(on)
+        self.idle_gate.reset()
+        self.auto_why = "" if self.autonomy else "spenta"
+        self.save_state()
+        self.events.emit("autonomy", None, on=self.autonomy, why=why)
+        await self.broadcast_auto(force=True)
+
+    async def autonomy_tick(self, s: dict) -> str | None:
+        """Un controllo dell'autonomia. Restituisce che cosa ha avviato ("coda", "ciclo") oppure None.
+        Avvia qualcosa solo con: autonomia accesa, swarm fermo, qualcosa da fare e PC libero per N controlli di fila."""
+        if not self.autonomy:
+            self.auto_why = "spenta"
+            self.idle_gate.reset()
+            return None
+        if self.run_task or self.queue_task or self.approvals:
+            self.auto_why = "lo swarm sta lavorando"
+            self.idle_gate.reset()
+            return None
+        want = "coda" if (self.queue and self.queue_hold) else None
+        if want is None:
+            if self.pro_area() is None or not self.bus_engine:
+                self.auto_why = "niente da fare"
+                return None
+            ok, why = proactive.due(self.proposals, self.pro_settings(), time.time())
+            if not ok:
+                self.auto_why = why
+                self.idle_gate.reset()
+                return None
+            want = "ciclo"
+        try:       # un modello dello swarm gia' in memoria? Lo dice Ollama, non il ricordo del server
+            own = bool(await asyncio.wait_for(self.ollama_ps(), 8))
+        except Exception:  # noqa: BLE001
+            self.auto_why = "Ollama non risponde: nessun lavoro autonomo"
+            self.idle_gate.reset()
+            return None
+        ok, why = persist.pc_free(await asyncio.to_thread(monitor.snapshot), s, self.idle_fn(), own)
+        self.idle_gate.need = s["campioni"]
+        if not self.idle_gate.feed(ok):
+            todo = "riprendere la coda" if want == "coda" else "scrivere proposte"
+            self.auto_why = (f"in attesa di {todo}: {why}" if not ok else
+                             f"in attesa di {todo}: PC libero, controllo {self.idle_gate.count} di {s['campioni']}")
+            return None
+        self.idle_gate.reset()
+        self.auto_why = ""
+        if want == "coda":
+            await self.notice("PC libero: riprendo la coda dei progetti ripristinata.", "info")
+            await self.queue_resume()
+            await self.broadcast_projects()
+        else:
+            self.start_cycle("autonomo")
+        return want
+
+    async def autonomy_loop(self):
+        while True:
+            s = persist.settings(self.cfg)
+            await asyncio.sleep(s["controllo_s"])
+            try:
+                await self.autonomy_tick(s)
+                await self.broadcast_auto()
+            except asyncio.CancelledError:
+                raise
+            except Exception:  # noqa: BLE001  l'autonomia non deve mai fermare il server
+                pass
+
+    # ------------------------------------------------- FA-02: Rete di default (proposte)
+    def pro_area(self) -> dict | None:
+        return next((a for a in self.brain.areas.values() if a["kind"] == "background"), None)
+
+    def pro_settings(self) -> dict:
+        return proactive.settings(((self.pro_area() or {}).get("params")))
+
+    def pro_profile(self, ps: dict) -> dict:
+        return dict(self.brain.profiles[ps["profile"]])
+
+    def cycle_digest(self, ps: dict) -> tuple[str, dict]:
+        ws = Path(self.cfg["workspace"])
+        names = [p["name"] for p in projects.list_projects(ws)]
+        return proactive.digest(self.project_last, self.memory.episodes(),
+                                proactive.recent_events(SESS_DIR, ps["sessioni"]), self.proposals.items(),
+                                names, ps["digest_chars"])
+
+    async def cycle_call(self, prof: dict, messages: list[dict], ps: dict) -> tuple[str, dict]:
+        """La sola chiamata al modello del ciclo: senza strumenti, risposta in JSON."""
+        await self.ensure_model(prof["model"])
+        body = {"model": prof["model"], "messages": messages, "stream": False, "keep_alive": "15m", "format": "json",
+                "options": {"num_ctx": prof["num_ctx"], "num_predict": ps["num_predict"],
+                            "temperature": ps["temperature"]}}
+        if prof.get("think") is not None:
+            body["think"] = bool(prof["think"])
+        e0, t0 = monitor.energy_j(), time.monotonic()
+        r = await self.http.post(self.cfg["ollama_host"] + "/api/chat", json=body)
+        if r.status_code != 200:
+            raise RuntimeError(f"Ollama {r.status_code}: {r.text[:200]}")
+        data = r.json()
+        self.swap_energy(prof["model"], e0, t0, data.get("load_duration", 0) / 1e9)
+        return (data.get("message", {}).get("content", ""),
+                {"tokens": data.get("eval_count", 0), "prompt_tokens": data.get("prompt_eval_count", 0),
+                 "load_s": round(data.get("load_duration", 0) / 1e9, 1)})
+
+    def start_cycle(self, trigger: str) -> bool:
+        if self.run_task or self.pro_area() is None:
+            return False
+        self.run_kind = "ciclo"
+        self.run_task = asyncio.create_task(self.run_cycle(trigger))
+        return True
+
+    async def run_cycle(self, trigger: str):
+        """Un ciclo della Rete di default: rilegge i fatti, chiede proposte al modello, tiene solo quelle valide.
+        Non avvia compiti e non scrive nel workspace. Tempo ed energia hanno un tetto: oltre, la chiamata e' fermata."""
+        ps = self.pro_settings()
+        t0, e0 = time.time(), monitor.energy_j()
+        cyc = {"ts": round(t0, 1), "trigger": trigger, "esito": "errore", "proposte": 0, "scartate": [], "lette": 0}
+        ok, sources, usage, model = [], {}, {}, None
+        try:
+            await self.set_state("running", "Rete di default: rileggo esiti e compiti...")
+            text, sources = await asyncio.to_thread(self.cycle_digest, ps)
+            self.events.emit("proactive", None, phase="inizio", area=proactive.AREA, trigger=trigger,
+                             sources=len(sources), chars=len(text))
+            prof = self.pro_profile(ps)
+            model = prof["model"]
+            await self.set_state(detail=f"Rete di default: scrivo proposte con {model} (al massimo {ps['budget_s']} s)")
+            call = asyncio.create_task(self.cycle_call(prof, proactive.build_messages(text, ps["max_proposte"]), ps))
+            try:
+                while True:
+                    done, _ = await asyncio.wait({call}, timeout=self.cycle_poll_s)
+                    if done:
+                        break
+                    if time.time() - t0 > ps["budget_s"]:
+                        raise proactive.ProposalError(f"budget di tempo superato ({ps['budget_s']} s)")
+                    e = monitor.energy_j()
+                    if e0 is not None and e is not None and e - e0 > ps["budget_j"]:
+                        raise proactive.ProposalError(f"budget di energia superato ({ps['budget_j']} J)")
+            finally:
+                if not call.done():
+                    call.cancel()
+            raw, usage = call.result()
+            items = proactive.parse(raw)
+            names = [p["name"] for p in await asyncio.to_thread(projects.list_projects, Path(self.cfg["workspace"]))]
+            ok, bad = proactive.validate(items, sources, self.proposals.items(), names, ps["max_proposte"])
+            cyc.update(esito="ok" if ok else "nessuna proposta valida", scartate=bad[:10], lette=len(items))
+        except asyncio.CancelledError:
+            cyc["esito"] = "interrotto"
+            if not self.shutting_down:
+                await self.notice("Ciclo di proposte interrotto dal Moderatore.", "warn")
+        except proactive.ProposalError as e:
+            cyc["esito"] = str(e)
+            await self.notice(f"Rete di default: ciclo fermato, {e}.", "warn")
+        except Exception as e:  # noqa: BLE001
+            cyc["esito"] = f"errore: {type(e).__name__}: {str(e)[:120]}"
+            await self.notice(f"Rete di default: {cyc['esito']}", "error")
+        finally:
+            e1 = monitor.energy_j()
+            cyc.update(secondi=round(time.time() - t0, 1), tokens=usage.get("tokens", 0),
+                       prompt_tokens=usage.get("prompt_tokens", 0), model=model, proposte=len(ok),
+                       gross_j=round(e1 - e0) if e0 is not None and e1 is not None and e1 >= e0 else None)
+            cid = self.proposals.add_cycle(cyc)
+            saved = self.proposals.add(ok, cid, sources) if ok else []
+            self.events.emit("proactive", None, phase="fine", area=proactive.AREA, trigger=trigger, esito=cyc["esito"],
+                             proposte=len(saved), scartate=len(cyc["scartate"]), seconds=cyc["secondi"],
+                             tokens=cyc["tokens"], gross_j=cyc["gross_j"], model=model, ids=[p["id"] for p in saved])
+            if saved:
+                await self.notice(f"Rete di default: {len(saved)} nuove proposte nella scheda Proposte "
+                                  f"({cyc['secondi']:.0f} s). Nessun compito e' stato avviato: decidi tu.", "ok")
+            elif cyc["esito"] == "nessuna proposta valida":
+                await self.notice(f"Rete di default: nessuna proposta valida in questo ciclo ({cyc['lette']} lette, "
+                                  f"{len(cyc['scartate'])} scartate; i motivi sono nella scheda Proposte).", "warn")
+            self.run_kind = None
+            self.run_task = None
+            self.current_agent = None
+            self.resume_event.set()
+            if trigger == "autonomo" and not self.queue:   # il PC e' del Moderatore: la VRAM torna libera
+                try:
+                    await self.unload()
+                except Exception:  # noqa: BLE001
+                    pass
+            await self.set_state("idle", "")
+            await self.broadcast_proposals()
+
+    def proposals_payload(self) -> dict:
+        ps = self.pro_settings()
+        area = self.pro_area()
+        return {"type": "proposals", "items": list(reversed(self.proposals.items()[-80:])),
+                "stats": self.proposals.stats(), "cycles": list(reversed(self.proposals.data["cycles"][-5:])),
+                "busy": self.run_kind == "ciclo", "available": area is not None and self.bus_engine,
+                "model": self.brain.profiles[ps["profile"]]["model"] if area else None,
+                "settings": {k: ps[k] for k in ("max_proposte", "budget_s", "budget_j", "intervallo_h", "max_in_attesa")}}
+
+    async def broadcast_proposals(self):
+        await self.broadcast(self.proposals_payload())
+
+    async def decide_proposal(self, pid: str, action: str, note: str = "", edit: dict | None = None,
+                              queue: bool = False) -> dict:
+        """La decisione del Moderatore. Approvare un progetto crea la cartella con la consegna nella cartella
+        condivisa (e lo mette in coda solo se richiesto); approvare una proposta di tipo swarm la registra soltanto:
+        nessun agente puo' modificare lo swarm."""
+        p = self.proposals.get(pid)
+        if p is None or p.get("stato") != "nuova":
+            raise proactive.ProposalError("proposta non trovata o gia' decisa")
+        if action not in ("approva", "rifiuta"):
+            raise proactive.ProposalError("decisione non valida")
+        edit = edit if isinstance(edit, dict) else {}
+        project = None
+        if action == "approva" and p["tipo"] == "progetto":
+            name = str(edit.get("cartella") or p["cartella"]).strip()
+            brief = str(edit.get("consegna") or p["consegna"]).strip()
+            if "unittest" not in brief:
+                brief += ("\n\nRegole: lavorate solo dentro questa cartella. I test si scrivono con unittest in file "
+                          "test_*.py e devono passare con `python -m unittest` eseguito dentro la cartella.")
+            path = await asyncio.to_thread(projects.create, Path(self.cfg["workspace"]), name, brief)
+            project = path.name
+        rec = self.proposals.decide(pid, "approvata" if action == "approva" else "rifiutata", note, edit)
+        if project:
+            rec["project"] = project
+            self.proposals.save()
+        self.events.emit("proposal_decision", None, id=pid, tipo=rec["tipo"], stato=rec["stato"], project=project,
+                         modificata=bool(rec.get("modificata")))
+        if project and queue and self.bus_engine:
+            await self.queue_add([project])
+        return rec
+
+    def _new_brain(self):
+        """Motore per aree (F0): bus, connettoma e aree da brain.json; registro eventi accanto alla sessione."""
+        stem = self.session_file.stem.replace("session_", "")
+        self.events = LiveLog(SESS_DIR / f"events_{stem}.jsonl", self.on_event)
+        self.metrics_file = SESS_DIR / f"metrics_{stem}.json"
+        services = {"llm": self.llm_call, "ws_signature": lambda: self.snaps.signature(),
+                    "loaded_model": lambda: self.loaded_model, "memory": self.memory, "stats": self.stats_now,
+                    "unload": self.unload, "amigdala": self.assess_command}
+        if self.cfg.get("test_gate", True):
+            services["test_gate"] = self.test_gate
+        if (self.cfg.get("cpm01") or {}).get("enabled", True):
+            services["advisor"] = self.advise
+        self.brain = Brain(load_config(BRAIN_PATH, self.cfg["agents"]), self.cfg["agents"], self.events,
+                           self.run_agent_bus, self.notice, services)
+        self.view = brainview.BrainView(list(self.brain.areas))
+
+    # ------------------------------------------------- F2-04: vista del cervello
+    def on_event(self, rec: dict):
+        """Ogni evento del registro va in coda per l'interfaccia (anche da un thread di lavoro)."""
+        if self.loop is not None:
+            self.loop.call_soon_threadsafe(self.evq.put_nowait, rec)
+
+    async def event_pump(self):
+        while True:
+            rec = await self.evq.get()
+            try:
+                msg = self.view.apply(rec)
+                if msg is not None:
+                    await self.broadcast({"type": "brain", "ev": msg, "counters": self.view.counters()})
+            except Exception:  # noqa: BLE001
+                pass
+
+    def brain_structure(self) -> dict:
+        return brainview.structure(self.brain.cfg, self.brain.agents(), self.brain.profiles)
+
+    @property
+    def bus_engine(self) -> bool:
+        return self.cfg.get("engine", "classic") == "bus"
+
+    @property
+    def snaps(self) -> Snapshots:
+        return Snapshots(Path(self.cfg["workspace"]), SNAP_DIR)
+
+    @property
+    def memory(self) -> Memory:
+        return Memory(MEMORY_PATH, Path(self.cfg["workspace"]))
+
+    async def stats_now(self) -> dict:
+        return dict(monitor.snapshot(), loaded_model=self.loaded_model)
+
+    def agent(self, name: str) -> dict:
+        return next(a for a in self.cfg["agents"] if a["name"] == name)
+
+    def other(self, name: str) -> str:
+        return next(a["name"] for a in self.cfg["agents"] if a["name"] != name)
+
+    async def broadcast(self, msg: dict):
+        dead = []
+        data = json.dumps(msg, ensure_ascii=False)
+        for ws in list(self.clients):
+            try:
+                await ws.send_text(data)
+            except Exception:  # noqa: BLE001
+                dead.append(ws)
+        for ws in dead:
+            self.clients.discard(ws)
+
+    async def set_state(self, state: str | None = None, detail: str | None = None):
+        if state is not None:
+            self.state = state
+        if detail is not None:
+            self.detail = detail
+        await self.broadcast({"type": "state", "state": self.state, "detail": self.detail,
+                              "agent": self.current_agent, "loaded_model": self.loaded_model,
+                              "channel": self.run_channel, "project": self.run_project})
+
+    async def notice(self, text: str, level: str = "info"):
+        await self.add_entry({"kind": "system", "text": text, "level": level})
+
+    async def add_entry(self, entry: dict):
+        entry.setdefault("id", uuid.uuid4().hex[:10])
+        entry.setdefault("ts", time.time())
+        self.transcript.append(entry)
+        await self.broadcast({"type": "entry", "entry": entry})
+        self.save()
+
+    def save(self):
+        # FA-01: scrittura atomica, cosi' un arresto a meta' non lascia una sessione troncata
+        tmp = self.session_file.with_name(self.session_file.name + ".tmp")
+        try:
+            tmp.write_text(json.dumps(self.transcript, ensure_ascii=False, indent=1), encoding="utf-8")
+            os.replace(tmp, self.session_file)
+        except OSError:
+            pass
+
+    # ------------------------------------------------------------- approvals
+    def amigdala_llm(self):
+        """Valutatore LLM dell'Amigdala (config "amigdala_llm"): "loaded" = il modello gia' in memoria."""
+        mode = self.cfg.get("amigdala_llm", "loaded")
+        if not mode:
+            return None
+        target = self.loaded_model if mode == "loaded" else mode
+        prof = next((p for p in self.brain.agents() if p["model"] == target), None)
+        if prof is None:
+            if mode == "loaded":
+                return None
+            prof = {"model": mode, "num_ctx": 32768}
+
+        async def call(msgs):
+            return await self.llm_call(prof, msgs, {"num_predict": 128, "temperature": 0})
+        return call
+
+    async def assess_command(self, command: str, cwd: str | None = None) -> dict:
+        ws = self.cfg["workspace"]
+        return await amigdala.assess(command, cwd or ws, ws, self.amigdala_llm())
+
+    async def take_snapshot(self, label: str):
+        """F1-07: istantanea del workspace prima di un comando approvato (solo se e' cambiato)."""
+        try:
+            meta = await asyncio.to_thread(self.snaps.take_if_changed, label, self.current_trace)
+        except (SnapshotError, OSError) as e:
+            await self.notice(f"Istantanea del workspace non presa: {e}", "warn")
+            return
+        if meta:
+            self.events.emit("snapshot", self.current_trace, id=meta["id"], files=meta["files"], label=label[:120])
+            await self.broadcast({"type": "snapshots", "items": self.snaps.list()[-20:]})
+
+    async def request_approval(self, agent: str, command: str, cwd: str):
+        t0 = time.time()
+        risk = await self.assess_command(command, cwd)
+        self.events.emit("amigdala", self.current_trace, agent=agent, command=command[:300],
+                         rule=risk["rule"], rule_why=risk["rule_why"], llm=risk["llm"], llm_why=risk["llm_why"],
+                         final=risk["final"], seconds=round(time.time() - t0, 1))
+        if risk["auto_block"]:
+            await self.notice(f"Amigdala: comando di {agent} bloccato ({risk['rule_why']}): {command[:200]}", "warn")
+            return False, f"Bloccato dall'Amigdala: {risk['rule_why']}. Non riprovarlo: cerca un'altra strada."
+        if self.cfg.get("auto_approve_commands") and risk["final"] == "ALLOW":
+            await self.take_snapshot(f"prima di: {command[:100]}")
+            return True, ""
+        aid = uuid.uuid4().hex[:8]
+        fut = asyncio.get_running_loop().create_future()
+        self.approvals[aid] = {"future": fut, "agent": agent, "command": command, "cwd": cwd, "risk": risk}
+        await self.broadcast({"type": "approval", "id": aid, "agent": agent, "command": command, "cwd": cwd,
+                              "risk": risk})
+        await self.set_state(detail=f"{agent} attende approvazione comando")
+        try:
+            ok, note = await fut
+        finally:
+            self.approvals.pop(aid, None)
+            await self.broadcast({"type": "approval_done", "id": aid})
+        if ok:
+            await self.take_snapshot(f"prima di: {command[:100]}")
+        return ok, note
+
+    async def test_gate(self, trace_id: str, agent: str) -> dict:
+        """F2-02: al [FATTO] il codice esegue tutti i test dei progetti toccati (dopo l'approvazione del Moderatore)."""
+        gate = self.gate
+        plan = await asyncio.to_thread(gate.plan)
+        runs, refused = [], False
+        if not plan["missing"] and not plan["shrunk"]:
+            for pr in plan["projects"]:
+                tests = plan["tests"][pr]
+                if not tests:
+                    continue
+                cmd = gate.display(pr, tests)
+                await self.set_state(detail=f"controllo test: {cmd}")
+                ok, _ = await self.request_approval("Controllo test", cmd, str(gate.ws))
+                if not ok:
+                    refused = True
+                    break
+                runs.append(await asyncio.to_thread(gate.run, pr, tests))
+        v = gate.verdict(plan, runs, refused)
+        self.events.emit("gate", trace_id, agent=agent, ok=v["ok"], refused=refused, projects=v["projects"],
+                         runs=v["runs"], missing=v["missing"], shrunk=v["shrunk"])
+        self.events.add_metric("Cervelletto", gate_ok=int(v["ok"]), gate_ko=int(not v["ok"]))
+        self.task_res["test_gate"] = [r for r in v["runs"]] if v["ok"] else "respinto"
+        if v["projects"] or refused:
+            self.task_gate = v["ok"]
+        await self.notice(v["message"].split("\n")[0] if not v["ok"] else v["message"],
+                          "ok" if v["ok"] else "warn")
+        return v
+
+    async def make_advisor(self):
+        """F2-07: CPM01 in osservazione. Candidati = modelli delle aree LLM (o config cpm01.candidates)."""
+        if self.advisor is not None or not (self.cfg.get("cpm01") or {}).get("enabled", True):
+            return
+        c = self.cfg.get("cpm01") or {}
+        cands = c.get("candidates") or sorted({a["model"] for a in self.brain.agents()})
+        try:
+            tags = (await self.http.get(self.cfg["ollama_host"] + "/api/tags")).json().get("models", [])
+            sizes = {m["name"]: m["size"] / 2**20 for m in tags}
+            self.advisor = Advisor(CPM_PATH, cands, sizes, swap_s=c.get("swap_s", 20), prior=c.get("prior"),
+                                   scale=c.get("scale", "area"))
+        except (AdvisorError, OSError, httpx.HTTPError, ValueError) as e:
+            self.cfg.setdefault("cpm01", {})["enabled"] = False
+            await self.notice(f"CPM01 non attivo: {e}", "warn")
+
+    async def advise(self, trace_id: str, area: str, agent: dict):
+        if not self.advisor:
+            return
+        p = self.advisor.consult(area, agent["model"], self.loaded_model, await self.stats_now(), time.time())
+        self.events.emit("cpm", trace_id, **p)
+        self.events.add_metric("Omeostasi", cpm_pareri=1, cpm_accordo=int(bool(p.get("agree"))))
+
+    # ------------------------------------------------------- model handling
+    async def ollama_ps(self) -> list[dict]:
+        r = await self.http.get(self.cfg["ollama_host"] + "/api/ps")
+        return r.json().get("models", [])
+
+    async def unload(self, keep: str | None = None):
+        for m in await self.ollama_ps():
+            if m["name"] != keep:
+                await self.http.post(self.cfg["ollama_host"] + "/api/generate",
+                                     json={"model": m["name"], "keep_alive": 0})
+        if keep is None:
+            self.loaded_model = None
+
+    async def ensure_model(self, model: str):
+        """Un solo modello alla volta: ~20 GB + ~26 GB non stanno in 32 GB RAM + 12 GB VRAM."""
+        loaded = [m["name"] for m in await self.ollama_ps()]
+        if loaded == [model]:
+            self.loaded_model = model
+            return
+        await self.set_state(detail=f"Scarico altri modelli e carico {model} (~20 s)...")
+        prev = next((m for m in loaded if m != model), None) if model not in loaded else model
+        mark = self.energy.swap_start(prev, model)
+        await self.unload(keep=model)
+        g = self.cfg["guard"]
+        for _ in range(20):  # attende che la RAM venga liberata
+            if monitor.snapshot()["ram_free_gb"] >= g["min_free_ram_gb"] + 6:
+                break
+            await asyncio.sleep(0.5)
+        ok, why = homeostasis.admit(monitor.snapshot(), g)   # Omeostasi: ammissione del caricamento
+        if not ok:
+            raise RuntimeError(why + ": chiudi altre app")
+        if prev != model:   # il modello va davvero caricato: l'energia dello scambio si chiude alla prima chiamata
+            self.energy.swap_ready(mark)
+        self.swaps.model_change(prev, model)
+        self.events.emit("model", self.current_trace, before=prev, after=model)
+        self.loaded_model = model
+
+    async def llm_call(self, prof: dict, messages: list[dict], opts: dict | None = None) -> str:
+        """Chiamata breve senza streaming (Talamo, Amigdala) con lo stesso modello e contesto di un profilo."""
+        opts = opts or {}
+        await self.ensure_model(prof["model"])
+        body = {"model": prof["model"], "messages": messages, "stream": False, "keep_alive": "15m",
+                "options": {"num_ctx": prof["num_ctx"], "num_predict": opts.get("num_predict", 256),
+                            "temperature": opts.get("temperature", 0)}}
+        if prof.get("think") is not None:
+            body["think"] = bool(prof["think"])
+        e0, t0 = monitor.energy_j(), time.monotonic()
+        r = await self.http.post(self.cfg["ollama_host"] + "/api/chat", json=body)
+        if r.status_code != 200:
+            raise RuntimeError(f"Ollama {r.status_code}: {r.text[:200]}")
+        data = r.json()
+        self.swap_energy(prof["model"], e0, t0, data.get("load_duration", 0) / 1e9)
+        return data.get("message", {}).get("content", "")
+
+    def swap_energy(self, model: str, e0: float | None, t0: float, load_s: float):
+        """F2-05: chiude la stima di energia di uno scambio in sospeso verso questo modello."""
+        if self.energy.pending is None:
+            return
+        e1 = monitor.energy_j()
+        call_j = e1 - e0 if e0 is not None and e1 is not None and e1 >= e0 else None
+        rec = self.energy.call_done(model, call_j, time.monotonic() - t0, load_s)
+        if rec is not None:
+            self.events.emit("swap_energy", self.current_trace, **rec)
+
+    # ------------------------------------------------------ prompt building
+    def system_prompt(self, a: dict) -> str:
+        c = self.cfg
+        if a.get("area"):  # motore per aree: il messaggio finale segue le routes dell'area
+            names = ", ".join(f"{x['name']} ({x['area']})" for x in self.brain.agents())
+            dest = self.brain.destination(a["area"])
+            nxt = next((x["name"] for x in self.brain.agents() if x["area"] == dest), dest)
+        else:
+            names = ", ".join(x["name"] for x in c["agents"])
+            nxt = self.other(a["name"])
+        tools = a.get("tools") or [t["function"]["name"] for t in TOOL_SPECS]
+        done_rule = ("- Scrivi [FATTO] solo quando l'intero compito e' completato e verificato."
+                     if not a.get("area") or any(r["when"] == "done" for r in self.brain.areas[a["area"]]["routes"])
+                     else "- Non scrivere [FATTO]: il compito lo chiude solo il Revisore, dopo i test.")
+        return f"""{a['role']}
+
+Fai parte di un team di agenti AI ({names}) che lavora su questo PC. Il Moderatore umano supervisiona la chat e da' le istruzioni.
+Workspace (cartella di default, i percorsi relativi partono da qui): {c['workspace']}
+Puoi LEGGERE in: {'; '.join(c['read_roots'])}
+Puoi SCRIVERE solo in: {'; '.join(c['write_roots'])}
+Sistema: Windows 11, shell PowerShell, Python disponibile come `python`. Data: {datetime.now():%Y-%m-%d}.
+
+Regole:
+- I tuoi strumenti sono: {', '.join(tools)}. Usali davvero; non limitarti a mostrare codice in chat.
+- write_file crea da solo le cartelle mancanti: non usare mkdir. Usa run_command solo per eseguire/testare codice.
+- run_command usa Windows PowerShell 5.1: NON esiste `&&` (usa `;`). Ogni comando parte da zero: `cd` non resta attivo tra due chiamate, quindi usa il parametro cwd (es. cwd="todo_cli").
+- Rispondi in chat in testo semplice/markdown, mai in JSON.
+- In chat scrivi messaggi brevi, in italiano. Non incollare in chat file interi gia' salvati su disco.
+- Per terminare il tuo turno rispondi SENZA chiamare strumenti: il messaggio passa a {nxt}.
+- NON chiedere al Moderatore il permesso di procedere: il compito e' gia' autorizzato, passa direttamente il lavoro al collega. Scrivi @Moderatore SOLO se manca un'informazione indispensabile o c'e' una scelta ambigua che non puoi decidere tu (il turno si fermera' in attesa).
+{done_rule}
+- Non scrivere a nome di altri agenti e non iniziare i messaggi con "[Nome]:".
+- Mai comandi distruttivi (cancellazioni di massa, formattazioni, registro, impostazioni di sistema). Non avviare server o programmi che non terminano da soli: i comandi hanno un timeout.""" + self.memory_context(a)
+
+    def memory_context(self, a: dict) -> str:
+        """Memoria (F1-06): indice del workspace e riassunto dei compiti precedenti, al posto della loro storia."""
+        if not a.get("area") or not self.current_trace:
+            return ""
+        mem = self.memory
+        _, summary = mem.build_history([], self.current_trace)
+        out = ""
+        if a["area"] == "Esecutivo" and self.brain.last_label:
+            out += f"\n\nClassificazione del Talamo per questa richiesta: {self.brain.last_label}."
+            if self.brain.last_hint:
+                out += f" Nota: {self.brain.last_hint}."
+        out += "\n\nFile nel workspace (indice della Memoria):\n" + mem.workspace_index()
+        if summary:
+            out += "\n\n" + summary
+        return out
+
+    @staticmethod
+    def _tool_summary(entry: dict) -> str:
+        if not entry.get("tools"):
+            return ""
+        rows = [f"- {t['name']}({t.get('brief', '')}) -> {t['result'][:120].splitlines()[0] if t['result'] else ''}"
+                for t in entry["tools"][-12:]]
+        return "\n(Azioni eseguite:\n" + "\n".join(rows) + ")"
+
+    def history_for(self, name: str, upto: int, trace_id: str | None = None) -> list[dict]:
+        msgs: list[dict] = []
+        src = [e for e in self.transcript[:upto] if not e.get("channel")]   # le chat dirette restano fuori
+        if trace_id:  # motore per aree: solo il compito in corso; il resto lo riassume la Memoria
+            src = [e for e in src if e.get("trace_id") == trace_id]
+        for e in src:
+            if e["kind"] == "user":
+                role, text = "user", f"[Moderatore]: {e['text']}"
+            elif e["kind"] == "agent":
+                body = (e.get("text") or "(nessun messaggio)") + self._tool_summary(e)
+                if e["agent"] == name:
+                    role, text = "assistant", body
+                else:
+                    role, text = "user", f"[{e['agent']}]: {body}"
+            else:
+                continue
+            if msgs and msgs[-1]["role"] == role:
+                msgs[-1]["content"] += "\n\n" + text
+            else:
+                msgs.append({"role": role, "content": text})
+        if msgs and msgs[0]["role"] == "assistant":
+            msgs.insert(0, {"role": "user", "content": "(inizio conversazione)"})
+        return msgs
+
+    # ------------------------------------------------- F2-04: chat diretta con un agente
+    def direct_agent(self, name: str) -> dict | None:
+        """Profilo dell'agente per la chat diretta: quello della sua area, con i soli strumenti di lettura."""
+        a = next((x for x in self.brain.agents() if x["name"] == name), None)
+        if a is None:
+            return None
+        a = dict(a)
+        allowed = a.get("tools") or [t["function"]["name"] for t in TOOL_SPECS]
+        a["tools"] = [t for t in allowed if t in READ_TOOLS]
+        return a
+
+    def direct_prompt(self, a: dict) -> str:
+        c = self.cfg
+        mem = self.memory
+        _, summary = mem.build_history([], "")
+        return f"""{a['role']}
+
+In questo momento NON sei nel flusso di lavoro del team: il Moderatore umano ti scrive in una chat diretta, a tu per tu.
+Workspace (cartella condivisa dei progetti; i percorsi relativi partono da qui): {c['workspace']}
+Sistema: Windows 11. Data: {datetime.now():%Y-%m-%d}.
+
+Regole della chat diretta:
+- Rispondi tu al Moderatore, in italiano, in modo breve e concreto. Il tuo messaggio non passa a nessun collega.
+- Strumenti disponibili qui: {', '.join(a['tools']) or 'nessuno'} (sola lettura). In questa chat non puoi scrivere file ne' eseguire comandi: il lavoro sui file parte dalla chat di gruppo. Se il Moderatore chiede una modifica, spiega cosa faresti e digli di chiederla nella chat di gruppo.
+- Non scrivere [FATTO] e non scrivere @Moderatore.
+- Testo semplice o markdown, mai JSON.
+
+File nel workspace (indice della Memoria):
+{mem.workspace_index()}""" + (f"\n\n{summary}" if summary else "")
+
+    def direct_history(self, name: str, upto: int) -> list[dict]:
+        """Solo i messaggi di questa chat diretta: il Moderatore come user, l'agente come assistant."""
+        msgs: list[dict] = []
+        for e in self.transcript[:upto]:
+            if e.get("channel") != name:
+                continue
+            if e["kind"] == "user":
+                role, text = "user", e["text"]
+            elif e["kind"] == "agent":
+                role, text = "assistant", (e.get("text") or "(nessun messaggio)") + self._tool_summary(e)
+            else:
+                continue
+            if msgs and msgs[-1]["role"] == role:
+                msgs[-1]["content"] += "\n\n" + text
+            else:
+                msgs.append({"role": role, "content": text})
+        return msgs
+
+    async def run_direct(self, agent: dict):
+        """Un turno di chat diretta: risponde solo l'agente scelto, niente bus, niente passaggio ad altre aree."""
+        name = agent["name"]
+        t0 = time.time()
+        self.turn_tokens = 0
+        try:
+            await self.set_state("running", "")
+            text = await self.run_turn(name, a=agent, channel=name)
+            self.events.emit("direct", None, agent=name, area=agent.get("area"), model=agent["model"],
+                             seconds=round(time.time() - t0, 1), tokens=self.turn_tokens, chars=len(text))
+        except asyncio.CancelledError:
+            await self.add_entry({"kind": "system", "text": "Risposta interrotta dal Moderatore.", "level": "warn",
+                                  "channel": name})
+        except Exception as e:  # noqa: BLE001
+            await self.add_entry({"kind": "system", "text": f"Errore: {type(e).__name__}: {e}", "level": "error",
+                                  "channel": name})
+        finally:
+            self.current_agent = None
+            self.run_task = None
+            self.run_channel = None
+            self.resume_event.set()
+            await self.set_state("idle", "")
+
+    # ------------------------------------------------- F2-04: cartella condivisa e coda dei progetti
+    async def projects_payload(self) -> dict:
+        ws = Path(self.cfg["workspace"])
+        items = await asyncio.to_thread(projects.list_projects, ws)
+        for p in items:
+            p["last"] = self.project_last.get(p["name"])
+            p["queued"] = p["name"] in self.queue
+            p["running"] = p["name"] == self.run_project
+            try:                                   # FA-06: tappe del piano e indicatore, se il progetto li ha
+                plan = stages.load_plan(PLANS_DIR, p["name"])
+                p["plan"] = stages.summary(plan, self.stages) if plan else None
+            except stages.PlanError as e:
+                p["plan"] = {"error": str(e)}
+            if p["plan"]:
+                p["indicator"] = self.indicator(p["name"])
+        return {"type": "projects", "path": str(ws), "brief_name": projects.BRIEF, "items": items,
+                "queue": list(self.queue), "running": self.run_project}
+
+    async def broadcast_projects(self):
+        try:
+            await self.broadcast(await self.projects_payload())
+        except OSError:
+            pass
+
+    async def queue_add(self, names: list) -> tuple[int, list[str]]:
+        ws = Path(self.cfg["workspace"])
+        added, skipped = 0, []
+        for n in names:
+            if not isinstance(n, str) or projects.project_path(ws, n) is None:
+                skipped.append(f"{str(n)[:40]}: non e' una cartella della cartella condivisa")
+            elif not projects.brief(ws, n):
+                skipped.append(f"{n}: manca {projects.BRIEF}")
+            elif n in self.queue or n == self.run_project:
+                skipped.append(f"{n}: gia' in coda")
+            else:
+                self.queue.append(n)
+                self.stage_runs[n] = 0     # FA-06: ogni invio del Moderatore da' un nuovo numero di giri
+                added += 1
+        if added:
+            self.queue_hold = False    # il Moderatore ha messo in coda: anche la coda ripristinata riparte
+        self.save_state()
+        if self.queue and self.queue_task is None and not self.queue_hold:
+            self.queue_task = asyncio.create_task(self.queue_loop())
+        return added, skipped
+
+    async def queue_loop(self):
+        """Un progetto alla volta: il successivo parte quando lo swarm e' di nuovo libero."""
+        try:
+            while self.queue:
+                if self.run_task:
+                    await asyncio.sleep(0.5)
+                    continue
+                name = self.queue.pop(0)
+                ws = Path(self.cfg["workspace"])
+                text = projects.brief(ws, name)
+                if not text:
+                    await self.notice(f"Progetto {name} saltato: {projects.BRIEF} non c'e' piu'.", "warn")
+                    self.save_state()
+                    continue
+                plan = stage = None
+                try:                   # FA-06: un progetto con un piano lavora una tappa per giro
+                    plan = stages.load_plan(PLANS_DIR, name)
+                    if plan:
+                        pos = stages.position(plan, self.stages)
+                        if pos["stato"] != "aperta":
+                            await self.notice(stages.why_stopped(plan, pos), "ok" if pos["stato"] == "finito" else "warn")
+                            self.save_state()
+                            continue
+                        stage = pos["stage"]
+                        await asyncio.to_thread(stages.prepare, plan, stage, ws)
+                        text = stages.stage_brief(text, plan, pos, self.stages.last(name, stage["id"]))
+                        self.events.emit("stage", None, phase="inizio", project=name, id=stage["id"], n=pos["n"],
+                                         total=pos["total"], tentativo=pos["tentativi"] + 1)
+                except (stages.PlanError, OSError) as e:
+                    await self.notice(f"Progetto {name} saltato: piano delle tappe non utilizzabile ({e}).", "warn")
+                    self.save_state()
+                    continue
+                self.run_project = name
+                self.save_state()      # FA-01: da qui un arresto riporta questo progetto in testa alla coda
+                t0, stops = time.time(), self.stops
+                self.stage_turns = (plan["turni"] or None) if stage else None
+                try:
+                    await self.user_message(projects.task_text(name, text), project=name)
+                    await self.broadcast_projects()
+                    while self.run_task:
+                        await asyncio.sleep(0.5)
+                finally:
+                    self.stage_turns = None        # il limite della tappa non passa ai compiti successivi
+                if self.run_project == name:   # motore classico: nessun esito strutturato da registrare
+                    self.project_done(None, "nessun esito (motore classico)", time.time() - t0)
+                if stage and not self.shutting_down and stops == self.stops:
+                    await self.stage_done(name, plan, stage)
+        finally:
+            self.queue_task = None
+            await self.broadcast_projects()
+
+    async def stage_done(self, name: str, plan: dict, stage: dict):
+        """FA-06: chiude la tappa solo se il controllo dei test e' passato E passano i test di accettazione del
+        Moderatore. Poi, entro il limite di giri, rimette il progetto in testa alla coda: tappa successiva se
+        chiusa, altro tentativo se no. Un compito interrotto dal Moderatore non conta come tentativo."""
+        sid, last = stage["id"], self.project_last.get(name) or {}
+        if str(last.get("esito") or "").startswith("interrotto"):
+            return
+        res = {"ok": False, "why": "il controllo dei test del compito non e' passato", "tail": "", "passed": 0,
+               "failed": 0, "errors": 0, "expected": 0, "missing": []}
+        if last.get("verified") is True:
+            ok, _ = await self.request_approval("Accettazione tappa", stages.display(stage),
+                                                str(Path(self.cfg["workspace"]) / name))
+            await self.set_state(detail="")        # a swarm fermo non resta scritto "attende approvazione"
+            if not ok:
+                await self.notice(f"Tappa {sid} di {name}: test di accettazione non eseguiti (non approvati). "
+                                  f"La tappa resta aperta.", "warn")
+                return
+            res = await asyncio.to_thread(stages.acceptance, plan, stage, Path(self.cfg["workspace"]))
+        elif last.get("verified") is None:
+            res["why"] = "il compito si e' chiuso senza un verdetto del controllo dei test"
+        self.stages.record(name, sid, res["ok"], f"{res['why']}\n{res['tail']}".strip(), last.get("trace_id"))
+        pos = stages.position(plan, self.stages)
+        self.events.emit("stage", last.get("trace_id"), phase="fine", project=name, id=sid, ok=res["ok"],
+                         why=res["why"], passed=res["passed"], failed=res["failed"], errors=res["errors"],
+                         expected=res["expected"], missing=res["missing"], done=pos["done"], total=pos["total"])
+        self.stage_runs[name] = self.stage_runs.get(name, 0) + 1
+        head = (f"Tappa {sid} di {name} chiusa ({res['why']}). Tappe chiuse: {pos['done']} di {pos['total']}."
+                if res["ok"] else f"Tappa {sid} di {name} non chiusa: {res['why']}.")
+        if pos["stato"] != "aperta":
+            await self.notice(head + " " + stages.why_stopped(plan, pos), "ok" if pos["stato"] == "finito" else "warn")
+        elif self.stage_runs[name] >= plan["tappe_per_avvio"]:
+            await self.notice(head + f" Limite di {plan['tappe_per_avvio']} giri per invio raggiunto: per proseguire "
+                                     f"invia di nuovo il progetto allo swarm.", "ok" if res["ok"] else "warn")
+        elif name not in self.queue:
+            self.queue.insert(0, name)             # obiettivo a catena: prossima tappa, o un altro tentativo
+            self.save_state()
+            nxt = pos["stage"]
+            await self.notice(head + (f" Prossima tappa: {nxt['id']} ({nxt['titolo']})." if res["ok"] else
+                                      f" Nuovo tentativo ({pos['tentativi'] + 1} di {plan['max_tentativi']})."),
+                              "ok" if res["ok"] else "warn")
+        await self.broadcast_projects()
+
+    def indicator(self, name: str) -> dict | None:
+        """FA-06: l'indicatore del progetto (piani/<progetto>/stato.json), scritto dal suo script di misura."""
+        try:
+            d = json.loads((PLANS_DIR / name / "stato.json").read_text(encoding="utf-8"))
+            return {k: d.get(k) for k in ("indice", "livello", "livello_nome", "misure_valide", "parametri", "data",
+                                          "veto", "prossimo")} if isinstance(d, dict) else None
+        except (OSError, ValueError):
+            return None
+
+    def project_done(self, trace_id: str | None, esito: str | None, seconds: float):
+        """Registra l'esito del progetto in corso (un JSON per riga in memory/progetti.jsonl)."""
+        if self.shutting_down:   # FA-01: il server si sta chiudendo, il progetto riparte al riavvio: nessun esito
+            return
+        name, self.run_project = self.run_project, None
+        self.save_state()
+        if not name:
+            return
+        rec = {"project": name, "trace_id": trace_id, "esito": esito, "verified": self.task_gate,
+               "secondi": round(seconds), "turni": self.brain.turns, "ts": round(time.time(), 1),
+               "session": self.session_file.name}
+        self.project_last[name] = rec
+        try:
+            projects.append_outcome(PROJECTS_PATH, rec)
+        except OSError:
+            pass
+
+    @staticmethod
+    def _size(msgs: list[dict]) -> int:
+        n = 0
+        for m in msgs:
+            n += len(m.get("content") or "")
+            for tc in m.get("tool_calls") or []:
+                n += len(json.dumps(tc["function"].get("arguments", {}), ensure_ascii=False))
+        return n
+
+    def fit_context(self, a: dict, system: str, hist: list[dict], turn: list[dict]) -> list[dict]:
+        budget = int((a["num_ctx"] - a["num_predict"] - 1500) * CHARS_PER_TOKEN)
+        budget -= len(json.dumps(TOOL_SPECS)) + len(system)
+        # 1) accorcia i risultati vecchi degli strumenti nel turno corrente
+        tool_idx = [i for i, m in enumerate(turn) if m["role"] == "tool"]
+        for i in tool_idx[:-2]:
+            if self._size(hist) + self._size(turn) <= budget:
+                break
+            c = turn[i]["content"]
+            if len(c) > 500:
+                turn[i]["content"] = c[:400] + "\n...[output vecchio accorciato]"
+        # 2) elimina i messaggi storici piu' vecchi, tenendo il primo (il compito)
+        hist = list(hist)
+        dropped = False
+        while len(hist) > 2 and self._size(hist) + self._size(turn) > budget:
+            hist.pop(1)
+            dropped = True
+        if dropped:
+            hist.insert(1, {"role": "assistant" if hist[0]["role"] == "user" else "user",
+                            "content": "[... messaggi precedenti omessi per limiti di contesto ...]"})
+        # 3) ultimo ripiego: taglia il messaggio storico piu' lungo
+        while self._size(hist) + self._size(turn) > budget and hist:
+            longest = max(hist, key=lambda m: len(m["content"]))
+            if len(longest["content"]) < 2000:
+                break
+            longest["content"] = longest["content"][:1000] + "\n...[tagliato]...\n" + longest["content"][-800:]
+        return [{"role": "system", "content": system}] + hist + turn
+
+    # ----------------------------------------------------------- the loop
+    async def checkpoint(self):
+        """Punto in cui pausa e guard di memoria/disco vengono applicati."""
+        g = self.cfg["guard"]
+        while True:
+            if not self.resume_event.is_set():
+                await self.set_state("paused", "In pausa")
+                await self.resume_event.wait()
+                await self.set_state("running", "")
+            s = monitor.snapshot()
+            if s["disk_free_gb"] < g["min_free_disk_gb"]:
+                self.resume_event.clear()
+                await self.notice(f"Spazio disco basso ({s['disk_free_gb']} GB): swarm in pausa. "
+                                  "Libera spazio e premi Riprendi.", "error")
+                continue
+            return
+
+    async def run_conversation(self, start_agent: str):
+        self.cfg["_auto_turns"] = 0
+        speaker = start_agent
+        spoken: list[str] = []
+        try:
+            await self.set_state("running", "")
+            while True:
+                text = await self.run_turn(speaker)
+                spoken.append(speaker)
+                if "[FATTO]" in text:
+                    # si chiude solo se: chi parla e' il revisore (can_finish) E l'altro agente
+                    # ha gia' lavorato in questa conversazione (niente [FATTO] sul piano iniziale)
+                    others_worked = any(s != speaker for s in spoken)
+                    if self.agent(speaker).get("can_finish", True) and others_worked:
+                        await self.notice("Compito segnato come completato. In attesa del Moderatore.", "ok")
+                        break
+                    await self.notice(f"[FATTO] di {speaker} ignorato: il lavoro non e' ancora stato "
+                                      "eseguito/verificato dall'altro agente.", "warn")
+                if "@moderatore" in text.lower():
+                    await self.notice(f"{speaker} chiede l'intervento del Moderatore.", "warn")
+                    break
+                self.cfg["_auto_turns"] += 1
+                if self.cfg["_auto_turns"] >= self.cfg["max_auto_turns"]:
+                    await self.notice(f"Raggiunto il limite di {self.cfg['max_auto_turns']} turni automatici. "
+                                      "Scrivi un messaggio per continuare.", "warn")
+                    break
+                nxt = self.other(speaker)
+                for a in self.cfg["agents"]:  # menzione esplicita @Nome
+                    if a["name"] != speaker and f"@{a['name'].lower()}" in text.lower():
+                        nxt = a["name"]
+                speaker = nxt
+        except asyncio.CancelledError:
+            await self.notice("Conversazione interrotta dal Moderatore.", "warn")
+        except Exception as e:  # noqa: BLE001
+            await self.notice(f"Errore: {type(e).__name__}: {e}", "error")
+        finally:
+            for ap in list(self.approvals.values()):
+                if not ap["future"].done():
+                    ap["future"].set_result((False, "interrotto"))
+            self.current_agent = None
+            self.run_task = None
+            self.resume_event.set()
+            await self.set_state("idle", "")
+
+    async def run_bus(self, text: str, user_entry: dict | None = None):
+        """Un compito sul motore per aree: percept al Talamo, poi i messaggi seguono il connettoma."""
+        t0 = time.time()
+        env = None
+        esito = None
+        self.task_gate = None
+        self.swaps.reset()
+        self.task_res = {"ram_min_gb": None, "swap_max_pct": None}
+        try:
+            await self.set_state("running", "")
+            # F2-05/F2-12: fondo della GPU prima del compito (nessuna chiamata al modello in questa finestra)
+            base_s = float(self.cfg.get("energy_baseline_s", 5))
+            if base_s > 0:
+                await self.set_state(detail=f"Misuro il consumo a riposo della GPU ({base_s:.0f} s)...")
+            self.energy.begin(await energy.baseline_w(monitor.energy_j, base_s))
+            t0 = time.time()
+            self.brain.max_turns = self.stage_turns or self.cfg["max_auto_turns"]   # FA-06: limite della tappa
+            self.brain.reserve = int(self.cfg.get("verify_reserve_turns", 1))
+            self.gate = TestGate(Path(self.cfg["workspace"]), timeout=self.cfg.get("command_timeout_s", 120))
+            await asyncio.to_thread(self.gate.begin)
+            self.task_gate = None
+            await self.make_advisor()
+            if self.advisor:
+                self.advisor.begin()
+            env = self.brain.start(text)
+            self.current_trace = env["trace_id"]
+            if user_entry is not None:
+                user_entry["trace_id"] = env["trace_id"]
+                self.save()
+            self.events.emit("note", env["trace_id"], text="compito ricevuto", session=self.session_file.name)
+            await asyncio.to_thread(self.replay_start, env["trace_id"])
+            while True:
+                await self.checkpoint()
+                if not await self.brain.bus.dispatch():
+                    break
+            out = self.brain.outcome
+            frm = out["from"].split("/")[0] if out else None
+            if out and out["type"] == "result" and frm in ("Memoria", "Amigdala", "Omeostasi"):
+                await self.add_entry({"kind": "system", "text": out["content"], "level": "info",
+                                      "trace_id": env["trace_id"], "area": frm})
+            elif out and out["type"] == "result":
+                await self.notice("Compito completato e verificato dal Revisore. In attesa del Moderatore.", "ok")
+            elif out and out["type"] == "signal" and frm != "Selezione":
+                await self.notice(f"{out['from'].split('/')[-1]} chiede l'intervento del Moderatore.", "warn")
+            esito = (f"{out['type']} da {frm}" if out else ("limite turni" if self.brain.stopped else "nessun esito"))
+            self.energy.stop()
+            rep = self.swaps.report()
+            self.events.emit("note", env["trace_id"], text="fine compito", esito=esito, talamo=self.brain.last_label,
+                             omeostasi=dict(rep, **self.task_res), secondi=round(time.time() - t0))
+            self.events.add_metric("Omeostasi", scambi=rep["scambi"], caricamenti=rep["caricamenti"],
+                                   turni=rep["turni"])
+            if out is None or frm not in ("Memoria", "Amigdala", "Omeostasi"):
+                entries = [e for e in self.transcript if e.get("trace_id") == env["trace_id"]]
+                self.memory.record(env["trace_id"], text, esito, entries, time.time() - t0)
+                # F2-11: domanda di turni per tipo di compito (solo indicazione, il limite non cambia)
+                dem = TurnDemand(DEMAND_PATH).update(self.brain.last_label, self.brain.turns, esito == "limite turni")
+                self.events.emit("turn_demand", env["trace_id"], riserva=self.brain.reserve_used, **dem)
+                if dem["n"] >= 3 and dem["D"] > self.cfg["max_auto_turns"]:
+                    await self.notice(f"I compiti di tipo {dem['label']} usano in media {dem['D']:.1f} turni, piu' del "
+                                      f"limite di {self.cfg['max_auto_turns']}: valuta di alzarlo nelle impostazioni.",
+                                      "info")
+            if self.advisor:
+                # verdetto per CPM01: controllo dei test se c'e' stato; limite di turni o stop della Selezione = fallito;
+                # domande al Moderatore e risposte delle aree deterministiche = nessun verdetto
+                verified = self.task_gate
+                if verified is None and (esito == "limite turni" or frm == "Selezione"):
+                    verified = False
+                learned = self.advisor.finish(verified)
+                self.events.emit("cpm_learn", env["trace_id"], verified=verified, learned=learned)
+            await asyncio.to_thread(self.replay_finish, env["trace_id"], text)
+            # F2-05/F2-12: fondo dopo il compito, poi energia lorda e netta del compito e degli scambi
+            if base_s > 0:
+                await self.set_state(detail=f"Misuro il consumo a riposo della GPU dopo il compito ({base_s:.0f} s)...")
+            en = self.energy.finish(await energy.baseline_w(monitor.energy_j, base_s))
+            self.events.emit("energia", env["trace_id"], esito=esito, talamo=self.brain.last_label,
+                             turni=rep["turni"], **en)
+            self.events.add_metric("Omeostasi", gpu_j=en["gross_j"], gpu_net_j=en["net_j"],
+                                   swap_net_j=en["swap_net_j"])
+        except asyncio.CancelledError:
+            esito = esito or "interrotto"
+            self.brain.stopped = True
+            self.brain.bus.queue.clear()
+            if not self.shutting_down:
+                await self.notice("Conversazione interrotta dal Moderatore.", "warn")
+        except Exception as e:  # noqa: BLE001
+            esito = esito or "errore"
+            self.brain.bus.queue.clear()
+            await self.notice(f"Errore: {type(e).__name__}: {e}", "error")
+        finally:
+            self.events.save_metrics(self.metrics_file)
+            for ap in list(self.approvals.values()):
+                if not ap["future"].done():
+                    ap["future"].set_result((False, "interrotto"))
+            had_project = self.run_project is not None
+            self.project_done(env["trace_id"] if env else None, esito, time.time() - t0)   # F2-04
+            self.current_agent = None
+            self.current_trace = None
+            self.run_task = None
+            self.resume_event.set()
+            await self.set_state("idle", "")
+            if had_project:
+                await self.broadcast_projects()
+
+    # ------------------------------------------------------ F2-09: registri di prova
+    def replay_start(self, trace_id: str):
+        """Copia del workspace all'inizio del compito (pochi KB: solo file del progetto, niente cartelle nascoste)."""
+        if not self.cfg.get("replay_records", True):
+            return
+        try:
+            explore.copy_workspace(Path(self.cfg["workspace"]), REPLAY_DIR / trace_id / "start",
+                                   EXCLUDE_DIRS | {explore.REPLAY_DIRNAME})
+        except OSError as e:
+            self.events.emit("note", trace_id, text="registro di prova non salvato", error=str(e)[:200])
+
+    def replay_finish(self, trace_id: str, task: str):
+        """Con un verdetto del controllo dei test salva il registro; senza verdetto la copia iniziale si toglie."""
+        d = REPLAY_DIR / trace_id
+        if not (d / "start").exists():
+            return
+        if self.task_gate is None:
+            shutil.rmtree(d, ignore_errors=True)     # copia temporanea creata dal server, non dati dell'utente
+            return
+        try:
+            explore.copy_workspace(Path(self.cfg["workspace"]), d / "end", EXCLUDE_DIRS | {explore.REPLAY_DIRNAME})
+            turns = [{"agent": e["agent"], "area": e.get("area"), "model": e.get("model"), "text": e.get("text", "")}
+                     for e in self.transcript if e.get("trace_id") == trace_id and e["kind"] == "agent"]
+            agents = [{k: a.get(k) for k in ("name", "area", "model", "role", "tools", "num_ctx", "num_predict",
+                                              "temperature", "think")} for a in self.brain.agents()]
+            rec = {"trace_id": trace_id, "task": task, "label": self.brain.last_label, "verified": self.task_gate,
+                   "ts": time.time(), "turns": turns, "agents": agents}
+            (d / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+            explore.prune_records(REPLAY_DIR, REPLAY_ARCHIVE)
+            self.events.emit("replay_record", trace_id, turns=len(turns), verified=self.task_gate)
+        except OSError as e:
+            self.events.emit("note", trace_id, text="registro di prova non salvato", error=str(e)[:200])
+
+    async def run_agent_bus(self, agent: dict, env: dict) -> str:
+        """Turno di un agente per il Brain: stesso ciclo con strumenti del motore classico, piu' eventi e metriche."""
+        t0 = time.time()
+        e0 = monitor.energy_j()
+        self.turn_tokens = 0
+        try:
+            text = await self.run_turn(agent["name"], a=agent, env=env)
+        except Exception:
+            self.events.add_metric(agent["name"], errors=1)
+            raise
+        e1 = monitor.energy_j()
+        joules = round(e1 - e0, 1) if e0 is not None and e1 is not None and e1 >= e0 else None
+        secs = time.time() - t0
+        self.swaps.turn()
+        self.events.add_metric(agent["name"], turns=1, wall_s=round(secs, 1))
+        self.events.emit("turn", env["trace_id"], agent=agent["address"], model=agent["model"],
+                         in_reply_to=env["id"], chars=len(text), seconds=round(secs, 1), tokens=self.turn_tokens,
+                         gpu_j=joules, gpu_net_j=energy.net(joules, self.energy.base_before, secs))
+        if self.advisor:
+            # F2-10: CPM01 impara l'energia netta (fondo GPU tolto)
+            self.advisor.turn(agent["area"], agent["model"], secs, self.turn_tokens,
+                              energy.net(joules, self.energy.base_before, secs))
+        return text
+
+    async def run_turn(self, name: str, a: dict | None = None, env: dict | None = None,
+                       channel: str | None = None) -> str:
+        """channel = nome dell'agente per una chat diretta (F2-04): prompt e storia propri, sola lettura."""
+        a = a or self.agent(name)
+        self.current_agent = name
+        upto = len(self.transcript)
+        system = self.direct_prompt(a) if channel else self.system_prompt(a)
+        turn: list[dict] = []
+        eid = uuid.uuid4().hex[:10]
+        entry = {"id": eid, "kind": "agent", "agent": name, "model": a["model"], "text": "",
+                 "thinking": "", "tools": [], "ts": time.time()}
+        if env is not None:
+            entry.update(area=a.get("area"), trace_id=env["trace_id"])
+        if channel:
+            entry.update(area=a.get("area"), channel=channel)
+        await self.broadcast({"type": "stream_start", "entry": entry})
+        final_text = ""
+        completed = False
+        force_final = False
+        sel = self.brain.selection if env is not None else None
+        try:
+            for step in range(self.cfg["max_tool_steps"] + 1):
+                await self.checkpoint()
+                # messaggi del moderatore arrivati durante il turno
+                while self.inbox:
+                    turn.append({"role": "user", "content": f"[Moderatore]: {self.inbox.pop(0)}"})
+                await self.ensure_model(a["model"])
+                await self.set_state("running", f"{name} sta pensando..." if step == 0 else f"{name}: passo {step + 1}")
+                hist = (self.direct_history(name, upto) if channel
+                        else self.history_for(name, upto, env["trace_id"] if env is not None else None))
+                msgs = self.fit_context(a, system, hist, turn)
+                use_tools = step < self.cfg["max_tool_steps"] and not force_final
+                if not use_tools:
+                    why = ("la Selezione ha fermato una ripetizione di strumenti" if force_final
+                           else "limite di passi raggiunto")
+                    msgs.append({"role": "user", "content": f"[Sistema]: {why}. "
+                                 "Rispondi ora con un riepilogo per il team, senza strumenti."})
+                think = a.get("think")
+                if think == "first":  # ragiona solo al primo passo del turno (pianificazione/revisione)
+                    think = step == 0
+                ce0, ct0 = monitor.energy_j(), time.monotonic()
+                content, thinking, calls = await self.chat(a, msgs, eid, use_tools, think)
+                ls = self.last_stats.get("load_s") if self.last_stats.get("model") == a["model"] else 0
+                self.swap_energy(a["model"], ce0, ct0, float(ls or 0))
+                entry["thinking"] += thinking
+                if env is not None:
+                    s = self.last_stats
+                    self.events.add_metric(name, prompt_tokens=s.get("prompt_tokens"), gen_tokens=s.get("gen_tokens"),
+                                           load_s=s.get("load_s"))
+                if not calls:
+                    final_text = content.strip()
+                    break
+                turn.append({"role": "assistant", "content": content, "tool_calls": calls})
+                if content.strip():
+                    entry["text"] += content.strip() + "\n"
+                for c in calls:
+                    fn = c["function"]
+                    tname, args = fn.get("name", "?"), fn.get("arguments") or {}
+                    if isinstance(args, str):
+                        try:
+                            args = json.loads(args)
+                        except json.JSONDecodeError:
+                            args = {}
+                    brief = ", ".join(f"{k}={str(v)[:60]!r}" for k, v in args.items() if k not in ("content", "new_text", "old_text"))
+                    await self.checkpoint()
+                    await self.broadcast({"type": "tool_call", "id": eid, "name": tname, "args": args})
+                    await self.set_state(detail=f"{name} esegue {tname}")
+                    if channel and tname not in a["tools"]:
+                        result = (f"ERRORE: {tname} non e' disponibile nella chat diretta (sola lettura). "
+                                  f"Strumenti permessi qui: {', '.join(a['tools']) or 'nessuno'}. "
+                                  "Il lavoro sui file parte dalla chat di gruppo.")
+                    elif a.get("tools") is not None and tname not in a["tools"]:
+                        result = (f"ERRORE: {tname} non e' permesso nell'area {a.get('area')}. "
+                                  f"Strumenti permessi: {', '.join(a['tools'])}. Il lavoro sui file spetta al Coder.")
+                    else:
+                        result = await self.tools.call(name, tname, args)
+                    if env is not None:
+                        self.events.add_metric(name, tool_calls=1)
+                        self.events.emit("tool", env["trace_id"], agent=a.get("address", name), tool=tname,
+                                         args=brief[:300], result=(result or "")[:300])
+                    entry["tools"].append({"name": tname, "args": args, "brief": brief, "result": result})
+                    await self.broadcast({"type": "tool_result", "id": eid, "name": tname, "result": result})
+                    turn.append({"role": "tool", "content": result, "tool_name": tname})
+                    verdict = sel.tool_call(tname, args, result) if sel else None
+                    if verdict == WARN:
+                        turn.append({"role": "user", "content": "[Selezione]: stai ripetendo la stessa azione con "
+                                     "lo stesso risultato. Cambia approccio oppure chiudi il turno con un riepilogo."})
+                        self.events.emit("selection", env["trace_id"], agent=name, tool_loop="avviso", tool=tname)
+                    elif verdict == STOP:
+                        force_final = True
+                        self.events.emit("selection", env["trace_id"], agent=name, tool_loop="stop", tool=tname)
+                        await self.notice(f"Selezione: {name} ripete {tname} con lo stesso risultato: turno chiuso.", "warn")
+                        break
+            entry["text"] = (entry["text"] + final_text).strip()
+            completed = True
+            return entry["text"]
+        finally:
+            entry["stats"] = self.last_stats
+            if not completed:
+                entry["text"] = (entry["text"] + "\n(turno interrotto)").strip()
+            elif not entry["text"]:
+                entry["text"] = "(nessun messaggio)"
+            self.transcript.append(entry)
+            self.save()
+            await self.broadcast({"type": "entry", "entry": entry})
+
+    async def chat(self, a: dict, msgs: list[dict], eid: str, use_tools: bool, think=None):
+        body = {"model": a["model"], "messages": msgs, "stream": True, "keep_alive": "15m",
+                "options": {"num_ctx": a["num_ctx"], "num_predict": a["num_predict"],
+                            "temperature": a["temperature"]}}
+        if use_tools:
+            allowed = a.get("tools")  # strumenti dell'area (brain.json); assente = tutti
+            body["tools"] = [t for t in TOOL_SPECS if allowed is None or t["function"]["name"] in allowed]
+        if think is not None:
+            body["think"] = think
+        content, thinking, calls = [], [], []
+        t0 = time.time()
+        async with self.http.stream("POST", self.cfg["ollama_host"] + "/api/chat", json=body) as r:
+            if r.status_code != 200:
+                raise RuntimeError(f"Ollama {r.status_code}: {(await r.aread()).decode()[:300]}")
+            async for line in r.aiter_lines():
+                if not line.strip():
+                    continue
+                ch = json.loads(line)
+                if "error" in ch:
+                    raise RuntimeError(f"Ollama: {ch['error']}")
+                m = ch.get("message", {})
+                if m.get("thinking"):
+                    thinking.append(m["thinking"])
+                    await self.broadcast({"type": "delta", "id": eid, "field": "thinking", "text": m["thinking"]})
+                if m.get("content"):
+                    content.append(m["content"])
+                    await self.broadcast({"type": "delta", "id": eid, "field": "content", "text": m["content"]})
+                if m.get("tool_calls"):
+                    calls.extend(m["tool_calls"])
+                if ch.get("done"):
+                    ev = ch.get("eval_count", 0)
+                    self.turn_tokens = getattr(self, "turn_tokens", 0) + ev
+                    self.last_stats = {
+                        "model": a["model"],
+                        "load_s": round(ch.get("load_duration", 0) / 1e9, 1),
+                        "prompt_tokens": ch.get("prompt_eval_count", 0),
+                        "gen_tokens": ev,
+                        "gen_tps": round(ev / max(ch.get("eval_duration", 1) / 1e9, 1e-9), 1),
+                        "wall_s": round(time.time() - t0, 1),
+                        "ctx_pct": round(100 * (ch.get("prompt_eval_count", 0) + ev) / a["num_ctx"]),
+                    }
+                    await self.broadcast({"type": "llm_stats", "stats": self.last_stats})
+        return "".join(content), "".join(thinking), calls
+
+    # ------------------------------------------------------ moderator API
+    async def busy(self, ws: WebSocket | None, text: str, channel: str | None, why: str):
+        """Messaggio non accettato: lo si dice a chi l'ha scritto, che ritrova il testo nella casella."""
+        if ws is None:
+            await self.notice(why, "warn")
+            return
+        try:
+            await ws.send_text(json.dumps({"type": "busy", "text": text, "channel": channel or "", "why": why},
+                                          ensure_ascii=False))
+        except Exception:  # noqa: BLE001
+            pass
+
+    async def user_message(self, text: str, target: str = "auto", channel: str | None = None,
+                           project: str | None = None, ws: WebSocket | None = None):
+        text = text.strip()
+        if not text:
+            return
+        if channel:   # F2-04: chat diretta con un agente, fuori dal bus
+            agent = self.direct_agent(channel)
+            if agent is None:
+                await self.busy(ws, text, channel, f"Nessun agente con il nome {channel}.")
+                return
+            if self.run_task and self.run_channel != channel:
+                await self.busy(ws, text, channel, "Lo swarm sta lavorando: la chat diretta usa lo stesso modello "
+                                "in memoria, quindi aspetta la fine del turno oppure premi Stop.")
+                return
+            await self.add_entry({"kind": "user", "text": text, "channel": channel})
+            if self.run_task:          # la stessa chat diretta sta ancora rispondendo: entra nel turno in corso
+                self.inbox.append(text)
+                return
+            self.run_channel = channel
+            self.run_task = asyncio.create_task(self.run_direct(agent))
+            return
+        if self.run_task and self.run_channel:
+            await self.busy(ws, text, None, f"E' in corso una chat diretta con {self.run_channel}: aspetta la "
+                            "risposta oppure premi Stop, poi scrivi al gruppo.")
+            return
+        if self.run_task and self.run_kind == "ciclo":
+            if project:      # la coda aspetta: il progetto torna in testa e riparte a ciclo finito
+                self.queue.insert(0, project)
+                self.run_project = None
+                self.save_state()
+                return
+            await self.busy(ws, text, None, "La Rete di default sta scrivendo proposte: aspetta la fine del ciclo "
+                            "oppure premi Stop, poi scrivi al gruppo.")
+            return
+        ent = {"kind": "user", "text": text, "to": target}
+        if project:
+            ent["project"] = project
+        if self.run_task and self.current_trace:
+            ent["trace_id"] = self.current_trace
+        await self.add_entry(ent)
+        if self.run_task:
+            self.inbox.append(text)
+            if not self.resume_event.is_set():
+                self.resume_event.set()
+            return
+        if self.bus_engine:
+            # ogni ingresso passa dal Talamo (regola strutturale); la destinazione la decide il connettoma
+            self.run_task = asyncio.create_task(self.run_bus(text, ent))
+            return
+        names = [a["name"] for a in self.cfg["agents"]]
+        start = target if target in names else None
+        if start is None:
+            for n in names:
+                if f"@{n.lower()}" in text.lower():
+                    start = n
+        if start is None:
+            last = next((e["agent"] for e in reversed(self.transcript) if e["kind"] == "agent"), None)
+            start = last or self.cfg["first_speaker"]
+        self.run_task = asyncio.create_task(self.run_conversation(start))
+
+    async def stop(self):
+        if self.run_task:
+            self.run_task.cancel()
+
+    async def stop_all(self):
+        """Stop del Moderatore: ferma tutto. Turno in corso, ciclo di proposte, progetti in attesa e lavoro
+        autonomo (FA-01): dopo Stop lo swarm non avvia nulla da solo finche' l'autonomia non viene riaccesa."""
+        self.stops += 1               # FA-06: la catena delle tappe non prosegue dopo uno Stop
+        if self.queue:
+            n = len(self.queue)
+            self.queue.clear()
+            await self.notice(f"Coda dei progetti svuotata ({n} in attesa).", "warn")
+        self.queue_hold = False
+        if self.autonomy:
+            await self.set_autonomy(False, "Stop del Moderatore")
+            await self.notice("Autonomia spenta con Stop: lo swarm non avvia nulla da solo finche' non la "
+                              "riaccendi.", "warn")
+        self.save_state()
+        await self.stop()
+        await self.broadcast_projects()
+        await self.broadcast_auto(force=True)
+
+    async def guard_loop(self):
+        g_warned = False
+        while True:
+            try:
+                s = monitor.snapshot()
+                await self.broadcast({"type": "stats", "stats": s})
+                g = self.cfg["guard"]
+                if self.run_task:  # RNF-01: minimo di RAM libera e massimo di paging durante il compito
+                    r = self.task_res
+                    r["ram_min_gb"] = min(r["ram_min_gb"] or 99, s["ram_free_gb"])
+                    r["swap_max_pct"] = max(r["swap_max_pct"] or 0, s["swap_pct"])
+                acts = dict(homeostasis.check(s, g))   # Omeostasi: guardie
+                if self.run_task and "abort" in acts:
+                    await self.notice(acts["abort"] + ". Chiudi altre app e riprova.", "error")
+                    await self.stop()
+                elif "warn" in acts and not g_warned:
+                    g_warned = True
+                    await self.notice("Attenzione: " + acts["warn"] + ".", "warn")
+                elif s["ram_free_gb"] >= g["min_free_ram_gb"] + 1:
+                    g_warned = False
+            except Exception:  # noqa: BLE001
+                pass
+            await asyncio.sleep(2)
+
+
+swarm: Swarm | None = None
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    global swarm
+    swarm = Swarm()
+    guard = asyncio.create_task(swarm.guard_loop())
+    pump = asyncio.create_task(swarm.event_pump())
+    auto = asyncio.create_task(swarm.autonomy_loop())
+    await swarm.after_start()
+    yield
+    # FA-01: in chiusura lo stato salvato non si tocca piu': al riavvio coda e progetto in corso riprendono
+    swarm.shutting_down = True
+    for t in (guard, pump, auto, swarm.queue_task):
+        if t is not None:
+            t.cancel()
+    await swarm.stop()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/")
+async def index():
+    return FileResponse(BASE / "static" / "index.html")
+
+
+EDITABLE = {"workspace", "read_roots", "write_roots", "auto_approve_commands", "max_auto_turns",
+            "max_tool_steps", "command_timeout_s", "first_speaker", "engine", "amigdala_llm"}
+AGENT_EDITABLE = {"model", "num_ctx", "num_predict", "temperature", "think", "role", "can_finish"}
+
+
+def public_cfg(cfg: dict) -> dict:
+    return {k: v for k, v in cfg.items() if not k.startswith("_")}
+
+
+@app.websocket("/ws")
+async def ws_endpoint(ws: WebSocket):
+    await ws.accept()
+    s = swarm
+    s.clients.add(ws)
+    try:
+        models = [m["name"] for m in (await s.http.get(s.cfg["ollama_host"] + "/api/tags")).json()["models"]]
+    except Exception:  # noqa: BLE001
+        models = []
+    await ws.send_text(json.dumps({
+        "type": "init", "cfg": public_cfg(s.cfg), "transcript": s.transcript, "models": models,
+        "state": s.state, "detail": s.detail, "agent": s.current_agent, "loaded_model": s.loaded_model,
+        "channel": s.run_channel, "project": s.run_project,
+        "bus_agents": [{"name": a["name"], "color": a.get("color"), "area": a["area"], "model": a["model"]}
+                       for a in s.brain.agents()],
+        "brain": s.brain_structure(), "brain_state": s.view.snapshot(), "projects": await s.projects_payload(),
+        "auto": s.auto_payload(), "proposals": s.proposals_payload(),
+        "snapshots": s.snaps.list()[-20:],
+        "approvals": [{"id": k, "agent": v["agent"], "command": v["command"], "cwd": v["cwd"], "risk": v.get("risk")}
+                      for k, v in s.approvals.items()]}, ensure_ascii=False))
+    try:
+        while True:
+            msg = json.loads(await ws.receive_text())
+            t = msg.get("type")
+            if t == "message":
+                ch = msg.get("channel") or None
+                await s.user_message(str(msg.get("text", "")), msg.get("target", "auto"),
+                                     channel=ch if isinstance(ch, str) else None, ws=ws)
+            elif t == "pause":
+                s.resume_event.clear()
+                await s.set_state(detail="Pausa richiesta (al prossimo passo)")
+            elif t == "resume":
+                s.resume_event.set()
+            elif t == "stop":
+                await s.stop_all()
+            elif t == "autonomy":
+                on = msg.get("on") is True
+                await s.set_autonomy(on, "Moderatore")
+                await s.notice("Autonomia accesa: a PC libero lo swarm riprende la coda ripristinata e scrive "
+                               "proposte. Non avvia compiti nuovi." if on else "Autonomia spenta.", "ok" if on else "info")
+            elif t == "queue_resume":
+                if await s.queue_resume():
+                    await s.notice("Coda dei progetti ripresa dal Moderatore.", "ok")
+                s.save_state()
+                await s.broadcast_projects()
+                await s.broadcast_auto(force=True)
+            elif t == "proposals":
+                await ws.send_text(json.dumps(s.proposals_payload(), ensure_ascii=False))
+            elif t == "propose":
+                if not s.bus_engine or s.pro_area() is None:
+                    await s.busy(ws, "", None, "La Rete di default non e' configurata in brain.json.")
+                elif s.run_task or s.queue_task:
+                    await s.busy(ws, "", None, "Lo swarm sta lavorando: le proposte si scrivono a swarm fermo.")
+                else:
+                    s.start_cycle("moderatore")
+                    await s.broadcast_proposals()
+            elif t == "proposal_decide":
+                try:
+                    rec = await s.decide_proposal(str(msg.get("id", "")), str(msg.get("action", "")),
+                                                  str(msg.get("note", "")), msg.get("edit"), msg.get("queue") is True)
+                    if rec["stato"] == "rifiutata":
+                        await s.notice(f"Proposta {rec['id']} rifiutata.", "info")
+                    elif rec.get("project"):
+                        await s.notice(f"Proposta {rec['id']} approvata: progetto {rec['project']} creato nella "
+                                       "cartella condivisa" + (" e messo in coda." if msg.get("queue") is True
+                                                               else ". Parte quando lo metti in coda."), "ok")
+                    else:
+                        await s.notice(f"Proposta {rec['id']} approvata e registrata. E' una modifica allo swarm: "
+                                       "nessun agente la applica, va fatta e misurata fuori dallo swarm.", "ok")
+                except (proactive.ProposalError, projects.ProjectError, OSError) as e:
+                    await s.busy(ws, "", None, f"Decisione non registrata: {e}")
+                await s.broadcast_proposals()
+                await s.broadcast_projects()
+            elif t == "projects":
+                await ws.send_text(json.dumps(await s.projects_payload(), ensure_ascii=False))
+            elif t == "project_new":
+                try:
+                    p = await asyncio.to_thread(projects.create, Path(s.cfg["workspace"]),
+                                                str(msg.get("name", "")), str(msg.get("brief", "")))
+                    await s.notice(f"Progetto {p.name} creato nella cartella condivisa.", "ok")
+                except (projects.ProjectError, OSError) as e:
+                    await s.busy(ws, "", None, f"Progetto non creato: {e}")
+                await s.broadcast_projects()
+            elif t == "queue_add":
+                names = msg.get("names") if isinstance(msg.get("names"), list) else []
+                if not s.bus_engine:
+                    await s.busy(ws, "", None, "La coda dei progetti funziona con il motore per aree (bus).")
+                else:
+                    added, skipped = await s.queue_add(names[:50])
+                    if added:
+                        await s.notice(f"{added} progetti messi in coda: lo swarm li affronta uno alla volta.", "ok")
+                    if skipped:
+                        await s.busy(ws, "", None, "Non messi in coda: " + "; ".join(skipped))
+                await s.broadcast_projects()
+            elif t == "stage_unblock":       # FA-06: il Moderatore riapre una tappa bloccata
+                if s.stages.unblock(str(msg.get("project") or ""), str(msg.get("id") or "")):
+                    await s.notice(f"Tappa {msg.get('id')} di {msg.get('project')} riaperta dal Moderatore.", "ok")
+                await s.broadcast_projects()
+            elif t == "queue_clear":
+                s.queue.clear()
+                s.queue_hold = False
+                s.save_state()
+                await s.broadcast_projects()
+                await s.broadcast_auto(force=True)
+            elif t == "approve":
+                ap = s.approvals.get(msg.get("id"))
+                if ap and not ap["future"].done():
+                    ap["future"].set_result((bool(msg.get("ok")), msg.get("note", "")))
+            elif t == "unload":
+                await s.unload()
+                await s.set_state()  # la pagina mostra il modello in memoria: va avvisata che non c'e' piu'
+                await s.notice("Modelli scaricati dalla memoria.", "ok")
+            elif t == "snapshots":
+                await ws.send_text(json.dumps({"type": "snapshots", "items": s.snaps.list()[-20:]}, ensure_ascii=False))
+            elif t == "restore":
+                if s.run_task:
+                    await s.notice("Ferma lo swarm prima di ripristinare un'istantanea.", "warn")
+                else:
+                    try:
+                        d = await asyncio.to_thread(s.snaps.restore, str(msg.get("id", "")))
+                        s.events.emit("restore", None, id=msg.get("id"), **{k: len(v) for k, v in d.items()
+                                                                           if isinstance(v, list)})
+                        await s.notice(f"Workspace riportato all'istantanea {msg.get('id')}: "
+                                       f"{len(d['modificati'])} file riportati indietro, {len(d['cancellati'])} "
+                                       f"ricreati, {len(d['nuovi'])} rimossi. Per annullare: istantanea "
+                                       f"{d['istantanea_di_sicurezza']}.", "ok")
+                    except (SnapshotError, OSError) as e:
+                        await s.notice(f"Ripristino non riuscito: {e}", "error")
+                    await s.broadcast({"type": "snapshots", "items": s.snaps.list()[-20:]})
+            elif t == "new_session":
+                if s.queue or s.queue_task:
+                    # una nuova sessione a coda attiva confonderebbe esiti e trascrizione: prima Stop
+                    await s.busy(ws, "", None, "C'e' una coda di progetti attiva: premi Stop prima di aprire "
+                                 "una nuova sessione.")
+                    continue
+                await s.stop()
+                s.transcript.clear()
+                s.session_file = s._new_session_file()
+                s.save_state()
+                s._new_brain()
+                await s.broadcast({"type": "reset", "brain": s.brain_structure(), "brain_state": s.view.snapshot()})
+            elif t == "update_config":
+                new = msg.get("cfg", {})
+                for k in EDITABLE & new.keys():
+                    s.cfg[k] = new[k]
+                for na in new.get("agents", []):
+                    for a in s.cfg["agents"]:
+                        if a["name"] == na.get("name"):
+                            for k in AGENT_EDITABLE & na.keys():
+                                a[k] = na[k]
+                CFG_PATH.write_text(json.dumps(public_cfg(s.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
+                await s.broadcast({"type": "config", "cfg": public_cfg(s.cfg), "brain": s.brain_structure()})
+                await s.notice("Impostazioni salvate.", "ok")
+                await s.broadcast_projects()   # il workspace (cartella condivisa) puo' essere cambiato
+    except WebSocketDisconnect:
+        pass
+    finally:
+        s.clients.discard(ws)
+
+
+if __name__ == "__main__":
+    # solo localhost: gli agenti possono scrivere su disco, non va esposto in rete
+    # sempre e solo 127.0.0.1; porta da config.json ("port", predefinita 8765)
+    uvicorn.run(app, host="127.0.0.1", port=int(load_cfg().get("port", 8765)), log_level="warning")

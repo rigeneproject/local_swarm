@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="498" viewBox="0 0 1040 498" role="img">
+<title>Errore medio sulle cinque funzioni al termine di ciascun ciclo</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#192c40">
+<text x="30" y="35" text-anchor="start" font-size="24" font-weight="600">Errore sull’intero dominio dopo ciascun ciclo</text>
+<text x="30" y="61" text-anchor="start" font-size="15" font-weight="400">MSE medio su cinque funzioni e dieci semi. Le due scale sono identiche. Valori più bassi sono migliori.</text>
+<line x1="32" y1="91" x2="62" y2="91" stroke="#787d89" stroke-width="3"/>
+<text x="72" y="96" text-anchor="start" font-size="16" font-weight="400">U   Miscela fissa</text>
+<line x1="305" y1="91" x2="335" y2="91" stroke="#145b91" stroke-width="3"/>
+<text x="345" y="96" text-anchor="start" font-size="16" font-weight="400">F   Regolatore congelato</text>
+<line x1="665" y1="91" x2="695" y2="91" stroke="#b3421a" stroke-width="3"/>
+<text x="705" y="96" text-anchor="start" font-size="16" font-weight="400">L   Adattamento continuo</text>
+<text x="80" y="137" text-anchor="start" font-size="18" font-weight="600">Distribuzione variabile</text>
+<rect x="190.0" y="178" width="88" height="220" fill="#e2eef6"/>
+<rect x="278.0" y="178" width="88" height="220" fill="#f9e8dc"/>
+<line x1="80" y1="398.0" x2="476" y2="398.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="72" y="402.0" text-anchor="end" font-size="12" font-weight="400">0,000</text>
+<line x1="80" y1="343.0" x2="476" y2="343.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="72" y="347.0" text-anchor="end" font-size="12" font-weight="400">0,013</text>
+<line x1="80" y1="288.0" x2="476" y2="288.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="72" y="292.0" text-anchor="end" font-size="12" font-weight="400">0,025</text>
+<line x1="80" y1="232.99999999999997" x2="476" y2="232.99999999999997" stroke="#cfd7df" stroke-width="1"/>
+<text x="72" y="236.99999999999997" text-anchor="end" font-size="12" font-weight="400">0,038</text>
+<line x1="80" y1="178.0" x2="476" y2="178.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="72" y="182.0" text-anchor="end" font-size="12" font-weight="400">0,050</text>
+<text x="80" y="421" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<text x="124" y="421" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<text x="168" y="421" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<text x="212" y="421" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<text x="256" y="421" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<text x="300" y="421" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<text x="344" y="421" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<text x="388" y="421" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="432" y="421" text-anchor="middle" font-size="14" font-weight="400">9</text>
+<text x="476" y="421" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<line x1="234.0" y1="166" x2="366.0" y2="166" stroke="#67448f" stroke-width="3"/>
+<text x="300" y="160" text-anchor="middle" font-size="12" font-weight="400">Pausa del seno</text>
+<polyline points="80,212.56 124,259.19 168,301.05 212,311.21 256,301.41 300,317.66 344,300.76 388,325.90 432,350.46 476,357.33" fill="none" stroke="#787d89" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="80" cy="212.56170833762738" r="3.3" fill="#787d89"><title>U · ciclo 1 · 0.04215</title></circle>
+<circle cx="124" cy="259.19325162936" r="3.3" fill="#787d89"><title>U · ciclo 2 · 0.03155</title></circle>
+<circle cx="168" cy="301.0487382011488" r="3.3" fill="#787d89"><title>U · ciclo 3 · 0.02203</title></circle>
+<circle cx="212" cy="311.20552117936313" r="3.3" fill="#787d89"><title>U · ciclo 4 · 0.01973</title></circle>
+<circle cx="256" cy="301.40704962797463" r="3.3" fill="#787d89"><title>U · ciclo 5 · 0.02195</title></circle>
+<circle cx="300" cy="317.65889369044453" r="3.3" fill="#787d89"><title>U · ciclo 6 · 0.01826</title></circle>
+<circle cx="344" cy="300.76094415970147" r="3.3" fill="#787d89"><title>U · ciclo 7 · 0.02210</title></circle>
+<circle cx="388" cy="325.8991200942546" r="3.3" fill="#787d89"><title>U · ciclo 8 · 0.01639</title></circle>
+<circle cx="432" cy="350.4558717291802" r="3.3" fill="#787d89"><title>U · ciclo 9 · 0.01081</title></circle>
+<circle cx="476" cy="357.3276683203876" r="3.3" fill="#787d89"><title>U · ciclo 10 · 0.00924</title></circle>
+<polyline points="80,235.13 124,291.22 168,321.86 212,304.93 256,297.84 300,304.76 344,308.21 388,347.35 432,357.47 476,366.47" fill="none" stroke="#145b91" stroke-width="2.6" />
+<circle cx="80" cy="235.13103206191838" r="3.3" fill="#145b91"><title>F · ciclo 1 · 0.03702</title></circle>
+<circle cx="124" cy="291.2219317487131" r="3.3" fill="#145b91"><title>F · ciclo 2 · 0.02427</title></circle>
+<circle cx="168" cy="321.86225925696397" r="3.3" fill="#145b91"><title>F · ciclo 3 · 0.01730</title></circle>
+<circle cx="212" cy="304.93202619378764" r="3.3" fill="#145b91"><title>F · ciclo 4 · 0.02115</title></circle>
+<circle cx="256" cy="297.83869275450706" r="3.3" fill="#145b91"><title>F · ciclo 5 · 0.02276</title></circle>
+<circle cx="300" cy="304.75693524225306" r="3.3" fill="#145b91"><title>F · ciclo 6 · 0.02119</title></circle>
+<circle cx="344" cy="308.2056214455515" r="3.3" fill="#145b91"><title>F · ciclo 7 · 0.02041</title></circle>
+<circle cx="388" cy="347.3482512220119" r="3.3" fill="#145b91"><title>F · ciclo 8 · 0.01151</title></circle>
+<circle cx="432" cy="357.46874595433474" r="3.3" fill="#145b91"><title>F · ciclo 9 · 0.00921</title></circle>
+<circle cx="476" cy="366.4719966649233" r="3.3" fill="#145b91"><title>F · ciclo 10 · 0.00717</title></circle>
+<polyline points="80,235.75 124,298.44 168,322.25 212,301.20 256,290.08 300,296.01 344,292.13 388,351.35 432,360.10 476,366.67" fill="none" stroke="#b3421a" stroke-width="2.6" />
+<circle cx="80" cy="235.75171567841124" r="3.3" fill="#b3421a"><title>L · ciclo 1 · 0.03687</title></circle>
+<circle cx="124" cy="298.44181218851975" r="3.3" fill="#b3421a"><title>L · ciclo 2 · 0.02263</title></circle>
+<circle cx="168" cy="322.2468781229885" r="3.3" fill="#b3421a"><title>L · ciclo 3 · 0.01722</title></circle>
+<circle cx="212" cy="301.2034242628142" r="3.3" fill="#b3421a"><title>L · ciclo 4 · 0.02200</title></circle>
+<circle cx="256" cy="290.0809828042984" r="3.3" fill="#b3421a"><title>L · ciclo 5 · 0.02453</title></circle>
+<circle cx="300" cy="296.0141313976298" r="3.3" fill="#b3421a"><title>L · ciclo 6 · 0.02318</title></circle>
+<circle cx="344" cy="292.1324859953796" r="3.3" fill="#b3421a"><title>L · ciclo 7 · 0.02406</title></circle>
+<circle cx="388" cy="351.35457031863433" r="3.3" fill="#b3421a"><title>L · ciclo 8 · 0.01060</title></circle>
+<circle cx="432" cy="360.09776324608055" r="3.3" fill="#b3421a"><title>L · ciclo 9 · 0.00861</title></circle>
+<circle cx="476" cy="366.6657484394188" r="3.3" fill="#b3421a"><title>L · ciclo 10 · 0.00712</title></circle>
+<text x="590" y="137" text-anchor="start" font-size="18" font-weight="600">Controllo uniforme</text>
+<line x1="590" y1="398.0" x2="986" y2="398.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="582" y="402.0" text-anchor="end" font-size="12" font-weight="400">0,000</text>
+<line x1="590" y1="343.0" x2="986" y2="343.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="582" y="347.0" text-anchor="end" font-size="12" font-weight="400">0,013</text>
+<line x1="590" y1="288.0" x2="986" y2="288.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="582" y="292.0" text-anchor="end" font-size="12" font-weight="400">0,025</text>
+<line x1="590" y1="232.99999999999997" x2="986" y2="232.99999999999997" stroke="#cfd7df" stroke-width="1"/>
+<text x="582" y="236.99999999999997" text-anchor="end" font-size="12" font-weight="400">0,038</text>
+<line x1="590" y1="178.0" x2="986" y2="178.0" stroke="#cfd7df" stroke-width="1"/>
+<text x="582" y="182.0" text-anchor="end" font-size="12" font-weight="400">0,050</text>
+<text x="590" y="421" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<text x="634" y="421" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<text x="678" y="421" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<text x="722" y="421" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<text x="766" y="421" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<text x="810" y="421" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<text x="854" y="421" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<text x="898" y="421" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="942" y="421" text-anchor="middle" font-size="14" font-weight="400">9</text>
+<text x="986" y="421" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<line x1="744.0" y1="166" x2="876.0" y2="166" stroke="#67448f" stroke-width="3"/>
+<text x="810" y="160" text-anchor="middle" font-size="12" font-weight="400">Pausa del seno</text>
+<polyline points="590,212.56 634,259.19 678,301.05 722,338.10 766,348.21 810,356.33 854,358.75 898,366.41 942,374.42 986,370.11" fill="none" stroke="#787d89" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="590" cy="212.56170833762738" r="3.3" fill="#787d89"><title>U · ciclo 1 · 0.04215</title></circle>
+<circle cx="634" cy="259.19325162936" r="3.3" fill="#787d89"><title>U · ciclo 2 · 0.03155</title></circle>
+<circle cx="678" cy="301.0487382011488" r="3.3" fill="#787d89"><title>U · ciclo 3 · 0.02203</title></circle>
+<circle cx="722" cy="338.10273298062384" r="3.3" fill="#787d89"><title>U · ciclo 4 · 0.01361</title></circle>
+<circle cx="766" cy="348.2141030183993" r="3.3" fill="#787d89"><title>U · ciclo 5 · 0.01131</title></circle>
+<circle cx="810" cy="356.33094973210245" r="3.3" fill="#787d89"><title>U · ciclo 6 · 0.00947</title></circle>
+<circle cx="854" cy="358.75269656814635" r="3.3" fill="#787d89"><title>U · ciclo 7 · 0.00892</title></circle>
+<circle cx="898" cy="366.40984240034595" r="3.3" fill="#787d89"><title>U · ciclo 8 · 0.00718</title></circle>
+<circle cx="942" cy="374.42492577433586" r="3.3" fill="#787d89"><title>U · ciclo 9 · 0.00536</title></circle>
+<circle cx="986" cy="370.1125088571571" r="3.3" fill="#787d89"><title>U · ciclo 10 · 0.00634</title></circle>
+<polyline points="590,235.13 634,291.22 678,321.86 722,345.73 766,358.16 810,361.69 854,365.59 898,367.26 942,369.84 986,373.59" fill="none" stroke="#145b91" stroke-width="2.6" />
+<circle cx="590" cy="235.13103206191838" r="3.3" fill="#145b91"><title>F · ciclo 1 · 0.03702</title></circle>
+<circle cx="634" cy="291.2219317487131" r="3.3" fill="#145b91"><title>F · ciclo 2 · 0.02427</title></circle>
+<circle cx="678" cy="321.86225925696397" r="3.3" fill="#145b91"><title>F · ciclo 3 · 0.01730</title></circle>
+<circle cx="722" cy="345.7310481866201" r="3.3" fill="#145b91"><title>F · ciclo 4 · 0.01188</title></circle>
+<circle cx="766" cy="358.15665623995784" r="3.3" fill="#145b91"><title>F · ciclo 5 · 0.00906</title></circle>
+<circle cx="810" cy="361.6901793270372" r="3.3" fill="#145b91"><title>F · ciclo 6 · 0.00825</title></circle>
+<circle cx="854" cy="365.588194745748" r="3.3" fill="#145b91"><title>F · ciclo 7 · 0.00737</title></circle>
+<circle cx="898" cy="367.2562660682015" r="3.3" fill="#145b91"><title>F · ciclo 8 · 0.00699</title></circle>
+<circle cx="942" cy="369.8365322505124" r="3.3" fill="#145b91"><title>F · ciclo 9 · 0.00640</title></circle>
+<circle cx="986" cy="373.5941468507517" r="3.3" fill="#145b91"><title>F · ciclo 10 · 0.00555</title></circle>
+<polyline points="590,235.75 634,298.44 678,322.25 722,342.94 766,356.76 810,359.35 854,364.78 898,369.92 942,374.25 986,375.23" fill="none" stroke="#b3421a" stroke-width="2.6" />
+<circle cx="590" cy="235.75171567841124" r="3.3" fill="#b3421a"><title>L · ciclo 1 · 0.03687</title></circle>
+<circle cx="634" cy="298.44181218851975" r="3.3" fill="#b3421a"><title>L · ciclo 2 · 0.02263</title></circle>
+<circle cx="678" cy="322.2468781229885" r="3.3" fill="#b3421a"><title>L · ciclo 3 · 0.01722</title></circle>
+<circle cx="722" cy="342.94103089269873" r="3.3" fill="#b3421a"><title>L · ciclo 4 · 0.01251</title></circle>
+<circle cx="766" cy="356.75830779084936" r="3.3" fill="#b3421a"><title>L · ciclo 5 · 0.00937</title></circle>
+<circle cx="810" cy="359.35147132421844" r="3.3" fill="#b3421a"><title>L · ciclo 6 · 0.00878</title></circle>
+<circle cx="854" cy="364.7789230143341" r="3.3" fill="#b3421a"><title>L · ciclo 7 · 0.00755</title></circle>
+<circle cx="898" cy="369.92105371233384" r="3.3" fill="#b3421a"><title>L · ciclo 8 · 0.00638</title></circle>
+<circle cx="942" cy="374.2548823331017" r="3.3" fill="#b3421a"><title>L · ciclo 9 · 0.00540</title></circle>
+<circle cx="986" cy="375.22847600405413" r="3.3" fill="#b3421a"><title>L · ciclo 10 · 0.00518</title></circle>
+<text x="30" y="456" text-anchor="start" font-size="14" font-weight="400">A sinistra gli esempi provengono da [0, 0.5]² nei cicli 4–5 e da [0.5, 1]² nei cicli 6–7.</text>
+<text x="30" y="480" text-anchor="start" font-size="14" font-weight="400">Nei cicli 5–7 sono disponibili soltanto i ricordi del seno. Le misure includono sempre tutte e cinque le funzioni.</text>
+</g></svg>

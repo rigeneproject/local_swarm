@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="644" viewBox="0 0 1120 644">
+  <title>Consumo cumulativo e precisione delle cinque strategie</title>
+  <rect width="1120" height="644" fill="#f7fafc" />
+  <text x="44" y="55" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700" text-anchor="start">Quanto costa imparare per 37 cicli?</text>
+  <text x="44" y="88" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" text-anchor="start">RTX 3060 Laptop   /   10 traiettorie per strategia   /   media sui due ambienti</text>
+  <text x="44" y="145" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" text-anchor="start">Energia GPU cumulativa (J)</text>
+  <line x1="88" y1="515.0" x2="613" y2="515.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="521.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">0</text>
+  <line x1="88" y1="460.0" x2="613" y2="460.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="466.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">50</text>
+  <line x1="88" y1="405.0" x2="613" y2="405.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="411.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">100</text>
+  <line x1="88" y1="350.0" x2="613" y2="350.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="356.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">150</text>
+  <line x1="88" y1="295.0" x2="613" y2="295.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="301.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">200</text>
+  <line x1="88" y1="240.0" x2="613" y2="240.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="246.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">250</text>
+  <line x1="88" y1="185.0" x2="613" y2="185.0" stroke="#d8e2ea" stroke-width="1" />
+  <text x="75" y="191.0" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">300</text>
+  <text x="88.0" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">0</text>
+  <text x="158.94594594594594" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">5</text>
+  <text x="229.8918918918919" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">10</text>
+  <text x="300.8378378378378" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">15</text>
+  <text x="371.7837837837838" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">20</text>
+  <text x="442.72972972972974" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">25</text>
+  <text x="513.6756756756756" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">30</text>
+  <text x="613.0" y="540" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="middle">37</text>
+  <text x="613" y="565" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">Ciclo</text>
+  <text x="660" y="145" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" text-anchor="start">Risultati per traiettoria</text>
+  <text x="760" y="190" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">J GPU</text>
+  <text x="913" y="190" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">Risparmio</text>
+  <text x="1066" y="190" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="15" font-weight="400" text-anchor="end">MSE globale</text>
+  <polyline points="88.0,515.0 102.2,506.7 116.4,498.8 130.6,489.8 144.8,479.8 158.9,474.3 173.1,468.9 187.3,462.5 201.5,454.2 215.7,444.7 229.9,435.6 244.1,426.4 258.3,417.3 272.5,408.0 286.6,399.4 300.8,389.7 315.0,380.2 329.2,370.6 343.4,362.2 357.6,353.3 371.8,344.8 386.0,335.7 400.2,325.9 414.4,315.9 428.5,306.2 442.7,296.9 456.9,288.0 471.1,279.0 485.3,270.4 499.5,261.0 513.7,252.4 527.9,243.9 542.1,234.7 556.2,225.8 570.4,216.6 584.6,207.5 598.8,197.8 613.0,189.2" stroke="#142d46" fill="none" stroke-width="3" stroke-dasharray="none" />
+  <line x1="660" y1="215" x2="682" y2="215" stroke="#142d46" stroke-width="4" />
+  <text x="692" y="221" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="start">REG24</text>
+  <text x="760" y="245" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">296,1</text>
+  <text x="913" y="245" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">—</text>
+  <text x="1066" y="245" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,00398</text>
+  <line x1="660" y1="256" x2="1068" y2="256" stroke="#d8e2ea" stroke-width="1" />
+  <polyline points="88.0,515.0 102.2,506.9 116.4,498.9 130.6,490.5 144.8,481.2 158.9,475.3 173.1,470.2 187.3,465.2 201.5,456.3 215.7,448.7 229.9,440.2 244.1,432.2 258.3,424.3 272.5,416.6 286.6,409.0 300.8,401.2 315.0,393.8 329.2,385.6 343.4,378.1 357.6,370.4 371.8,362.7 386.0,354.8 400.2,346.8 414.4,339.4 428.5,331.9 442.7,325.4 456.9,318.3 471.1,310.2 485.3,303.4 499.5,295.6 513.7,288.5 527.9,281.1 542.1,273.8 556.2,266.5 570.4,258.9 584.6,251.5 598.8,244.2 613.0,236.3" stroke="#3377bd" fill="none" stroke-width="3" stroke-dasharray="8 5" />
+  <line x1="660" y1="281" x2="682" y2="281" stroke="#3377bd" stroke-width="4" />
+  <text x="692" y="287" fill="#3377bd" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="start">REG-A</text>
+  <text x="760" y="311" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">253,4</text>
+  <text x="913" y="311" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">14,4%</text>
+  <text x="1066" y="311" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,00426</text>
+  <line x1="660" y1="322" x2="1068" y2="322" stroke="#d8e2ea" stroke-width="1" />
+  <polyline points="88.0,515.0 102.2,507.4 116.4,498.9 130.6,490.9 144.8,481.6 158.9,477.1 173.1,472.1 187.3,466.5 201.5,458.7 215.7,449.9 229.9,442.0 244.1,433.6 258.3,424.4 272.5,416.3 286.6,409.3 300.8,400.6 315.0,392.1 329.2,384.7 343.4,377.3 357.6,370.2 371.8,362.7 386.0,355.2 400.2,347.2 414.4,339.6 428.5,331.1 442.7,323.8 456.9,315.9 471.1,308.4 485.3,300.6 499.5,292.8 513.7,284.6 527.9,277.4 542.1,270.1 556.2,262.5 570.4,255.6 584.6,248.4 598.8,240.9 613.0,234.2" stroke="#ac5914" fill="none" stroke-width="3" stroke-dasharray="3 4" />
+  <line x1="660" y1="347" x2="682" y2="347" stroke="#ac5914" stroke-width="4" />
+  <text x="692" y="353" fill="#ac5914" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="start">CAL-A</text>
+  <text x="760" y="377" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">255,3</text>
+  <text x="913" y="377" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">13,8%</text>
+  <text x="1066" y="377" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,00427</text>
+  <line x1="660" y1="388" x2="1068" y2="388" stroke="#d8e2ea" stroke-width="1" />
+  <polyline points="88.0,515.0 102.2,507.7 116.4,498.9 130.6,490.4 144.8,482.2 158.9,477.6 173.1,473.3 187.3,467.9 201.5,460.6 215.7,453.1 229.9,444.3 244.1,436.7 258.3,428.3 272.5,420.6 286.6,413.6 300.8,405.6 315.0,398.4 329.2,391.0 343.4,383.7 357.6,376.1 371.8,369.2 386.0,362.1 400.2,353.8 414.4,345.7 428.5,337.7 442.7,330.9 456.9,323.5 471.1,316.6 485.3,308.6 499.5,300.8 513.7,293.3 527.9,286.5 542.1,279.1 556.2,272.7 570.4,265.8 584.6,258.8 598.8,251.6 613.0,244.2" stroke="#8255ac" fill="none" stroke-width="3" stroke-dasharray="12 3 2 3" />
+  <line x1="660" y1="413" x2="682" y2="413" stroke="#8255ac" stroke-width="4" />
+  <text x="692" y="419" fill="#8255ac" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="start">ARB</text>
+  <text x="760" y="443" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">246,2</text>
+  <text x="913" y="443" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">16,9%</text>
+  <text x="1066" y="443" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,00427</text>
+  <line x1="660" y1="454" x2="1068" y2="454" stroke="#d8e2ea" stroke-width="1" />
+  <polyline points="88.0,515.0 102.2,506.8 116.4,499.0 130.6,494.9 144.8,491.6 158.9,487.3 173.1,483.7 187.3,480.6 201.5,477.0 215.7,470.5 229.9,464.5 244.1,460.5 258.3,453.3 272.5,448.7 286.6,444.6 300.8,438.2 315.0,432.7 329.2,428.8 343.4,421.3 357.6,417.5 371.8,414.2 386.0,407.7 400.2,403.1 414.4,399.2 428.5,393.3 442.7,389.2 456.9,385.7 471.1,379.9 485.3,375.0 499.5,370.0 513.7,365.3 527.9,360.9 542.1,355.5 556.2,349.8 570.4,345.2 584.6,340.4 598.8,335.8 613.0,331.5" stroke="#007962" fill="none" stroke-width="3" stroke-dasharray="none" />
+  <line x1="660" y1="479" x2="682" y2="479" stroke="#007962" stroke-width="4" />
+  <text x="692" y="485" fill="#007962" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="start">META</text>
+  <text x="760" y="509" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">166,8</text>
+  <text x="913" y="509" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">43,7%</text>
+  <text x="1066" y="509" fill="#142d46" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" text-anchor="end">0,00507</text>
+  <line x1="660" y1="520" x2="1068" y2="520" stroke="#d8e2ea" stroke-width="1" />
+  <text x="44" y="608" fill="#54687c" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start">NVML misura la GPU intera. La MSE globale include le cinque funzioni ai cicli 5–37. Valori più bassi sono preferibili.</text>
+</svg>

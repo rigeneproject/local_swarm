@@ -1,0 +1,16 @@
+Aree:
+- ESECUTIVO: definire l'architettura, stabilire la gerarchia delle priorità e coordinare le operazioni complessi.
+- ESECUZIONE: manipolare file, generare output grezzi, formattare e scrivere contenuti testuali.
+- MEMORIA: recuperare contesto storico, memorizzare dati estranei e archiviare i risultati delle operazioni.
+- LINGUAGGIO: adattare il tono e lo stile, tradurre tra formati, ottimizzare testi per l'interfaccia utente.
+- CERVELLETTO: analizzare logica e sintassi, condurre test, isolare anomalie e garantire la qualità tecnica.
+- AMIGDALA: valutare impatto, verificare sicurezza e conformità, bloccare azioni pericolose.
+- OMEOSTASI: monitorare risorse del sistema, gestire carichi di calcolo e mantenere stabilità operativa.
+
+Linee Guida per il Classificatore:
+1. L'ESECUTIVO è il "Capo" che divide i compiti, mentre l'ESECUZIONE è il "Manutentore" che applica i comandi.
+2. La MEMORIA è per i dati statici o storici, mentre il LINGUAGGIO serve a formattare e comunicare con l'utente.
+3. Il CERVELLETTO è l'ispettore interno, l'AMIGDALA è il valutatore esterno.
+4. Quando si deve decidere cosa fare, usa l'ESECUTIVO; quando si deve scrivere, usa l'ESECUZIONE.
+5. Per salvare o leggere informazioni, usa la MEMORIA; per comunicare, usa il LINGUAGGIO.
+6. I casi ambigui vanno risolti preferibilmente a favore della sicurezza (AMIGDALA) o della validità tecnica (CERVELLETTO).

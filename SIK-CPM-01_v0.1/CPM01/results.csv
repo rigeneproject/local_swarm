@@ -1,0 +1,5 @@
+mode,mean_verified_of_240,mean_kwh,mean_verified_per_kwh,mean_p95_seconds
+fixed,170.4667,0.1277,1334.6619,657.4653
+load,176.0667,0.1067,1650.4083,20.4872
+adaptive,193.1,0.0954,2025.9776,152.9883
+bounded,191.1333,0.0969,1972.6238,29.1465

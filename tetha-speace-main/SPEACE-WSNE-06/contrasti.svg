@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="605" viewBox="0 0 1000 605">
+<title>Differenze di errore sui cicli 4–10</title>
+<rect width="1000" height="605" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#192c40">
+<text x="28" y="38" text-anchor="start" font-size="25" font-weight="600">Quanto cambia l’errore medio nei cicli 4–10?</text>
+<text x="28" y="68" text-anchor="start" font-size="16" font-weight="400">Differenze appaiate e intervalli bootstrap al 95%. A sinistra dello zero è migliore il primo gruppo.</text>
+<text x="28" y="154" text-anchor="start" font-size="16" font-weight="600">E2 − L</text>
+<line x1="116" y1="171" x2="965" y2="171" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="199" text-anchor="start" font-size="16" font-weight="600">E2 − I</text>
+<line x1="116" y1="216" x2="965" y2="216" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="244" text-anchor="start" font-size="16" font-weight="600">E2 − P</text>
+<line x1="116" y1="261" x2="965" y2="261" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="289" text-anchor="start" font-size="16" font-weight="600">E2 − F</text>
+<line x1="116" y1="306" x2="965" y2="306" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="334" text-anchor="start" font-size="16" font-weight="600">E2 − E0</text>
+<line x1="116" y1="351" x2="965" y2="351" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="379" text-anchor="start" font-size="16" font-weight="600">E2 − E5</text>
+<line x1="116" y1="396" x2="965" y2="396" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="424" text-anchor="start" font-size="16" font-weight="600">L+ − L</text>
+<line x1="116" y1="441" x2="965" y2="441" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="469" text-anchor="start" font-size="16" font-weight="600">I+ − I</text>
+<line x1="116" y1="486" x2="965" y2="486" stroke="#dfe5ec" stroke-width="1"/>
+<text x="28" y="514" text-anchor="start" font-size="16" font-weight="600">E2+ − E2</text>
+<line x1="116" y1="531" x2="965" y2="531" stroke="#dfe5ec" stroke-width="1"/>
+<text x="315" y="105" text-anchor="middle" font-size="18" font-weight="600">Ripasso del seno consentito</text>
+<line x1="138.0" y1="123" x2="138.0" y2="531" stroke="#ccd4dd" stroke-width="1"/>
+<text x="138.0" y="554" text-anchor="middle" font-size="14" font-weight="400">-0,005</text>
+<line x1="315.0" y1="123" x2="315.0" y2="531" stroke="#58687b" stroke-width="1"/>
+<text x="315.0" y="554" text-anchor="middle" font-size="14" font-weight="400">0,000</text>
+<line x1="492.0" y1="123" x2="492.0" y2="531" stroke="#ccd4dd" stroke-width="1"/>
+<text x="492.0" y="554" text-anchor="middle" font-size="14" font-weight="400">0,005</text>
+<line x1="221.739461794923" y1="149" x2="256.41003099165977" y2="149" stroke="#175d8e" stroke-width="3"/>
+<circle cx="238.35822761715724" cy="149" r="5" fill="#175d8e"/>
+<line x1="242.69124060753765" y1="194" x2="286.0552942370297" y2="194" stroke="#175d8e" stroke-width="3"/>
+<circle cx="265.1485523732679" cy="194" r="5" fill="#175d8e"/>
+<line x1="272.0835057768705" y1="239" x2="322.8408183574477" y2="239" stroke="#175d8e" stroke-width="3"/>
+<circle cx="297.3864855099569" cy="239" r="5" fill="#175d8e"/>
+<line x1="252.27134310547757" y1="284" x2="325.99353235981835" y2="284" stroke="#175d8e" stroke-width="3"/>
+<circle cx="291.35285705991555" cy="284" r="5" fill="#175d8e"/>
+<line x1="281.16383209570904" y1="329" x2="322.72864985643326" y2="329" stroke="#175d8e" stroke-width="3"/>
+<circle cx="303.07743611860286" cy="329" r="5" fill="#175d8e"/>
+<line x1="279.966069740975" y1="374" x2="327.1498098749913" y2="374" stroke="#175d8e" stroke-width="3"/>
+<circle cx="304.1361515385797" cy="374" r="5" fill="#175d8e"/>
+<line x1="312.1359905357306" y1="419" x2="372.78481319597597" y2="419" stroke="#175d8e" stroke-width="3"/>
+<circle cx="342.4168689814396" cy="419" r="5" fill="#175d8e"/>
+<line x1="270.818400402842" y1="464" x2="330.3566538673485" y2="464" stroke="#175d8e" stroke-width="3"/>
+<circle cx="300.89416723024004" cy="464" r="5" fill="#175d8e"/>
+<line x1="308.25029148349836" y1="509" x2="361.08334276916656" y2="509" stroke="#175d8e" stroke-width="3"/>
+<circle cx="334.7556650748676" cy="509" r="5" fill="#175d8e"/>
+<text x="765" y="105" text-anchor="middle" font-size="18" font-weight="600">Seno escluso dalla memoria attiva</text>
+<line x1="588.0" y1="123" x2="588.0" y2="531" stroke="#ccd4dd" stroke-width="1"/>
+<text x="588.0" y="554" text-anchor="middle" font-size="14" font-weight="400">-0,005</text>
+<line x1="765.0" y1="123" x2="765.0" y2="531" stroke="#58687b" stroke-width="1"/>
+<text x="765.0" y="554" text-anchor="middle" font-size="14" font-weight="400">0,000</text>
+<line x1="942.0" y1="123" x2="942.0" y2="531" stroke="#ccd4dd" stroke-width="1"/>
+<text x="942.0" y="554" text-anchor="middle" font-size="14" font-weight="400">0,005</text>
+<line x1="602.3334213922241" y1="149" x2="706.8621651598785" y2="149" stroke="#98461c" stroke-width="3"/>
+<circle cx="657.0370146103337" cy="149" r="5" fill="#98461c"/>
+<line x1="734.2996189070142" y1="194" x2="809.3285634891197" y2="194" stroke="#98461c" stroke-width="3"/>
+<circle cx="772.0996534654072" cy="194" r="5" fill="#98461c"/>
+<line x1="699.8533068049159" y1="239" x2="804.7397187477909" y2="239" stroke="#98461c" stroke-width="3"/>
+<circle cx="754.9635153555844" cy="239" r="5" fill="#98461c"/>
+<line x1="725.641040200903" y1="284" x2="794.8881763167489" y2="284" stroke="#98461c" stroke-width="3"/>
+<circle cx="759.1945980405269" cy="284" r="5" fill="#98461c"/>
+<line x1="720.7340134823961" y1="329" x2="813.8626356433437" y2="329" stroke="#98461c" stroke-width="3"/>
+<circle cx="770.8776475052416" cy="329" r="5" fill="#98461c"/>
+<line x1="674.657979586334" y1="374" x2="788.280452033171" y2="374" stroke="#98461c" stroke-width="3"/>
+<circle cx="731.6631656559766" cy="374" r="5" fill="#98461c"/>
+<line x1="699.2111725806446" y1="419" x2="814.5953300029568" y2="419" stroke="#98461c" stroke-width="3"/>
+<circle cx="759.2801165826719" cy="419" r="5" fill="#98461c"/>
+<line x1="724.8403585427316" y1="464" x2="825.7973315193229" y2="464" stroke="#98461c" stroke-width="3"/>
+<circle cx="771.8684852720969" cy="464" r="5" fill="#98461c"/>
+<line x1="724.2483789417755" y1="509" x2="790.662752771657" y2="509" stroke="#98461c" stroke-width="3"/>
+<circle cx="758.3711334447809" cy="509" r="5" fill="#98461c"/>
+<text x="28" y="589" text-anchor="start" font-size="14" font-weight="400">L continuo   ·   I intermittente   ·   P permutato   ·   F congelato   ·   E evento con 0, 2 o 5 finestre di pausa   ·   + consolidamento</text>
+</g></svg>

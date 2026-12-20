@@ -1,0 +1,6 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpm_sha256": "f4b531cb4856ea28e54816b6a334fe87389547f8e509fd019c0417a5ac856238"
+}
