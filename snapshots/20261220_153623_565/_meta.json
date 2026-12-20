@@ -1,0 +1,10 @@
+{
+ "id": "20261220_153623_565",
+ "ts": 1797777383.6219866,
+ "label": "prima di: cd C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi; if ($?) { python -c \"import sys; sys.path.inse",
+ "trace_id": "6b16f114ccd8",
+ "files": 52,
+ "bytes": 101631,
+ "skipped_large": [],
+ "signature": "c2d3456fde3946914ad70fd34c5414070b22a4ad"
+}

@@ -25,9 +25,13 @@ Poi apri http://127.0.0.1:8766 (solo da questo PC). In alternativa: doppio clic 
 - **Cervello / Chat**: la mappa delle aree e la chat di gruppo; dalla chat si parla anche con un solo agente (sola lettura).
 - **Progetti**: una cartella per progetto dentro `workspace/`, con la consegna in `COMPITO.md`. «Invia allo swarm» la mette in coda.
 - **Proposte**: le idee scritte dalla Rete di default. Le approvi, le modifichi o le rifiuti: nessuna parte da sola.
-- **Autonomia**: spenta all'avvio. Accesa, lo swarm riprende coda e proposte solo a PC libero. Stop la spegne.
+- **Autonomia**: spenta finché non la accendi; poi resta com'è anche dopo un riavvio. Accesa, lo swarm riprende coda e proposte solo a PC libero. Stop la spegne.
 - **Dopo un arresto**: la coda torna com'era e resta ferma finché premi «Riprendi coda».
-- I comandi degli agenti chiedono la tua **approvazione**, salvo che tu attivi l'approvazione automatica.
+- I comandi degli agenti chiedono la tua **approvazione**. Il tasto in alto «✋ Approvazione manuale / ⚡ Approvazione automatica» accende o spegne l'approvazione automatica (resta salvata in `swarm/config.json`):
+  - accesa, il server approva da solo i controlli dei test e un solo comando python dentro il workspace (`python -m unittest`, `pytest`, `doctest`, `py_compile` oppure `python script.py`), anche con `cd <cartella>;` davanti;
+  - tutto il resto è rifiutato con una nota per l'agente, senza aspettarti: niente `python -c`, niente `pip`, niente concatenazioni o redirezioni, niente script o cartelle fuori dal workspace;
+  - un BLOCK dell'Amigdala non passa mai. Ogni decisione compare nella scheda Attività; i rifiuti anche nella chat;
+  - uno script python approvato esegue comunque codice scritto dai modelli: la regola è in `swarm/core/approval.py`.
 
 ## Progetti a tappe e progetto DOT→AGI
 
@@ -52,10 +56,10 @@ Il comando ricalcola l'indicatore e scrive `piani/dot_agi/STATO.md`.
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva
 ```
 
-Solo libreria standard (`unittest`): 230 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 249 test, senza modelli.
 
 ## Sicurezza e risorse
 
@@ -76,3 +80,10 @@ Solo libreria standard (`unittest`): 230 test, senza modelli.
 | `memory/`, `sessions/`, `snapshots/`, `archive/` | stato, registri delle sessioni, istantanee, lavori archiviati |
 | `doc/` | documenti di ingegneria |
 | `project_dot_agi/`, `SIK-CPM-01_v0.1/`, `Speace_Integration-Kernel_-SIK--main/`, `symbolic_math_lab-main/`, `tetha-speace-main/` | materiale di partenza e progetti collegati |
+
+## Repository
+
+La cartella è pubblicata su https://github.com/rigeneproject/local_swarm (pubblico, ramo `main`) e viene aggiornata a ogni sviluppo significativo dello swarm e dei progetti.
+
+- Non entrano nel repository: `.venv/`, cache Python, file locali dell'app, file di credenziali (vedi `.gitignore`).
+- Per ricreare l'ambiente dopo un clone: `python -m venv .venv`, poi `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Servono anche Ollama in locale e i modelli indicati sopra.

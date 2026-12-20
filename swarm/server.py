@@ -43,6 +43,7 @@ from core import energy
 from core import explore
 from core import brainview, projects
 from core import persist, proactive, stages
+from core import approval
 from core import events as eventlog
 from core.snapshot import EXCLUDE_DIRS
 from tools import TOOL_SPECS, Tools
@@ -573,6 +574,35 @@ class Swarm:
             self.events.emit("snapshot", self.current_trace, id=meta["id"], files=meta["files"], label=label[:120])
             await self.broadcast({"type": "snapshots", "items": self.snaps.list()[-20:]})
 
+    async def auto_decide(self, agent: str, command: str, cwd: str, risk: dict | None) -> tuple[bool, str]:
+        """Risposta dell'approvazione automatica a una richiesta (regola in core/approval.py), registrata."""
+        ok, why = approval.decide(agent, command, cwd, risk, Path(self.cfg["workspace"]))
+        self.events.emit("auto_approval", self.current_trace, agent=agent, command=command[:300], ok=ok, why=why)
+        if ok:
+            return True, ""
+        await self.notice(f"Approvazione automatica: rifiutato a {agent} «{command[:160]}» ({why}).", "warn")
+        return False, f"Rifiutato dall'approvazione automatica ({why}). {approval.NOTE}"
+
+    async def auto_approve_changed(self, why: str = ""):
+        """L'interruttore e' cambiato: lo registra e, se ora e' acceso, risponde alle richieste gia' in attesa."""
+        on = bool(self.cfg.get("auto_approve_commands"))
+        self.events.emit("auto_approve", None, on=on, why=why)
+        if not on:
+            return
+        for ap in list(self.approvals.values()):
+            if not ap["future"].done():
+                ap["future"].set_result(await self.auto_decide(ap["agent"], ap["command"], ap["cwd"], ap.get("risk")))
+
+    async def set_auto_approve(self, on: bool, why: str = ""):
+        """Interruttore dell'approvazione automatica (tasto nell'intestazione). Resta in config.json."""
+        self.cfg["auto_approve_commands"] = bool(on)
+        try:
+            CFG_PATH.write_text(json.dumps(public_cfg(self.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
+        except OSError as e:
+            await self.notice(f"Impostazione non salvata su disco ({e}): vale fino al prossimo riavvio.", "warn")
+        await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg)})
+        await self.auto_approve_changed(why)
+
     async def request_approval(self, agent: str, command: str, cwd: str):
         t0 = time.time()
         risk = await self.assess_command(command, cwd)
@@ -582,9 +612,11 @@ class Swarm:
         if risk["auto_block"]:
             await self.notice(f"Amigdala: comando di {agent} bloccato ({risk['rule_why']}): {command[:200]}", "warn")
             return False, f"Bloccato dall'Amigdala: {risk['rule_why']}. Non riprovarlo: cerca un'altra strada."
-        if self.cfg.get("auto_approve_commands") and risk["final"] == "ALLOW":
-            await self.take_snapshot(f"prima di: {command[:100]}")
-            return True, ""
+        if self.cfg.get("auto_approve_commands"):     # interruttore del Moderatore: risponde la regola fissa
+            ok, note = await self.auto_decide(agent, command, cwd, risk)
+            if ok:
+                await self.take_snapshot(f"prima di: {command[:100]}")
+            return ok, note
         aid = uuid.uuid4().hex[:8]
         fut = asyncio.get_running_loop().create_future()
         self.approvals[aid] = {"future": fut, "agent": agent, "command": command, "cwd": cwd, "risk": risk}
@@ -1635,6 +1667,14 @@ async def ws_endpoint(ws: WebSocket):
                 await s.set_autonomy(on, "Moderatore")
                 await s.notice("Autonomia accesa: a PC libero lo swarm riprende la coda ripristinata e scrive "
                                "proposte. Non avvia compiti nuovi." if on else "Autonomia spenta.", "ok" if on else "info")
+            elif t == "auto_approve":
+                on = msg.get("on") is True
+                await s.set_auto_approve(on, "Moderatore")
+                await s.notice("Approvazione automatica accesa: il server approva da solo i test del server e i "
+                               "comandi python semplici dentro il workspace (python -m unittest, python script.py) "
+                               "e rifiuta gli altri con una nota per l'agente. I blocchi dell'Amigdala restano."
+                               if on else "Approvazione automatica spenta: ogni comando torna a chiedere la tua "
+                               "approvazione.", "warn" if on else "info")
             elif t == "queue_resume":
                 if await s.queue_resume():
                     await s.notice("Coda dei progetti ripresa dal Moderatore.", "ok")
@@ -1738,8 +1778,10 @@ async def ws_endpoint(ws: WebSocket):
                 await s.broadcast({"type": "reset", "brain": s.brain_structure(), "brain_state": s.view.snapshot()})
             elif t == "update_config":
                 new = msg.get("cfg", {})
+                auto_before = bool(s.cfg.get("auto_approve_commands"))
                 for k in EDITABLE & new.keys():
                     s.cfg[k] = new[k]
+                s.cfg["auto_approve_commands"] = s.cfg.get("auto_approve_commands") is True
                 for na in new.get("agents", []):
                     for a in s.cfg["agents"]:
                         if a["name"] == na.get("name"):
@@ -1748,6 +1790,8 @@ async def ws_endpoint(ws: WebSocket):
                 CFG_PATH.write_text(json.dumps(public_cfg(s.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
                 await s.broadcast({"type": "config", "cfg": public_cfg(s.cfg), "brain": s.brain_structure()})
                 await s.notice("Impostazioni salvate.", "ok")
+                if s.cfg["auto_approve_commands"] != auto_before:
+                    await s.auto_approve_changed("Impostazioni")
                 await s.broadcast_projects()   # il workspace (cartella condivisa) puo' essere cambiato
     except WebSocketDisconnect:
         pass

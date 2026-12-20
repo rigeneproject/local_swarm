@@ -244,6 +244,16 @@ class BrainView:
         return {"k": "nota", "text": "Autonomia " + ("accesa" if rec.get("on") else "spenta")
                                      + (f": {rec.get('why')}" if rec.get("why") else "")}
 
+    def _ev_auto_approve(self, rec):
+        return {"k": "nota", "text": "Approvazione automatica " + ("accesa" if rec.get("on") else "spenta")
+                                     + (f": {rec.get('why')}" if rec.get("why") else "")}
+
+    def _ev_auto_approval(self, rec):
+        cmd = (rec.get("command") or "")[:70]
+        if rec.get("ok"):
+            return {"k": "approvato", "text": f"Approvazione automatica: approvato «{cmd}»"}
+        return {"k": "rifiutato", "text": f"Approvazione automatica: rifiutato «{cmd}» ({rec.get('why') or '?'})"}
+
     def _ev_direct(self, rec):
         area = rec.get("area") or "?"
         a = self._area(area)
