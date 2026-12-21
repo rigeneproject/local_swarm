@@ -1,0 +1,998 @@
+{
+ "da": 1797799445.0,
+ "a": 1797861343.1167693,
+ "ultimo_evento_ts": 1797810686.711,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": true,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "resume": 4,
+   "stage": 9,
+   "sent": 39,
+   "note": 12,
+   "model": 45,
+   "swap_energy": 42,
+   "route": 6,
+   "cpm": 25,
+   "tool": 183,
+   "turn": 23,
+   "selection": 25,
+   "amigdala": 89,
+   "auto_approval": 89,
+   "snapshot": 13,
+   "gate": 10,
+   "turn_demand": 4,
+   "cpm_learn": 4,
+   "replay_record": 3,
+   "energia": 4,
+   "inter": 19,
+   "cut": 3,
+   "proactive": 2
+  },
+  "compiti": [
+   {
+    "trace": "908d5c9c1dd2",
+    "fine": 1797805699.14,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "controllo": "fatto",
+    "turni": 5,
+    "secondi": 4233.6,
+    "joule_netti": 81827.2,
+    "cambi_modello": 29
+   },
+   {
+    "trace": "035c17f1fece",
+    "fine": 1797807178.616,
+    "progetto": "dot_agi",
+    "esito": "signal da Selezione",
+    "verificato": false,
+    "controllo": "fine compito",
+    "turni": 8,
+    "secondi": 1324.0,
+    "joule_netti": 63165.4,
+    "cambi_modello": 6
+   },
+   {
+    "trace": "a1da8864a695",
+    "fine": 1797808611.005,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "controllo": "fatto",
+    "turni": 7,
+    "secondi": 1062.6,
+    "joule_netti": 48009.8,
+    "cambi_modello": 5
+   },
+   {
+    "trace": "f0e5a4ccee27",
+    "fine": 1797809248.227,
+    "progetto": null,
+    "esito": "result da Esecutivo",
+    "verificato": null,
+    "controllo": null,
+    "turni": 3,
+    "secondi": 164.9,
+    "joule_netti": 6980.8,
+    "cambi_modello": 1
+   }
+  ],
+  "turni_per_agente": {
+   "Architetto (qwen3-coder:30b)": {
+    "turni": 4,
+    "secondi": 489.2,
+    "token": 5514,
+    "joule_netti": 10116.2,
+    "max_s": 291.7
+   },
+   "Coder (qwen3-coder:30b)": {
+    "turni": 10,
+    "secondi": 4551.3,
+    "token": 43880,
+    "joule_netti": 77774.1,
+    "max_s": 2585.9
+   },
+   "Revisore (glm-4.7-flash:latest)": {
+    "turni": 9,
+    "secondi": 1685.1,
+    "token": 16195,
+    "joule_netti": 46304.4,
+    "max_s": 851.0
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "read_file:ok": 21,
+    "list_dir:ok": 4,
+    "search_files:ok": 6,
+    "run_command:errore": 3,
+    "write_file:errore": 1
+   },
+   "Coder": {
+    "read_file:ok": 26,
+    "edit_file:ok": 19,
+    "run_command:fallito": 28,
+    "run_command:ok": 12,
+    "write_file:ok": 5,
+    "run_command:rifiutato": 10,
+    "edit_file:errore": 4
+   },
+   "Revisore": {
+    "read_file:ok": 14,
+    "run_command:fallito": 8,
+    "run_command:rifiutato": 11,
+    "run_command:ok": 10,
+    "edit_file:errore": 1
+   }
+  },
+  "errori_strumenti": [
+   [
+    "Coder · run_command · exit code 1",
+    28
+   ],
+   [
+    "Revisore · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    11
+   ],
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    10
+   ],
+   [
+    "Revisore · run_command · exit code 1",
+    8
+   ],
+   [
+    "Coder · edit_file · ERRORE: old_text non trovato: rileggi il file e copia il testo esatto",
+    4
+   ],
+   [
+    "Architetto · run_command · ERRORE: run_command non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, rea",
+    3
+   ],
+   [
+    "Revisore · edit_file · ERRORE: edit_file non e' permesso nell'area Cervelletto. Strumenti permessi: list_dir, rea",
+    1
+   ],
+   [
+    "Architetto · write_file · ERRORE: write_file non e' permesso nell'area Esecutivo. Strumenti permessi: list_dir, read",
+    1
+   ]
+  ],
+  "comandi_ripetuti": [
+   {
+    "trace": "908d5c9c1dd2",
+    "agente": "Revisore",
+    "volte": 7,
+    "stesso_esito": 7,
+    "comando": "cd dot_agi && python -c \"import sys; lines = open(\\'validator"
+   },
+   {
+    "trace": "a1da8864a695",
+    "agente": "Coder",
+    "volte": 4,
+    "stesso_esito": 4,
+    "comando": "cd dot_agi && python -c \"\\nimport obiettivi as ob\\ntry:\\n    ob"
+   },
+   {
+    "trace": "a1da8864a695",
+    "agente": "Coder",
+    "volte": 4,
+    "stesso_esito": 3,
+    "comando": "cd dot_agi && python -m unittest test_acc_obiettivi -v"
+   },
+   {
+    "trace": "908d5c9c1dd2",
+    "agente": "Architetto",
+    "volte": 3,
+    "stesso_esito": 3,
+    "comando": "cd dot_agi && python -m unittest test_acc_validatore.TestVal"
+   },
+   {
+    "trace": "035c17f1fece",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 3,
+    "comando": "cd C:\\\\Users\\\\game2\\\\Desktop\\\\swarm_ai\\\\workspace && python -m un"
+   },
+   {
+    "trace": "908d5c9c1dd2",
+    "agente": "Coder",
+    "volte": 13,
+    "stesso_esito": 2,
+    "comando": "cd dot_agi && python -m unittest test_acc_validatore.TestVal"
+   },
+   {
+    "trace": "a1da8864a695",
+    "agente": "Coder",
+    "volte": 5,
+    "stesso_esito": 2,
+    "comando": "cd dot_agi && python -m unittest test_acc_obiettivi.TestForm"
+   },
+   {
+    "trace": "035c17f1fece",
+    "agente": "Coder",
+    "volte": 4,
+    "stesso_esito": 2,
+    "comando": "cd C:\\\\Users\\\\game2\\\\Desktop\\\\swarm_ai\\\\workspace\\\\dot_agi && pyth"
+   },
+   {
+    "trace": "a1da8864a695",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 2,
+    "comando": "cd dot_agi && python -m unittest test_acc_obiettivi.TestCost"
+   }
+  ],
+  "comandi_con_codice_in_linea": {
+   "Revisore": 9,
+   "Coder": 7
+  },
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {
+   "ALLOW": 89
+  },
+  "amigdala_dettaglio": [
+   [
+    "regola=None modello=ALLOW finale=ALLOW",
+    76
+   ],
+   [
+    "regola=ALLOW modello=ALLOW finale=ALLOW",
+    13
+   ]
+  ],
+  "approvazione_automatica": {
+   "approvato": 68,
+   "rifiutato: non e' un solo comando python": 21
+  },
+  "rifiuti_automatici": [
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"\nimport sys\n\n# Leggi il file\nwith open('validatore.py', 'r', encoding='utf-8') as f:\n    lines = f.readlines()\n\n# Trova e sostituisci la riga 132 (indice 131)\nfor i, l"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python << 'EOF'\nimport sys\n\n# Leggi il file\nwith open('validatore.py', 'r', encoding='utf-8') as f:\n    lines = f.readlines()\n\n# Trova e sostituisci la riga 132 (indice 131)\nfor "
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; lines = open('validatore.py', 'r', encoding='utf-8').readlines(); lines[131] = '                risultato[\\\"motivi\\\"] = [f\\\"Lacuna: {lacuna}\\\" for lacuna i"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd C:\\Users\\game2\\Desktop\\swarm_ai\\workspace; if ($?) { python -c \"import sys; sys.path.insert(0, '.'); import dot_agi.obiettivi; print('Modulo importato correttamente')\" }"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import sys; print(sys.path)\" }"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi; if ($?) { python -c \"import obiettivi; print('Modulo importato correttamente')\" }"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi; if ($?) { python -c \"print('Test di base: importazione modulo')\" 2>&1 }"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"\nimport obiettivi as ob\ntry:\n    ob.transizione({'id': 'o1', 'livello': 'G2', 'stato': 'ATTIVO', 'profondita': 0, 'tentativi': 0, 'passi': 0, 'negato': False, 'motivo'"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"\nimport obiettivi as ob\ntry:\n    ob._valida_limiti({'max_profondita': True, 'max_tentativi': 2, 'max_passi': 50})\n    print('Nessun errore sollevato')\nexcept ValueErro"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"import obiettivi as ob; print(ob._valida_limiti({'max_profondita': True, 'max_tentativi': 2, 'max_passi': 50}))\" }"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"\nimport obiettivi as ob\ntry:\n    ob._valida_limiti({'max_profondita': True, 'max_tentativi': 2, 'max_passi': 50})\n    print('Nessun errore sollevato')\nexcept ValueErro"
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -c \"\nimport obiettivi as ob\ntry:\n    ob._valida_limiti({'max_profondita': True, 'max_tentativi': 2, 'max_passi': 50})\n    print('NESSUN ERRORE')\nexcept ValueError as e:\n  "
+   },
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; if ($?) { python -m unittest test_acc_obiettivi -v | findstr \"limiti\" }"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "cd dot_agi; python test_debug.py; python test_isinstance.py; python test_modulo.py"
+   }
+  ],
+  "interruttori": [],
+  "controlli_test": [
+   {
+    "ts": 1797805227.859,
+    "motivo": "revisione",
+    "trace": "908d5c9c1dd2",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 67,
+      "failed": 1,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797805694.026,
+    "motivo": "fatto",
+    "trace": "908d5c9c1dd2",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 68,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797806395.459,
+    "motivo": "revisione",
+    "trace": "035c17f1fece",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 86,
+      "failed": 5,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797806896.265,
+    "motivo": "revisione",
+    "trace": "035c17f1fece",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 90,
+      "failed": 1,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797807107.727,
+    "motivo": "fatto",
+    "trace": "035c17f1fece",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 90,
+      "failed": 1,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797807173.535,
+    "motivo": "fine compito",
+    "trace": "035c17f1fece",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 90,
+      "failed": 1,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797808020.306,
+    "motivo": "revisione",
+    "trace": "a1da8864a695",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797808386.324,
+    "motivo": "revisione",
+    "trace": "a1da8864a695",
+    "ok": false,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 90,
+      "failed": 1,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797808605.896,
+    "motivo": "fatto",
+    "trace": "a1da8864a695",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 91,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797809243.155,
+    "motivo": "fatto",
+    "trace": "f0e5a4ccee27",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   }
+  ],
+  "tappe": [
+   {
+    "ts": 1797801455.499,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797805700.744,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-12",
+    "ok": true,
+    "why": "accettazione superata: 20 test su 20",
+    "passed": 20,
+    "failed": 0,
+    "errors": 0,
+    "expected": 20
+   },
+   {
+    "ts": 1797805700.78,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797805844.646,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "tentativo": 1
+   },
+   {
+    "ts": 1797807178.887,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "ok": false,
+    "why": "il controllo dei test del compito non e' passato",
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "expected": 0
+   },
+   {
+    "ts": 1797807178.923,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797807417.89,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797807538.3,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "tentativo": 2
+   },
+   {
+    "ts": 1797808612.725,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-13",
+    "ok": true,
+    "why": "accettazione superata: 23 test su 23",
+    "passed": 23,
+    "failed": 0,
+    "errors": 0,
+    "expected": 23
+   }
+  ],
+  "arresti_selezione": [
+   {
+    "ts": 1797805074.904,
+    "agente": "Revisore",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1797805155.982,
+    "agente": "Revisore",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1797807170.397,
+    "agente": "Coder",
+    "arresto": "stallo: 2 turni di Esecuzione di fila senza modifiche al workspace",
+    "ciclo_strumenti": null
+   }
+  ],
+  "messaggi": [
+   [
+    "Coder → Cervelletto [result]",
+    9
+   ],
+   [
+    "Moderatore → Talamo [percept]",
+    7
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    6
+   ],
+   [
+    "Revisore → Esecuzione [review]",
+    6
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    4
+   ],
+   [
+    "Revisore → Esecutivo [result]",
+    3
+   ],
+   [
+    "Esecutivo → Moderatore [result]",
+    3
+   ],
+   [
+    "Selezione → Moderatore [signal]",
+    1
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 42,
+   "secondi": 2612.6,
+   "joule_netti": 9943.0
+  },
+  "cpm_in_disaccordo": {
+   "n": 19,
+   "su": 25
+  },
+  "proposte": [
+   {
+    "ts": 1797810640.505,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "autonomo"
+   },
+   {
+    "ts": 1797810686.711,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "autonomo",
+    "esito": "nessuna proposta valida",
+    "proposte": 0
+   }
+  ],
+  "riavvii": [
+   {
+    "ts": 1797801370.821,
+    "coda": [
+     "dot_agi"
+    ],
+    "interrotto": "dot_agi"
+   },
+   {
+    "ts": 1797805724.194,
+    "coda": [
+     "dot_agi"
+    ],
+    "interrotto": "dot_agi"
+   },
+   {
+    "ts": 1797807207.356,
+    "coda": [
+     "dot_agi"
+    ],
+    "interrotto": "dot_agi"
+   },
+   {
+    "ts": 1797807447.919,
+    "coda": [
+     "dot_agi"
+    ],
+    "interrotto": "dot_agi"
+   }
+  ]
+ },
+ "esiti_progetti": [
+  {
+   "project": "dot_agi",
+   "trace_id": "908d5c9c1dd2",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "controllo": "fatto",
+   "secondi": 4239,
+   "turni": 5,
+   "ts": 1797805699.1,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "035c17f1fece",
+   "esito": "signal da Selezione",
+   "verified": false,
+   "controllo": "fine compito",
+   "secondi": 1329,
+   "turni": 8,
+   "ts": 1797807178.6,
+   "session": "session_20261220_124815.json",
+   "non_superati": [
+    "test_limiti_malformati"
+   ]
+  },
+  {
+   "project": "dot_agi",
+   "trace_id": "a1da8864a695",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "controllo": "fatto",
+   "secondi": 1068,
+   "turni": 7,
+   "ts": 1797808611.0,
+   "session": "session_20261220_124815.json"
+  }
+ ],
+ "workspace": {
+  "dot_agi": {
+   "cartella_nuova": false,
+   "file": 15,
+   "py": 14,
+   "modificati": [
+    {
+     "file": "obiettivi.py",
+     "modificato": "21/12 00:15",
+     "nuovo": true,
+     "byte": 7788,
+     "righe": 188,
+     "funzioni": 5,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "test_acc_obiettivi.py",
+     "modificato": "20/12 23:28",
+     "nuovo": true,
+     "byte": 14081,
+     "righe": 258,
+     "funzioni": 26,
+     "classi": 6,
+     "test": 23,
+     "moduli": [
+      "copy",
+      "itertools",
+      "obiettivi",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "validatore.py",
+     "modificato": "20/12 23:26",
+     "nuovo": false,
+     "byte": 9275,
+     "righe": 194,
+     "funzioni": 1,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    },
+    {
+     "file": "__init__.py",
+     "modificato": "20/12 23:33",
+     "nuovo": true,
+     "byte": 0,
+     "righe": 1,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "debug_test.py",
+    "test_debug.py",
+    "test_final.py",
+    "test_isinstance.py",
+    "test_modulo.py"
+   ]
+  }
+ },
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/brain.json",
+    "modificato": "20/12 23:35"
+   },
+   {
+    "file": "swarm/server.py",
+    "modificato": "20/12 23:56"
+   },
+   {
+    "file": "swarm/tools.py",
+    "modificato": "20/12 22:11"
+   },
+   {
+    "file": "swarm/core/brain.py",
+    "modificato": "20/12 22:25"
+   },
+   {
+    "file": "swarm/core/brainview.py",
+    "modificato": "20/12 22:25"
+   },
+   {
+    "file": "swarm/core/intermediary.py",
+    "modificato": "21/12 00:23"
+   },
+   {
+    "file": "swarm/core/stages.py",
+    "modificato": "20/12 22:11"
+   },
+   {
+    "file": "swarm/static/index.html",
+    "modificato": "20/12 23:32"
+   },
+   {
+    "file": "piani/dot_agi/stato.json",
+    "modificato": "21/12 00:18"
+   },
+   {
+    "file": "piani/dot_agi/STATO.md",
+    "modificato": "21/12 00:18"
+   },
+   {
+    "file": "tests/test_chiusura.py",
+    "modificato": "20/12 22:14"
+   },
+   {
+    "file": "tests/test_intermediario.py",
+    "modificato": "21/12 00:23"
+   },
+   {
+    "file": "tests/test_tappe.py",
+    "modificato": "20/12 22:12"
+   },
+   {
+    "file": "bench/riapri_tappa.py",
+    "modificato": "20/12 22:11"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": []
+ },
+ "processi": {
+  "server": null,
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [],
+  "porta_in_ascolto": false
+ },
+ "ollama": "Ollama non risponde (URLError)",
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.0,
+   "sessions": 5.7,
+   "snapshots": 2.5,
+   "memory": 2.7,
+   "report": 0.1
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 206.1
+ },
+ "segnali": [
+  "Compiti chiusi nella finestra: 4, con test superati: 2, senza verdetto o respinti: 2",
+  "NON VERIFICATO: dot_agi · signal da Selezione · 8 turni, 1324 s (traccia 035c17f1fece)",
+  "NON VERIFICATO: (chat) · result da Esecutivo · 3 turni, 165 s (traccia f0e5a4ccee27)",
+  "Compiti fermati (limite di turni o Selezione): 1, di cui senza alcun controllo dei test: 0",
+  "ARRESTO della Selezione: stallo: 2 turni di Esecuzione di fila senza modifiche al workspace (20/12 23:52)",
+  "Comandi ripetuti 3 o piu' volte nello stesso compito: 9, di cui con lo stesso identico risultato: 5",
+  "GIRO A VUOTO: Revisore ha ripetuto 7 volte con lo stesso risultato (traccia 908d5c9c1dd2): cd dot_agi && python -c \"import sys; lines = open(\\'validator",
+  "GIRO A VUOTO: Coder ha ripetuto 4 volte con lo stesso risultato (traccia a1da8864a695): cd dot_agi && python -c \"\\nimport obiettivi as ob\\ntry:\\n    ob",
+  "GIRO A VUOTO: Coder ha ripetuto 3 volte con lo stesso risultato (traccia a1da8864a695): cd dot_agi && python -m unittest test_acc_obiettivi -v",
+  "GIRO A VUOTO: Architetto ha ripetuto 3 volte con lo stesso risultato (traccia 908d5c9c1dd2): cd dot_agi && python -m unittest test_acc_validatore.TestVal",
+  "File di prova lasciati in dot_agi: debug_test.py, test_debug.py, test_final.py, test_isinstance.py, test_modulo.py",
+  "Server dello swarm spento"
+ ]
+}
