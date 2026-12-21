@@ -1,0 +1,4 @@
+#!/bin/sh
+# Prima di ogni invio: ricontrolla, uno per uno, i commit che stanno per lasciare il PC (FA-13).
+# Copre anche i commit fatti saltando il controllo o prima che fosse attivo.
+exec sh "$(dirname "$0")/esegui" --push "$@"

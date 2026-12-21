@@ -1,0 +1,4 @@
+#!/bin/sh
+# Prima di ogni commit: controlla cio' che sta per entrare nel repository pubblico (FA-13).
+# Si attiva una volta per ogni copia del repository con: git config core.hooksPath .githooks
+exec sh "$(dirname "$0")/esegui" --stage

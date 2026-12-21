@@ -155,10 +155,10 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma tests.test_pubblicazione
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 420 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 474 test, senza modelli. Quelli del controllo di pubblicazione usano git su cartelle temporanee.
 
 ## Sicurezza e risorse
 
@@ -179,6 +179,7 @@ I test usano `unittest` della libreria standard (niente pytest): 420 test, senza
 | `memory/`, `sessions/`, `snapshots/`, `archive/` | stato, registri delle sessioni, istantanee, lavori archiviati |
 | `doc/` | documenti di ingegneria |
 | `monitor/`, `report/` | raccoglitore del monitoraggio e report periodici |
+| `pubblicazione/`, `.githooks/` | controllo di ciò che entra nel repository pubblico e ganci di git che lo chiamano |
 | `project_dot_agi/`, `SIK-CPM-01_v0.1/`, `Speace_Integration-Kernel_-SIK--main/`, `symbolic_math_lab-main/`, `tetha-speace-main/` | materiale di partenza e progetti collegati |
 
 ## Repository
@@ -187,3 +188,42 @@ La cartella è pubblicata su https://github.com/rigeneproject/local_swarm (pubbl
 
 - Non entrano nel repository: `.venv/`, cache Python, file locali dell'app, file di credenziali (vedi `.gitignore`).
 - Per ricreare l'ambiente dopo un clone: `python -m venv .venv`, poi `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Servono anche Ollama in locale e i modelli indicati sopra.
+
+### Controllo di pubblicazione
+
+Il repository è pubblico e i registri delle sessioni ne fanno parte. Prima di ogni commit e di ogni invio, `pubblicazione/controllo.py` guarda ciò che sta per entrare e si ferma se trova:
+
+| Regola | Che cosa ferma |
+|---|---|
+| `credenziale` | forme di token e di chiavi, o una password dentro un indirizzo web |
+| `posta` | indirizzi di posta che non sono di esempio |
+| `percorso` | cartelle dell'utente del PC che stanno fuori dal progetto |
+| `lettura` | chiamate degli agenti a file fuori dal progetto, nei registri `sessions/events_*.jsonl` |
+| `account` | identificativi di account lasciati dai quaderni Colab |
+| `autore` | indirizzo dell'autore di un commit diverso da quelli ammessi (quello «noreply» di GitHub) |
+
+- **Guarda solo ciò che è nuovo.** Un valore già presente nella versione precedente dello stesso file non ferma nulla.
+- **Guarda dentro gli archivi zip**, quindi anche dentro xlsx e docx. Immagini, PDF e altri file binari li segnala soltanto, come gli indirizzi di rete privata.
+- **Non mostra i valori trovati**, solo il file, la riga e una forma mascherata. Per vederli sul PC: `--chiaro`.
+- **Le eccezioni si dichiarano** in `pubblicazione/eccezioni.json`, ognuna con il motivo. Un file di eccezioni scritto male ferma il commit.
+- **Al momento dell'invio ricontrolla ogni commit**, uno per uno, con messaggio e autore: copre i commit fatti prima dell'attivazione o saltando il controllo.
+
+Il controllo si attiva una volta per ogni copia del repository:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+Si può anche chiamare a mano:
+
+```powershell
+.\.venv\Scripts\python.exe pubblicazione\controllo.py --stage
+```
+
+```powershell
+.\.venv\Scripts\python.exe pubblicazione\controllo.py --tutto
+```
+
+Il primo guarda ciò che è pronto per il commit, il secondo tutti i file dell'ultimo commit (circa un minuto e mezzo).
+
+Limiti: cerca per forma, quindi non riconosce un fatto personale scritto a parole. Chi fa il commit può saltare i ganci con un'opzione di git: è una scelta del Moderatore, non di un agente o di un'attività pianificata.

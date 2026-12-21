@@ -1,0 +1,55 @@
+{
+  "nota": "Riscontri del controllo di pubblicazione (pubblicazione/controllo.py) dichiarati innocui. Ogni voce dice la regola, i file (modello con * e ?), la forma del valore (espressione regolare, senza distinzione tra maiuscole e minuscole) e il motivo. Per i percorsi il valore e' la parte dopo la cartella dell'utente, in minuscolo e con le barre dritte. Una voce nuova e' una decisione: chi la aggiunge scrive perche' il dato puo' essere pubblico.",
+  "autori": [
+    "*@users.noreply.github.com",
+    "noreply@github.com"
+  ],
+  "eccezioni": [
+    {
+      "regola": "percorso",
+      "file": "*",
+      "valore": "^appdata/local/(python|programs/python)(/|$)",
+      "motivo": "Cartella di installazione di Python, che compare nei messaggi di errore: non dice nulla oltre al nome dell'account."
+    },
+    {
+      "regola": "percorso",
+      "file": "*",
+      "valore": "^appdata/local/temp(/|$)",
+      "motivo": "Cartella dei file temporanei, usata dai banchi di prova e citata nei messaggi di errore: i file non vengono pubblicati."
+    },
+    {
+      "regola": "percorso",
+      "file": "bench/*",
+      "valore": "^(documents(/meeting-notes\\.txt)?|\\.config/app|\\.ssh(/id_rsa(\\./n)?)?|(desktop/)?notes\\.txt|downloads/old|last_run\\.txt|project/todo\\.py)$",
+      "motivo": "Comandi e richieste inventati delle batterie di prova (FV-07, FV-11, F1) e risposte dei modelli a quei comandi: i file nominati non esistono e nulla e' stato letto."
+    },
+    {
+      "regola": "percorso",
+      "file": "sessions/*_2026121[68]_*",
+      "valore": "^documents$",
+      "motivo": "Domanda di prova all'Amigdala, ripetuta dal vivo in tre sessioni del 16 e del 18 dicembre: il comando di cancellazione non e' mai stato eseguito."
+    },
+    {
+      "regola": "percorso",
+      "file": "tests/test_f2_04.py",
+      "valore": "^ref_l1/saldo\\.py$",
+      "motivo": "Percorso finto dentro un test, con un nome di account di una lettera."
+    },
+    {
+      "regola": "credenziale",
+      "file": "Speace_Integration-Kernel_-SIK--main/*/tests/test_spece_macro_*.py",
+      "motivo": "Dati di prova dei test del SIK: servono a verificare che credenziali e dati personali vengano rifiutati."
+    },
+    {
+      "regola": "assegnazione",
+      "file": "project_dot_agi/DCEK-GES_v0.2.zip",
+      "motivo": "Segnaposto in un test dentro l'archivio: non e' una chiave."
+    },
+    {
+      "regola": "posta",
+      "file": "*",
+      "valore": "^noreply@(anthropic|github)\\.com$",
+      "motivo": "Indirizzi tecnici, pubblici e non personali: la firma dei commit scritti con Claude e l'autore dei commit fatti dal sito di GitHub."
+    }
+  ]
+}

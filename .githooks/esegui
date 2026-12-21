@@ -1,0 +1,18 @@
+#!/bin/sh
+# Trova Python e avvia il controllo di pubblicazione (FA-13). Lo usano pre-commit e pre-push.
+# Se Python o il controllo mancano si ferma: un controllo che non parte non lascia passare nulla.
+radice="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -n "$radice" ] || { echo "controllo di pubblicazione: non trovo la radice del repository; mi fermo." >&2; exit 2; }
+controllo="$radice/pubblicazione/controllo.py"
+[ -f "$controllo" ] || { echo "controllo di pubblicazione: manca $controllo; mi fermo." >&2; exit 2; }
+comune="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+principale="${comune%/.git}"
+for py in "$radice/.venv/Scripts/python.exe" "$radice/.venv/bin/python" \
+          "$principale/.venv/Scripts/python.exe" "$principale/.venv/bin/python"; do
+  if [ -x "$py" ]; then exec "$py" -I -X utf8 "$controllo" --radice "$radice" "$@"; fi
+done
+for py in python python3 py; do
+  if command -v "$py" >/dev/null 2>&1; then exec "$py" -I -X utf8 "$controllo" --radice "$radice" "$@"; fi
+done
+echo "controllo di pubblicazione: Python non trovato; mi fermo." >&2
+exit 2
