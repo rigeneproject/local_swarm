@@ -1,0 +1,10 @@
+{
+ "id": "20261221_163643_481",
+ "ts": 1797867403.5614908,
+ "label": "prima di: python -m unittest test_saluto.py",
+ "trace_id": "a86bb5a7aae7",
+ "files": 64,
+ "bytes": 145071,
+ "skipped_large": [],
+ "signature": "4dfb6ecd27b2602b8c70450c7e2ae8c97ab9e03a"
+}

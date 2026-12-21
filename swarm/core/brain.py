@@ -11,6 +11,8 @@ Brain legge brain.json, costruisce connettoma, bus e registro, e iscrive al bus 
 - "interface": area che parla con il Moderatore fuori dal bus (FA-10, Intermediario): analizza l'attivita' e
   prepara istruzioni tecniche; come "background" ha parametri e profilo, non un gestore sul bus.
 Aggiungere un'area o cambiare il flusso si fa nel file, senza toccare il codice (RF-01).
+Ogni area dichiara anche un contratto (FH-01, contract.py): senza un contratto valido il cervello non nasce; mentre
+lavora, messaggi, operazioni e bilanci fuori contratto diventano eventi `contract_violation`.
 
 Il modello vero e proprio e i suoi strumenti restano fuori: Brain riceve una funzione run_agent(agent, env)
 che esegue un turno e restituisce il testo finale (nel server: Swarm.run_turn).
@@ -23,7 +25,7 @@ import re
 from pathlib import Path
 from typing import Awaitable, Callable
 
-from . import envelope, homeostasis
+from . import contract, envelope, homeostasis
 from .areas import HANDLERS
 from .bus import Bus
 from .connectome import MODERATORE, Connectome
@@ -106,6 +108,51 @@ def check_config(cfg: dict, profiles: list[dict]):
             ok, why = conn.check(probe)
             if not ok:
                 raise ConfigError(f"area {a['name']}: route non ammessa dal connettoma ({why})")
+    errs = contract.check(cfg, conn)        # FH-01: un componente senza un contratto valido non parte
+    if errs:
+        raise ConfigError("contratti non validi: " + "; ".join(errs))
+
+
+class _Services:
+    """I servizi del server visti da un'area a regole: solo quelli scritti nel suo contratto (FH-01)."""
+
+    def __init__(self, brain: "Brain", area: str):
+        self._brain, self._area = brain, area
+
+    def _real(self, name: str) -> bool:
+        if name not in self._brain.services:
+            return False
+        if self._brain.contracts.allows(self._area, name):
+            return True
+        if (self._area, name) not in self._brain.refused_services:      # una volta per servizio: non e' un contatore
+            self._brain.refused_services.add((self._area, name))
+            self._brain.violation(None, self._area, "operazione", f"servizio {name} fuori dal contratto", op=name)
+        return False
+
+    def get(self, name: str, default=None):
+        return self._brain.services[name] if self._real(name) else default
+
+    def __contains__(self, name: str) -> bool:
+        return self._real(name)
+
+    def __getitem__(self, name: str):
+        if not self._real(name):
+            raise KeyError(name)
+        return self._brain.services[name]
+
+
+class _Scoped:
+    """Il Brain come lo vede il gestore di un'area a regole: tutto uguale, tranne i servizi."""
+
+    def __init__(self, brain: "Brain", area: str):
+        object.__setattr__(self, "_brain", brain)
+        object.__setattr__(self, "services", _Services(brain, area))
+
+    def __getattr__(self, name: str):
+        return getattr(self._brain, name)
+
+    def __setattr__(self, name: str, value):
+        setattr(self._brain, name, value)
 
 
 class Brain:
@@ -127,6 +174,10 @@ class Brain:
         self.areas = {a["name"]: a for a in cfg["areas"]}
         self.connectome = Connectome(list(self.areas), cfg.get("connectome", []))
         self.bus = Bus(self.connectome, log)
+        self.contracts = contract.Contracts(cfg)
+        self.violations = 0                 # FH-01: violazioni di contratto da quando il cervello e' nato
+        self.refused_services: set[tuple[str, str]] = set()
+        self.bus.guard = self._guard
         self.outcome: dict | None = None    # ultimo messaggio al Moderatore
         self.turns = 0
         self.max_turns: int | None = None
@@ -137,6 +188,7 @@ class Brain:
         self.verifier = next((a["name"] for a in cfg["areas"] if a["kind"] == "llm"
                               and any(r["when"] == "done" for r in a["routes"])), None)
         self.stopped = False
+        self._bg: set = set()               # avvisi in corso (un task senza riferimenti puo' sparire a meta')
         self.last_label: str | None = None
         self.last_hint: str | None = None
         sel =self.areas.get("Selezione", {})
@@ -147,7 +199,7 @@ class Brain:
             if a["kind"] == "llm":
                 self.bus.subscribe(name, self._llm_handler(a))
             elif a["kind"] == "deterministic":
-                self.bus.subscribe(name, HANDLERS[a["handler"]](self, a))
+                self.bus.subscribe(name, HANDLERS[a["handler"]](_Scoped(self, name), a))
         self.bus.subscribe(MODERATORE, self._to_moderator)
 
     # ------------------------------------------------------------ scheduler (Omeostasi)
@@ -183,11 +235,80 @@ class Brain:
         if self.notify:
             await self.notify(f"Selezione: {reason}. Compito fermato: scrivi un messaggio per continuare.", "warn")
 
+    # ------------------------------------------------------------ contratti (FH-01)
+    def violation(self, trace_id: str | None, area: str | None, kind: str, reason: str, **data) -> str:
+        """Registra una violazione di contratto e restituisce la reazione prevista per quell'area."""
+        self.violations += 1
+        react = self.contracts.reaction(area) if area else "segnala"
+        self.log.emit("contract_violation", trace_id, area=area, kind=kind, reason=reason, reaction=react, **data)
+        return react
+
+    def _warn_later(self, text: str):
+        """Avviso al Moderatore da un punto che non puo' aspettare (publish non e' una coroutine)."""
+        if not self.notify:
+            return
+        try:
+            task = asyncio.get_running_loop().create_task(self.notify(text, "warn"))
+        except RuntimeError:        # nessun ciclo in corso: resta l'evento nel registro
+            return
+        self._bg.add(task)
+        task.add_done_callback(self._bg.discard)
+
+    def _halt(self, env: dict, area: str, text: str):
+        """Reazione "ferma": niente altri turni, coda vuota, segnale al Moderatore."""
+        self.stopped = True
+        self.bus.queue.clear()
+        self.bus.publish(envelope.reply(env, area, MODERATORE, "signal", text))
+
+    def _guard(self, env: dict) -> tuple[bool, str]:
+        """Per il bus: una busta ammessa dal connettoma passa solo se la prevedono anche i contratti."""
+        ok, why, who = self.contracts.check_message(env)
+        if ok:
+            return True, ""
+        react = self.violation(env.get("trace_id"), who, "messaggio", why, from_=env["from"], to=env["to"],
+                               type=env["type"])
+        text = f"Contratto: messaggio scartato ({why})."
+        if react == "ferma" and who in self.areas:
+            self._halt(env, who, text + " Compito fermato: scrivi un messaggio per continuare.")
+        self._warn_later(text)
+        return False, why
+
+    async def account(self, env: dict | None, area: str, seconds=None, tokens=None, joules=None) -> list[dict]:
+        """A turno finito: confronta le misure con il bilancio del contratto dell'area. Restituisce i bilanci
+        superati. env = None per un'area fuori dal bus: li' non c'e' un compito da fermare."""
+        over = self.contracts.over_budget(area, seconds, tokens, joules)
+        if not over:
+            return over
+        tid = env["trace_id"] if env else None
+        react = "segnala"
+        for o in over:
+            react = self.violation(tid, area, "bilancio",
+                                   f"{o['bilancio']}: {o['misura']} oltre il limite di {o['limite']}", **o)
+        text = (f"Contratto: il turno dell'area {area} ha superato il bilancio ("
+                + ", ".join(f"{o['bilancio']} {o['misura']} su {o['limite']}" for o in over) + ").")
+        if react == "ferma" and env is not None:
+            text += " Compito fermato: scrivi un messaggio per continuare."
+            self._halt(env, area, text)
+        if self.notify:
+            await self.notify(text, "warn")
+        return over
+
+    def refuse_operation(self, env: dict | None, area: str, op: str) -> str:
+        """Un'operazione fuori contratto non viene eseguita: qui si registra e si applica la reazione dell'area
+        (restituita a chi chiama). env = None fuori da un compito: li' non c'e' niente da fermare."""
+        react = self.violation(env["trace_id"] if env else None, area, "operazione",
+                               f"operazione {op} fuori dal contratto", op=op)
+        if react == "ferma" and env is not None:
+            self._halt(env, area, f"Contratto: l'area {area} ha chiesto l'operazione {op}, che il suo contratto non "
+                                  "prevede. Compito fermato: scrivi un messaggio per continuare.")
+        return react
+
     # --------------------------------------------------------------- agenti
     def agent_for(self, area: dict) -> dict:
         g = area["swarms"][0]["agents"][0]
         merged = dict(self.profiles[g["profile"]])
         merged.update({k: v for k, v in g.items() if k != "profile"})
+        merged["tools"] = self.contracts.operations(area["name"])   # FH-01: gli strumenti sono quelli del contratto
         merged["area"] = area["name"]
         merged["address"] = f"{area['name']}/{area['swarms'][0]['name']}/{g['name']}"
         return merged
@@ -262,6 +383,8 @@ class Brain:
             if self.selection:
                 self.selection.start_turn()
             text = await self.run_agent(agent, env)
+            if self.stopped:        # FH-01: nel turno un contratto con reazione "ferma" e' stato violato
+                return
             if self.selection:
                 sig1 = await self._ws_sig()
                 changed = None if sig0 is None or sig1 is None else sig0 != sig1

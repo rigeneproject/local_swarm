@@ -30,6 +30,9 @@ class Bus:
         self.queued_at: dict[str, float] = {}
         # scelta del prossimo messaggio (scheduler dell'Omeostasi); None = in ordine di arrivo
         self.picker: Callable[[list[dict]], int] | None = None
+        # FH-01: secondo controllo dopo il connettoma, dai contratti dei nodi; None = solo connettoma.
+        # Chi lo fornisce registra da se' la violazione; qui la busta viene solo scartata.
+        self.guard: Callable[[dict], tuple[bool, str]] | None = None
         self.stats = {"sent": 0, "delivered": 0, "dropped": 0, "invalid": 0, "undelivered": 0}
 
     def subscribe(self, address: str, handler: Handler):
@@ -48,6 +51,13 @@ class Bus:
             self.log.emit("dropped", tid, reason=why, env=_brief(env))
             self.log.add_metric(env["from"].split("/")[-1], dropped=1)
             return False
+        if self.guard is not None:
+            allowed, reason = self.guard(env)
+            if not allowed:
+                self.stats["dropped"] += 1
+                self.log.emit("dropped", tid, reason=reason, env=_brief(env))
+                self.log.add_metric(env["from"].split("/")[-1], dropped=1)
+                return False
         self.stats["sent"] += 1
         self.log.emit("sent", tid, edge=why, env=_brief(env))
         self.queue.append(env)

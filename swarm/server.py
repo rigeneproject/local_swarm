@@ -31,7 +31,7 @@ from fastapi.responses import FileResponse
 
 import monitor
 from core import amigdala, homeostasis
-from core.brain import GATE_DONE, GATE_END, GATE_REVIEW, Brain, load_config
+from core.brain import GATE_DONE, GATE_END, GATE_REVIEW, Brain
 from core.events import EventLog
 from core.memory import Memory
 from core.selection import STOP, WARN
@@ -45,6 +45,7 @@ from core import brainview, projects
 from core import persist, proactive, stages
 from core import intermediary
 from core import approval
+from core import genome
 from core import events as eventlog
 from core.snapshot import EXCLUDE_DIRS
 from tools import TOOL_SPECS, Tools
@@ -102,6 +103,24 @@ def squeeze(text: str) -> str:
 
 def load_cfg() -> dict:
     return json.loads(CFG_PATH.read_text(encoding="utf-8"))
+
+
+def genome_store() -> Path:
+    """F2-13: registro e versioni del genoma, accanto allo stato salvato (cosi' i test non toccano quello vero)."""
+    return STATE_PATH.parent / "genoma"
+
+
+def apply_settings(cfg: dict, new) -> None:
+    """Applica a cfg le sole chiavi che il Moderatore puo' cambiare da "Impostazioni"."""
+    new = new if isinstance(new, dict) else {}
+    for k in EDITABLE & new.keys():
+        cfg[k] = new[k]
+    cfg["auto_approve_commands"] = cfg.get("auto_approve_commands") is True
+    for na in new.get("agents") or []:
+        for a in cfg["agents"]:
+            if isinstance(na, dict) and a["name"] == na.get("name"):
+                for k in AGENT_EDITABLE & na.keys():
+                    a[k] = na[k]
 
 
 class LiveLog(EventLog):
@@ -180,6 +199,11 @@ class Swarm:
         self.inter_analysis = False                  # l'ultima domanda chiede solo un'analisi: niente strumento istruzione
         self.inter_todo = False                      # il Moderatore gli ha scritto e aspetta la risposta
         self.inter_task: asyncio.Task | None = None  # il suo turno quando lo swarm non sta lavorando
+        # F2-13: genoma in vigore (numero e impronta della voce di registro) ed eventuale errore dei file
+        self.brain: Brain | None = None
+        self.genome_rec: dict | None = None
+        self.genome_error: str | None = None
+        self.genome_text = ""
         saved = self.persist.load()
         aut = persist.settings(self.cfg)
         self.autonomy: bool = saved["autonomia"] if saved["autonomia"] is not None else aut["attiva"]
@@ -492,7 +516,9 @@ class Swarm:
         return rec
 
     def _new_brain(self):
-        """Motore per aree (F0): bus, connettoma e aree da brain.json; registro eventi accanto alla sessione."""
+        """Motore per aree (F0): bus, connettoma e aree da brain.json; registro eventi accanto alla sessione.
+        F2-13: i file si caricano solo se il genoma e' valido (tipi, intervalli, struttura, contratti). All'avvio un
+        genoma non valido ferma il server; a una nuova sessione resta il cervello di prima, con un avviso."""
         stem = self.session_file.stem.replace("session_", "")
         self.events = LiveLog(SESS_DIR / f"events_{stem}.jsonl", self.on_event)
         self.metrics_file = SESS_DIR / f"metrics_{stem}.json"
@@ -503,9 +529,41 @@ class Swarm:
             services["test_gate"] = self.test_gate
         if (self.cfg.get("cpm01") or {}).get("enabled", True):
             services["advisor"] = self.advise
-        self.brain = Brain(load_config(BRAIN_PATH, self.cfg["agents"]), self.cfg["agents"], self.events,
-                           self.run_agent_bus, self.notice, services)
+        try:
+            brain_text = BRAIN_PATH.read_text(encoding="utf-8")
+            brain_cfg = json.loads(brain_text)
+            errs = genome.validate(public_cfg(self.cfg), brain_cfg)
+        except (OSError, ValueError) as e:
+            brain_cfg, brain_text, errs = None, "", [f"brain.json non leggibile: {e}"]
+        self.genome_error = "; ".join(errs)[:1500] if errs else None
+        if errs:
+            if self.brain is None:
+                raise genome.GenomeError("genoma non valido, il server non parte: " + "; ".join(errs))
+            brain_cfg = self.brain.cfg               # i file di adesso non si caricano: resta il cervello di prima
+        else:
+            self.genome_text = brain_text
+        self.brain = Brain(brain_cfg, self.cfg["agents"], self.events, self.run_agent_bus, self.notice, services)
         self.view = brainview.BrainView(list(self.brain.areas))
+        if errs:
+            self.events.emit("genome", None, valido=False, errore=self.genome_error[:400],
+                             **{k: (self.genome_rec or {}).get(k) for k in ("n", "impronta")})
+        else:
+            self.genome_sync("avvio")
+
+    def genome_sync(self, origine: str, motivo: str = ""):
+        """F2-13: se il genoma in vigore e' cambiato lo aggiunge al registro; in ogni caso lo scrive nel registro
+        eventi della sessione, cosi' ogni sessione dice con quale genoma ha lavorato."""
+        try:
+            reg = genome.Registry(genome_store())
+            if not motivo:
+                motivo = "prima registrazione" if reg.last() is None else "file cambiati dall'ultima registrazione"
+            rec = reg.sync(public_cfg(self.cfg), self.brain.cfg, self.genome_text, origine, motivo)
+        except (OSError, ValueError) as e:
+            self.events.emit("note", None, text="registro del genoma non scritto", error=str(e)[:200])
+            return
+        self.genome_rec = genome.brief(rec)
+        self.events.emit("genome", None, valido=True, n=rec["n"], impronta=rec["impronta"], origine=rec["origine"],
+                         nuova=rec["nuova"], cambi=len(rec.get("cambi") or []))
 
     # ------------------------------------------------- F2-04: vista del cervello
     def on_event(self, rec: dict):
@@ -655,6 +713,29 @@ class Swarm:
             await self.notice(f"Impostazione non salvata su disco ({e}): vale fino al prossimo riavvio.", "warn")
         await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg)})
         await self.auto_approve_changed(why)
+
+    async def update_settings(self, new) -> bool:
+        """Impostazioni salvate dal Moderatore (tasto ⚙). F2-13: le modifiche si provano su una copia; se il genoma
+        non resta valido non si salva niente e il modulo torna ai valori veri. True se sono state salvate."""
+        cand = json.loads(json.dumps(public_cfg(self.cfg)))
+        apply_settings(cand, new)
+        errs = genome.validate(cand, self.brain.cfg)
+        if errs:
+            self.events.emit("genome", None, valido=False, respinta="Impostazioni", errore="; ".join(errs)[:400])
+            await self.notice("Impostazioni NON salvate: " + "; ".join(errs)[:700], "warn")
+            await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg)})
+            return False
+        auto_before = bool(self.cfg.get("auto_approve_commands"))
+        apply_settings(self.cfg, new)
+        CFG_PATH.write_text(json.dumps(public_cfg(self.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
+        self.genome_sync("moderatore", "Impostazioni")
+        await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg), "brain": self.brain_structure(),
+                              "genome": self.genome_rec})
+        await self.notice("Impostazioni salvate.", "ok")
+        if self.cfg["auto_approve_commands"] != auto_before:
+            await self.auto_approve_changed("Impostazioni")
+        await self.broadcast_projects()   # il workspace (cartella condivisa) puo' essere cambiato
+        return True
 
     async def request_approval(self, agent: str, command: str, cwd: str):
         t0 = time.time()
@@ -994,10 +1075,12 @@ File nel workspace (indice della Memoria):
             return None
         ps = self.inter_settings()
         a = dict(self.brain.profiles[ps["profile"]])
-        tools = list(READ_TOOLS) + [intermediary.TOOL]
+        ops = self.brain.contracts.operations(area["name"])      # FH-01: solo le operazioni del suo contratto
+        tools = [t for t in list(READ_TOOLS) + [intermediary.TOOL] if t in ops]
         a.update(name=area["name"], area=area["name"], color=ps["color"], num_predict=ps["num_predict"],
                  temperature=ps["temperature"], tools=tools,
-                 specs=[t for t in TOOL_SPECS if t["function"]["name"] in READ_TOOLS] + [intermediary.SPEC])
+                 specs=[t for t in TOOL_SPECS if t["function"]["name"] in tools and t["function"]["name"] in READ_TOOLS]
+                 + ([intermediary.SPEC] if intermediary.TOOL in tools else []))
         return a
 
     def inter_readable(self) -> list[str]:
@@ -1237,11 +1320,12 @@ File nel workspace (indice della Memoria):
                     if tname == intermediary.TOOL and only:
                         result = ("ERRORE: istruzione non preparata: in questo turno il Moderatore ha chiesto solo "
                                   "un'analisi. Descrivi a parole l'istruzione che proponi e chiedigli se la vuole.")
-                    elif tname == intermediary.TOOL:
+                    elif tname == intermediary.TOOL and tname in a["tools"]:
                         result = await self.inter_propose(args, names, made)
-                    elif tname in READ_TOOLS:
+                    elif tname in READ_TOOLS and tname in a["tools"]:
                         result = await reader.call(name, tname, args)
                     else:
+                        self.brain.refuse_operation(None, a["area"], tname)      # FH-01: fuori contratto, non eseguita
                         result = (f"ERRORE: {tname} non e' disponibile per l'Intermediario. Strumenti: "
                                   f"{', '.join(a['tools'])}. Scrivere file ed eseguire comandi spetta allo swarm: "
                                   "prepara un'istruzione.")
@@ -1268,10 +1352,13 @@ File nel workspace (indice della Memoria):
             self.transcript.extend(cards)
             self.save()
             e1 = monitor.energy_j()
+            secs, tokens = time.time() - t0, self.turn_tokens
+            gross = round(e1 - e0) if e0 is not None and e1 is not None and e1 >= e0 else None
+            net_j = energy.net(gross, self.energy.base_w, secs)      # fondo GPU dell'ultimo compito misurato, se c'e'
             self.events.emit("inter", None, phase="risposta", area=a["area"], model=a["model"], inline=inline,
-                             seconds=round(time.time() - t0, 1), tokens=self.turn_tokens, tools=len(entry["tools"]),
+                             seconds=round(secs, 1), tokens=tokens, tools=len(entry["tools"]),
                              istruzioni=len(made), chars=len(entry["text"]), completed=completed,
-                             gross_j=round(e1 - e0) if e0 is not None and e1 is not None and e1 >= e0 else None)
+                             gross_j=gross, net_j=net_j)
             self.last_stats, self.turn_tokens = keep[0], keep[1]
             self.inter_busy = False
             if not inline:
@@ -1282,6 +1369,7 @@ File nel workspace (indice della Memoria):
                 if self.detail != keep[2]:      # es. "Scarico altri modelli e carico ..." lasciato da ensure_model
                     await self.set_state(detail=keep[2] if self.run_task else "")
                 await self.broadcast_inter()
+                await self.brain.account(None, a["area"], secs, tokens, net_j)   # FH-01: bilancio del suo contratto
             except Exception:  # noqa: BLE001
                 pass
 
@@ -1833,14 +1921,16 @@ File nel workspace (indice della Memoria):
         joules = round(e1 - e0, 1) if e0 is not None and e1 is not None and e1 >= e0 else None
         secs = time.time() - t0
         self.swaps.turn()
+        net_j = energy.net(joules, self.energy.base_before, secs)
         self.events.add_metric(agent["name"], turns=1, wall_s=round(secs, 1))
         self.events.emit("turn", env["trace_id"], agent=agent["address"], model=agent["model"],
                          in_reply_to=env["id"], chars=len(text), seconds=round(secs, 1), tokens=self.turn_tokens,
-                         gpu_j=joules, gpu_net_j=energy.net(joules, self.energy.base_before, secs))
+                         gpu_j=joules, gpu_net_j=net_j)
         if self.advisor:
             # F2-10: CPM01 impara l'energia netta (fondo GPU tolto)
-            self.advisor.turn(agent["area"], agent["model"], secs, self.turn_tokens,
-                              energy.net(joules, self.energy.base_before, secs))
+            self.advisor.turn(agent["area"], agent["model"], secs, self.turn_tokens, net_j)
+        # FH-01: a turno finito le misure si confrontano con il bilancio del contratto dell'area
+        await self.brain.account(env, agent["area"], secs, self.turn_tokens, net_j)
         return text
 
     async def run_turn(self, name: str, a: dict | None = None, env: dict | None = None,
@@ -1863,6 +1953,7 @@ File nel workspace (indice della Memoria):
         completed = False
         force_final = False
         cuts = 0                                  # I-51: chiamate troncate dal limite di uscita in questo turno
+        halted = False                            # FH-01: operazione fuori contratto in un'area con reazione "ferma"
         sel = self.brain.selection if env is not None else None
         try:
             for step in range(self.cfg["max_tool_steps"] + 1):
@@ -1939,8 +2030,14 @@ File nel workspace (indice della Memoria):
                                   f"Strumenti permessi qui: {', '.join(a['tools']) or 'nessuno'}. "
                                   "Il lavoro sui file parte dalla chat di gruppo.")
                     elif a.get("tools") is not None and tname not in a["tools"]:
-                        result = (f"ERRORE: {tname} non e' permesso nell'area {a.get('area')}. "
-                                  f"Strumenti permessi: {', '.join(a['tools'])}. Il lavoro sui file spetta al Coder.")
+                        result = (f"ERRORE: {tname} non e' tra le operazioni dell'area {a.get('area')}. "
+                                  f"Strumenti permessi: {', '.join(a['tools']) or 'nessuno'}."
+                                  + (" Il lavoro sui file spetta al Coder."
+                                     if tname in ("write_file", "edit_file", "run_command") else ""))
+                        if env is not None:       # FH-01: fuori contratto. Non eseguita, registrata, segnalata
+                            halted = self.brain.refuse_operation(env, a["area"], tname) == "ferma"
+                            await self.notice(f"Contratto: {name} ha chiesto {tname}, che il contratto dell'area "
+                                              f"{a['area']} non prevede. Non eseguito.", "warn")
                     else:
                         result = await self.tools.call(name, tname, args)
                     if env is not None:
@@ -1950,6 +2047,8 @@ File nel workspace (indice della Memoria):
                     entry["tools"].append({"name": tname, "args": args, "brief": brief, "result": result})
                     await self.broadcast({"type": "tool_result", "id": eid, "name": tname, "result": result})
                     turn.append({"role": "tool", "content": result, "tool_name": tname})
+                    if halted:
+                        break
                     verdict = sel.tool_call(tname, args, result) if sel else None
                     if verdict == WARN:
                         turn.append({"role": "user", "content": "[Selezione]: stai ripetendo la stessa azione con "
@@ -1960,6 +2059,9 @@ File nel workspace (indice della Memoria):
                         self.events.emit("selection", env["trace_id"], agent=name, tool_loop="stop", tool=tname)
                         await self.notice(f"Selezione: {name} ripete {tname} con lo stesso risultato: turno chiuso.", "warn")
                         break
+                if halted:
+                    final_text = "(turno chiuso: operazione fuori dal contratto dell'area)"
+                    break
                 if leak and not force_final:      # le chiamate complete sono partite, l'ultima e' rimasta a meta'
                     turn.append({"role": "user", "content": again})
             entry["text"] = (entry["text"] + final_text).strip()
@@ -2209,7 +2311,7 @@ async def ws_endpoint(ws: WebSocket):
                        for a in s.brain.agents()],
         "brain": s.brain_structure(), "brain_state": s.view.snapshot(), "projects": await s.projects_payload(),
         "auto": s.auto_payload(), "proposals": s.proposals_payload(), "inter": s.inter_payload(),
-        "snapshots": s.snaps.list()[-20:],
+        "genome": s.genome_rec, "snapshots": s.snaps.list()[-20:],
         "approvals": [{"id": k, "agent": v["agent"], "command": v["command"], "cwd": v["cwd"], "risk": v.get("risk")}
                       for k, v in s.approvals.items()]}, ensure_ascii=False))
     try:
@@ -2359,25 +2461,14 @@ async def ws_endpoint(ws: WebSocket):
                 s.session_file = s._new_session_file()
                 s.save_state()
                 s._new_brain()
-                await s.broadcast({"type": "reset", "brain": s.brain_structure(), "brain_state": s.view.snapshot()})
+                await s.broadcast({"type": "reset", "brain": s.brain_structure(), "brain_state": s.view.snapshot(),
+                                   "genome": s.genome_rec})
                 await s.broadcast_inter()
+                if s.genome_error:
+                    await s.notice("Genoma non valido: brain.json di adesso NON e' stato caricato e resta il cervello "
+                                   "di prima. Errori: " + s.genome_error[:700], "warn")
             elif t == "update_config":
-                new = msg.get("cfg", {})
-                auto_before = bool(s.cfg.get("auto_approve_commands"))
-                for k in EDITABLE & new.keys():
-                    s.cfg[k] = new[k]
-                s.cfg["auto_approve_commands"] = s.cfg.get("auto_approve_commands") is True
-                for na in new.get("agents", []):
-                    for a in s.cfg["agents"]:
-                        if a["name"] == na.get("name"):
-                            for k in AGENT_EDITABLE & na.keys():
-                                a[k] = na[k]
-                CFG_PATH.write_text(json.dumps(public_cfg(s.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
-                await s.broadcast({"type": "config", "cfg": public_cfg(s.cfg), "brain": s.brain_structure()})
-                await s.notice("Impostazioni salvate.", "ok")
-                if s.cfg["auto_approve_commands"] != auto_before:
-                    await s.auto_approve_changed("Impostazioni")
-                await s.broadcast_projects()   # il workspace (cartella condivisa) puo' essere cambiato
+                await s.update_settings(msg.get("cfg", {}))
     except WebSocketDisconnect:
         pass
     finally:

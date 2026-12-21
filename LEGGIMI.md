@@ -81,6 +81,60 @@ con un indicatore di sviluppo a 17 parametri.
 
 Il comando ricalcola l'indicatore e scrive `piani/dot_agi/STATO.md`.
 
+## Genoma e contratti
+
+Il **genoma** dice come è fatto e come funziona il cervello: `swarm/brain.json` (aree, agenti, connessioni,
+contratti) e la parte di `swarm/config.json` che non riguarda la sicurezza (profili dei modelli, turni, passi, CPM01,
+prove). In alto nella pagina c'è la versione in vigore, per esempio «genoma v3 · a1b2c3d4».
+
+- Ogni chiave ha un tipo e, dove serve, un intervallo; una chiave sconosciuta è un errore. Con un genoma non valido il
+  server non parte, e le Impostazioni non salvano una modifica non valida.
+- Ogni genoma diverso visto all'avvio o salvato finisce in `memory/genoma/registro.jsonl`, con impronta SHA-256,
+  origine (avvio, moderatore, promozione, ripristino), motivo e cambi; le versioni complete sono in
+  `memory/genoma/versioni/`.
+- Workspace, cartelle leggibili e scrivibili, percorsi bloccati, approvazione dei comandi, guardie e autonomia sono
+  impostazioni tue di sicurezza: se ne controlla il tipo, ma non entrano nell'impronta e nessun comando del genoma le
+  scrive.
+
+Ogni area ha un **contratto** (campo `contract` in `brain.json`): che cosa riceve, che cosa manda e a chi, quali
+operazioni può fare, il bilancio di un turno (secondi, token, joule), se dichiara esiti e che cosa succede se esce dal
+contratto. Lo vedi cliccando un'area nella mappa.
+
+- Un'area senza contratto, o con un contratto incoerente con il resto del file, non parte.
+- Un messaggio fuori contratto viene scartato; uno strumento fuori contratto non viene eseguito; un turno oltre il
+  bilancio viene registrato. In tutti i casi ricevi un avviso in chat e nel registro eventi resta `contract_violation`.
+- Reazione `segnala`: solo l'avviso. Reazione `ferma`: in più il compito si ferma. Oggi tutte le aree sono su `segnala`.
+
+A server spento, il genoma si controlla e si cambia da riga di comando:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\genoma.py stato
+```
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\genoma.py verifica
+```
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\genoma.py parametri
+```
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\genoma.py promuovi --prova --campagna p02_cpm01_contro_caso --motivo "..." config.max_auto_turns=8
+```
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 bench\genoma.py ripristina
+```
+
+- `promuovi` cambia solo i parametri elencati da `parametri` e solo citando una campagna registrata che ha un'analisi
+  con una decisione; `--prova` controlla tutto e non scrive. Un modello si promuove solo nell'area e tra i modelli che
+  la campagna ha misurato, e mai se lo hai escluso per quell'area.
+- `ripristina` torna alla versione precedente (o a quella indicata con `--impronta`), senza toccare le impostazioni di
+  sicurezza.
+- Le modifiche fatte da te, dalle Impostazioni o nei file, restano nel registro con origine «moderatore» o «avvio» e
+  senza campagna.
+
 ## Documenti
 
 - `doc/Sistema multi-swarm agentico cerebrale — Documento di ingegneria.md`: architettura, requisiti, task e registro delle prove dello swarm.
@@ -101,10 +155,10 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 352 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 420 test, senza modelli.
 
 ## Sicurezza e risorse
 

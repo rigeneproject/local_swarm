@@ -205,6 +205,7 @@ label textarea{min-height:80px;font-size:12px}
   <h1>🧠 Swarm cerebrale</h1>
   <span id="state">idle</span>
   <span id="auto" class="chip" role="button" tabindex="0">autonomia spenta</span>
+  <span id="genoma" class="chip" title="Genoma in vigore"></span>
   <span id="detail"></span>
   <div id="viewsw"><button data-v="brain" class="on">Cervello</button><button data-v="chat">Chat</button></div>
   <div class="hctrl">
@@ -275,6 +276,7 @@ let brain = {nodes:[], edges:[]}, counters = {areas:{}, edges:{}}, feed = [];
 let st = {state:'idle'}, channel = GROUP, sel = null, proj = {items:[], queue:[]};
 let auto = {on:false, why:'', hold:false, queue:0}, props = {items:[], stats:{}, cycles:[], busy:false, available:false};
 let inter = {available:false, name:'Intermediario', busy:false, todo:false, why:'', diretto:false, items:[], stats:{}};   // FA-10
+let genoma = null;   // F2-13: versione e impronta del genoma in vigore
 const idraft = {}, icards = {};   // istruzioni: testo in modifica e voci della chat che le mostrano
 const pdraft = {};   // proposte: nota e campi in modifica, per non perderli a ogni aggiornamento
 const panes = {}, unread = {}, streams = {}, picked = new Set();
@@ -430,6 +432,25 @@ function select(name){
   updateBrain(); renderArea(); showLeft('area');
 }
 const WHEN = {moderatore:'se fa una domanda al Moderatore', done:'quando scrive [FATTO]', default:'di norma'};
+function applyGenome(g){   // F2-13: etichetta nell'intestazione; undefined = il messaggio non ne parla
+  if(g === undefined) return;
+  genoma = g; const el = $('#genoma');
+  if(!g){ el.textContent = 'genoma non registrato'; el.title = 'Il registro del genoma non è stato scritto.'; return; }
+  el.textContent = `genoma v${g.n} · ${g.impronta.slice(0,8)}`;
+  el.title = `Genoma in vigore: versione ${g.n} del ${String(g.data||'').replace('T',' ')}\nimpronta SHA-256 ${g.impronta}\norigine: ${g.origine}${g.motivo? ' ('+g.motivo+')' : ''}${g.campagna? '\ncampagna: '+g.campagna : ''}\nComprende brain.json e la parte di config.json che non riguarda la sicurezza.`;
+}
+function contractHTML(c){   // FH-01: il contratto dell'area, come sta in brain.json
+  if(!c) return '';
+  const unit = {secondi:'s', token:'token', joule:'J'};
+  const manda = Object.entries(c.uscite||{}).map(([d,t])=>`${d} (${t.join(', ')})`).join('; ') || 'niente';
+  const lim = Object.entries(c.limiti||{}).map(([k,v])=>`${v} ${unit[k]||k}`).join(' · ') || 'nessuno';
+  return `<h4>Contratto</h4>
+      <div class="kv"><span>Riceve</span><span>${esc((c.ingressi||[]).join(', ') || 'niente')}</span></div>
+      <div class="kv"><span>Manda</span><span>${esc(manda)}</span></div>
+      <div class="kv"><span>Operazioni</span><span>${esc((c.operazioni||[]).join(', ') || 'nessuna')}</span></div>
+      <div class="kv"><span>Bilancio di un turno</span><span>${esc(lim)}</span></div>
+      <div class="kv"><span>Esito dichiarato · se esce dal contratto</span><span>${c.prova==='test'?'solo con il controllo dei test':'non dichiara esiti'} · ${c.violazione==='ferma'?'il compito si ferma':'avviso a te'}</span></div>`;
+}
 function renderArea(){
   const box = $('#t-area');
   if(!sel){
@@ -475,6 +496,7 @@ function renderArea(){
   } else if(n.model){
     h += `<div class="kv"><span>Modello per la chiamata breve</span><span>${esc(n.model)}</span></div>`;
   }
+  h += contractHTML(n.contract);
   if(n.kind!=='inactive') h += `<h4>Contatori della sessione</h4>
       <div class="kv"><span>Messaggi ricevuti / inviati</span><span>${c.in||0} / ${c.out||0}</span></div>` +
       (n.kind==='background' ? `<div class="kv"><span>Cicli di proposte</span><span>${c.turns||0}</span></div>
@@ -940,7 +962,7 @@ function connect(){
         models = m.models; colors = {}; applyCfg(m.cfg);
         counters = m.brain_state || counters; feed = (m.brain_state && m.brain_state.feed || []).slice().reverse();
         st = {state:m.state, detail:m.detail, agent:m.agent, loaded_model:m.loaded_model, channel:m.channel, project:m.project};
-        applyInter(m.inter);
+        applyInter(m.inter); applyGenome(m.genome || null);
         applyBrain(m.brain); renderFeed();
         resetPanes(); $('#approvals').innerHTML='';
         m.transcript.forEach(e=>addEntry(e, false));
@@ -958,7 +980,7 @@ function connect(){
       case 'llm_stats': { const s=m.stats; $('#llm').textContent = `${s.model} · ${s.gen_tps} tok/s · prompt ${s.prompt_tokens} tok · contesto ${s.ctx_pct}% · ${s.wall_s}s`; break; }
       case 'approval': renderApproval(m); if(document.body.className==='v-brain' && matchMedia('(max-width:1000px)').matches) toast('C\'è un comando da approvare nella chat.'); break;
       case 'approval_done': { const d=document.getElementById('ap-'+m.id); if(d) d.remove(); break; }
-      case 'config': applyCfg(m.cfg); if(m.brain) applyBrain(m.brain); break;
+      case 'config': applyCfg(m.cfg); if(m.brain) applyBrain(m.brain); applyGenome(m.genome); break;
       case 'snapshots': renderSnaps(m.items); break;
       case 'projects': { const r = proj.running; proj = m; renderProjects(); if(r!==proj.running) renderProposals(); break; }
       case 'auto': { const h = auto.hold, q = auto.queue; auto = m; renderAuto(); if(h!==auto.hold || q!==auto.queue) renderProjects(); break; }
@@ -978,7 +1000,7 @@ function connect(){
         updateBrain(); if(e.k!=='tool') renderArea(); break; }
       case 'reset':
         resetPanes(); feed = []; counters = m.brain_state || {areas:{}, edges:{}};
-        if(m.brain) applyBrain(m.brain); renderFeed(); renderArea(); setChannel(GROUP); break;
+        if(m.brain) applyBrain(m.brain); applyGenome(m.genome); renderFeed(); renderArea(); setChannel(GROUP); break;
     }
   };
 }

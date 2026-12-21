@@ -209,8 +209,14 @@ class TestBrain(unittest.TestCase):
         ling.update({"kind": "llm", "swarms": [{"name": "redazione", "agents": [
             {"name": "Redattore", "profile": "Coder", "role": "Scrivi il riepilogo per il Moderatore."}]}],
             "routes": [{"when": "default", "to": "Memoria", "type": "memory"}]})
+        # FH-01: un'area nuova dichiara anche il suo contratto, e chi le scrive lo prevede nel proprio
+        ling["contract"] = {"tipo": "llm", "ingressi": ["task"], "uscite": {"Memoria": ["memory"]},
+                            "operazioni": ["list_dir", "read_file", "search_files"],
+                            "limiti": {"secondi": 600, "token": 6000, "joule": 15000}, "prova": "nessuna",
+                            "violazione": "segnala"}
         ese = next(a for a in cfg["areas"] if a["name"] == "Esecutivo")
         ese["routes"] = [{"when": "default", "to": "Linguaggio", "type": "task"}]
+        ese["contract"]["uscite"]["Linguaggio"] = ["task"]
         b, calls, log = self.make({"Architetto": ["riassumi"], "Redattore": ["riepilogo"], "Coder": [], "Revisore": []}, cfg)
         b.start("x")
         run(b.bus.run_until_idle())

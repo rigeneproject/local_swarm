@@ -171,6 +171,33 @@
    "model": "qwen3-coder:30b",
    "gross_j": 1951,
    "id": "c003"
+  },
+  {
+   "ts": 1797867237.7,
+   "trigger": "autonomo",
+   "esito": "nessuna proposta valida",
+   "proposte": 0,
+   "scartate": [
+    {
+     "titolo": "Miglioramento del controllo automatico dei test per segnalare chiaramente i file con funzioni test_ non corrispondenti",
+     "perche": "gia' proposta (titolo quasi uguale a una proposta esistente o di questo ciclo)"
+    },
+    {
+     "titolo": "Calcolo della media e deviazione standard delle energie consumate per compito",
+     "perche": "gia' proposta (titolo quasi uguale a una proposta esistente o di questo ciclo)"
+    },
+    {
+     "titolo": "Limitazione del numero massimo di file modificati per compito",
+     "perche": "gia' proposta (titolo quasi uguale a una proposta esistente o di questo ciclo)"
+    }
+   ],
+   "lette": 3,
+   "secondi": 45.6,
+   "tokens": 762,
+   "prompt_tokens": 2304,
+   "model": "qwen3-coder:30b",
+   "gross_j": 1877,
+   "id": "c004"
   }
  ]
 }

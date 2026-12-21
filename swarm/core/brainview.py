@@ -34,7 +34,8 @@ def structure(cfg: dict, agents: list[dict], profiles: dict | None = None) -> di
     nodes = [{"name": MODERATORE, "kind": "moderatore", "note": "L'interfaccia umana: scrive i compiti, approva "
               "i comandi e riceve esiti, domande e segnali."}]
     for a in cfg["areas"]:
-        n = {"name": a["name"], "kind": a["kind"], "note": a.get("_nota", ""), "entry": a["name"] == cfg.get("entry")}
+        n = {"name": a["name"], "kind": a["kind"], "note": a.get("_nota", ""), "entry": a["name"] == cfg.get("entry"),
+             "contract": a.get("contract")}      # FH-01: l'interfaccia lo mostra nel dettaglio dell'area
         ag = by_area.get(a["name"])
         if ag:
             n.update(agent=ag["name"], model=ag["model"], color=ag.get("color"), tools=ag.get("tools"),

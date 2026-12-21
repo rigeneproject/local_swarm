@@ -1,10 +1,11 @@
 {
-  "_nota": "Aree, swarm, agenti e connettoma (F0-03, F1). Gli agenti indicano un profilo di config.json (modello e parametri) e possono sostituirne ruolo e parametri. Modelli dalla matrice FV-07: qwen3-coder per Talamo, Esecutivo ed Esecuzione (stesso num_ctx, cosi' Ollama non ricarica), glm-4.7-flash per il Cervelletto.",
+  "_nota": "Aree, swarm, agenti e connettoma (F0-03, F1). Gli agenti indicano un profilo di config.json (modello e parametri) e possono sostituirne ruolo e parametri. Modelli dalla matrice FV-07: qwen3-coder per Talamo, Esecutivo ed Esecuzione (stesso num_ctx, cosi' Ollama non ricarica), glm-4.7-flash per il Cervelletto. Ogni area ha un contratto (FH-01, core/contract.py): tipo, ingressi, uscite, operazioni, limiti di un turno (secondi, token generati, joule netti della GPU), prova e reazione alla violazione. Senza un contratto valido il cervello non parte; gli strumenti di un agente sono le operazioni del contratto della sua area.",
   "entry": "Talamo",
   "areas": [
     {
       "name": "Talamo",
       "kind": "deterministic",
+      "contract": {"tipo": "regole", "ingressi": ["percept"], "uscite": {"Esecutivo": ["intent"], "Memoria": ["intent"], "Amigdala": ["intent"], "Omeostasi": ["intent"]}, "operazioni": ["llm"], "limiti": {}, "prova": "nessuna", "violazione": "segnala"},
       "handler": "talamo",
       "params": {
         "profile": "Coder",
@@ -24,6 +25,7 @@
     {
       "name": "Esecutivo",
       "kind": "llm",
+      "contract": {"tipo": "llm", "ingressi": ["intent", "result"], "uscite": {"Esecuzione": ["task"], "Moderatore": ["signal", "result"]}, "operazioni": ["list_dir", "read_file", "search_files"], "limiti": {"secondi": 600, "token": 6000, "joule": 15000}, "prova": "nessuna", "violazione": "segnala"},
       "swarms": [{"name": "piano", "agents": [{"name": "Architetto", "profile": "Architetto",
         "model": "qwen3-coder:30b", "num_ctx": 32768, "think": null,
         "tools": ["list_dir", "read_file", "search_files"],
@@ -37,6 +39,7 @@
     {
       "name": "Esecuzione",
       "kind": "llm",
+      "contract": {"tipo": "llm", "ingressi": ["task", "review"], "uscite": {"Cervelletto": ["result"], "Moderatore": ["signal"]}, "operazioni": ["list_dir", "read_file", "write_file", "edit_file", "search_files", "run_command"], "limiti": {"secondi": 3600, "token": 25000, "joule": 80000}, "prova": "nessuna", "violazione": "segnala"},
       "swarms": [{"name": "coding", "agents": [{"name": "Coder", "profile": "Coder",
         "role": "Sei il CODER del team, nell'area Esecuzione. Implementi il piano dell'Architetto e le correzioni del Revisore usando gli strumenti: scrivi e modifichi file reali, esegui il codice per provarlo e correggi gli errori. Preferisci edit_file per piccole modifiche e write_file per file nuovi. Alla fine riassumi in poche righe cosa hai fatto e cosa va verificato: sara' il Revisore a verificare e a chiudere il compito (tu non scrivere [FATTO]). Se un test fallisce correggi il codice: non cancellare, rinominare o semplificare i test esistenti e non crearne versioni piu' facili, perche' il sistema esegue comunque tutti i test della cartella."}]}],
       "routes": [
@@ -47,6 +50,7 @@
     {
       "name": "Cervelletto",
       "kind": "llm",
+      "contract": {"tipo": "llm", "ingressi": ["result", "review"], "uscite": {"Esecutivo": ["result"], "Esecuzione": ["review"], "Moderatore": ["signal"]}, "operazioni": ["list_dir", "read_file", "search_files", "run_command"], "limiti": {"secondi": 1200, "token": 12000, "joule": 45000}, "prova": "test", "violazione": "segnala"},
       "swarms": [{"name": "verifica", "agents": [{"name": "Revisore", "profile": "Architetto",
         "model": "glm-4.7-flash:latest", "num_ctx": 32768, "think": false, "temperature": 0.3, "color": "#c792ea",
         "tools": ["list_dir", "read_file", "search_files", "run_command"],
@@ -58,20 +62,27 @@
       ]
     },
     {"name": "Memoria", "kind": "deterministic", "handler": "memoria",
+      "contract": {"tipo": "regole", "ingressi": ["intent", "memory"], "uscite": {"Moderatore": ["result"]}, "operazioni": ["memory"], "limiti": {}, "prova": "nessuna", "violazione": "segnala"},
       "_nota": "F1-06: episodi dei compiti (memory/episodes.jsonl), indice del workspace, contesto riassunto. Risponde alle domande sul passato."},
     {"name": "Amigdala", "kind": "deterministic", "handler": "amigdala",
+      "contract": {"tipo": "regole", "ingressi": ["intent"], "uscite": {"Moderatore": ["result"]}, "operazioni": ["amigdala"], "limiti": {}, "prova": "nessuna", "violazione": "segnala"},
       "_nota": "F1-05: il parere sui comandi degli agenti lo da' il server prima dell'approvazione; qui le domande di rischio dal Talamo."},
-    {"name": "Linguaggio", "kind": "inactive"},
+    {"name": "Linguaggio", "kind": "inactive",
+      "contract": {"tipo": "inattiva", "ingressi": [], "uscite": {}, "operazioni": [], "limiti": {}, "prova": "nessuna", "violazione": "segnala"}},
     {"name": "Omeostasi", "kind": "deterministic", "handler": "omeostasi",
+      "contract": {"tipo": "regole", "ingressi": ["intent"], "uscite": {"Moderatore": ["result"]}, "operazioni": ["stats", "unload"], "limiti": {}, "prova": "nessuna", "violazione": "segnala"},
       "_nota": "F1-01: con l'area attiva il bus usa lo scheduler a fasi; le guardie girano nel server ogni 2 s."},
     {"name": "Selezione", "kind": "deterministic", "handler": "selezione",
+      "contract": {"tipo": "regole", "ingressi": [], "uscite": {"Moderatore": ["signal"]}, "operazioni": ["ws_signature"], "limiti": {}, "prova": "nessuna", "violazione": "segnala"},
       "params": {"productive_areas": ["Esecuzione"], "max_idle": 2, "sim_threshold": 0.9, "tool_warn": 3, "tool_stop": 5},
       "_nota": "F1-02: loop e stalli tra i turni, ripetizioni di strumenti dentro un turno."},
     {"name": "Rete di default", "kind": "background",
+      "contract": {"tipo": "sfondo", "ingressi": ["result"], "uscite": {"Moderatore": ["result"]}, "operazioni": [], "limiti": {"secondi": 240, "joule": 40000}, "prova": "nessuna", "violazione": "segnala"},
       "params": {"profile": "Coder", "max_proposte": 3, "budget_s": 240, "budget_j": 40000, "num_predict": 2200,
                  "temperature": 0.7, "intervallo_h": 6, "max_in_attesa": 6, "digest_chars": 7000, "sessioni": 4},
       "_nota": "FA-02: figura proattiva in sola proposta. A swarm fermo rilegge esiti, compiti ed eventi e scrive proposte per il Moderatore (miglioramenti dello swarm, nuovi progetti). Lavora fuori dal bus: non riceve compiti e non ne avvia; una proposta diventa un progetto solo se il Moderatore la approva."},
     {"name": "Intermediario", "kind": "interface",
+      "contract": {"tipo": "interfaccia", "ingressi": ["percept", "result"], "uscite": {"Moderatore": ["task"]}, "operazioni": ["list_dir", "read_file", "search_files", "istruzione"], "limiti": {"secondi": 300, "token": 6000, "joule": 15000}, "prova": "nessuna", "violazione": "segnala"},
       "params": {"profile": "Coder", "color": "#2dd4bf", "num_predict": 1500, "temperature": 0.3, "digest_chars": 6500,
                  "storia": 16, "max_passi": 4, "max_passi_lavoro": 1, "max_in_attesa": 5, "eventi": 4000},
       "_nota": "FA-10: agente intermediario tra il Moderatore e lo swarm, fuori dal bus. Analizza l'attivita' dello swarm su un quadro dei fatti costruito dal codice (stato, compito in corso, tappe, esiti) e trasforma le istruzioni generali del Moderatore in istruzioni tecniche: messaggio al gruppo, nota di tappa, progetto in coda, progetto nuovo. Un'istruzione parte quando il Moderatore la conferma (o subito, con l'invio diretto acceso da lui). Legge i file, non scrive e non esegue; non approva comandi, non tocca interruttori, tappe, test di accettazione o piani."}
