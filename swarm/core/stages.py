@@ -24,7 +24,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .testgate import TestGate, count_tests, parse
+from .testgate import SKIP_NOTE, TestGate, count_tests, failing, parse
 
 PLAN = "piano.json"
 ACC_DIR = "accettazione"
@@ -301,7 +301,8 @@ def acceptance(plan: dict, stage: dict, ws: Path, python: str | None = None) -> 
     t0 = time.time()
     src = Path(ws) / plan["progetto"]
     master = Path(plan["folder"]) / ACC_DIR / stage["accettazione"]
-    res = {"ok": False, "passed": 0, "failed": 0, "errors": 0, "ran": 0, "expected": count_tests(master),
+    res = {"ok": False, "passed": 0, "failed": 0, "errors": 0, "skipped": 0, "ran": 0,
+           "expected": count_tests(master),
            "missing": [f for f in stage["file"] if not (src / f).is_file()], "why": "", "tail": "", "seconds": 0.0,
            "bad": []}        # bad: nomi dei test non superati (al piu' 30)
     if res["missing"]:
@@ -316,13 +317,18 @@ def acceptance(plan: dict, stage: dict, ws: Path, python: str | None = None) -> 
         out, code = gate._run_once(["-m", "unittest", "-v", stage["accettazione"][:-3]], tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    r = parse(out, code)
+    r = parse(out, code, "unittest")
     ran = r["passed"] + r["failed"] + r["errors"] + r["skipped"]
-    res.update(passed=r["passed"], failed=r["failed"], errors=r["errors"], ran=ran,
-               ok=bool(r["ok"]) and ran >= res["expected"] and not r["skipped"],
+    # superata solo se ogni test del Moderatore e' stato eseguito ed e' riuscito: un test saltato (anche da un
+    # SkipTest sollevato dal codice del progetto) o con fallimento atteso non conta
+    res.update(passed=r["passed"], failed=r["failed"], errors=r["errors"], skipped=r["skipped"], ran=ran,
+               ok=bool(r["ok"]) and r["passed"] >= res["expected"] and not r["skipped"],
                tail="\n".join(out.strip().splitlines()[-30:]), seconds=round(time.time() - t0, 1),
-               bad=list(dict.fromkeys(re.findall(r"^(?:FAIL|ERROR): (\w+)", out, re.M)))[:30])
+               bad=failing(out))
+    skip = f", {r['skipped']} saltati" if r["skipped"] else ""
     res["why"] = (f"accettazione superata: {r['passed']} test su {res['expected']}" if res["ok"] else
-                  f"accettazione non superata: {r['passed']} passati, {r['failed']} falliti, {r['errors']} errori "
-                  f"su {res['expected']} test")
+                  f"accettazione non superata: {r['passed']} passati, {r['failed']} falliti, {r['errors']} errori"
+                  f"{skip} su {res['expected']} test")
+    if r["skipped"]:
+        res["tail"] += "\n" + SKIP_NOTE
     return res

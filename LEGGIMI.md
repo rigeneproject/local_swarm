@@ -101,10 +101,10 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 332 test, senza modelli.
+I test usano `unittest` della libreria standard (niente pytest): 352 test, senza modelli.
 
 ## Sicurezza e risorse
 

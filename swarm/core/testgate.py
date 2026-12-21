@@ -24,17 +24,39 @@ from .snapshot import EXCLUDE_DIRS
 
 TEST_FILE = re.compile(r"^test.*\.py$")  # come il modello predefinito di unittest (test*.py)
 TEST_DEF = re.compile(r"^\s*(?:async\s+)?def\s+test\w*\s*\(", re.M)
-SUMMARY = re.compile(r"(\d+) (passed|failed|errors?|skipped)")
-RAN = re.compile(r"Ran (\d+) tests?")
+SUMMARY = re.compile(r"(\d+) (passed|failed|errors?|skipped|xfailed|xpassed)")
+RAN = re.compile(r"^Ran (\d+) tests? in ", re.M)
+STATUS = re.compile(r"^(OK|FAILED)(?: \(([^)]*)\))?\s*$", re.M)     # riga finale di unittest
+DETAIL = re.compile(r"(failures|errors|skipped|expected failures|unexpected successes)=(\d+)")
+# test che non hanno provato niente: "test_x (mod.Classe.test_x) ... skipped 'motivo'" (unittest -v)
+NOT_RUN = re.compile(r"^(\w+) \([^)\n]*\).*? \.\.\. (?:skipped|expected failure)", re.M)
+SKIP_NOTE = ("Un test saltato o con fallimento atteso non conta come superato: togli il salto (skip, SkipTest, "
+             "expectedFailure) e fai passare il test.")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")   # sequenze di colore del terminale
 
 
+# Variabili d'ambiente che un processo figlio riceve dal server (nomi in maiuscolo: su Windows non conta).
+# Comandi e test eseguono codice scritto dai modelli: token, chiavi e impostazioni di altri programmi presenti
+# nell'ambiente di chi ha avviato il server non devono arrivarci. Se a un programma serve un'altra variabile,
+# si aggiunge qui.
+ENV_KEEP = frozenset((
+    "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATH", "PATHEXT", "TEMP", "TMP", "OS",
+    "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "USERNAME", "USERDOMAIN", "COMPUTERNAME",
+    "APPDATA", "LOCALAPPDATA", "PROGRAMDATA", "ALLUSERSPROFILE", "PUBLIC",
+    "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432",
+    "COMMONPROGRAMFILES", "COMMONPROGRAMFILES(X86)", "COMMONPROGRAMW6432", "PSMODULEPATH",
+    "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "PROCESSOR_IDENTIFIER", "PROCESSOR_LEVEL",
+    "PROCESSOR_REVISION", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TZ", "TMPDIR",
+))
+
+
 def plain_env(**extra: str) -> dict:
-    """Ambiente dei processi figli, senza colori. Da Python 3.13 unittest e i traceback si colorano anche quando
-    l'uscita e' catturata, se chi ha avviato il server ha FORCE_COLOR nell'ambiente e non ha NO_COLOR: visto dal
-    vivo il 20/12, i nomi dei test falliti non si leggevano piu' e gli agenti ricevevano le sequenze di colore."""
-    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", NO_COLOR="1", PYTHON_COLORS="0", **extra)
-    env.pop("FORCE_COLOR", None)
+    """Ambiente dei processi figli: solo le variabili di ENV_KEEP, e senza colori. Da Python 3.13 unittest e i
+    traceback si colorano anche quando l'uscita e' catturata, se chi ha avviato il server ha FORCE_COLOR
+    nell'ambiente e non ha NO_COLOR: visto dal vivo il 20/12, i nomi dei test falliti non si leggevano piu' e gli
+    agenti ricevevano le sequenze di colore."""
+    env = {k: v for k, v in os.environ.items() if k.upper() in ENV_KEEP}
+    env.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1", NO_COLOR="1", PYTHON_COLORS="0", **extra)
     return env
 
 
@@ -75,28 +97,57 @@ def test_files(workspace: Path) -> dict[str, int]:
     return out
 
 
-def parse(output: str, code: int) -> dict:
+def _unittest_counts(output: str) -> dict | None:
+    """Conteggi dal riepilogo di unittest: l'ULTIMO "Ran N tests in" e la riga di stato che lo segue. Quello che il
+    codice sotto prova stampa prima (anche un finto riepilogo) non conta."""
+    ran = None
+    for ran in RAN.finditer(output):
+        pass
+    if ran is None:
+        return None
+    status = STATUS.search(output, ran.end())
+    d = {k: int(v) for k, v in DETAIL.findall(status.group(2) or "")} if status else {}
+    counts = {"failed": d.get("failures", 0) + d.get("unexpected successes", 0), "errors": d.get("errors", 0),
+              "skipped": d.get("skipped", 0) + d.get("expected failures", 0)}
+    counts["passed"] = max(0, int(ran.group(1)) - sum(counts.values()))
+    return counts
+
+
+def _pytest_counts(output: str) -> dict:
+    """Conteggi dall'ultima riga di riepilogo di pytest ("3 passed, 1 skipped in 0.12s")."""
     counts = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0}
-    for n, kind in SUMMARY.findall(output):
-        counts["errors" if kind.startswith("error") else kind] = int(n)
-    m = RAN.search(output)  # formato unittest
-    if m and not any(counts.values()):
-        ran = int(m.group(1))
-        f = re.search(r"failures=(\d+)", output)
-        e = re.search(r"errors=(\d+)", output)
-        counts["failed"] = int(f.group(1)) if f else 0
-        counts["errors"] = int(e.group(1)) if e else 0
-        counts["passed"] = ran - counts["failed"] - counts["errors"]
-    counts["ok"] = code == 0 and counts["passed"] > 0 and not counts["failed"] and not counts["errors"]
+    line = next((x for x in reversed(output.splitlines()) if SUMMARY.search(x)), "")
+    for n, kind in SUMMARY.findall(line):
+        key = ("errors" if kind.startswith("error") else "skipped" if kind == "xfailed"
+               else "failed" if kind == "xpassed" else kind)
+        counts[key] += int(n)
+    return counts
+
+
+def parse(output: str, code: int, runner: str | None = None) -> dict:
+    """Conteggi ed esito di un'esecuzione di test. runner = "unittest" | "pytest" quando chi chiama sa con che cosa
+    ha eseguito (vale solo quel riepilogo); None = si riconosce dall'uscita, prima unittest.
+    Superato vuol dire eseguito e riuscito: un test saltato (skip, SkipTest) o con fallimento atteso va in
+    "skipped" e l'esito non e' buono; un successo inatteso va tra i falliti."""
+    counts = None if runner == "pytest" else _unittest_counts(output)
+    if counts is None:
+        counts = ({"passed": 0, "failed": 0, "errors": 0, "skipped": 0} if runner == "unittest"
+                  else _pytest_counts(output))
+    counts["ok"] = (code == 0 and counts["passed"] > 0 and not counts["failed"] and not counts["errors"]
+                    and not counts["skipped"])
     return counts
 
 
 def failing(output: str) -> list[str]:
-    """Nomi dei test falliti o in errore, senza doppioni, nell'ordine dell'uscita. Le ultime righe dell'uscita ne
-    mostrano uno o due: con dieci test falliti chi deve correggere ne vedrebbe solo la coda (I-50)."""
+    """Nomi dei test non superati, senza doppioni: prima falliti e in errore nell'ordine dell'uscita, poi saltati e
+    con fallimento atteso. Le ultime righe dell'uscita ne mostrano uno o due: con dieci test falliti chi deve
+    correggere ne vedrebbe solo la coda (I-50)."""
     out: list[str] = []
     for a, b in BAD.findall(output):
         name = a or b
+        if name not in out:
+            out.append(name)
+    for name in NOT_RUN.findall(output):
         if name not in out:
             out.append(name)
     return out[:MAX_BAD]
@@ -158,17 +209,24 @@ class TestGate:
         return "python " + " ".join(argv) + where
 
     def _run_once(self, argv: list[str], cwd: Path) -> tuple[str, int]:
+        """Uscita ed exit code. Le due uscite si leggono separate e si uniscono mettendo prima cio' che il codice
+        ha stampato (stdout) e poi il resoconto di unittest (stderr): con un flusso solo, una stampa rimasta nel
+        buffer finiva DOPO il riepilogo vero e poteva essere letta al suo posto."""
         env = plain_env(PYTHONDONTWRITEBYTECODE="1")
         proc = subprocess.Popen([self.python, *argv], cwd=cwd, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8",
+                                stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, encoding="utf-8",
                                 errors="replace", env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+        def joined(out: str, err: str) -> str:
+            out, err = out or "", err or ""
+            return plain(out + ("\n" if out and not out.endswith("\n") else "") + err)
         try:
-            out, _ = proc.communicate(timeout=self.timeout)
-            return plain(out), proc.returncode
+            out, err = proc.communicate(timeout=self.timeout)
+            return joined(out, err), proc.returncode
         except subprocess.TimeoutExpired:
             subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-            out, _ = proc.communicate()
-            return f"TIMEOUT dopo {self.timeout}s\n{plain(out)}", -1
+            out, err = proc.communicate()
+            return f"TIMEOUT dopo {self.timeout}s\n{joined(out, err)}", -1
 
     def run(self, project: str, tests: list[str]) -> dict:
         t0 = time.time()
@@ -176,7 +234,7 @@ class TestGate:
         expected = sum(count_tests(self.ws / t) for t in tests)
         for argv, cwd in self.attempts(project, tests):
             out, code = self._run_once(argv, cwd)
-            r = parse(out, code)
+            r = parse(out, code, "pytest" if self.pytest else "unittest")
             ran = r["passed"] + r["failed"] + r["errors"] + r["skipped"]
             r.update(project=project, code=code, expected=expected, ran=ran, bad=failing(out),
                      tail="\n".join(out.strip().splitlines()[-25:]))
@@ -207,8 +265,10 @@ class TestGate:
                 short = (f"; eseguiti {r['ran']} test su {r['expected']} funzioni test_ trovate nei file"
                          if r.get("ran", 0) < r.get("expected", 0) else "")
                 names = ("\nTest non superati: " + ", ".join(r["bad"])) if r.get("bad") else ""
+                skip = f", {r['skipped']} saltati" if r.get("skipped") else ""
+                note = f"\n{SKIP_NOTE}" if r.get("skipped") else ""
                 problems.append(f"test di '{r['project']}' non superati: {r['passed']} passati, {r['failed']} falliti, "
-                                f"{r['errors']} errori (exit code {r['code']}){short}{names}\n{r['tail']}")
+                                f"{r['errors']} errori{skip} (exit code {r['code']}){short}{names}{note}\n{r['tail']}")
         ok = not problems
         if not plan["projects"]:
             msg = "Controllo test: nessun file Python modificato in questo compito, nessun test da eseguire."
