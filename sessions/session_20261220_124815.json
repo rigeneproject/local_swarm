@@ -11015,5 +11015,12 @@
   "level": "ok",
   "id": "049f13e05f",
   "ts": 1797809243.1785722
+ },
+ {
+  "kind": "system",
+  "text": "Rete di default: nessuna proposta valida in questo ciclo (3 lette, 3 scartate; i motivi sono nella scheda Proposte).",
+  "level": "warn",
+  "id": "d80fdd1b9b",
+  "ts": 1797810686.7111292
  }
 ]

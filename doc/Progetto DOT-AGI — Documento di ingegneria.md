@@ -4,7 +4,7 @@ Dec 20, 2026 · @Roberto De Biase
 
 ## Stato e indicatore di sviluppo
 
-Stato al 2026-12-20, dopo la prima corsa dal vivo dello swarm sul progetto.
+Stato al 2026-12-21, dopo la chiusura delle tappe DA-12 e DA-13.
 
 | Voce | Valore |
 | --- | --- |
@@ -61,6 +61,27 @@ Limiti dichiarati dagli autori della v0.2: nessun apprendimento, nessuna memoria
 | Omeostasi | Aree Omeostasi e Selezione, soglie di PC libero | Bilancio preventivo (DA-20) |
 | Metacognizione | Amigdala, CPM01 in osservazione | Calibrazione (DA-19) |
 | Plasticità | Nessuna modifica automatica | Ciclo controllato di modifica (DA-50) |
+
+### Criteri di arrivo fissati dal Moderatore il 21/12/2026
+
+Il Moderatore ha esteso l’arrivo del progetto: il cervello-swarm, con genoma ed epigenoma, guida un organismo simulato in un ambiente digitale, sotto un harness preciso. I 17 parametri, le soglie e i pesi non cambiano (criterio C6): la tabella dice quali parametri misurano ogni criterio e quali task lo costruiscono.
+
+| Criterio | Parametri che lo misurano | Task di questo progetto | Task del documento dello swarm |
+| --- | --- | --- | --- |
+| Aree di tipi diversi: LLM, regole, formule, connettori, memoria | P08 | Nessuno | F2-01, F2-03, FA-04 |
+| Genoma | P13, P14, V1 | DA-10 (prototipo fatto) | F2-13, FH-01 |
+| Epigenoma e neuroplasticità | P13, P14 | DA-17, DA-50 | F3-01, F3-02, F3-03 |
+| Memoria a grafo, strutturata e dinamica | P09, P10 | DA-11 (prototipo fatto), DA-15, DA-16, DA-30 | F2-06, F2-16 |
+| Linguaggio vettoriale e matematico, per ridurre energia e tempo | P16 | DA-20 | F2-17 |
+| Harness contro allucinazioni e deviazioni | P11, V1 | DA-05, DA-12 (prototipo fatto), DA-14, DA-19 | FH-01, FH-02, F4-01 |
+| Proattività, persistenza, brainstorming | P04, P05, P06 | DA-18, DA-31, DA-32 | FA-01, FA-02, FA-11 |
+| Computer proprio, web, browser | P02, P03, P07 | Nessuno | FA-03, FA-04, FA-05, FA-12 |
+| Organismo simulato e ambiente in cui si muove, anche in 3D | P03, P16 | DA-45 | FO-01…FO-07 |
+| Evoluzione verso AGI o ASI | Indice e livelli L0–L8 | Tutti | Nessuno |
+
+L’indice si muove solo con misure valide. Costruire l’organismo, la memoria a grafo o l’harness è lavoro fatto: non entra nell’indice finché una misura a pari budget non mostra un guadagno. L’ASI non ha parametri in questo progetto, e un indice a 100 non la dimostrerebbe.
+
+La valutazione completa, con vincoli e ordine di lavoro, è nel [documento dello swarm](https://claude.ai/artifact/Q5nkT5XNUtLY4yFVzet6gL), sezione «Organismo digitale: criteri di arrivo e valutazione».
 
 ## Parametri tecnici
 
@@ -168,7 +189,7 @@ Il meccanismo è nel codice dello swarm (`swarm/core/stages.py`, task FA-06 del 
 
 ## Piano dei task
 
-Il piano ha 28 task in cinque fasi. Le tappe della fase A1 sono quelle che lo swarm esegue da solo; le altre le prepara il Moderatore. Un task della fase A1 senza test di accettazione resta in programma e non parte (criterio C1).
+Il piano ha 29 task in cinque fasi. Le tappe della fase A1 sono quelle che lo swarm esegue da solo; le altre le prepara il Moderatore. Un task della fase A1 senza test di accettazione resta in programma e non parte (criterio C1).
 
 | Task | Fase | Che cosa | Parametri | Chi | Stato | Criterio di chiusura |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -198,6 +219,7 @@ Il piano ha 28 task in cinque fasi. Le tappe della fase A1 sono quelle che lo sw
 | DA-42 | A3 Esperimenti | E3: ritenzione dopo nuovi apprendimenti | P10 | Swarm con pilota | Da fare | Prove già superate rieseguite; ritenzione calcolata |
 | DA-43 | A3 Esperimenti | E4: quattro blocchi di prove sempre nuove, a pesi fissi | P15 | Swarm con pilota | Da fare | 120 prove; impronte dei modelli uguali in tutti i blocchi |
 | DA-44 | A3 Esperimenti | Revisione esterna indipendente di parametri, misure e conclusioni | tutti | Moderatore | Da fare | Rilievi scritti e risposta a ciascuno |
+| DA-45 | A3 Esperimenti | E5: compiti nell’ambiente simulato, con episodi riservati e a pari budget: soli riflessi, riflessi più LLM, riflessi più LLM e memoria (dopo il task FO-05 dello swarm) | P03, P16 | Swarm con pilota | Da fare | 30 episodi riservati per condizione; esito deciso dal simulatore; registrato anche se negativo |
 | DA-50 | A4 Plasticità e federazione | Ciclo controllato di modifica: dall’errore osservato alla modifica validata | P13, P14 | Swarm e Moderatore | Da fare | Una modifica validata secondo il criterio C9 |
 | DA-51 | A4 Plasticità e federazione | Scambio di esperienze validate con una seconda istanza attraverso il SIK | P17 | Dopo la fase F4 dello swarm | Da fare | Guadagno misurato su prove mai viste da entrambe le istanze |
 
@@ -207,6 +229,7 @@ Una riga per ogni sviluppo, la più recente in alto (criterio C3).
 
 | Data | Voce | Tipo | Esito | Che cosa è cambiato |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | R-09 | Criteri di arrivo del Moderatore e valutazione | Il Moderatore ha fissato l’arrivo del sistema: cervello-swarm con aree di tipi diversi, genoma ed epigenoma, memoria a grafo, linguaggio vettoriale e matematico, harness preciso, proattività e connessioni, organismo simulato in un ambiente digitale, evoluzione verso AGI o ASI. Valutazione sullo stato reale: harness solido sugli LLM; aree, genoma, proattività e persistenza a metà; il resto in piano o assente. Ogni criterio è stato collegato ai parametri che lo misurano e ai task che lo costruiscono. Parametri, soglie e pesi invariati. Indice invariato a 0,0; tappe chiuse 4 su 11. | Nuova sezione «Criteri di arrivo fissati dal Moderatore il 21/12/2026». Nuovo task DA-45 nella fase A3: il piano ha 29 task. piano.json, parametri.json e misure.jsonl invariati. Nel documento dello swarm: fasi FH e FO, 14 task nuovi, riga I-53. Aspettano il Moderatore: i test di accettazione da DA-14 a DA-20 e la conferma dell’ordine di lavoro. |
 | 2026-12-21 | R-08 | DA-12 e DA-13 chiuse, corsa dal vivo | Corretto il motore (riga I-51 del documento dello swarm): una chiamata di scrittura troncata dal limite di uscita non viene eseguita e l’agente riceve un avviso per riprovare con modifiche più piccole. Server riavviato alle 22:17 del 20/12. DA-12, secondo tentativo, dalle 22:17 alle 23:28, con la nota del Moderatore «correggi solo i casi che mancano, a piccoli pezzi»: 7 modifiche e 3 scritture del Coder, tutte riuscite, nessun taglio; controllo dopo la revisione con 67 test superati e 1 fallito nella cartella, e il nome del test consegnato agli agenti; poi 68 su 68 e accettazione 20 su 20. 5 turni, 4.234 s, 81,8 kJ netti. DA-13, primo tentativo, dalle 23:30 alle 23:52: il Coder ha scritto obiettivi.py; da 86 superati e 5 falliti a 90 e 1; una chiamata troncata alle 23:42 è stata segnalata e ripetuta con successo; compito fermato dalla Selezione per stallo, con il solo test\_limiti\_malformati non superato. 8 turni, 1.324 s, 63,2 kJ netti. Prima del secondo tentativo sulla tappa è stata scritta una nota tramite l’Intermediario, il nuovo agente dell’interfaccia (riga I-52): concentrarsi sul solo test che manca, con modifiche di poche righe. L’ha preparata l’Intermediario da un’indicazione generale; l’ha corretta e inviata Claude dalla postazione del Moderatore, come prova dal vivo. Secondo tentativo, dalle 23:59 alle 00:16 del 21/12: 90 superati e 1 fallito, poi 91 su 91 e accettazione 23 su 23. 7 turni, 1.063 s, 48,0 kJ netti. Il secondo tentativo era partito alle 23:52 ed è stato interrotto due volte dal riavvio del server per caricare il codice dell’Intermediario: le interruzioni non contano come tentativi. Con una sola corsa non si può dire quanto la nota abbia pesato sull’esito. Tappe chiuse 4 su 11; indice invariato a 0,0, perché le tappe chiuse sono lavoro fatto e non misure. | memory/tappe.json: chiuse DA-10, DA-11, DA-12 e DA-13; tentativi usati 2 su 2 per DA-12 e per DA-13; nessuna nota aperta, perché la nota si toglie alla chiusura della tappa. workspace/dot\_agi: validatore.py aggiornato e obiettivi.py nuovo, scritti dallo swarm. Stato di DA-12 e DA-13: Fatto. La prossima tappa, DA-14, non parte finché il Moderatore non scrive il suo test di accettazione; lo stesso vale per le tappe da DA-15 a DA-20. Ancora aperto: gli agenti provano a eseguire comandi python su più righe e l’approvazione automatica li rifiuta (10 volte il Revisore in DA-12, 9 con python -c e 1 con un heredoc; 5 volte il Coder nel secondo tentativo di DA-13). Commit 455139a e il successivo del 21/12. |
 | 2026-12-20 | R-07 | Tappa DA-12 sbloccata, corsa dal vivo | Su decisione del Moderatore DA-12 è stata sbloccata per altri 2 tentativi, con validatore.py riportato alla versione di prima della corsa del pomeriggio (15 test di accettazione su 20) e una nota per gli agenti con i 5 test non superati. Corsa dal vivo dalle 19:14 alle 19:44. Primo tentativo, 867 s e 4 turni: nessun file scritto, perché le chiamate di modifica del Coder vengono troncate dal limite di uscita di 4.096 token; compito fermato per stallo, senza verdetto. Secondo tentativo: il Coder ha scritto il modulo; l’esito del controllo dei test dopo le revisioni (59 superati e 9 falliti su 68 nella cartella) è arrivato anche agli agenti, e il modulo è salito a 16 test di accettazione su 20. Il tentativo è stato interrotto alle 19:44 dalla chiusura dell’applicazione che teneva acceso il server: non conta come tentativo. Tappe chiuse 2 su 11; indice invariato a 0,0. | memory/tappe.json: DA-12 aperta, 1 tentativo usato su 2. workspace/dot\_agi/validatore.py: è la versione scritta dallo swarm alle 19:44; non supera test\_confidenza\_fuori\_scala, test\_fallimento\_provato, test\_fallimento\_provato\_con\_lacuna\_dichiarata e test\_lacuna\_e\_fonte\_scoperta\_insieme. Stato di DA-12: In corso. Il server dello swarm è spento dalle 19:44; al riavvio la coda con dot\_agi viene ripristinata. Le modifiche al motore e la causa del blocco sono nella riga I-50 del documento dello swarm. Commit 834f3ab e 7d2f3b5. |
 | 2026-12-20 | R-06 | Test di accettazione rinforzati, tappe riaperte, corsa dal vivo | Su decisione del Moderatore i test di accettazione di DA-10, DA-11 e DA-12 sono stati rinforzati sui punti trovati dalla revisione del codice: da 19 a 28, da 13 a 20 e da 13 a 20 test. Le soluzioni di riferimento li superano tutti; i moduli scritti dallo swarm ne fallivano 6, 3 e 5, quindi le tre tappe sono state riaperte (0 su 11). DA-13 ha ora consegna, soluzione di riferimento e 23 test di accettazione; 30 varianti sbagliate della soluzione su 30 vengono scoperte dai test. Corsa dal vivo, dalle 17:33 alle 18:27. DA-10 richiusa al primo tentativo: 28 su 28, 660 s e 5 turni. DA-11 richiusa al primo tentativo: 20 su 20, 198 s e 3 turni. DA-12 bloccata dopo 2 tentativi: nel primo il Coder non ha scritto alcun file; nel secondo ha riscritto validatore.py peggiorandolo, e ora il modulo supera 10 test di accettazione su 20, contro i 15 su 20 di prima della corsa. DA-13 non è partita. Tappe chiuse 2 su 11; indice invariato a 0,0. | piano.json: consegne di DA-10, DA-11 e DA-12 precisate negli stessi punti dei test; consegna e accettazione di DA-13. Test di accettazione: test\_acc\_genoma.py, test\_acc\_registro.py, test\_acc\_validatore.py e il nuovo test\_acc\_obiettivi.py. Soluzioni di riferimento di registro e validatore allineate; nuova riferimento/obiettivi.py. Scelta di progetto: il genoma contiene solo G0 e G1, come nella conversazione con Astra; G2–G4 sono dinamici e vivono nel gestore degli obiettivi, quindi le chiavi in più in obiettivi e limiti restano non specificate. Le chiusure di prima restano in memory/tappe.json, sotto riaperte. Stato di DA-10 e DA-11: Fatto, con i test nuovi. Stato di DA-12: Bloccato, serve una decisione del Moderatore. Senza test di accettazione restano 7 tappe (DA-14…DA-20). Le modifiche al motore sono in I-49 del documento dello swarm. Commit d764f2a e il successivo dello stesso giorno. |

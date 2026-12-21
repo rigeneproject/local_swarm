@@ -2577,3 +2577,7 @@
 {"ev": "turn_demand", "ts": 1797809243.203, "trace_id": "f0e5a4ccee27", "riserva": false, "label": "ESECUZIONE", "Y": 3, "D": 4.251, "n": 18}
 {"ev": "cpm_learn", "ts": 1797809243.203, "trace_id": "f0e5a4ccee27", "verified": null, "learned": []}
 {"ev": "energia", "ts": 1797809248.227, "trace_id": "f0e5a4ccee27", "esito": "result da Esecutivo", "talamo": "ESECUZIONE", "turni": 3, "seconds": 164.9, "gross_j": 9421.4, "base_w": 14.8, "base_before_w": 10.5, "base_after_w": 19.1, "net_j": 6980.8, "model_changes": 1, "swaps": 1, "swap_gross_j": 709.6, "swap_net_j": 502.6}
+{"ev": "proactive", "ts": 1797810640.505, "trace_id": null, "phase": "inizio", "area": "Rete di default", "trigger": "autonomo", "sources": 39, "chars": 4450}
+{"ev": "model", "ts": 1797810640.524, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "swap_energy", "ts": 1797810686.694, "trace_id": null, "before": null, "after": "qwen3-coder:30b", "seconds": 17.1, "gross_j": 721.4, "net_j": 542.3, "load_s": 17.0}
+{"ev": "proactive", "ts": 1797810686.711, "trace_id": null, "phase": "fine", "area": "Rete di default", "trigger": "autonomo", "esito": "nessuna proposta valida", "proposte": 0, "scartate": 3, "seconds": 46.3, "tokens": 828, "gross_j": 1951, "model": "qwen3-coder:30b", "ids": []}
