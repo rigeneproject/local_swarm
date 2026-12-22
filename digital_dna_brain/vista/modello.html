@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>digital_dna_brain – vita di un organismo</title>
+<style>
+:root{--fondo:#11151a;--piano:#1a2027;--riga:#2c353f;--testo:#e4e8ec;--quieto:#97a3af;--sx:#5ab0f0;--dx:#f0a04b;--epi:#b794f4;--cibo:#7ccf6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--testo);font:14px/1.45 system-ui,"Segoe UI",sans-serif;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px}
+h1{font-size:18px;margin:0}h2{font-size:14px;margin:0 0 8px}
+button,select{background:var(--piano);color:var(--testo);border:1px solid var(--riga);border-radius:6px;padding:6px 12px;font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sx)}
+#tempo{flex:1 1 200px;accent-color:var(--sx)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+section{background:var(--piano);border:1px solid var(--riga);border-radius:8px;padding:12px;min-width:0}
+canvas{width:100%;display:block}
+.gene{display:grid;grid-template-columns:56px 1fr 44px;gap:8px;align-items:center;margin:5px 0}
+.gene small{grid-column:2/4;color:var(--quieto);font-size:12px;margin-top:-4px}
+.barra{height:12px;background:var(--fondo);border-radius:3px;position:relative}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--sx);border-radius:3px}
+.barra b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--epi)}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+p{color:var(--quieto);margin:8px 0 0;font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Dal DNA al comportamento</h1>
+<select id="quale" aria-label="Organismo"></select>
+<button id="via">Pausa</button>
+<select id="passo" aria-label="Velocità"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
+<input id="tempo" type="range" min="0" value="0" aria-label="Tempo">
+<span id="stato" class="num"></span>
+</header>
+<main>
+<section><h2>Ambiente</h2><canvas id="mondo" width="640" height="640"></canvas><p>Punti verdi: cibo. Il triangolo è l'organismo, con le due antenne.</p></section>
+<div style="display:grid;gap:12px;align-content:start;min-width:0">
+<section><h2>Genoma: quanto è attivo ogni gene</h2><div id="geni"></div><p>Barra: espressione. Tacca viola: marca epigenetica, cioè quanto il gene è accessibile.</p></section>
+<section><h2>Cervello: neuroni e sinapsi</h2><canvas id="cervello" width="640" height="300"></canvas><p>Blu: lato sinistro. Arancio: lato destro. Un neurone si accende quando scarica; una linea più spessa è una sinapsi più forte.</p></section>
+<section><h2>Energia, fame e marca epigenetica</h2><canvas id="storia" width="640" height="150"></canvas><p>Verde: energia. Azzurro: espressione del gene FAME. Viola: marca epigenetica di FAME.</p></section>
+</div>
+</main>
+<script>
+const VITE = /*DATI*/[];
+const RUOLI = /*RUOLI*/{};
+const $ = id => document.getElementById(id), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = {sx: css('--sx'), dx: css('--dx'), epi: css('--epi'), cibo: css('--cibo'), riga: css('--riga'), testo: css('--testo'), quieto: css('--quieto')};
+let v, k = 0, corre = true;
+VITE.forEach((x, i) => $('quale').add(new Option(x.nome, i)));
+function scegli(i) {
+  v = VITE[i]; k = 0; $('tempo').max = v.quadri.length - 1;
+  $('geni').innerHTML = v.geni.map((g, j) => `<div class="gene"><span>${g}</span><div class="barra"><i id="e${j}"></i>${v.epi.includes(g) ? `<b id="m${j}"></b>` : ''}</div><span class="num" id="n${j}"></span><small>${RUOLI[g] || ''}</small></div>`).join('');
+  disegna();
+}
+function mondo(q) {
+  const c = $('mondo').getContext('2d'), s = 640 / v.lato, Y = y => 640 - y * s;
+  c.clearRect(0, 0, 640, 640); c.strokeStyle = COL.riga; c.strokeRect(1, 1, 638, 638);
+  const da = Math.max(0, k - 200);
+  for (let i = da + 1; i <= k; i++) {
+    const a = v.quadri[i - 1], b = v.quadri[i];
+    c.globalAlpha = 0.6 * (i - da) / 200; c.strokeStyle = COL.quieto; c.beginPath(); c.moveTo(a.x * s, Y(a.y)); c.lineTo(b.x * s, Y(b.y)); c.stroke();
+  }
+  c.globalAlpha = 1;
+  for (const [x, y] of q.c) {
+    const g = c.createRadialGradient(x * s, Y(y), 2, x * s, Y(y), 90);
+    g.addColorStop(0, COL.cibo + '55'); g.addColorStop(1, COL.cibo + '00');
+    c.fillStyle = g; c.beginPath(); c.arc(x * s, Y(y), 90, 0, 7); c.fill();
+    c.fillStyle = COL.cibo; c.beginPath(); c.arc(x * s, Y(y), 7, 0, 7); c.fill();
+  }
+  c.save(); c.translate(q.x * s, Y(q.y)); c.rotate(-q.a);
+  c.fillStyle = q.e > 0 ? COL.testo : COL.quieto; c.beginPath(); c.moveTo(14, 0); c.lineTo(-10, 9); c.lineTo(-10, -9); c.fill();
+  for (const [l, col] of [[-1, COL.sx], [1, COL.dx]]) { c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(8, l * 3); c.lineTo(20, l * 14); c.stroke(); }
+  c.restore(); c.lineWidth = 1;
+}
+function cervello(q) {
+  const c = $('cervello').getContext('2d'); c.clearRect(0, 0, 640, 300);
+  const pos = v.neuroni.map(([area, lato], i) => {
+    const stessi = v.neuroni.map((n, j) => j).filter(j => v.neuroni[j][0] === area && v.neuroni[j][1] === lato);
+    return [(lato ? 460 : 180) + (stessi.indexOf(i) - (stessi.length - 1) / 2) * 90, area === 'sens' ? 70 : 230];
+  });
+  const max = Math.max(...v.sinapsi.map(s => s[2]), 0.01);
+  v.sinapsi.forEach(([a, b, w], i) => {
+    c.globalAlpha = 0.15 + 0.7 * w / max; c.lineWidth = 0.5 + 3 * w / max * (1 + (q.h[i] || 0));
+    c.strokeStyle = v.neuroni[a][1] ? COL.dx : COL.sx;
+    c.beginPath(); c.moveTo(...pos[a]); c.lineTo(...pos[b]); c.stroke();
+  });
+  c.globalAlpha = 1; c.lineWidth = 2;
+  pos.forEach(([x, y], i) => {
+    const col = v.neuroni[i][1] ? COL.dx : COL.sx, n = Math.min(1, q.s[i] / 3);
+    c.fillStyle = '#11151a'; c.beginPath(); c.arc(x, y, 18, 0, 7); c.fill();
+    c.globalAlpha = n; c.fillStyle = col; c.fill(); c.globalAlpha = 1; c.strokeStyle = col; c.stroke();
+  });
+  c.lineWidth = 1; c.fillStyle = COL.quieto; c.font = '18px system-ui'; c.textAlign = 'center';
+  c.fillText('area sensoriale', 320, 28); c.fillText('area motoria', 320, 288);
+}
+function storia() {
+  const c = $('storia').getContext('2d'), n = v.quadri.length, f = v.geni.indexOf('FAME'); c.clearRect(0, 0, 640, 150);
+  for (const [col, leggi] of [[COL.cibo, q => q.e], [COL.sx, q => q.g[f]], [COL.epi, q => q.m[f]]]) {
+    c.strokeStyle = col; c.lineWidth = 2; c.beginPath();
+    for (let i = 0; i < n; i += 4) c.lineTo(i / n * 640, 145 - leggi(v.quadri[i]) * 140);
+    c.stroke();
+  }
+  c.strokeStyle = COL.testo; c.lineWidth = 1; c.beginPath(); c.moveTo(k / n * 640, 0); c.lineTo(k / n * 640, 150); c.stroke();
+}
+function disegna() {
+  const q = v.quadri[k]; mondo(q); cervello(q); storia();
+  q.g.forEach((e, j) => { $('e' + j).style.width = 100 * e + '%'; $('n' + j).textContent = e.toFixed(2).replace('.', ','); const m = $('m' + j); if (m) m.style.left = `calc(${100 * q.m[j]}% - 2px)`; });
+  $('tempo').value = k;
+  $('stato').textContent = `${Math.round(q.t)} s · pasti ${q.p} · energia ${Math.round(100 * q.e)}%` + (k === v.quadri.length - 1 ? (v.morto ? ' · morto' : ' · fine') : '');
+}
+$('quale').onchange = e => scegli(+e.target.value);
+$('via').onclick = () => { if (!corre && k >= v.quadri.length - 1) k = 0; corre = !corre; $('via').textContent = corre ? 'Pausa' : 'Riprendi'; };
+$('tempo').oninput = e => { k = +e.target.value; disegna(); };
+let prima = performance.now(), resto = 0;
+function giro(ora) {
+  resto += Math.min(200, ora - prima) / 100 * +$('passo').value; prima = ora;
+  const n = Math.floor(resto); resto -= n;
+  if (corre && n && k < v.quadri.length - 1) { k = Math.min(v.quadri.length - 1, k + n); disegna(); }
+  requestAnimationFrame(giro);
+}
+scegli(0); requestAnimationFrame(giro);
+</script>
+</body>
+</html>

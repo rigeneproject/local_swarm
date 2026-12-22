@@ -2,6 +2,8 @@
 
 python esperimento.py calibra            semi di taratura (0-23), nessuna ipotesi
 python esperimento.py prova              semi riservati, ipotesi lette da ipotesi/l1.json
+python esperimento.py esplora            controlli a posteriori, su altri semi
+python esperimento.py marca              a posteriori: memoria epigenetica o solo livello?
 """
 import hashlib
 import json
@@ -31,7 +33,16 @@ def condizioni(espr_media):
 
 def _una(a):
     amb, nome, kw, seme = a
-    r = organismo.vivi(dna.carica(GENOMA), seme, cibi=AMBIENTI[amb], **kw)
+    g, kw = dna.carica(GENOMA), dict(kw)
+    marca = kw.pop("marca_fissa", None)     # accessibilita' di FAME bloccata a questo valore
+    if marca is not None:
+        g["geni"]["FAME"]["epi"]["minimo"] = marca
+        kw["epi_fermo"] = True
+    r = organismo.vivi(g, seme, cibi=AMBIENTI[amb], **kw)
+    t = r.pop("traccia", None)
+    if t:
+        k = t["geni"].index("FAME")
+        r["marca_media"] = media([q["m"][k] for q in t["quadri"]])
     return amb, nome, seme, r
 
 
@@ -125,5 +136,42 @@ def prova():
                                                encoding="utf-8", newline="\n")
 
 
+
+def esplora():
+    """Controlli fatti dopo aver visto i risultati: indicano, non dimostrano. Semi 2000-2059."""
+    solo = {"scarso": AMBIENTI["scarso"]}
+    m = media_geni(corri(range(24), {"intatto": {}}, solo))
+    print("media dei geni nel solo ambiente scarso (semi 0-23):", json.dumps(m))
+    c = condizioni(m)
+    c["FRENO spento, geni fissi"] = {"espr_fissa": {**m, "FRENO": 0.0}}
+    c["FRENO spento, epi fermo"] = {"spenti": ["FRENO"], "epi_fermo": True}
+    c = {n: c[n] for n in ("intatto", "geni fissi alla media", "epigenoma fermo", "senza FRENO",
+                           "FRENO spento, geni fissi", "FRENO spento, epi fermo")}
+    semi = range(2000, 2060)
+    out = corri(semi, c, solo)
+    tabella(out)
+    o = out["scarso"]
+    for x, y in (("intatto", "geni fissi alla media"), ("intatto", "epigenoma fermo"), ("senza FRENO", "intatto"),
+                 ("senza FRENO", "FRENO spento, geni fissi"), ("senza FRENO", "FRENO spento, epi fermo")):
+        d, lo, hi, p = confronto([o[x][s]["pasti"] - o[y][s]["pasti"] for s in semi])
+        print(f"{x} - {y}: {d:+.2f} pasti, IC95 [{lo:.2f}, {hi:.2f}], p {p:.4f} (non corretto)")
+
+
+def marca():
+    """A posteriori: la marca epigenetica vale per la memoria o solo per il livello? Semi 3000-3099."""
+    solo = {"scarso": AMBIENTI["scarso"]}
+    rr = corri(range(24), {"intatto": {"traccia": True}}, solo)["scarso"]["intatto"].values()
+    m = round(sum(r["marca_media"] * r["vita"] for r in rr) / sum(r["vita"] for r in rr), 4)
+    print("accessibilita' media di FAME (semi 0-23, scarso):", m)
+    semi = range(3000, 3100)
+    out = corri(semi, {"intatto": {}, "marca al minimo": {"epi_fermo": True}, "marca alla media": {"marca_fissa": m},
+                       "marca al massimo": {"marca_fissa": 1.0}}, solo)
+    tabella(out)
+    o = out["scarso"]
+    for y in ("marca al minimo", "marca alla media", "marca al massimo"):
+        d, lo, hi, p = confronto([o["intatto"][s]["pasti"] - o[y][s]["pasti"] for s in semi])
+        print(f"intatto - {y}: {d:+.2f} pasti, IC95 [{lo:.2f}, {hi:.2f}], p {p:.4f} (non corretto)")
+
+
 if __name__ == "__main__":
-    {"calibra": calibra, "prova": prova}[sys.argv[1]]()
+    {"calibra": calibra, "prova": prova, "esplora": esplora, "marca": marca}[sys.argv[1]]()

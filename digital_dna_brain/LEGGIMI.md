@@ -37,16 +37,28 @@ Fonti:
 - Non fattibile: il dettaglio molecolare della cellula minima (richiede un supercomputer) e la chimica reale del DNA.
 - Foglio di calcolo: adatto a mostrare le formule di un gene o di un neurone passo per passo; per l'organismo intero e la grafica serve Python.
 
-## Proposta di architettura (da discutere)
+## Scelte del Moderatore (22/12/2026)
 
-1. **Genoma**: una stringa di basi con geni, promotori e siti di regolazione; trascrizione e traduzione come cinetica semplificata; mutazione e copia.
-2. **Sviluppo**: l'espressione dei geni decide quanti neuroni nascono, come si collegano e con quali parametri.
-3. **Cervello**: da 10 a 300 neuroni a soglia con sinapsi plastiche; l'attività dei neuroni può a sua volta accendere o spegnere geni.
-4. **Corpo e ambiente**: un corpo 2D con sensori (cibo, contatto) e muscoli, in un mondo con cibo ed energia.
-5. **Vista grafica**: il DNA con i geni attivi, i neuroni che scaricano e l'organismo che si muove, nello stesso schermo.
+- Interessano solo i meccanismi macro di DNA (genoma, epigenoma) e cervello (neuroni, sinapsi, aree) e la loro interazione, non il dettaglio molecolare.
+- Si parte da geni astratti e pochi neuroni; la complessità cresce in modo graduale e controllato.
+- Lo swarm si consulta solo per problemi o idee su aspetti limitati.
 
-## Domande aperte
+Obiettivo, modello, livelli, task, criteri e risultati sono in [DOCUMENTO.md](DOCUMENTO.md).
 
-- Quale livello di dettaglio del DNA: basi vere con codice genetico, oppure geni astratti con soli parametri?
-- Un solo organismo che vive e impara, oppure una popolazione che evolve?
-- Quale misura dice che l'organismo «funziona»: sopravvivenza, energia raccolta, comportamento riconoscibile?
+## Comandi
+
+Dalla cartella `digital_dna_brain`, senza librerie da installare:
+
+```powershell
+..\.venv\Scripts\python.exe -X utf8 test\test_l1.py
+```
+
+```powershell
+..\.venv\Scripts\python.exe -X utf8 esperimento.py calibra
+```
+
+```powershell
+..\.venv\Scripts\python.exe -X utf8 vista\genera.py
+```
+
+L'ultimo comando riscrive `vista\organismo_l1.html`, che si apre con un doppio clic.
