@@ -1,0 +1,53 @@
+{
+  "scritte_il": "2026-12-22, dopo la taratura sui semi 0-59 e prima di usare i semi riservati",
+  "codice": "237115e38013f3ccd381e3ac9cd1ef2143edc455e7f5d853dcacc0c73d15d33b",
+  "semi": [
+    4000,
+    4400
+  ],
+  "misura": "vita, massimo 600 s",
+  "mondo": "6 cibi in abbondanza, 1 in carestia, periodi di 60 s, movimento 1/50",
+  "soglia_p": 0.05,
+  "effetto_minimo": 0.1,
+  "criterio": "p a due code per inversione dei segni, corretto con Holm sulle 4 ipotesi, < soglia_p e differenza >= effetto_minimo x media della condizione 'maggiore'. Contro 'ogni fissa' conta il confronto peggiore",
+  "decisione": "se M2 non e' confermata la marca epigenetica non entra in L2",
+  "memoria": {
+    "segnale": "pasto",
+    "minimo": 0.1,
+    "tau": 30.0,
+    "guadagno": 10
+  },
+  "fisse": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "ipotesi": [
+    {
+      "id": "M1",
+      "tesi": "Conoscere la stagione conviene: il mondo premia la regolazione",
+      "maggiore": "oracolo",
+      "minore": "ogni fissa"
+    },
+    {
+      "id": "M2",
+      "tesi": "La memoria dei pasti batte ogni marca fissa",
+      "maggiore": "memoria",
+      "minore": "ogni fissa"
+    },
+    {
+      "id": "M3",
+      "tesi": "La memoria dei pasti batte la marca di L1 (la fame apre)",
+      "maggiore": "memoria",
+      "minore": "marca di L1"
+    },
+    {
+      "id": "M4",
+      "tesi": "Una memoria lenta (30 s) batte una reazione immediata (1 s)",
+      "maggiore": "memoria",
+      "minore": "reazione immediata"
+    }
+  ]
+}

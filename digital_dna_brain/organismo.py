@@ -36,10 +36,13 @@ class Mondo:
 
 
 def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliati=False, espr_fissa=None,
-         cibi=CIBI, traccia=False):
+         cibi=CIBI, costo_moto=COSTO_MOTO, stagioni=None, oracolo=None, traccia=False):
     """Una vita intera. Restituisce le misure e, se chiesto, la traccia per la vista.
 
     segnali_tagliati: dopo lo sviluppo i geni non ricevono piu' nulla da cervello e corpo.
+    stagioni: (cibi in abbondanza, cibi in carestia, durata di ciascun periodo in s); l'inizio e' sfasato
+    a caso per ogni seme. None = mondo costante con `cibi`.
+    oracolo: (marca di FAME in abbondanza, in carestia): conosce la stagione, e' il tetto per una memoria.
     espr_fissa: valori costanti per i geni di funzione (controllo: stesso livello, nessuna dinamica).
     """
     rng = random.Random(f"corpo-{seme}")
@@ -56,6 +59,7 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
     x = y = LATO / 2
     ang = rng.uniform(-math.pi, math.pi)
     energia, pasti, cammino, sazio = 0.7, 0, 0.0, 0.0
+    fase = random.Random(f"stagione-{seme}").uniform(0, 2 * stagioni[2]) if stagioni else 0.0
     quadri = []
     passi = int(round(durata / DT))
     odore = (0.0, 0.0)
@@ -73,7 +77,13 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
                 x, y = min(LATO, max(0.0, x)), min(LATO, max(0.0, y))
                 ang = math.atan2(LATO / 2 - y, LATO / 2 - x) + rng.uniform(-0.8, 0.8)
             cammino += vel * dt
-            energia -= (COSTO_BASE + COSTO_MOTO * vel / V_MAX) * dt
+            energia -= (COSTO_BASE + costo_moto * vel / V_MAX) * dt
+            if stagioni:
+                voluti = stagioni[int((t + fase) / stagioni[2]) % 2]
+                while len(mondo.cibi) > voluti:
+                    mondo.cibi.pop()
+                while len(mondo.cibi) < voluti:
+                    mondo.cibi.append(mondo.nuovo())
             for i, (cx, cy) in enumerate(mondo.cibi):
                 if math.hypot(cx - x, cy - y) < RAGGIO_PASTO:
                     mondo.cibi[i] = mondo.nuovo()
@@ -90,6 +100,8 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
         if k % OGNI_GENI == 0:
             dt = DT * OGNI_GENI
             sazio *= 1.0 - dt / 5.0
+            if oracolo:
+                nucleo.acc["FAME"] = oracolo[int((t + fase) / stagioni[2]) % 2]
             if not segnali_tagliati:
                 nucleo.passo(dt, {"fame": 1.0 - energia, "attivita": cerv.attivita, "pasto": sazio})
             letture += 1

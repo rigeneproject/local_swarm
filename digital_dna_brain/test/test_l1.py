@@ -156,5 +156,40 @@ class Statistica(unittest.TestCase):
         self.assertGreaterEqual(ip["semi"][0], 24)
 
 
+class Stagioni(unittest.TestCase):
+    def test_l1_si_riproduce(self):
+        v = json.loads((QUI / "risultati" / "l1.json").read_text(encoding="utf-8"))["vite"]["scarso"]["intatto"]
+        for s in (1000, 1001, 1002):
+            r = organismo.vivi(G, s, cibi=2)
+            self.assertEqual([r["pasti"], r["vita"]], v[str(s)])
+
+    def test_il_cibo_cambia_con_la_stagione(self):
+        r = organismo.vivi(G, 2, durata=60, stagioni=(6, 1, 15.0), traccia=True)
+        numeri = [len(q["c"]) for q in r["traccia"]["quadri"]]
+        self.assertEqual(set(numeri), {6, 1})
+        self.assertGreaterEqual(sum(a != b for a, b in zip(numeri, numeri[1:])), 3)
+
+    def test_muoversi_costa(self):
+        kw = {"cibi": 0, "espr_fissa": {"FAME": 0.6}}
+        self.assertLess(organismo.vivi(G, 1, costo_moto=1 / 25, **kw)["vita"], organismo.vivi(G, 1, **kw)["vita"])
+
+    def test_verso_e_guadagno_della_marca(self):
+        import esperimento_l1_1 as e
+        fame = {"fame": 1.0, "attivita": 0.0, "pasto": 0.2}
+        for epi, atteso in (({"segnale": "fame", "minimo": 0.1, "tau": 1.0, "verso": -1}, 0.1),
+                            ({"segnale": "pasto", "minimo": 0.1, "tau": 1.0, "guadagno": 10}, 1.0)):
+            n = dna.Nucleo(e.con_marca(**epi))
+            for _ in range(200):
+                n.passo(0.1, fame)
+            self.assertAlmostEqual(n.acc["FAME"], atteso, places=3)
+        with self.assertRaises(dna.GenomaNonValido):
+            e.con_marca(segnale="fame", minimo=0.1, tau=1.0, verso=0)
+
+    def test_oracolo_segue_la_stagione(self):
+        r = organismo.vivi(G, 2, durata=40, stagioni=(6, 1, 10.0), oracolo=(1.0, 0.0), epi_fermo=True, traccia=True)
+        i = r["traccia"]["geni"].index("FAME")
+        self.assertTrue(all(q["m"][i] == (1.0 if len(q["c"]) == 6 else 0.0) for q in r["traccia"]["quadri"][1:]))
+
+
 if __name__ == "__main__":
     unittest.main()

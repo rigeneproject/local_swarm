@@ -51,7 +51,9 @@ def controlla(g):
             err.append(f"{n}: un gene di sviluppo non riceve segnali dalla vita")
         e = d.get("epi")
         if e is not None and not (e.get("segnale") in SEGNALI and _numero(e.get("minimo"), 0, 1)
-                                  and _numero(e.get("tau"), 1, 6000)):
+                                  and _numero(e.get("tau"), 1, 6000)
+                                  and e.get("verso", 1) in (1, -1) and _numero(e.get("guadagno", 1), 0, 100)
+                                  and not set(e) - {"segnale", "minimo", "tau", "verso", "guadagno"}):
             err.append(f"{n}: epi non valido")
     s = g.get("sviluppo", {})
     if not _numero(s.get("durata"), 1, 600):
@@ -103,7 +105,10 @@ class Nucleo:
             nuovi[n] = self.espr[n] + min(1.0, dt / d["tau"]) * (bersaglio - self.espr[n])
             e = d.get("epi")
             if e and not self.epi_fermo:
-                meta = e["minimo"] + (1.0 - e["minimo"]) * segnali[e["segnale"]]
+                quota = min(1.0, e.get("guadagno", 1) * segnali[e["segnale"]])
+                if e.get("verso", 1) < 0:       # il segnale chiude il gene invece di aprirlo
+                    quota = 1.0 - quota
+                meta = e["minimo"] + (1.0 - e["minimo"]) * quota
                 self.acc[n] += min(1.0, dt / e["tau"]) * (meta - self.acc[n])
         self.espr = nuovi
         for n in self.geni:
