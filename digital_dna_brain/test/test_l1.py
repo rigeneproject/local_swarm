@@ -185,6 +185,12 @@ class Stagioni(unittest.TestCase):
         with self.assertRaises(dna.GenomaNonValido):
             e.con_marca(segnale="fame", minimo=0.1, tau=1.0, verso=0)
 
+    def test_genoma_l1_1_ha_la_marca_costante(self):
+        import esperimento_l1_1 as e
+        g, m = dna.carica(QUI / "genomi" / "l1_1.json"), {**e.MONDO, "durata": 60.0}
+        a, b = organismo.vivi(g, 7, **m), organismo.vivi(e.fisse(m)["fissa 0.6"][0], 7, epi_fermo=True, **m)
+        self.assertEqual((a["pasti"], a["vita"], a["acc"]["FAME"]), (b["pasti"], b["vita"], 0.6))
+
     def test_oracolo_segue_la_stagione(self):
         r = organismo.vivi(G, 2, durata=40, stagioni=(6, 1, 10.0), oracolo=(1.0, 0.0), epi_fermo=True, traccia=True)
         i = r["traccia"]["geni"].index("FAME")
