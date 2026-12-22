@@ -9,7 +9,7 @@ python -c "" >nul 2>nul && (
   python avvia.py %*
   goto fine
 )
-echo Python non trovato. Installalo da https://www.python.org/downloads/ (3.10 o piu' recente) e riprova.
+echo Python non trovato. Installalo da https://www.python.org/downloads/ (3.11 o piu' recente) e riprova.
 cmd /c exit 1
 :fine
 set esito=%errorlevel%

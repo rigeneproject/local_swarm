@@ -43,7 +43,7 @@ async def main():
         out["workspace"], out["auto"], out["modelli"] = init["cfg"]["workspace"], init["cfg"]["auto_approve_commands"], init["models"]
         await ws.send(json.dumps({"type": "message", "text": "Crea il progetto somma: funzione somma(a, b) in Python con i test."}))
         started = False
-        async with asyncio.timeout(150) if hasattr(asyncio, "timeout") else ws:
+        async with asyncio.timeout(150):
             async for raw in ws:
                 m = json.loads(raw)
                 if m["type"] == "approval":
@@ -154,6 +154,8 @@ def free_port():
 def check(ok, what):
     print(("OK   " if ok else "NO   ") + what, flush=True)
     if not ok:
+        if os.environ.get("GITHUB_ACTIONS"):      # il motivo si legge anche senza aprire il registro completo
+            print("::error::" + what[-3000:].replace("%", "%25").replace("\r", "").replace("\n", "%0A"), flush=True)
         raise SystemExit(1)
 
 
@@ -164,7 +166,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="swarm prova è ", ignore_cleanup_errors=True) as tmp:   # spazi e accenti
         with zipfile.ZipFile(package) as z:
             z.extractall(tmp)
-        root = next(Path(tmp).iterdir())
+        root = next(Path(tmp).resolve().iterdir())     # resolve: niente nomi abbreviati di Windows (RUNNER~1)
         start = ["cmd", "/c", str(root / "avvia.bat")] if os.name == "nt" else ["sh", str(root / "avvia.sh")]
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
 

@@ -31,7 +31,7 @@ STAMP = VENV / ".dipendenze"
 CONFIG = ROOT / "swarm" / "config.json"
 TEMPLATE = ROOT / "swarm" / "config.modello.json"
 BRAIN = ROOT / "swarm" / "brain.json"
-MIN_PY = (3, 10)
+MIN_PY = (3, 11)
 
 
 def say(text=""):
@@ -187,7 +187,7 @@ def main():
     if a.modelli and len(a.modelli) > 2:
         ap.error("--modelli accetta uno o due nomi")
     if sys.version_info < MIN_PY:
-        fail("serve Python 3.10 o piu' recente; questo e' " + sys.version.split()[0] + ".")
+        fail("serve Python 3.11 o piu' recente; questo e' " + sys.version.split()[0] + ".")
     prepare_env()
     cfg = prepare_config()
     port = int(cfg.get("port", 8766))

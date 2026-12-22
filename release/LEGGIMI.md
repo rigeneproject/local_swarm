@@ -2,13 +2,13 @@
 
 Uno swarm di modelli locali (Ollama) organizzato per aree, come un cervello: il Talamo smista la richiesta, l'Architetto pianifica, il Coder scrive il codice, il Revisore lo controlla e il server esegue i test. Tutto gira sul tuo PC; tu segui e decidi dal browser.
 
-*English: a local multi-agent swarm on Ollama models, driven from a browser UI (in Italian). Install Python 3.10+ and Ollama, run `ollama pull qwen3-coder:30b` and `ollama pull glm-4.7-flash`, then start `avvia.bat` (Windows) or `sh avvia.sh` (Linux, macOS).*
+*English: a local multi-agent swarm on Ollama models, driven from a browser UI (in Italian). Install Python 3.11+ and Ollama, run `ollama pull qwen3-coder:30b` and `ollama pull glm-4.7-flash`, then start `avvia.bat` (Windows) or `sh avvia.sh` (Linux, macOS).*
 
 ## Che cosa serve
 
 | | |
 |---|---|
-| Python | 3.10 o più recente, da [python.org](https://www.python.org/downloads/) |
+| Python | 3.11 o più recente, da [python.org](https://www.python.org/downloads/) |
 | Ollama | installato e avviato, da [ollama.com](https://ollama.com/download) |
 | Modelli | `qwen3-coder:30b` e `glm-4.7-flash`, circa 19 GB ciascuno |
 | Disco | circa 45 GB liberi |
