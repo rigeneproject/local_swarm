@@ -117,15 +117,45 @@ jobs:
           path: immagine-${{ matrix.arch }}.tar.gz
           retention-days: 1
   pubblica:
-    if: needs.pacchetto.outputs.pubblica == 'true'
+    # always(): decide il primo passo, che guarda l'esito di ogni prova
+    if: always() && needs.pacchetto.outputs.pubblica == 'true'
     needs: [pacchetto, prova, immagine]
     env:
       VERSIONE: ${{ needs.pacchetto.outputs.versione }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       packages: write
     steps:
+      # Tutte le prove devono essere riuscite. Unica alternativa: una prova mai partita perche' GitHub non aveva macchine
+      # libere (nessun passo eseguito), se la stessa prova e' gia' riuscita sul commit dell'etichetta, che ha lo stesso
+      # contenuto (lo controlla il lavoro "pacchetto"). Una prova partita e non riuscita ferma sempre la pubblicazione.
+      - name: Tutte le prove riuscite?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          esiti() { gh api --paginate "$R/actions/runs/$1/jobs?per_page=100" --jq '.jobs[] | select(.name != "pubblica") | [.name, .conclusion, (.steps | length)] | @tsv'; }
+          esiti "$GITHUB_RUN_ID" > ora.tsv
+          cat ora.tsv
+          test "$(grep -c '^prova (' ora.tsv)" -eq 6
+          test "$(grep -c '^immagine (' ora.tsv)" -eq 2
+          sha=$(gh api "$R/commits/v$VERSIONE" --jq .sha)
+          : > prima.tsv
+          for run in $(gh api "$R/actions/workflows/release.yml/runs?head_sha=$sha&per_page=20" --jq '.workflow_runs[].id'); do
+            esiti "$run" >> prima.tsv
+          done
+          while IFS=$'\t' read -r nome esito passi; do
+            if [ "$esito" = success ]; then continue; fi
+            if [ "$esito" = cancelled ] && [ "$passi" = 0 ] && grep -qF "$nome"$'\tsuccess\t' prima.tsv; then
+              echo "::notice::$nome: nessuna macchina libera ora; gia' riuscita sul commit $sha"
+              continue
+            fi
+            echo "::error::$nome: $esito"
+            exit 1
+          done < ora.tsv
       - uses: actions/download-artifact@v8
         with:
           pattern: immagine-*
