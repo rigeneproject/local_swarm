@@ -1,0 +1,73 @@
+# FA-14: costruisce il pacchetto, lo prova da zero su Windows, Linux e macOS e, solo per un'etichetta vX.Y.Z,
+# pubblica la release. Su main costruisce e prova soltanto. Le prove non usano modelli: al posto di Ollama c'e' un servizio finto (release/prova.py).
+name: release
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+    paths: ["release/**", "swarm/**", "tests/test_portabile.py", "requirements.txt", ".github/workflows/release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pacchetto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            swarm
+            release
+            tests
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Etichetta uguale alla versione
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(cat release/VERSIONE)"
+      - run: python release/costruisci.py
+      - run: |
+          pip install -q -r requirements.txt
+          python -m unittest tests.test_portabile -v
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pacchetto
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            release/prova.py
+            release/NOTE.md
+          if-no-files-found: error
+  prova:
+    needs: pacchetto
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pacchetto
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -X utf8 release/prova.py
+  pubblica:
+    if: github.ref_type == 'tag'
+    needs: prova
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pacchetto
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "Swarm cerebrale ${GITHUB_REF_NAME#v}" --notes-file release/NOTE.md

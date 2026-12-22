@@ -24,6 +24,8 @@ import re
 import shlex
 from pathlib import Path
 
+from . import shell
+
 PYTHON = r"(?:python|py)(?:\.exe)?(?:\s+[^;|&<>`$(){}\r\n]*)?"
 ONE_PYTHON = re.compile(rf"^{PYTHON}$", re.I)
 # cartella del cd: relativa o assoluta, anche tra virgolette (tra doppie virgolette niente $ ne' ` : PowerShell
@@ -32,6 +34,12 @@ CD_DIR = r"""(?:"([^"$`\r\n]+)"|'([^'\r\n]+)'|([\w.:\\/\-]+))"""
 CD_PYTHON = re.compile(rf"^cd\s+{CD_DIR}\s*;\s*({PYTHON})$", re.I)
 # `cd x && python ...` scritto da un agente arriva qui gia' tradotto da tools.py per PowerShell 5.1
 CD_IF_PYTHON = re.compile(rf"^cd\s+{CD_DIR}\s*;\s*if\s*\(\$\?\)\s*\{{\s*({PYTHON})\s*\}}$", re.I)
+
+# Linux e macOS (FA-14): stesse forme, con python3 e con `cd x && python ...`. Cio' che la shell espanderebbe
+# (~ * ? [ ] \ # !) si rifiuta, perche' il percorso controllato qui non sarebbe quello usato davvero.
+POSIX_PYTHON = r"python3?(?:[ \t]+[^;|&<>`$(){}~*?\[\]\\#!\r\n]*)?"
+POSIX_ONE = re.compile(rf"^{POSIX_PYTHON}$")
+POSIX_CD = re.compile(rf"""^cd[ \t]+(?:"([^"$`\\!\r\n]+)"|'([^'\r\n]+)'|([\w.:/\-]+))[ \t]*(?:;|&&)[ \t]*({POSIX_PYTHON})$""")
 
 SERVER_AGENTS = ("Controllo test",)                      # richieste che scrive il server, non un modello
 MODULES = ("unittest", "pytest", "doctest", "py_compile")
@@ -50,12 +58,12 @@ def inside(path: Path, root: Path) -> bool:
     return p == r or r in p.parents
 
 
-def _python_args(c: str, base: Path, ws: Path) -> tuple[bool, str]:
+def _python_args(c: str, base: Path, ws: Path, posix: bool = False) -> tuple[bool, str]:
     try:
-        toks = shlex.split(c, posix=False)
+        toks = shlex.split(c, posix=posix)
     except ValueError:
         return False, "virgolette non chiuse"
-    args = [t.strip("\"'") for t in toks[1:]]
+    args = toks[1:] if posix else [t.strip("\"'") for t in toks[1:]]
     if args in (["-V"], ["--version"]):
         return True, "versione di python"
     i = 0
@@ -81,7 +89,8 @@ def _python_args(c: str, base: Path, ws: Path) -> tuple[bool, str]:
     return False, "python senza script"
 
 
-def decide(agent: str, command: str, cwd: str, risk: dict | None, ws: Path) -> tuple[bool, str]:
+def decide(agent: str, command: str, cwd: str, risk: dict | None, ws: Path,
+           posix: bool = shell.POSIX) -> tuple[bool, str]:
     """(approvato, motivo) per una richiesta di approvazione, secondo la regola scritta in testa al file."""
     if (risk or {}).get("final") == "BLOCK":
         return False, "parere BLOCK dell'Amigdala"
@@ -90,11 +99,11 @@ def decide(agent: str, command: str, cwd: str, risk: dict | None, ws: Path) -> t
     c = (command or "").strip()
     ws = Path(ws)
     base = Path(cwd) if cwd else ws
-    m = CD_PYTHON.match(c) or CD_IF_PYTHON.match(c)
+    m = POSIX_CD.match(c) if posix else CD_PYTHON.match(c) or CD_IF_PYTHON.match(c)
     if m:
         base, c = base / (m.group(1) or m.group(2) or m.group(3)), m.group(4).strip()
-    if not ONE_PYTHON.match(c):
+    if not (POSIX_ONE if posix else ONE_PYTHON).match(c):
         return False, "non e' un solo comando python"
     if not inside(base, ws):
         return False, "cartella di lavoro fuori dal workspace"
-    return _python_args(c, base, ws)
+    return _python_args(c, base, ws, posix)

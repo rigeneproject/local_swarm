@@ -21,6 +21,8 @@ su questo PC; tu sei il Moderatore e segui e decidi dal browser.
 
 Poi apri http://127.0.0.1:8766 (solo da questo PC). In alternativa: doppio clic su `avvia_swarm.bat`.
 
+Per usare lo swarm su un altro PC (Windows, Linux o macOS) c'è un pacchetto pronto nella pagina delle [release](https://github.com/rigeneproject/local_swarm/releases): vedi «Release» più sotto.
+
 ## Uso
 
 - **Cervello / Chat**: la mappa delle aree e la chat di gruppo; dalla chat si parla anche con un solo agente (sola lettura).
@@ -155,15 +157,15 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma tests.test_pubblicazione
+.\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma tests.test_pubblicazione tests.test_portabile
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 474 test, senza modelli. Quelli del controllo di pubblicazione usano git su cartelle temporanee.
+I test usano `unittest` della libreria standard (niente pytest): 484 test, senza modelli. Quelli del controllo di pubblicazione usano git su cartelle temporanee.
 
 ## Sicurezza e risorse
 
 - Lettura: la cartella utente, esclusi `.ssh`, profili dei browser, `.env`, credenziali e la cartella `riferimento` dei piani. Scrittura: solo `workspace/`.
-- Il server ascolta solo su 127.0.0.1.
+- Il server ascolta solo su 127.0.0.1 e accetta collegamenti solo dalla propria pagina: un sito aperto nel browser non può comandare lo swarm.
 - Un solo modello grande in memoria alla volta; il cambio di modello costa alcune decine di secondi.
 - Guardie su RAM, disco e paging; timeout dei comandi con terminazione dell'intero albero di processi.
 - Lo swarm non modifica il proprio codice: le modifiche restano proposte, misurate e reversibili.
@@ -179,6 +181,7 @@ I test usano `unittest` della libreria standard (niente pytest): 474 test, senza
 | `memory/`, `sessions/`, `snapshots/`, `archive/` | stato, registri delle sessioni, istantanee, lavori archiviati |
 | `doc/` | documenti di ingegneria |
 | `monitor/`, `report/` | raccoglitore del monitoraggio e report periodici |
+| `release/`, `.github/` | avvio per altri PC, costruzione e prova del pacchetto, pubblicazione della release |
 | `pubblicazione/`, `.githooks/` | controllo di ciò che entra nel repository pubblico e ganci di git che lo chiamano |
 | `project_dot_agi/`, `SIK-CPM-01_v0.1/`, `Speace_Integration-Kernel_-SIK--main/`, `symbolic_math_lab-main/`, `tetha-speace-main/` | materiale di partenza e progetti collegati |
 
@@ -188,6 +191,20 @@ La cartella è pubblicata su https://github.com/rigeneproject/local_swarm (pubbl
 
 - Non entrano nel repository: `.venv/`, cache Python, file locali dell'app, file di credenziali (vedi `.gitignore`).
 - Per ricreare l'ambiente dopo un clone: `python -m venv .venv`, poi `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Servono anche Ollama in locale e i modelli indicati sopra.
+
+### Release
+
+Il pacchetto contiene solo il server, la pagina e l'avvio: niente sessioni, memoria, progetti o percorsi di questo PC. Approvazione automatica e autonomia sono spente. La guida per chi lo scarica è `release/LEGGIMI.md`.
+
+```powershell
+.\.venv\Scripts\python.exe release\costruisci.py
+```
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 release\prova.py
+```
+
+Il primo comando crea lo zip in `dist/`, il secondo lo prova da una cartella nuova con un servizio finto al posto di Ollama. Per pubblicare: aggiornare `release/VERSIONE` e `release/NOTE.md`, commit e invio, poi un'etichetta `vX.Y.Z` uguale alla versione. GitHub ripete la prova su Windows, Linux e macOS e pubblica solo se passa ovunque.
 
 ### Controllo di pubblicazione
 

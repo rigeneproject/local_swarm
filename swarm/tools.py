@@ -9,6 +9,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from core import shell
 from core.testgate import plain, plain_env
 
 MAX_OUT = 6000  # caratteri restituiti al modello per ogni risultato
@@ -47,7 +48,7 @@ TOOL_SPECS = [
             "glob": {"type": "string", "description": "es. *.py"}}, "required": ["pattern"]}}},
     {"type": "function", "function": {
         "name": "run_command",
-        "description": "Esegue un comando PowerShell (es. python script.py, pip install, pytest). "
+        "description": f"Esegue un comando con {shell.NAME} (es. python script.py, pip install, pytest). "
                        "Puo' richiedere l'approvazione del moderatore. Timeout limitato.",
         "parameters": {"type": "object", "properties": {
             "command": {"type": "string"},
@@ -117,7 +118,7 @@ class Tools:
         g = self.cfg["guard"]
         if size > g["max_file_write_mb"] * 1024 * 1024:
             raise ToolError(f"File troppo grande (> {g['max_file_write_mb']} MB)")
-        free = shutil.disk_usage(p.anchor).free / 1e9
+        free = shutil.disk_usage(self.workspace if self._under(p, [self.workspace]) else p.anchor).free / 1e9
         if free < g["min_free_disk_gb"]:
             raise ToolError(f"Spazio disco insufficiente ({free:.1f} GB liberi). Scrittura bloccata.")
 
@@ -224,7 +225,7 @@ class Tools:
     @staticmethod
     def _ps51(command: str) -> str:
         """PowerShell 5.1 non supporta `a && b`: diventa `a; if ($?) { b }` (fuori dalle virgolette)."""
-        if "&&" not in command or re.search(r"[\"'].*&&.*[\"']", command):
+        if shell.POSIX or "&&" not in command or re.search(r"[\"'].*&&.*[\"']", command):
             return command
         parts = [p.strip() for p in command.split("&&")]
         out = parts[-1]
@@ -244,17 +245,16 @@ class Tools:
         def _run():
             env = plain_env()          # niente colori: il modello leggerebbe le sequenze come testo
             proc = subprocess.Popen(
-                ["powershell", "-NoProfile", "-NonInteractive", "-Command",
-                 "[Console]::OutputEncoding=[Text.Encoding]::UTF8; " + command],
+                shell.argv(command),
                 cwd=wd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
                 text=True, encoding="utf-8", errors="replace", env=env,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                **shell.popen_kw())
             try:
                 out, err = proc.communicate(timeout=timeout)
                 return plain(f"exit code {proc.returncode}\n--- stdout ---\n{out}\n--- stderr ---\n{err}")
             except subprocess.TimeoutExpired:
                 # uccide l'intero albero di processi (powershell + figli)
-                subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+                shell.kill_tree(proc)
                 out, err = proc.communicate()
                 return plain(f"TIMEOUT dopo {timeout}s (processo terminato). Output parziale:\n{out}\n{err}")
 

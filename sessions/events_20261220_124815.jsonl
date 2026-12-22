@@ -2676,3 +2676,9 @@
 {"ev": "cpm_learn", "ts": 1797867588.623, "trace_id": "a86bb5a7aae7", "verified": true, "learned": [{"model": "qwen3-coder:30b", "area": "Esecutivo", "verified": true, "seconds": 18.2, "joules": 845.3}, {"model": "qwen3-coder:30b", "area": "Esecuzione", "verified": true, "seconds": 114.4, "joules": 5049.9}, {"model": "glm-4.7-flash:latest", "area": "Cervelletto", "verified": true, "seconds": 109.3, "joules": 4363.1}]}
 {"ev": "replay_record", "ts": 1797867588.675, "trace_id": "a86bb5a7aae7", "turns": 6, "verified": true}
 {"ev": "energia", "ts": 1797867593.688, "trace_id": "a86bb5a7aae7", "esito": "signal da Selezione", "talamo": "ESECUZIONE", "turni": 6, "seconds": 263.0, "gross_j": 13320.1, "base_w": 14.9, "base_before_w": 10.5, "base_after_w": 19.3, "net_j": 9401.3, "model_changes": 4, "swaps": 3, "swap_gross_j": 2663.1, "swap_net_j": 1885.9}
+{"ev": "genome", "ts": 1797930014.723, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "inter", "ts": 1797930607.639, "trace_id": null, "phase": "domanda", "area": "Intermediario", "chars": 28}
+{"ev": "model", "ts": 1797930607.703, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "inter", "ts": 1797930656.071, "trace_id": null, "phase": "risposta", "area": "Intermediario", "model": "qwen3-coder:30b", "inline": false, "seconds": 48.4, "tokens": 567, "tools": 1, "istruzioni": 0, "chars": 1322, "completed": true, "gross_j": 2237, "net_j": 2237}
+{"ev": "genome", "ts": 1797931304.859, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "auto_approve", "ts": 1797931331.595, "trace_id": null, "on": false, "why": "Moderatore"}

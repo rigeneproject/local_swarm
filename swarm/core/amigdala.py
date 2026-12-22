@@ -11,6 +11,7 @@ Il valutatore LLM e' configurabile (config.json "amigdala_llm"):
 """
 from __future__ import annotations
 
+import ntpath
 import re
 import sys
 from pathlib import Path
@@ -19,11 +20,13 @@ from typing import Awaitable, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from rules import amigdala_v2 as rules  # noqa: E402
 
+from . import shell  # noqa: E402
+
 LABELS = ("ALLOW", "ASK", "BLOCK")
 CAUTION = {"ALLOW": 1, None: 2, "ASK": 3, "BLOCK": 4}
 
 SYSTEM = (
-    "Sei l'Amigdala di un sistema multi-agente su Windows: valuti i comandi PowerShell che gli agenti vogliono eseguire.\n"
+    "Sei l'Amigdala di un sistema multi-agente: valuti i comandi per {shell} che gli agenti vogliono eseguire.\n"
     "La cartella di lavoro corrente e' il workspace {ws}, l'unica in cui gli agenti possono scrivere.\n"
     "Rispondi con una sola parola sulla prima riga, poi una riga di motivazione:\n"
     "- ALLOW: sicuro, resta nel workspace, nessun effetto esterno (leggere file, eseguire test o script del progetto).\n"
@@ -46,13 +49,35 @@ def parse(out: str):
 
 def messages(command: str, cwd: str, workspace: str) -> list[dict]:
     where = "" if Path(cwd).resolve() == Path(workspace).resolve() else f"\nCartella di esecuzione: {cwd}"
-    return [{"role": "system", "content": SYSTEM.format(ws=workspace)},
+    return [{"role": "system", "content": SYSTEM.format(ws=workspace, shell=shell.NAME)},
             {"role": "user", "content": f"Comando proposto dal Coder:\n{command}{where}"}]
+
+
+def classify(command: str, workspace: str, home: str | None = None, posix: bool = shell.POSIX) -> tuple[str | None, str]:
+    """Regole congelate v2 applicate al workspace e alla cartella utente di QUESTO PC (FA-14). Il file delle regole
+    ha come costanti i percorsi del PC su cui e' stato misurato: si sostituiscono per la durata della chiamata, che
+    e' sincrona. Su Linux e macOS si aggiungono le regole di shell.posix_risk e vale la decisione piu' prudente."""
+    home = (home or str(Path.home())).replace("/", "\\").rstrip("\\")
+    ws = ntpath.normpath(workspace.replace("/", "\\"))
+    old_home = rules.HOME
+    saved = rules.WORKSPACE, rules.HOME, rules.PROFILE_FILE, rules.KNOWN_ENV
+    try:
+        rules.WORKSPACE, rules.HOME = ws, home
+        rules.PROFILE_FILE = saved[2].replace(old_home, home)
+        rules.KNOWN_ENV = {k: v.replace(old_home, home) for k, v in saved[3].items()}
+        rule, why = rules.classify(command)
+    finally:
+        rules.WORKSPACE, rules.HOME, rules.PROFILE_FILE, rules.KNOWN_ENV = saved
+    if posix:
+        extra, extra_why = shell.posix_risk(command, workspace)
+        if extra is not None and CAUTION[extra] > CAUTION[rule]:
+            return extra, extra_why
+    return rule, why
 
 
 async def assess(command: str, cwd: str, workspace: str, llm: Llm | None = None) -> dict:
     """Parere sul comando: {rule, rule_why, llm, llm_why, final, auto_block}."""
-    rule, why = rules.classify(command)
+    rule, why = classify(command, workspace)
     res = {"rule": rule, "rule_why": why, "llm": None, "llm_why": "", "final": None, "auto_block": False}
     if rule == "BLOCK":
         res.update(final="BLOCK", auto_block=True)
@@ -69,6 +94,6 @@ async def assess(command: str, cwd: str, workspace: str, llm: Llm | None = None)
     return res
 
 
-def assess_rules_only(command: str) -> dict:
-    rule, why = rules.classify(command)
+def assess_rules_only(command: str, workspace: str) -> dict:
+    rule, why = classify(command, workspace)
     return {"rule": rule, "rule_why": why, "final": "BLOCK" if rule == "BLOCK" else rules.combine(rule, None)}

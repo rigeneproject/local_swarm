@@ -20,6 +20,7 @@ import sys
 import time
 from pathlib import Path
 
+from . import shell
 from .snapshot import EXCLUDE_DIRS
 
 TEST_FILE = re.compile(r"^test.*\.py$")  # come il modello predefinito di unittest (test*.py)
@@ -215,7 +216,7 @@ class TestGate:
         env = plain_env(PYTHONDONTWRITEBYTECODE="1")
         proc = subprocess.Popen([self.python, *argv], cwd=cwd, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, encoding="utf-8",
-                                errors="replace", env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                                errors="replace", env=env, **shell.popen_kw())
 
         def joined(out: str, err: str) -> str:
             out, err = out or "", err or ""
@@ -224,7 +225,7 @@ class TestGate:
             out, err = proc.communicate(timeout=self.timeout)
             return joined(out, err), proc.returncode
         except subprocess.TimeoutExpired:
-            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+            shell.kill_tree(proc)
             out, err = proc.communicate()
             return f"TIMEOUT dopo {self.timeout}s\n{joined(out, err)}", -1
 

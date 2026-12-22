@@ -1,5 +1,6 @@
 """Monitor risorse: RAM, swap, CPU, VRAM/GPU, disco."""
 import shutil
+from pathlib import Path
 
 import psutil
 
@@ -27,7 +28,7 @@ def energy_j() -> float | None:
         return None
 
 
-def snapshot(disk_path: str = "C:\\") -> dict:
+def snapshot(disk_path: str = str(Path(__file__).resolve().parent)) -> dict:
     vm = psutil.virtual_memory()
     sw = psutil.swap_memory()
     du = shutil.disk_usage(disk_path)

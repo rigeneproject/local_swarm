@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import platform
 import re
 import shutil
 import time
@@ -23,6 +24,7 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx
 import uvicorn
@@ -45,12 +47,14 @@ from core import brainview, projects
 from core import persist, proactive, stages
 from core import intermediary
 from core import approval
+from core import shell
 from core import genome
 from core import events as eventlog
 from core.snapshot import EXCLUDE_DIRS
 from tools import TOOL_SPECS, Tools
 
 BASE = Path(__file__).resolve().parent
+SYSTEM_NAME = {"Darwin": "macOS"}.get(platform.system(), platform.system()) + " " + platform.release()
 CFG_PATH = BASE / "config.json"
 BRAIN_PATH = BASE / "brain.json"
 SESS_DIR = BASE.parent / "sessions"
@@ -925,12 +929,12 @@ Fai parte di un team di agenti AI ({names}) che lavora su questo PC. Il Moderato
 Workspace (cartella di default, i percorsi relativi partono da qui): {c['workspace']}
 Puoi LEGGERE in: {'; '.join(c['read_roots'])}
 Puoi SCRIVERE solo in: {'; '.join(c['write_roots'])}
-Sistema: Windows 11, shell PowerShell, Python disponibile come `python`. Data: {datetime.now():%Y-%m-%d}.
+Sistema: {SYSTEM_NAME}, comandi con {shell.NAME}, Python disponibile come `python`. Data: {datetime.now():%Y-%m-%d}.
 
 Regole:
 - I tuoi strumenti sono: {', '.join(tools)}. Usali davvero; non limitarti a mostrare codice in chat.
 - write_file crea da solo le cartelle mancanti: non usare mkdir. Usa run_command solo per eseguire/testare codice.
-- run_command usa Windows PowerShell 5.1: NON esiste `&&` (usa `;`). Ogni comando parte da zero: `cd` non resta attivo tra due chiamate, quindi usa il parametro cwd (es. cwd="todo_cli").
+- run_command usa {shell.NAME}{'' if shell.POSIX else ': NON esiste `&&` (usa `;`)'}. Ogni comando parte da zero: `cd` non resta attivo tra due chiamate, quindi usa il parametro cwd (es. cwd="todo_cli").
 - Rispondi in chat in testo semplice/markdown, mai in JSON.
 - In chat scrivi messaggi brevi, in italiano. Non incollare in chat file interi gia' salvati su disco.
 - Per terminare il tuo turno rispondi SENZA chiamare strumenti: il messaggio passa a {nxt}.
@@ -1008,7 +1012,7 @@ Regole:
 
 In questo momento NON sei nel flusso di lavoro del team: il Moderatore umano ti scrive in una chat diretta, a tu per tu.
 Workspace (cartella condivisa dei progetti; i percorsi relativi partono da qui): {c['workspace']}
-Sistema: Windows 11. Data: {datetime.now():%Y-%m-%d}.
+Sistema: {SYSTEM_NAME}. Data: {datetime.now():%Y-%m-%d}.
 
 Regole della chat diretta:
 - Rispondi tu al Moderatore, in italiano, in modo breve e concreto. Il tuo messaggio non passa a nessun collega.
@@ -2294,8 +2298,30 @@ def public_cfg(cfg: dict) -> dict:
     return {k: v for k, v in cfg.items() if not k.startswith("_")}
 
 
+LOCAL_HOSTS = ("127.0.0.1", "localhost")
+
+
+def local_origin(origin: str | None, host: str | None) -> bool:
+    """FA-14: la pagina che si collega e' quella di questo server? Un browser lascia che qualunque sito apra una
+    connessione verso 127.0.0.1: senza controllo potrebbe approvare comandi e cambiare le impostazioni. Il browser
+    dichiara sempre l'origine; un programma locale senza browser non la manda e passa."""
+    try:
+        h = urlsplit("//" + (host or ""))
+        if h.hostname not in LOCAL_HOSTS:       # nome che punta a 127.0.0.1 (DNS rebinding)
+            return False
+        if origin is None:
+            return True
+        o = urlsplit(origin)
+        return o.scheme == "http" and o.hostname in LOCAL_HOSTS and (o.port or 80) == (h.port or 80)
+    except ValueError:
+        return False
+
+
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket):
+    if not local_origin(ws.headers.get("origin"), ws.headers.get("host")):
+        await ws.close(code=1008)
+        return
     await ws.accept()
     s = swarm
     s.clients.add(ws)

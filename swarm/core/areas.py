@@ -141,7 +141,7 @@ def _omeostasi(brain, area: dict):
         s = await stats_fn()
         text = (f"{did}Omeostasi: RAM libera {s.get('ram_free_gb')} / {s.get('ram_total_gb')} GB, "
                 f"VRAM {s.get('vram_used_gb', '?')} / {s.get('vram_total_gb', '?')} GB, "
-                f"disco C: libero {s.get('disk_free_gb')} GB, file di paging {s.get('swap_pct')}%, "
+                f"disco libero {s.get('disk_free_gb')} GB, file di paging {s.get('swap_pct')}%, "
                 f"modello caricato: {s.get('loaded_model') or 'nessuno'}.")
         brain.bus.publish(envelope.reply(env, area["name"], "Moderatore", "result", text))
     return handle

@@ -26,3 +26,6 @@ credentials*
 report/dati/*.txt
 Thumbs.db
 desktop.ini
+
+# Pacchetti della release: si costruiscono con release/costruisci.py
+dist/
