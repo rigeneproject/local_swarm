@@ -27,6 +27,7 @@ jobs:
             swarm
             release
             tests
+            .github
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
@@ -60,10 +61,12 @@ jobs:
             dist/*.zip
             dist/*.sha256
             dist/compose.yml
+            .github/pubblica_immagine.sh
             release/prova.py
             release/prova_docker.py
             release/NOTE.md
           if-no-files-found: error
+          include-hidden-files: true
   prova:
     needs: pacchetto
     strategy:
@@ -106,20 +109,36 @@ jobs:
           unzip -q dist/swarm-cerebrale-*.zip -d pacchetto
           cd pacchetto/swarm-cerebrale-*
           image=$(grep -o 'ghcr.io/[^ ]*' compose.yml)
-          docker build -q -f docker/Dockerfile -t "$image" .
+          docker build -q --provenance=false --sbom=false -f docker/Dockerfile -t "$image" .
           pip install -q websockets==17.4
           python "$GITHUB_WORKSPACE/release/prova_docker.py" .
           docker save "$image" | gzip > "$GITHUB_WORKSPACE/immagine-${{ matrix.arch }}.tar.gz"
       - uses: actions/upload-artifact@v7
-        if: needs.pacchetto.outputs.pubblica == 'true'
         with:
           name: immagine-${{ matrix.arch }}
           path: immagine-${{ matrix.arch }}.tar.gz
           retention-days: 1
+  # Lo stesso caricamento della pubblicazione, contro un registro vuoto dentro la macchina di prova
+  registro:
+    needs: [pacchetto, immagine]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      registry:
+        image: registry:2
+        ports: ["5000:5000"]
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*"
+          merge-multiple: true
+      - env:
+          V: ${{ needs.pacchetto.outputs.versione }}
+        run: bash .github/pubblica_immagine.sh "ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale:$V" localhost:5000/swarm-cerebrale "$V"
   pubblica:
     # always(): decide il primo passo, che guarda l'esito di ogni prova
     if: always() && needs.pacchetto.outputs.pubblica == 'true'
-    needs: [pacchetto, prova, immagine]
+    needs: [pacchetto, prova, immagine, registro]
     env:
       VERSIONE: ${{ needs.pacchetto.outputs.versione }}
     runs-on: ubuntu-latest
@@ -142,6 +161,7 @@ jobs:
           cat ora.tsv
           test "$(grep -c '^prova (' ora.tsv)" -eq 6
           test "$(grep -c '^immagine (' ora.tsv)" -eq 2
+          grep -q '^registro' ora.tsv
           sha=$(gh api "$R/commits/v$VERSIONE" --jq .sha)
           : > prima.tsv
           for run in $(gh api "$R/actions/workflows/release.yml/runs?head_sha=$sha&per_page=20" --jq '.workflow_runs[].id'); do
@@ -160,22 +180,17 @@ jobs:
         with:
           pattern: immagine-*
           merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: pacchetto
       - name: Immagine su ghcr.io
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          image="ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale:$VERSIONE"
-          for arch in amd64 arm64; do
-            gunzip -c "immagine-$arch.tar.gz" | docker load
-            docker tag "$image" "$image-$arch"
-            docker push -q "$image-$arch"
-          done
-          docker buildx imagetools create -t "$image" -t "${image%:*}:latest" "$image-amd64" "$image-arm64"
+          nome="ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale"
+          bash .github/pubblica_immagine.sh "$nome:$VERSIONE" "$nome" "$VERSIONE"
           docker logout ghcr.io
-      - uses: actions/download-artifact@v8
-        with:
-          name: pacchetto
       - env:
           GH_TOKEN: ${{ github.token }}
         run: >
