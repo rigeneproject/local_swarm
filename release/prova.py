@@ -68,20 +68,22 @@ from pathlib import Path
 from core import amigdala, approval, shell
 from tools import Tools
 cfg = json.loads(Path("swarm/config.json").read_text(encoding="utf-8"))
-cfg["command_timeout_s"] = 3
+cfg["command_timeout_s"] = 60      # il primo avvio di PowerShell puo' essere lento
 ws = cfg["workspace"]
 async def approve(agent, command, cwd):
     return approval.decide(agent, command, cwd, await amigdala.assess(command, cwd, ws), Path(ws))
 t = Tools(cfg, approve)
 run = lambda c, cwd=".": asyncio.run(t.call("Coder", "run_command", {"command": c, "cwd": cwd}))
 Path(ws, "sotto").mkdir(exist_ok=True)
-Path(ws, "sotto", "attesa.py").write_text("import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', \"import time; time.sleep(6); open('sopravvissuto', 'w')\"])\ntime.sleep(60)\n")
+Path(ws, "sotto", "attesa.py").write_text("import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', \"import time; time.sleep(10); open('sopravvissuto', 'w')"])\nprint('partito', flush=True)\ntime.sleep(60)\n")
 Path(ws, "sotto", "chi.py").write_text("import sys; print('PY', sys.executable)")
 r = run("cd sotto && python chi.py")
 assert "exit code 0" in r and str(Path(".venv").resolve()).lower() in r.lower(), r
+cfg["command_timeout_s"] = 8
 t0 = time.time(); r = run("python attesa.py", "sotto")
-assert "TIMEOUT" in r and time.time() - t0 < 15, r
-time.sleep(5)
+assert "TIMEOUT" in r and "partito" in r and time.time() - t0 < 30, r
+time.sleep(11)
+cfg["command_timeout_s"] = 60
 assert not Path(ws, "sotto", "sopravvissuto").exists(), "processo figlio rimasto vivo"
 for c in ("python ../fuori.py", "python -c \"print(1)\"", "echo ciao > ../x.txt", "rm -rf ~/x"):
     assert "RIFIUTATO" in run(c), c
