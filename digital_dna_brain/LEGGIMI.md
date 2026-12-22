@@ -9,7 +9,7 @@ Progetto sperimentale avviato il 22/12/2026. Due scopi:
 
 - Il progetto è studiato e scritto da Claude con il Moderatore.
 - Lo swarm può **leggere** questa cartella e non può modificarla: è fuori dalla cartella di lavoro `workspace/`, l'unica in cui i suoi strumenti scrivono.
-- Le domande per lo swarm stanno in `domande/`; le sue risposte arrivano in `workspace/` e vengono valutate prima di entrare qui.
+- Le domande per lo swarm stanno in `domande/`; le risposte, copiate da Claude, restano accanto alla domanda con costo e valutazione.
 
 ## Stato dell'arte (verificato sul web il 22/12/2026)
 
@@ -33,7 +33,7 @@ Fonti:
 
 ## Fattibilità su questo PC (32 GB di RAM, RTX 5070 con 12 GB)
 
-- Fattibile: una rete di regolazione genica di decine o centinaia di geni (equazioni differenziali o simulazione stocastica), un cervello da poche decine a qualche migliaio di neuroni a soglia o di tipo Hodgkin-Huxley, un corpo 2D e un ambiente semplice, con grafica in tempo reale. Bastano Python e NumPy; la GPU non serve fino a decine di migliaia di neuroni.
+- Fattibile: una rete di regolazione genica di decine o centinaia di geni (equazioni differenziali o simulazione stocastica), un cervello da poche decine a qualche migliaio di neuroni a soglia o di tipo Hodgkin-Huxley, un corpo 2D e un ambiente semplice, con grafica in tempo reale. Oggi basta Python senza librerie, NumPy servirà solo con molti più neuroni; la GPU non serve fino a decine di migliaia di neuroni.
 - Non fattibile: il dettaglio molecolare della cellula minima (richiede un supercomputer) e la chimica reale del DNA.
 - Foglio di calcolo: adatto a mostrare le formule di un gene o di un neurone passo per passo; per l'organismo intero e la grafica serve Python.
 
@@ -44,6 +44,14 @@ Fonti:
 - Lo swarm si consulta solo per problemi o idee su aspetti limitati.
 
 Obiettivo, modello, livelli, task, criteri e risultati sono in [DOCUMENTO.md](DOCUMENTO.md).
+
+## Genomi
+
+| File | Che cos'è |
+|---|---|
+| `genomi/l1.json` | Primo organismo, 8 geni |
+| `genomi/l1_1.json` | Come L1, marca epigenetica costante a 0,6 |
+| `genomi/l1_2.json` | Senza FRENO, 7 geni, marca costante a 0,4: è la base per L2 |
 
 ## Comandi
 
@@ -56,6 +64,16 @@ Dalla cartella `digital_dna_brain`, senza librerie da installare:
 ```powershell
 ..\.venv\Scripts\python.exe -X utf8 esperimento.py calibra
 ```
+
+```powershell
+..\.venv\Scripts\python.exe -X utf8 esperimento_l1_1.py calibra
+```
+
+```powershell
+..\.venv\Scripts\python.exe -X utf8 esperimento_db07.py prova
+```
+
+La prova DB-07 dura circa 5 minuti e usa quasi tutto il processore. Le prove si rifiutano di partire se il codice è cambiato: L1 si ripete dal commit `b7e5717`, L1.1 dal commit `57ea3f5`.
 
 ```powershell
 ..\.venv\Scripts\python.exe -X utf8 vista\genera.py

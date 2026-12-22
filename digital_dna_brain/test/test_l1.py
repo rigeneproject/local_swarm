@@ -212,6 +212,12 @@ class Db07(unittest.TestCase):
         b = organismo.vivi(e.genoma({}), 4, durata=60, spenti=["FRENO"])
         self.assertEqual((a["vita"], a["pasti"], a["cammino"]), (b["vita"], b["pasti"], b["cammino"]))
 
+    def test_genoma_l1_2_e_quello_provato(self):
+        import esperimento_db07 as e
+        g = dna.carica(QUI / "genomi" / "l1_2.json")
+        self.assertEqual(g["geni"], e.genoma(epi=0.4)["geni"])
+        self.assertEqual(g["sviluppo"], e.L11["sviluppo"])
+
     def test_la_marca_segue_l_odore(self):
         import esperimento_db07 as e
         n = dna.Nucleo(e.genoma(epi=e.odore(0.1, 1.0, 2)))

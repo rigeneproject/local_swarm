@@ -109,7 +109,7 @@ function disegna() {
   const q = v.quadri[k]; mondo(q); cervello(q); storia();
   q.g.forEach((e, j) => { $('e' + j).style.width = 100 * e + '%'; $('n' + j).textContent = e.toFixed(2).replace('.', ','); const m = $('m' + j); if (m) m.style.left = `calc(${100 * q.m[j]}% - 2px)`; });
   $('tempo').value = k;
-  $('stato').textContent = `${Math.round(q.t)} s · pasti ${q.p} · energia ${Math.round(100 * q.e)}%` + (k === v.quadri.length - 1 ? (v.morto ? ' · morto' : ' · fine') : '');
+  $('stato').textContent = `${Math.round(q.t)} s · pasti ${q.p} · energia ${Math.round(100 * q.e)}%` + (v.ricca ? (q.c.length === v.ricca ? ' · abbondanza' : ' · carestia') : '') + (k === v.quadri.length - 1 ? (v.morto ? ' · morto' : ' · fine') : '');
 }
 $('quale').onchange = e => scegli(+e.target.value);
 $('via').onclick = () => { if (!corre && k >= v.quadri.length - 1) k = 0; corre = !corre; $('via').textContent = corre ? 'Pausa' : 'Riprendi'; };

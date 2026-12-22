@@ -1,0 +1,14 @@
+{
+  "nome": "L1.2",
+  "nota": "Base per L2. FRENO tolto e marca di FAME costante a 0.4: la prova DB-07 non ha dimostrato un vantaggio ne' del freno ne' dell'odore come segnale epigenetico. 'regola' = peso degli altri geni, 'segnali' = peso di cio' che arriva da cervello e corpo.",
+  "geni": {
+    "ARC":   {"ruolo": "avvia lo sviluppo",                        "tipo": "sviluppo", "base": 3.0,  "tau": 2.0, "regola": {},           "segnali": {}},
+    "SENS":  {"ruolo": "numero di neuroni sensoriali per lato",    "tipo": "sviluppo", "base": -3.0, "tau": 2.0, "regola": {"ARC": 6.5}, "segnali": {}},
+    "MOTO":  {"ruolo": "numero di neuroni motori per lato",        "tipo": "sviluppo", "base": -3.0, "tau": 2.0, "regola": {"ARC": 6.5}, "segnali": {}},
+    "CROCE": {"ruolo": "quota di fibre che attraversano il corpo", "tipo": "sviluppo", "base": -3.0, "tau": 2.0, "regola": {"ARC": 6.5}, "segnali": {}},
+    "SINA":  {"ruolo": "forza delle sinapsi",                      "tipo": "funzione", "base": -2.0, "tau": 5.0, "regola": {"ARC": 4.0}, "segnali": {"attivita": -2.5}},
+    "FAME":  {"ruolo": "spinta a muoversi quando manca energia",   "tipo": "funzione", "base": -2.5, "tau": 5.0, "regola": {"ARC": 1.5}, "segnali": {"fame": 4.0}, "epi": {"segnale": "fame", "minimo": 0.4, "tau": 60.0, "guadagno": 0}},
+    "PLAST": {"ruolo": "velocita' di apprendimento",               "tipo": "funzione", "base": -3.0, "tau": 5.0, "regola": {"ARC": 1.0}, "segnali": {"attivita": 5.0}}
+  },
+  "sviluppo": {"durata": 20.0, "sensoriali_max": 2, "motori_max": 2}
+}

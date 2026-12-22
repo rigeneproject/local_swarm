@@ -37,7 +37,7 @@ accende o spegne i geni
 | SINA | Forza delle sinapsi; cala se l’attività è alta | Vita |
 | FAME | Spinta a muoversi quando manca energia; porta la marca epigenetica | Vita |
 | PLAST | Velocità di apprendimento; sale con l’attività | Vita |
-| FRENO | Riduce la spinta dopo un pasto | Vita |
+| FRENO | Riduce la spinta dopo un pasto; tolto in L1.2 (DB-07) | Vita |
 
 ### Equazioni
 
@@ -47,7 +47,7 @@ Espressione di un gene i, con accessibilità epigenetica m, geni regolatori x e 
 \tau_i \frac{dx_i}{dt} = m_i \, \sigma\!\left(b_i + \sum_j W_{ij} x_j + \sum_k S_{ik} s_k\right) - x_i
 ```
 
-Marca epigenetica, lenta e reversibile:
+Marca epigenetica di L1, lenta e reversibile. In L1.2 è costante a 0,4:
 
 ```latex
 \tau_m \frac{dm_i}{dt} = m_{min} + (1 - m_{min})\, s_{fame} - m_i
@@ -60,6 +60,8 @@ Neurone a soglia: scarica quando il potenziale v raggiunge 1, poi torna a 0.
 ```
 
 Apprendimento: a ogni pasto si rinforzano le sinapsi i cui due neuroni erano attivi insieme, in proporzione a PLAST. Il rinforzo svanisce in circa 120 secondi.
+
+Spinta a muoversi, uguale per tutti i neuroni motori: 0,70 + 1,2 · FAME − 0,8 · FRENO. La parte fissa resta anche con FAME spento.
 
 ## Crescita graduale
 
@@ -83,8 +85,8 @@ Si aggiunge un solo tipo di complessità per livello. I numeri di geni e neuroni
 | DB-04 | Vista grafica di L1 | DNA, neuroni e organismo nella stessa pagina, senza errori | Fatto |
 | DB-05 | Ambiente L1.1: movimento più costoso, periodi di abbondanza e carestia | Nessun valore fisso del gene FAME vince in tutti i periodi | Fatto |
 | DB-06 | Verificare se la memoria epigenetica serve in L1.1 | Batte ogni marca fissa su semi riservati, oppure viene tolta | Fatto |
-| DB-07 | Correggere o togliere il gene FRENO | Effetto positivo misurato in L1.1, oppure gene rimosso | Da fare |
-| DB-08 | Prima revisione periodica | Codice, documento e risultati riletti insieme; incoerenze corrette e registrate | Da fare |
+| DB-07 | Correggere o togliere il gene FRENO | Effetto positivo misurato in L1.1, oppure gene rimosso | Fatto |
+| DB-08 | Prima revisione periodica | Codice, documento e risultati riletti insieme; incoerenze corrette e registrate | Fatto |
 | DB-09 | Livello L2 | Criterio di L2 superato; parte solo dopo DB-05, DB-06, DB-07 e DB-08 | Da fare |
 | DB-10 | Livelli L3, L4 e L5 | Un documento di ipotesi per ogni livello | Da fare |
 
@@ -98,6 +100,7 @@ Si aggiunge un solo tipo di complessità per livello. I numeri di geni e neuroni
 4. Un’ipotesi è confermata se p, corretto con Holm, è sotto 0,05 e l’effetto è almeno il 10%.
 5. Per ogni gene regolato serve un controllo con il gene fisso allo stesso livello medio. Senza questo controllo non si distingue la regolazione dal livello.
 6. Un’analisi fatta dopo aver visto i dati è esplorativa: indica, non dimostra.
+7. Il vantaggio visto in taratura non si riporta come risultato: scegliere il migliore tra molti candidati premia anche il caso.
 
 ### Debug e correzione periodica
 
@@ -118,7 +121,7 @@ Si aggiunge un solo tipo di complessità per livello. I numeri di geni e neuroni
 Serve solo Python, senza librerie. Dalla cartella `digital_dna_brain`:
 
 - `test/test_l1.py`: i test
-- `esperimento.py calibra`, `prova`, `esplora`, `marca`: gli esperimenti di L1. Quelli di L1.1 sono in esperimento\_l1\_1.py. La prova di L1 si ripete solo dal commit b7e5717, perché il codice è cambiato
+- `esperimento.py calibra`, `prova`, `esplora`, `marca`: gli esperimenti di L1. Quelli di L1.1 sono in esperimento\_l1\_1.py, quelli di DB-07 in esperimento\_db07.py. Il codice è cambiato: la prova di L1 si ripete dal commit b7e5717, quella di L1.1 dal commit 57ea3f5
 - `vista/genera.py`: la pagina `vista/organismo_l1.html`
 
 ## Risultati del livello L1
@@ -133,7 +136,7 @@ La prova usa 60 vite per condizione, fino a 300 secondi simulati. L’ambiente r
 | --- | --- | --- | --- | --- | --- |
 | H1 | CROCE serve (ricco) | +18,9 pasti su 19,0 (17,3–20,6) | 0,0007 | Confermata | Solida |
 | H2 | SENS serve (ricco) | +18,2 pasti su 19,0 (16,5–19,9) | 0,0007 | Confermata | Solida |
-| H3 | FAME allunga la vita (scarso) | +125 s su 215 (101–148) | 0,0007 | Confermata | Solida |
+| H3 | FAME allunga la vita (scarso) | +125 s su 215 (101–148) | 0,0007 | Confermata | Solida; ripetuta in DB-08 dopo una correzione del codice |
 | H4 | Geni dinamici meglio di geni fissi (scarso) | +2,5 pasti su 7,6 (0,8–4,2) | 0,020 | Confermata | Dubbia |
 | H5 | La marca epigenetica aiuta (scarso) | +1,7 pasti su 7,6 (0,2–3,2) | 0,038 | Confermata | Vale il livello, non la memoria |
 | H6 | PLAST aumenta i pasti (ricco) | +2,6 pasti su 19,0 (0,9–4,1) | 0,012 | Confermata | Manca il controllo sul livello |
@@ -176,9 +179,41 @@ Il guadagno possibile esiste, ma la memoria ne recupera circa un ottavo, e anche
 
 Il risultato vale per queste marche e questo mondo. Non dice che l’epigenoma sia inutile in generale.
 
+## FRENO e odore: chiusura di L1 (DB-07)
+
+Né il gene FRENO né una marca guidata dall’odore allungano la vita. Escono entrambi. La base per L2 è L1.2: 7 geni, 8 neuroni, marca costante a 0,4.
+
+La prova usa 800 vite nuove per condizione nel mondo con stagioni. L’odore apre la marca di FAME, che segue l’odore medio degli ultimi 15 secondi circa. Le regole di decisione erano pubblicate prima.
+
+| Ipotesi | Confronto | Differenza di vita (IC 95%) | p Holm | Esito |
+| --- | --- | --- | --- | --- |
+| F1 | FRENO contro la migliore marca costante senza FRENO | +0,2 s su 160 (−9,8–9,9) | 1 | Non dimostrata |
+| F2 | FRENO contro FRENO costante allo stesso livello medio | −2,7 s su 160 (−13,0–7,4) | 1 | Non dimostrata |
+| O1 | Odore contro la migliore marca costante | −0,7 s su 159 (−10,5–9,4) | 1 | Non dimostrata |
+| O2 | Odore lento (15 s) contro odore immediato (1 s) | +0,6 s su 159 (−9,3–10,4) | 1 | Non dimostrata |
+| O3 | FRENO e odore contro il solo FRENO | +4,2 s su 164 (−5,7–14,5) | 1 | Non dimostrata |
+
+In taratura FRENO sembrava valere 49 secondi in più, con 100 vite per condizione. Con 800 vite nuove il vantaggio sullo stesso confronto è di 4 secondi. La scelta del migliore tra molti candidati aveva premiato il caso.
+
+Le marche costanti da 0 a 0,6 danno vite simili, da 154 a 160 secondi: il valore 0,4 è una scelta comoda, non un ottimo dimostrato.
+
+## Prima revisione periodica (DB-08)
+
+La revisione ha trovato cinque difetti. Nessuno cambia le decisioni già prese.
+
+| Difetto | Effetto | Correzione |
+| --- | --- | --- |
+| Spegnere FAME toglieva anche la spinta fissa di base | H3 confondeva due effetti | Salto eliminato; H3 rifatta: +118 s su 220 (110–127), confermata |
+| DB-05 misurato con 4 cibi, ma il mondo ne usa 6 | La prova dell’ambiente non riguardava l’ambiente usato | Rifatta: con 6 cibi conviene la marca 1 (+78 s su 216), con 1 cibo la marca 0 (+18 s su 85); entrambe confermate |
+| L’impronta non copriva il genoma L1.1 e gli script di prova | Una modifica a questi file sarebbe passata inosservata | Ora li copre; i file di DB-06 non sono cambiati tra ipotesi e prova |
+| La taratura sceglieva il migliore con troppe poche vite | Vantaggi apparenti, poi spariti | Nuovo criterio operativo 7 |
+| Guida e documento non allineati al codice | Comandi mancanti, regole diverse sulle domande allo swarm | Allineati |
+
+Le correzioni H3 e DB-05 erano nella stessa prova pubblicata di DB-07, con 400 vite per condizione e p Holm 0,002.
+
 ## Problemi aperti
 
-- Il mondo L1.1 premia la regolazione, ma nessun segnale interno la guida ancora abbastanza bene. Candidato: l’odore medio recente.
+- Conoscere la stagione allunga la vita (M1), ma né i pasti né l’odore bastano a guidare la marca. In L1.1 non si cercano altri segnali; il tema si riapre con l’area di memoria (L4).
 - PLAST non è ancora stato confrontato con sinapsi fisse più forti: potrebbe valere solo la forza, non l’apprendimento.
 - Lo swarm non ha strumenti per scrivere in questa cartella. Un comando Python approvato potrebbe però scrivere fuori dalla sua cartella di lavoro.
 
@@ -186,6 +221,7 @@ Il risultato vale per queste marche e questo mondo. Non dice che l’epigenoma s
 
 | Data | ID | Evento | Dettaglio |
 | --- | --- | --- | --- |
+| 2026-12-22 | B-05 | DB-07 e prima revisione DB-08 | Ipotesi pubblicate nel commit 11f4771 prima della prova. FRENO tolto, odore non adottato, base per L2 in genomi/l1\_2.json. Cinque difetti corretti; H3 e DB-05 rifatti e confermati. 31 test verdi. La vista mostra anche L1.2 con le stagioni. Swarm non consultato |
 | 2026-12-22 | B-04 | L1.1: DB-05 e DB-06 | Ambiente con stagioni e movimento costoso. Ipotesi pubblicate nel commit 57ea3f5 prima della prova. Memoria epigenetica non dimostrata: marca resa costante in genomi/l1\_1.json. Un primo mondo (4 cibi e 1) è stato scartato perché troppo duro; aggiunto l’oracolo per misurare il guadagno possibile. 25 test verdi; le vite di L1 si riproducono identiche. Swarm non consultato |
 | 2026-12-22 | B-03 | Domanda D-01 allo swarm | Architetto, 32 s, 326 token. Utile l’idea dei periodi di abbondanza e carestia; da combinare con un movimento più costoso. Scartata l’idea di ricordare i luoghi: la marca della fame non contiene posizioni. Previsioni troppo vaghe per essere smentite |
 | 2026-12-22 | B-02 | Prova L1 e controlli | 7 ipotesi su 7 confermate dal criterio, 3 ridimensionate dai controlli. Difetto del disegno: livello medio preso da due ambienti insieme. Corretto nei controlli e nel criterio operativo 5 |
