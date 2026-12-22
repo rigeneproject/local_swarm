@@ -1,0 +1,18 @@
+{
+  "scritte_il": "2026-12-22, dopo la taratura sui semi 0-23 e prima di usare i semi riservati",
+  "codice": "2cbaca678c8156bf732c7b4d2e045b2de44432a70a4caec84bfeed45e847fd28",
+  "semi": [1000, 1060],
+  "soglia_p": 0.05,
+  "effetto_minimo": 0.10,
+  "criterio": "confermata se p (inversione dei segni, due code, corretto con Holm su tutte le ipotesi) < soglia_p e differenza media >= effetto_minimo x media della condizione 'maggiore'",
+  "espr_media": {"SINA": 0.788, "FAME": 0.3432, "PLAST": 0.2514, "FRENO": 0.1632},
+  "ipotesi": [
+    {"id": "H1", "tesi": "Le fibre crociate volute dal gene CROCE servono a trovare il cibo", "ambiente": "ricco", "misura": "pasti", "maggiore": "intatto", "minore": "senza CROCE"},
+    {"id": "H2", "tesi": "I neuroni sensoriali voluti dal gene SENS servono a trovare il cibo", "ambiente": "ricco", "misura": "pasti", "maggiore": "intatto", "minore": "senza SENS"},
+    {"id": "H3", "tesi": "Il gene FAME allunga la vita quando il cibo e' scarso", "ambiente": "scarso", "misura": "vita", "maggiore": "intatto", "minore": "senza FAME"},
+    {"id": "H4", "tesi": "La dinamica dei geni durante la vita vale piu' di geni fissi allo stesso livello medio", "ambiente": "scarso", "misura": "pasti", "maggiore": "intatto", "minore": "geni fissi alla media"},
+    {"id": "H5", "tesi": "La marca epigenetica della fame aiuta quando il cibo e' scarso (la taratura non lo suggerisce)", "ambiente": "scarso", "misura": "pasti", "maggiore": "intatto", "minore": "epigenoma fermo"},
+    {"id": "H6", "tesi": "L'apprendimento legato al gene PLAST aumenta i pasti", "ambiente": "ricco", "misura": "pasti", "maggiore": "intatto", "minore": "senza PLAST"},
+    {"id": "H7", "tesi": "Il gene FRENO, cosi' com'e', e' dannoso", "ambiente": "scarso", "misura": "pasti", "maggiore": "senza FRENO", "minore": "intatto"}
+  ]
+}

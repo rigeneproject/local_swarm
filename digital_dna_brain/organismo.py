@@ -24,9 +24,9 @@ OGNI_GENI = 20      # passi del cervello per passo dei geni (100 ms)
 
 
 class Mondo:
-    def __init__(self, seme):
+    def __init__(self, seme, cibi=CIBI):
         self.rng = random.Random(f"mondo-{seme}")
-        self.cibi = [self.nuovo() for _ in range(CIBI)]
+        self.cibi = [self.nuovo() for _ in range(cibi)]
 
     def nuovo(self):
         return [self.rng.uniform(5, LATO - 5), self.rng.uniform(5, LATO - 5)]
@@ -35,13 +35,24 @@ class Mondo:
         return min(1.0, sum(math.exp(-math.hypot(cx - x, cy - y) / PORTATA) for cx, cy in self.cibi))
 
 
-def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliati=False, traccia=False):
-    """Una vita intera. Restituisce le misure e, se chiesto, la traccia per la vista."""
+def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliati=False, espr_fissa=None,
+         cibi=CIBI, traccia=False):
+    """Una vita intera. Restituisce le misure e, se chiesto, la traccia per la vista.
+
+    segnali_tagliati: dopo lo sviluppo i geni non ricevono piu' nulla da cervello e corpo.
+    espr_fissa: valori costanti per i geni di funzione (controllo: stesso livello, nessuna dinamica).
+    """
     rng = random.Random(f"corpo-{seme}")
-    mondo = Mondo(seme)
+    mondo = Mondo(seme, cibi)
     nucleo = Nucleo(genoma, spenti, epi_fermo)
     nucleo.sviluppa(genoma["sviluppo"]["durata"])
     cerv = Cervello(nucleo.espr, genoma["sviluppo"], rng)
+    if espr_fissa:
+        if any(genoma["geni"][n]["tipo"] != "funzione" for n in espr_fissa):
+            raise ValueError("espr_fissa vale solo per i geni di funzione")
+        nucleo.espr.update(espr_fissa)
+        segnali_tagliati = True
+    somma, letture = {n: 0.0 for n in nucleo.espr}, 0
     x = y = LATO / 2
     ang = rng.uniform(-math.pi, math.pi)
     energia, pasti, cammino, sazio = 0.7, 0, 0.0, 0.0
@@ -81,6 +92,9 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
             sazio *= 1.0 - dt / 5.0
             if not segnali_tagliati:
                 nucleo.passo(dt, {"fame": 1.0 - energia, "attivita": cerv.attivita, "pasto": sazio})
+            letture += 1
+            for n, v in nucleo.espr.items():
+                somma[n] += v
             cerv.dimentica(dt)
             cerv.controlla()
             if not (math.isfinite(x + y + ang) and 0.0 <= energia <= 1.0):
@@ -98,6 +112,7 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
     esito = {"seme": seme, "pasti": pasti, "vita": round(fine, 2), "cammino": round(cammino, 1),
              "energia": round(energia, 3), "neuroni": cerv.n, "sinapsi": len(cerv.sinapsi),
              "attivita": round(cerv.attivita, 4), "espr": {n: round(v, 3) for n, v in nucleo.espr.items()},
+             "espr_media": {n: round(v / max(1, letture), 4) for n, v in somma.items()},
              "acc": {n: round(v, 3) for n, v in nucleo.acc.items()}}
     if traccia:
         esito["traccia"] = {"quadri": quadri, "geni": list(nucleo.espr), "neuroni": cerv.neuroni,
