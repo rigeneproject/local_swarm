@@ -100,6 +100,21 @@ class TestPackage(unittest.TestCase):
             if name != "swarm/rules/amigdala_v2.py":
                 self.assertIsNone(re.search(r"[A-Z]:\\+Users\\+\w+|/home/\w+/", text), name)
 
+    def test_compose_stays_local_and_unprivileged(self):
+        files = costruisci.files()
+        text = files["compose.yml"]
+        self.assertIn('- "127.0.0.1:${SWARM_PORTA:-8766}:8766"', text)
+        self.assertIn("swarm-cerebrale:" + files["VERSIONE"].strip() + "\n", text)
+        for line in ("read_only: true", "cap_drop: [ALL]", '"no-new-privileges:true"'):
+            self.assertIn(line, text)
+        self.assertNotIn("docker.sock", text)
+        self.assertNotIn("privileged: true", text)
+
+    def test_listens_outside_only_in_a_container(self):
+        text = (ROOT / "swarm" / "server.py").read_text(encoding="utf-8")
+        self.assertEqual(text.count('"0.0.0.0"'), 1)
+        self.assertIn('"0.0.0.0" if os.environ.get("SWARM_CONTENITORE") == "1" else "127.0.0.1"', text)
+
     def test_template_is_safe_and_valid(self):
         cfg = json.loads(costruisci.template())
         self.assertIs(cfg["auto_approve_commands"], False)

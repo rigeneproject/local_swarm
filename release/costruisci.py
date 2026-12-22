@@ -16,7 +16,8 @@ ROOT = HERE.parent
 SKIP = {"swarm/config.json", "swarm/custode.py", "swarm/rules/amigdala.py"}   # del PC di sviluppo, o non usati
 EXTRA = {"release/avvia.py": "avvia.py", "release/avvia.bat": "avvia.bat", "release/avvia.sh": "avvia.sh",
          "release/LEGGIMI.md": "LEGGIMI.md", "release/VERSIONE": "VERSIONE", "requirements.txt": "requirements.txt",
-         "LICENSE": "LICENSE"}
+         "LICENSE": "LICENSE", "release/docker/Dockerfile": "docker/Dockerfile", "release/docker/avvio.py": "docker/avvio.py",
+         "release/docker/compose.yml": "compose.yml"}
 MODEL = "qwen3-coder:30b"
 BLOCKED = [".ssh", ".env", "credentials", "id_rsa", "id_ed25519", ".aws", ".gnupg", ".kube", ".git-credentials",
            "AppData\\Local\\Google", "AppData\\Roaming\\Mozilla", "AppData\\Local\\Microsoft\\Edge",
@@ -47,6 +48,7 @@ def files() -> dict:
         out[rel] = p.read_text(encoding="utf-8")
     for src, dst in EXTRA.items():
         out[dst] = (ROOT / src).read_text(encoding="utf-8")
+    out["compose.yml"] = out["compose.yml"].replace("VERSIONE", out["VERSIONE"].strip())
     return out
 
 
@@ -68,6 +70,7 @@ def main():
             info.create_system = 3
             info.external_attr = (0o100755 if name in ("avvia.sh", "avvia.py") else 0o100644) << 16
             z.writestr(info, text.encode("utf-8"))
+    (dist / "compose.yml").write_bytes(files()["compose.yml"].replace("\r\n", "\n").encode("utf-8"))
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     (dist / f"{top}.zip.sha256").write_bytes(f"{digest}  {target.name}\n".encode())
     print(target, target.stat().st_size, digest)

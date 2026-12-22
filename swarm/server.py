@@ -55,23 +55,25 @@ from tools import TOOL_SPECS, Tools
 
 BASE = Path(__file__).resolve().parent
 SYSTEM_NAME = {"Darwin": "macOS"}.get(platform.system(), platform.system()) + " " + platform.release()
-CFG_PATH = BASE / "config.json"
-BRAIN_PATH = BASE / "brain.json"
-SESS_DIR = BASE.parent / "sessions"
+# FA-15: in un contenitore il codice e' in sola lettura e tutto cio' che cambia sta in SWARM_DATI
+DATA = Path(os.environ.get("SWARM_DATI") or BASE.parent)
+CFG_PATH = (DATA if os.environ.get("SWARM_DATI") else BASE) / "config.json"
+BRAIN_PATH = (DATA if os.environ.get("SWARM_DATI") else BASE) / "brain.json"
+SESS_DIR = DATA / "sessions"
 SESS_DIR.mkdir(exist_ok=True)
-SNAP_DIR = BASE.parent / "snapshots"
-MEMORY_PATH = BASE.parent / "memory" / "episodes.jsonl"
-CPM_PATH = BASE.parent / "memory" / "cpm01.json"
-DEMAND_PATH = BASE.parent / "memory" / "turn_demand.json"
-REPLAY_DIR = BASE.parent / "memory" / "replay"          # F2-09: registri di prova (fuori dal workspace)
-REPLAY_ARCHIVE = BASE.parent / "archive" / "replay"
-PROJECTS_PATH = BASE.parent / "memory" / "progetti.jsonl"   # F2-04: esiti dei progetti messi in coda
-STATE_PATH = BASE.parent / "memory" / "stato.json"          # FA-01: cio' che deve tornare dopo un riavvio
-PROPOSALS_PATH = BASE.parent / "memory" / "proposte.json"   # FA-02: proposte della Rete di default
-PLANS_DIR = BASE.parent / "piani"                           # FA-06: piani a tappe, fuori dal workspace
-STAGES_PATH = BASE.parent / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
-INTER_PATH = BASE.parent / "memory" / "intermediario.json"  # FA-10: istruzioni preparate dall'Intermediario
-REPORT_DIR = BASE.parent / "report"                         # report di monitoraggio (l'Intermediario li puo' leggere)
+SNAP_DIR = DATA / "snapshots"
+MEMORY_PATH = DATA / "memory" / "episodes.jsonl"
+CPM_PATH = DATA / "memory" / "cpm01.json"
+DEMAND_PATH = DATA / "memory" / "turn_demand.json"
+REPLAY_DIR = DATA / "memory" / "replay"          # F2-09: registri di prova (fuori dal workspace)
+REPLAY_ARCHIVE = DATA / "archive" / "replay"
+PROJECTS_PATH = DATA / "memory" / "progetti.jsonl"   # F2-04: esiti dei progetti messi in coda
+STATE_PATH = DATA / "memory" / "stato.json"          # FA-01: cio' che deve tornare dopo un riavvio
+PROPOSALS_PATH = DATA / "memory" / "proposte.json"   # FA-02: proposte della Rete di default
+PLANS_DIR = DATA / "piani"                           # FA-06: piani a tappe, fuori dal workspace
+STAGES_PATH = DATA / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
+INTER_PATH = DATA / "memory" / "intermediario.json"  # FA-10: istruzioni preparate dall'Intermediario
+REPORT_DIR = DATA / "report"                         # report di monitoraggio (l'Intermediario li puo' leggere)
 CHARS_PER_TOKEN = 3.2  # stima prudente per codice + italiano
 READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat diretta e' di sola lettura
 # I-50: chiude l'esito dei test che gli agenti leggono dopo una revisione senza [FATTO] e con test non superati
@@ -2503,5 +2505,7 @@ async def ws_endpoint(ws: WebSocket):
 
 if __name__ == "__main__":
     # solo localhost: gli agenti possono scrivere su disco, non va esposto in rete
-    # sempre e solo 127.0.0.1; porta da config.json ("port", predefinita 8765)
-    uvicorn.run(app, host="127.0.0.1", port=int(load_cfg().get("port", 8765)), log_level="warning")
+    # sempre 127.0.0.1; porta da config.json ("port", predefinita 8765). Solo dentro un contenitore (FA-15) ascolta
+    # sulla sua rete: li' 127.0.0.1 non e' raggiungibile, e verso l'esterno decide `ports` di compose.yml
+    host = "0.0.0.0" if os.environ.get("SWARM_CONTENITORE") == "1" else "127.0.0.1"
+    uvicorn.run(app, host=host, port=int(load_cfg().get("port", 8765)), log_level="warning")

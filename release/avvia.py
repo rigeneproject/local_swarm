@@ -25,12 +25,13 @@ import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+DATA = Path(os.environ.get("SWARM_DATI") or ROOT)      # diversa solo nel contenitore (docker/avvio.py)
 VENV = ROOT / ".venv"
 PY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 STAMP = VENV / ".dipendenze"
-CONFIG = ROOT / "swarm" / "config.json"
+CONFIG = (DATA if DATA != ROOT else ROOT / "swarm") / "config.json"
 TEMPLATE = ROOT / "swarm" / "config.modello.json"
-BRAIN = ROOT / "swarm" / "brain.json"
+BRAIN = (DATA if DATA != ROOT else ROOT / "swarm") / "brain.json"
 MIN_PY = (3, 11)
 
 
@@ -69,7 +70,7 @@ def prepare_env():
 
 def prepare_config():
     """Impostazioni di questo PC. Se la cartella e' stata spostata, i percorsi si riportano qui."""
-    here = str(ROOT / "workspace")
+    here = str(DATA / "workspace")
     if not CONFIG.is_file():
         cfg = read(TEMPLATE)
     else:
@@ -78,7 +79,7 @@ def prepare_config():
             return cfg
         say("La cartella di lavoro salvata non esiste piu': uso " + here)
     cfg.update(workspace=here, read_roots=[here], write_roots=[here])
-    (ROOT / "workspace").mkdir(exist_ok=True)
+    (DATA / "workspace").mkdir(exist_ok=True)
     write(CONFIG, cfg)
     return cfg
 

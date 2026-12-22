@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths: ["release/**", "swarm/**", "tests/test_portabile.py", "requirements.txt", ".github/workflows/release.yml"]
   workflow_dispatch:
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 permissions:
   contents: read
 jobs:
@@ -36,7 +39,9 @@ jobs:
           path: |
             dist/*.zip
             dist/*.sha256
+            dist/compose.yml
             release/prova.py
+            release/prova_docker.py
             release/NOTE.md
           if-no-files-found: error
   prova:
@@ -56,18 +61,68 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -X utf8 release/prova.py
+  # FA-15: l'immagine si costruisce e si prova su ogni architettura; si pubblicano proprio i file provati
+  immagine:
+    needs: pacchetto
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, os: ubuntu-latest}
+          - {arch: arm64, os: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pacchetto
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: |
+          unzip -q dist/swarm-cerebrale-*.zip -d pacchetto
+          cd pacchetto/swarm-cerebrale-*
+          image=$(grep -o 'ghcr.io/[^ ]*' compose.yml)
+          docker build -q -f docker/Dockerfile -t "$image" .
+          pip install -q websockets==17.4
+          python "$GITHUB_WORKSPACE/release/prova_docker.py" .
+          docker save "$image" | gzip > "$GITHUB_WORKSPACE/immagine-${{ matrix.arch }}.tar.gz"
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type == 'tag'
+        with:
+          name: immagine-${{ matrix.arch }}
+          path: immagine-${{ matrix.arch }}.tar.gz
+          retention-days: 1
   pubblica:
     if: github.ref_type == 'tag'
-    needs: prova
+    needs: [prova, immagine]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: write
     steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: immagine-*
+          merge-multiple: true
+      - name: Immagine su ghcr.io
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale:${GITHUB_REF_NAME#v}"
+          for arch in amd64 arm64; do
+            gunzip -c "immagine-$arch.tar.gz" | docker load
+            docker tag "$image" "$image-$arch"
+            docker push -q "$image-$arch"
+          done
+          docker buildx imagetools create -t "$image" -t "${image%:*}:latest" "$image-amd64" "$image-arm64"
+          docker logout ghcr.io
       - uses: actions/download-artifact@v8
         with:
           name: pacchetto
       - env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 dist/compose.yml --repo "$GITHUB_REPOSITORY" --verify-tag
           --title "Swarm cerebrale ${GITHUB_REF_NAME#v}" --notes-file release/NOTE.md

@@ -160,12 +160,12 @@ Due volte al giorno, alle 9 e alle 21, un'attività pianificata di Claude («Mon
 .\.venv\Scripts\python.exe -m unittest tests.test_core tests.test_f1 tests.test_snapshot tests.test_f2 tests.test_f2_04 tests.test_fa tests.test_tappe tests.test_approva tests.test_monitor tests.test_chiusura tests.test_intermediario tests.test_verificatore tests.test_contratti tests.test_genoma tests.test_pubblicazione tests.test_portabile
 ```
 
-I test usano `unittest` della libreria standard (niente pytest): 484 test, senza modelli. Quelli del controllo di pubblicazione usano git su cartelle temporanee.
+I test usano `unittest` della libreria standard (niente pytest): 486 test, senza modelli. Quelli del controllo di pubblicazione usano git su cartelle temporanee.
 
 ## Sicurezza e risorse
 
 - Lettura: la cartella utente, esclusi `.ssh`, profili dei browser, `.env`, credenziali e la cartella `riferimento` dei piani. Scrittura: solo `workspace/`.
-- Il server ascolta solo su 127.0.0.1 e accetta collegamenti solo dalla propria pagina: un sito aperto nel browser non può comandare lo swarm.
+- Il server ascolta solo su 127.0.0.1 (nel contenitore Docker è `compose.yml` ad aprire la porta solo su questo PC) e accetta collegamenti solo dalla propria pagina: un sito aperto nel browser non può comandare lo swarm.
 - Un solo modello grande in memoria alla volta; il cambio di modello costa alcune decine di secondi.
 - Guardie su RAM, disco e paging; timeout dei comandi con terminazione dell'intero albero di processi.
 - Lo swarm non modifica il proprio codice: le modifiche restano proposte, misurate e reversibili.
@@ -205,6 +205,8 @@ Il pacchetto contiene solo il server, la pagina e l'avvio: niente sessioni, memo
 ```
 
 Il primo comando crea lo zip in `dist/`, il secondo lo prova da una cartella nuova con un servizio finto al posto di Ollama. Per pubblicare: aggiornare `release/VERSIONE` e `release/NOTE.md`, commit e invio, poi un'etichetta `vX.Y.Z` uguale alla versione. GitHub ripete la prova su Windows, Linux e macOS e pubblica solo se passa ovunque.
+
+La stessa etichetta pubblica l'immagine Docker `ghcr.io/rigeneproject/swarm-cerebrale` (amd64 e arm64), dopo averla provata su Linux con `release/prova_docker.py`. Nel contenitore il codice è in sola lettura e tutto ciò che cambia sta in `/dati`. I file sono in `release/docker/`.
 
 ### Controllo di pubblicazione
 

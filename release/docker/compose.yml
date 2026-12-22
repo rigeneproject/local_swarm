@@ -1,0 +1,25 @@
+# Swarm cerebrale in Docker:  mkdir dati   poi   docker compose up
+# Ollama resta installato sul PC. Guida: LEGGIMI.md, «Docker».
+services:
+  swarm:
+    image: ghcr.io/rigeneproject/swarm-cerebrale:VERSIONE
+    # Su Linux: SWARM_UID=$(id -u) SWARM_GID=$(id -g) docker compose up
+    user: "${SWARM_UID:-1000}:${SWARM_GID:-1000}"
+    ports:
+      # Non togliere 127.0.0.1: senza, chiunque nella tua rete potrebbe comandare lo swarm.
+      - "127.0.0.1:${SWARM_PORTA:-8766}:8766"
+    environment:
+      SWARM_OLLAMA: "${SWARM_OLLAMA:-http://host.docker.internal:11434}"
+      SWARM_MODELLI: "${SWARM_MODELLI:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./dati:/dati      # l'unica cartella del PC che gli agenti vedono; i progetti sono in dati/workspace
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    init: true
+    restart: "no"
