@@ -8,9 +8,9 @@ import hashlib
 import json
 import math
 
-SEGNALI = ("fame", "attivita", "pasto")
+SEGNALI = ("fame", "attivita", "pasto", "odore")
 TIPI = ("sviluppo", "funzione")
-RICHIESTI = ("ARC", "SENS", "MOTO", "CROCE", "SINA", "FAME", "PLAST", "FRENO")
+RICHIESTI = ("ARC", "SENS", "MOTO", "CROCE", "SINA", "FAME", "PLAST")      # FRENO e' facoltativo
 
 
 class GenomaNonValido(ValueError):

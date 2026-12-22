@@ -1,0 +1,82 @@
+{
+  "scritte_il": "2026-12-22, dopo la taratura sui semi 0-99 e prima di usare i semi riservati",
+  "codice": "8d34cf21ee3a71593687e8419e7a7548ca4a18498bca4425986d65a72db7ba16",
+  "semi": [
+    5000,
+    5800
+  ],
+  "semi_controlli": 400,
+  "misura": "vita (massimo 600 s nel mondo L1.1, 300 s nei controlli)",
+  "mondo": "L1.1: 6 cibi / 1 cibo, periodi di 60 s, movimento 1/50",
+  "soglia_p": 0.05,
+  "effetto_minimo": 0.1,
+  "criterio": "p a due code per inversione dei segni, corretto con Holm su tutte le ipotesi, < soglia_p e differenza >= effetto_minimo x media della condizione 'maggiore'. Contro 'ogni marca costante' conta il confronto peggiore",
+  "decisione": [
+    "FRENO resta solo se F1 e F2 sono confermate; altrimenti e' rimosso",
+    "Se FRENO resta, l'odore entra solo se O3 e' confermata; se FRENO e' rimosso, solo se O1 e' confermata",
+    "Se l'odore non entra, L2 parte senza memoria epigenetica: non si cercano altri segnali in L1.1"
+  ],
+  "freno_medio": 0.219,
+  "odore": {
+    "minimo": 0.1,
+    "tau": 15.0,
+    "guadagno": 2
+  },
+  "marche": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    1.0
+  ],
+  "ipotesi": [
+    {
+      "id": "F1",
+      "tesi": "FRENO batte un organismo senza FRENO con qualunque spinta costante",
+      "maggiore": "FRENO",
+      "minore": "ogni marca costante"
+    },
+    {
+      "id": "F2",
+      "tesi": "Conta la regolazione dopo il pasto, non il livello medio di FRENO",
+      "maggiore": "FRENO",
+      "minore": "FRENO costante"
+    },
+    {
+      "id": "O1",
+      "tesi": "La marca guidata dall'odore batte ogni marca costante",
+      "maggiore": "odore",
+      "minore": "ogni marca costante"
+    },
+    {
+      "id": "O2",
+      "tesi": "La marca lenta (15 s) batte una reazione immediata all'odore (1 s)",
+      "maggiore": "odore",
+      "minore": "odore immediato"
+    },
+    {
+      "id": "O3",
+      "tesi": "L'odore aggiunge vita a un organismo che ha gia' FRENO",
+      "maggiore": "FRENO e odore",
+      "minore": "FRENO"
+    },
+    {
+      "id": "R1",
+      "tesi": "Revisione di H3: FAME allunga la vita anche con la spinta di base lasciata intera",
+      "maggiore": "L1 intatto",
+      "minore": "L1 senza FAME"
+    },
+    {
+      "id": "R2",
+      "tesi": "Revisione di DB-05: con 6 cibi conviene muoversi",
+      "maggiore": "6 cibi, marca 1.0",
+      "minore": "6 cibi, marca 0.0"
+    },
+    {
+      "id": "R3",
+      "tesi": "Revisione di DB-05: con 1 cibo conviene riposare",
+      "maggiore": "1 cibi, marca 0.0",
+      "minore": "1 cibi, marca 1.0"
+    }
+  ]
+}

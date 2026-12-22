@@ -44,7 +44,7 @@ class Cervello:
         """odore = (sinistra, destra), 0..1. Restituisce il comando motorio (sin, des), 0..1 circa."""
         v, i_sin, tr = self.v, self.i_sin, self.traccia
         gauss = self.rng.gauss
-        spinta = max(0.0, 0.70 + 1.2 * espr["FAME"] - 0.8 * espr["FRENO"]) if espr["FAME"] > 0 else 0.0
+        spinta = max(0.0, 0.70 + 1.2 * espr["FAME"] - 0.8 * espr.get("FRENO", 0.0))
         scariche = []
         ds, dv, dt_tr = 1.0 - dt / TAU_S, dt / TAU_V, 1.0 - dt / TAU_TRACCIA
         for k, (area, lato) in enumerate(self.neuroni):

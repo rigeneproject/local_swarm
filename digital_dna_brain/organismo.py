@@ -103,7 +103,8 @@ def vivi(genoma, seme, durata=300.0, spenti=(), epi_fermo=False, segnali_tagliat
             if oracolo:
                 nucleo.acc["FAME"] = oracolo[int((t + fase) / stagioni[2]) % 2]
             if not segnali_tagliati:
-                nucleo.passo(dt, {"fame": 1.0 - energia, "attivita": cerv.attivita, "pasto": sazio})
+                nucleo.passo(dt, {"fame": 1.0 - energia, "attivita": cerv.attivita, "pasto": sazio,
+                                  "odore": (odore[0] + odore[1]) / 2})
             letture += 1
             for n, v in nucleo.espr.items():
                 somma[n] += v

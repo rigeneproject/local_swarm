@@ -197,5 +197,40 @@ class Stagioni(unittest.TestCase):
         self.assertTrue(all(q["m"][i] == (1.0 if len(q["c"]) == 6 else 0.0) for q in r["traccia"]["quadri"][1:]))
 
 
+class Db07(unittest.TestCase):
+    def test_spegnere_fame_lascia_la_spinta_di_base(self):
+        """Spento e quasi spento devono comportarsi allo stesso modo: nessun salto a FAME = 0."""
+        a = organismo.vivi(G, 4, durata=30, espr_fissa={"FAME": 0.0})
+        b = organismo.vivi(G, 4, durata=30, espr_fissa={"FAME": 1e-12})
+        self.assertGreater(a["cammino"], 0)
+        self.assertEqual(a["cammino"], b["cammino"])
+
+    def test_freno_facoltativo(self):
+        import esperimento_db07 as e
+        self.assertNotIn("FRENO", e.genoma()["geni"])
+        a = organismo.vivi(e.genoma(), 4, durata=60)
+        b = organismo.vivi(e.genoma({}), 4, durata=60, spenti=["FRENO"])
+        self.assertEqual((a["vita"], a["pasti"], a["cammino"]), (b["vita"], b["pasti"], b["cammino"]))
+
+    def test_la_marca_segue_l_odore(self):
+        import esperimento_db07 as e
+        n = dna.Nucleo(e.genoma(epi=e.odore(0.1, 1.0, 2)))
+        for odore, atteso in ((0.5, 1.0), (0.0, 0.1)):
+            for _ in range(200):
+                n.passo(0.1, {"fame": 0.5, "attivita": 0.0, "pasto": 0.0, "odore": odore})
+            self.assertAlmostEqual(n.acc["FAME"], atteso, places=3)
+
+    def test_impronta_copre_script_e_genomi(self):
+        import esperimento_db07 as e
+        self.assertNotEqual(esperimento.codice(), esperimento.codice(*e.FILE))
+
+    def test_semi_mai_riusati(self):
+        usati = [(0, 100)]
+        for f in ("l1", "l1_1", "db07"):
+            usati.append(tuple(json.loads((QUI / "ipotesi" / f"{f}.json").read_text(encoding="utf-8"))["semi"]))
+        usati.sort()
+        self.assertTrue(all(a[1] <= b[0] for a, b in zip(usati, usati[1:])))
+
+
 if __name__ == "__main__":
     unittest.main()

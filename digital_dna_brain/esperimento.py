@@ -91,9 +91,10 @@ def media_geni(out):
     return {n: round(media([r["espr_media"][n] for r in rr]), 4) for n in g if g[n]["tipo"] == "funzione"}
 
 
-def codice():
+def codice(*altri):
+    """Impronta del modello; `altri` = script di prova e genomi da cui dipende l'esito."""
     h = hashlib.sha256()
-    for f in ("dna.py", "cervello.py", "organismo.py", "genomi/l1.json"):
+    for f in ("dna.py", "cervello.py", "organismo.py", "genomi/l1.json", *altri):
         h.update((QUI / f).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
@@ -134,7 +135,6 @@ def prova():
     (QUI / "risultati").mkdir(exist_ok=True)
     (QUI / "risultati" / "l1.json").write_text(json.dumps({"codice": codice(), "esiti": esiti, "vite": vite}, ensure_ascii=False),
                                                encoding="utf-8", newline="\n")
-
 
 
 def esplora():
