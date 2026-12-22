@@ -75,7 +75,7 @@ async def approve(agent, command, cwd):
 t = Tools(cfg, approve)
 run = lambda c, cwd=".": asyncio.run(t.call("Coder", "run_command", {"command": c, "cwd": cwd}))
 Path(ws, "sotto").mkdir(exist_ok=True)
-Path(ws, "sotto", "attesa.py").write_text("import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', \"import time; time.sleep(10); open('sopravvissuto', 'w')"])\nprint('partito', flush=True)\ntime.sleep(60)\n")
+Path(ws, "sotto", "attesa.py").write_text('import subprocess, sys, time\nsubprocess.Popen([sys.executable, \'-c\', "import time; time.sleep(10); open(\'sopravvissuto\', \'w\')"])\nprint(\'partito\', flush=True)\ntime.sleep(60)\n')
 Path(ws, "sotto", "chi.py").write_text("import sys; print('PY', sys.executable)")
 r = run("cd sotto && python chi.py")
 assert "exit code 0" in r and str(Path(".venv").resolve()).lower() in r.lower(), r
