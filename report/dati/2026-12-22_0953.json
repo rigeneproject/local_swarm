@@ -1,0 +1,451 @@
+{
+ "da": 1797861343.1,
+ "a": 1797929618.560845,
+ "ultimo_evento_ts": 1797867593.688,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": true,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "genome": 2,
+   "proactive": 2,
+   "model": 5,
+   "swap_energy": 5,
+   "sent": 8,
+   "note": 5,
+   "route": 1,
+   "cpm": 6,
+   "tool": 23,
+   "contract_violation": 3,
+   "turn": 6,
+   "selection": 6,
+   "amigdala": 8,
+   "auto_approval": 8,
+   "snapshot": 1,
+   "gate": 2,
+   "turn_demand": 1,
+   "cpm_learn": 1,
+   "replay_record": 1,
+   "energia": 1
+  },
+  "compiti": [
+   {
+    "trace": "a86bb5a7aae7",
+    "fine": 1797867593.688,
+    "progetto": null,
+    "esito": "signal da Selezione",
+    "verificato": null,
+    "controllo": null,
+    "turni": 6,
+    "secondi": 263.0,
+    "joule_netti": 9401.3,
+    "cambi_modello": 4
+   }
+  ],
+  "turni_per_agente": {
+   "Architetto (qwen3-coder:30b)": {
+    "turni": 1,
+    "secondi": 18.2,
+    "token": 363,
+    "joule_netti": 845.3,
+    "max_s": 18.2
+   },
+   "Coder (qwen3-coder:30b)": {
+    "turni": 2,
+    "secondi": 114.4,
+    "token": 2072,
+    "joule_netti": 5049.9,
+    "max_s": 67.4
+   },
+   "Revisore (glm-4.7-flash:latest)": {
+    "turni": 3,
+    "secondi": 109.3,
+    "token": 1299,
+    "joule_netti": 4363.1,
+    "max_s": 56.2
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "list_dir:errore": 1,
+    "write_file:errore": 2
+   },
+   "Coder": {
+    "list_dir:errore": 1,
+    "run_command:rifiutato": 1,
+    "list_dir:ok": 2,
+    "write_file:ok": 2,
+    "run_command:ok": 2,
+    "read_file:ok": 2
+   },
+   "Revisore": {
+    "list_dir:errore": 1,
+    "list_dir:ok": 1,
+    "read_file:ok": 4,
+    "run_command:errore": 1,
+    "run_command:rifiutato": 1,
+    "write_file:errore": 1,
+    "run_command:ok": 1
+   }
+  },
+  "errori_strumenti": [
+   [
+    "Architetto · write_file · ERRORE: write_file non e' tra le operazioni dell'area Esecutivo. Strumenti permessi: list_",
+    2
+   ],
+   [
+    "Architetto · list_dir · ERRORE: Non e' una cartella: <percorso>",
+    1
+   ],
+   [
+    "Coder · list_dir · ERRORE: Non e' una cartella: <percorso>",
+    1
+   ],
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    1
+   ],
+   [
+    "Revisore · list_dir · ERRORE: Non e' una cartella: <percorso>",
+    1
+   ],
+   [
+    "Revisore · run_command · ERRORE NotADirectoryError: [WinError 267] Nome di directory non valido",
+    1
+   ],
+   [
+    "Revisore · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    1
+   ],
+   [
+    "Revisore · write_file · ERRORE: write_file non e' tra le operazioni dell'area Cervelletto. Strumenti permessi: lis",
+    1
+   ]
+  ],
+  "comandi_ripetuti": [],
+  "comandi_con_codice_in_linea": {
+   "Revisore": 1
+  },
+  "scritture_da_comando": [
+   {
+    "agente": "Coder",
+    "esito": "rifiutato",
+    "comando": "mkdir prova_contratti",
+    "ts": 1797867376.665
+   }
+  ],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {
+   "ALLOW": 8
+  },
+  "amigdala_dettaglio": [
+   [
+    "regola=ALLOW modello=ALLOW finale=ALLOW",
+    7
+   ],
+   [
+    "regola=None modello=ALLOW finale=ALLOW",
+    1
+   ]
+  ],
+  "approvazione_automatica": {
+   "rifiutato: non e' un solo comando python": 2,
+   "approvato": 6
+  },
+  "rifiuti_automatici": [
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "mkdir prova_contratti"
+   },
+   {
+    "agente": "Revisore",
+    "perche": "non e' un solo comando python",
+    "comando": "python -c \"import os; os.makedirs('prova_contratti', exist_ok=True); import shutil; shutil.copy('saluto.py', 'prova_contratti/'); shutil.copy('test_saluto.py', 'prova_contratti/')\""
+   }
+  ],
+  "interruttori": [],
+  "controlli_test": [
+   {
+    "ts": 1797867466.953,
+    "motivo": "revisione",
+    "trace": "a86bb5a7aae7",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "."
+    ],
+    "prove": [
+     {
+      "project": ".",
+      "passed": 2,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1797867588.595,
+    "motivo": "fine compito",
+    "trace": "a86bb5a7aae7",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "."
+    ],
+    "prove": [
+     {
+      "project": ".",
+      "passed": 2,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   }
+  ],
+  "tappe": [],
+  "arresti_selezione": [
+   {
+    "ts": 1797867587.539,
+    "agente": "Revisore",
+    "arresto": "loop: Revisore ripete lo stesso messaggio senza cambiare il workspace",
+    "ciclo_strumenti": null
+   }
+  ],
+  "messaggi": [
+   [
+    "Coder → Cervelletto [result]",
+    2
+   ],
+   [
+    "Moderatore → Talamo [percept]",
+    1
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    1
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    1
+   ],
+   [
+    "Revisore → Cervelletto [review]",
+    1
+   ],
+   [
+    "Revisore → Esecuzione [review]",
+    1
+   ],
+   [
+    "Selezione → Moderatore [signal]",
+    1
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 5,
+   "secondi": 91.7,
+   "joule_netti": 2615.9
+  },
+  "cpm_in_disaccordo": {
+   "n": 5,
+   "su": 6
+  },
+  "proposte": [
+   {
+    "ts": 1797867237.735,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "autonomo"
+   },
+   {
+    "ts": 1797867283.307,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "autonomo",
+    "esito": "nessuna proposta valida",
+    "proposte": 0
+   }
+  ],
+  "riavvii": []
+ },
+ "esiti_progetti": [],
+ "workspace": {},
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/brain.json",
+    "modificato": "21/12 16:14"
+   },
+   {
+    "file": "swarm/server.py",
+    "modificato": "21/12 16:23"
+   },
+   {
+    "file": "swarm/core/brain.py",
+    "modificato": "21/12 16:20"
+   },
+   {
+    "file": "swarm/core/brainview.py",
+    "modificato": "21/12 16:20"
+   },
+   {
+    "file": "swarm/core/bus.py",
+    "modificato": "21/12 16:10"
+   },
+   {
+    "file": "swarm/core/contract.py",
+    "modificato": "21/12 16:10"
+   },
+   {
+    "file": "swarm/core/genome.py",
+    "modificato": "21/12 16:36"
+   },
+   {
+    "file": "swarm/core/stages.py",
+    "modificato": "21/12 16:21"
+   },
+   {
+    "file": "swarm/core/testgate.py",
+    "modificato": "21/12 16:21"
+   },
+   {
+    "file": "swarm/static/index.html",
+    "modificato": "21/12 16:20"
+   },
+   {
+    "file": "piani/dot_agi/stato.json",
+    "modificato": "21/12 16:43"
+   },
+   {
+    "file": "piani/dot_agi/STATO.md",
+    "modificato": "21/12 16:43"
+   },
+   {
+    "file": "tests/test_contratti.py",
+    "modificato": "21/12 16:26"
+   },
+   {
+    "file": "tests/test_core.py",
+    "modificato": "21/12 16:26"
+   },
+   {
+    "file": "tests/test_genoma.py",
+    "modificato": "21/12 16:36"
+   },
+   {
+    "file": "tests/test_pubblicazione.py",
+    "modificato": "21/12 18:59"
+   },
+   {
+    "file": "tests/test_verificatore.py",
+    "modificato": "21/12 16:21"
+   },
+   {
+    "file": "bench/genoma.py",
+    "modificato": "21/12 16:36"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": []
+ },
+ "processi": {
+  "server": null,
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [],
+  "porta_in_ascolto": false
+ },
+ "ollama": "Ollama non risponde (URLError)",
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.0,
+   "sessions": 5.8,
+   "snapshots": 2.5,
+   "memory": 2.8,
+   "report": 0.2
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 184.9
+ },
+ "segnali": [
+  "Compiti chiusi nella finestra: 1, con test superati: 0, senza verdetto o respinti: 1",
+  "NON VERIFICATO: (chat) · signal da Selezione · 6 turni, 263 s (traccia a86bb5a7aae7)",
+  "Compiti fermati (limite di turni o Selezione): 1, di cui senza alcun controllo dei test: 0",
+  "ARRESTO della Selezione: loop: Revisore ripete lo stesso messaggio senza cambiare il workspace (21/12 16:39)",
+  "Server dello swarm spento"
+ ]
+}

@@ -6,6 +6,7 @@ Il più recente è in alto.
 
 | Report | Finestra | In una riga |
 |---|---|---|
+| [2026-12-22_0953](2026-12-22_0953.md) | 19,0 ore | Solo la prova FH-01 del Moderatore: i contratti fermano 3 operazioni fuori ruolo su 3, ma la consegna fallisce (file nella radice, `write_file` crea le cartelle e nessuno lo usa); CPM01 impara `verified: true` da un compito fermato dalla Selezione; DA-14 senza test di accettazione, swarm spento dalle 16:39. |
 | [2026-12-21_1455](2026-12-21_1455.md) | 17,2 ore | DA-12 e DA-13 chiuse (20/20 e 23/23); il Revisore dichiara test mai eseguiti in 3 turni su 9 e il controllo lo ferma; un tentativo perso perché il Coder si è creduto Revisore; 25 ricaricamenti del modello in DA-12; `orari` ancora rotto; swarm spento. |
 | [2026-12-20_2144](2026-12-20_2144.md) | 5,6 ore | DA-10 e DA-11 richiuse con i difetti corretti; DA-12 non converge dopo 4 tentativi (55% dell'energia); `orari` rotto dal Coder e già nel commit; colori ANSI e chiamate tagliate a 4.096 token; swarm spento dalle 19:44. |
 | [2026-12-20_1606](2026-12-20_1606.md) | 24 ore | 10 compiti verificati su 16; tre tappe DOT→AGI chiuse ma con deviazioni dalla consegna che i test non vedono; un compito perso per un `[FATTO]` mancante; 5 falsi BLOCK dell'Amigdala su 5. |
