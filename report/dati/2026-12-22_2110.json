@@ -1,0 +1,227 @@
+{
+ "da": 1797929618.6,
+ "a": 1797970237.5824428,
+ "ultimo_evento_ts": 1797932381.956,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": true,
+  "approvazione_automatica": false,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "genome": 2,
+   "inter": 2,
+   "model": 2,
+   "auto_approve": 1,
+   "proactive": 2,
+   "swap_energy": 1,
+   "direct": 1
+  },
+  "compiti": [],
+  "turni_per_agente": {},
+  "strumenti_per_agente": {},
+  "errori_strumenti": [],
+  "comandi_ripetuti": [],
+  "comandi_con_codice_in_linea": {},
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {},
+  "amigdala_dettaglio": [],
+  "approvazione_automatica": {},
+  "rifiuti_automatici": [],
+  "interruttori": [
+   {
+    "ts": 1797931331.595,
+    "cosa": "auto_approve",
+    "acceso": false,
+    "da": "Moderatore"
+   }
+  ],
+  "controlli_test": [],
+  "tappe": [],
+  "arresti_selezione": [],
+  "messaggi": [],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 1,
+   "secondi": 16.8,
+   "joule_netti": 629.7
+  },
+  "cpm_in_disaccordo": {
+   "n": 0,
+   "su": 0
+  },
+  "proposte": [
+   {
+    "ts": 1797932265.801,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "autonomo"
+   },
+   {
+    "ts": 1797932297.653,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "autonomo",
+    "esito": "nessuna proposta valida",
+    "proposte": 0
+   }
+  ],
+  "riavvii": []
+ },
+ "esiti_progetti": [],
+ "workspace": {},
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/config.json",
+    "modificato": "22/12 10:22"
+   },
+   {
+    "file": "swarm/monitor.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/server.py",
+    "modificato": "22/12 10:56"
+   },
+   {
+    "file": "swarm/tools.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/core/amigdala.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/core/approval.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/core/areas.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/core/shell.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "swarm/core/testgate.py",
+    "modificato": "22/12 10:21"
+   },
+   {
+    "file": "piani/dot_agi/stato.json",
+    "modificato": "22/12 09:56"
+   },
+   {
+    "file": "piani/dot_agi/STATO.md",
+    "modificato": "22/12 09:56"
+   },
+   {
+    "file": "tests/test_portabile.py",
+    "modificato": "22/12 10:56"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": []
+ },
+ "processi": {
+  "server": null,
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [
+   {
+    "pid": 19536,
+    "nome": "ollama.exe",
+    "ram_mb": 60
+   },
+   {
+    "pid": 19972,
+    "nome": "ollama app.exe",
+    "ram_mb": 57
+   }
+  ],
+  "porta_in_ascolto": false
+ },
+ "ollama": [],
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.0,
+   "sessions": 5.8,
+   "snapshots": 2.5,
+   "memory": 2.8,
+   "report": 0.2
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 242.2
+ },
+ "segnali": [
+  "Server dello swarm spento"
+ ]
+}
