@@ -1,5 +1,6 @@
 # FA-14: costruisce il pacchetto, lo prova da zero su Windows, Linux e macOS e, solo per un'etichetta vX.Y.Z,
-# pubblica la release. Su main costruisce e prova soltanto. Le prove non usano modelli: al posto di Ollama c'e' un servizio finto (release/prova.py).
+# pubblica la release. Su main costruisce e prova; pubblica solo se l'etichetta della versione esiste gia', e' rimasta
+# senza release (per esempio perche' mancava una macchina di prova) e ha lo stesso contenuto. Le prove non usano modelli: al posto di Ollama c'e' un servizio finto (release/prova.py).
 name: release
 on:
   push:
@@ -15,6 +16,9 @@ permissions:
 jobs:
   pacchetto:
     runs-on: ubuntu-latest
+    outputs:
+      versione: ${{ steps.decidi.outputs.versione }}
+      pubblica: ${{ steps.decidi.outputs.pubblica }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,6 +33,22 @@ jobs:
       - name: Etichetta uguale alla versione
         if: github.ref_type == 'tag'
         run: test "$GITHUB_REF_NAME" = "v$(cat release/VERSIONE)"
+      - name: Si pubblica?
+        id: decidi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(cat release/VERSIONE)
+          pubblica=false
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            pubblica=true
+          elif [ "$GITHUB_REF_NAME" = main ] && git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "refs/tags/v$v" \
+              && git diff --quiet FETCH_HEAD HEAD -- swarm release requirements.txt LICENSE \
+              && ! gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            pubblica=true
+          fi
+          echo "versione=$v" >> "$GITHUB_OUTPUT"
+          echo "pubblica=$pubblica" | tee -a "$GITHUB_OUTPUT"
       - run: python release/costruisci.py
       - run: |
           pip install -q -r requirements.txt
@@ -49,8 +69,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
         python: ["3.11", "3.14"]
+        include:      # macOS: un Mac Intel e uno Apple Silicon, che hanno code separate
+          - {os: macos-15-intel, python: "3.11"}
+          - {os: macos-latest, python: "3.14"}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -88,14 +111,16 @@ jobs:
           python "$GITHUB_WORKSPACE/release/prova_docker.py" .
           docker save "$image" | gzip > "$GITHUB_WORKSPACE/immagine-${{ matrix.arch }}.tar.gz"
       - uses: actions/upload-artifact@v7
-        if: github.ref_type == 'tag'
+        if: needs.pacchetto.outputs.pubblica == 'true'
         with:
           name: immagine-${{ matrix.arch }}
           path: immagine-${{ matrix.arch }}.tar.gz
           retention-days: 1
   pubblica:
-    if: github.ref_type == 'tag'
-    needs: [prova, immagine]
+    if: needs.pacchetto.outputs.pubblica == 'true'
+    needs: [pacchetto, prova, immagine]
+    env:
+      VERSIONE: ${{ needs.pacchetto.outputs.versione }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -110,7 +135,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          image="ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale:${GITHUB_REF_NAME#v}"
+          image="ghcr.io/$GITHUB_REPOSITORY_OWNER/swarm-cerebrale:$VERSIONE"
           for arch in amd64 arm64; do
             gunzip -c "immagine-$arch.tar.gz" | docker load
             docker tag "$image" "$image-$arch"
@@ -124,5 +149,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 dist/compose.yml --repo "$GITHUB_REPOSITORY" --verify-tag
-          --title "Swarm cerebrale ${GITHUB_REF_NAME#v}" --notes-file release/NOTE.md
+          gh release create "v$VERSIONE" dist/*.zip dist/*.sha256 dist/compose.yml --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "Swarm cerebrale $VERSIONE" --notes-file release/NOTE.md
