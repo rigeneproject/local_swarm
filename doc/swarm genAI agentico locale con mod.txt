@@ -1,0 +1,300 @@
+swarm genAI agentico locale con modelli di cui è possibile automiglioramento di pesi o altro. Memoria, struttura dello swarm e funzioni.
+
+https://github.com/Niko1221/Strata
+
+V1-7B-sft-s3-reasoning https://github.com/BICLab/SpikingBrain-7B https://github.com/BICLab/SpikingBrain2.0
+
+https://weightspacelabs.ai/theta/
+
+https://github.com/hexo-ai/sia
+
+
+ esistono architetture e framework open-source che puoi affiancare ai modelli locali (come Qwen4 o Qwen3.8) per ottenere un automiglioramento continuo durante l'utilizzo, divisi in due categorie principali:
+
+1. Apprendimento al momento del test (senza modificare i pesi)
+
+Questi sistemi non toccano i file del modello (evitando il rischio di catastrophic forgetting e senza richiedere GPU da datacenter), ma ottimizzano dinamicamente il comportamento o la distribuzione delle risposte in tempo reale:
+• Prime Agent (PRIME-RL / RLM). Un harness open-source da installare in locale per coding e ricerca che affianca al modello un ambiente Python persistente. Tramite il comando /refine, analizza le traiettorie appena eseguite e aggiorna in modo verificabile lo stato e le abilità dell'agente, migliorando le prestazioni tra una sessione e l'altra.
+• JitRL (Just-In-Time Reinforcement Learning). Un framework training-free che mantiene una memoria dinamica delle esperienze passate e modula in tempo reale i logit in uscita del modello locale in base ai successi/fallimenti precedenti, simulando un aggiornamento RL senza alcun calcolo del gradiente.
+• Agent Self-Improvement & Prompt Optimization. Strumenti come DSPy, GEPA, Reflexion o EvoAgentX avvolgono qualsiasi modello locale su Ollama e riscrivono automaticamente i prompt, le strategie di ragionamento e i flussi di lavoro in base ai feedback o ai test superati.
+
+2. Automiglioramento reale dei pesi (Continual RL locale)
+
+Se vuoi che il modello modifichi effettivamente i propri parametri (o un adattatore LoRA) mentre lavora sul tuo PC, devi usare librerie di post-training continuo abbinate a modelli abili nel ragionamento (come Qwen3.8 o Qwen4):
+• Loop GRPO / RLOO locali. Usando framework come Unsloth, verl o PRIME-RL con algoritmi di Reinforcement Learning leggeri (come GRPO), puoi far sì che il modello generi più soluzioni a un problema (es. scrivere codice o risolvere equazioni), le verifichi automaticamente tramite un compilatore o unit test, e aggiorni i propri pesi LoRA in background usando i risultati come ricompensa (verifiable rewards).
+• SEAL (Self-Adapting Language Models) e SPIN. Tecniche sperimentali in cui il modello genera autonomamente dati di fine-tuning (self-edits) a partire dalle interazioni giornaliere e si ri-addestra in locale durante le ore di inattività del PC.
+
+
+Per fare addestramento LoRA (e soprattutto QLoRA o GRPO per RL continuo) in locale su hardware consumer, i modelli migliori da utilizzare sono i modelli "densi" (non MoE) con architettura standard (Qwen, Llama, Gemma, Mistral/Devstral), perché sono nativamente supportati da tutti i framework (come Unsloth, Axolotl e TRL) e richiedono molta meno memoria in fase di training.
+
+I migliori modelli open-weight per LoRA in locale
+
+
+Modello	Taglie consigliate	VRAM minima (QLoRA 4-bit)	Punto di forza principale
+Famiglia Qwen (Qwen3 / Qwen4)	7B, 8B, 14B, 32B	6 GB (7B) – 24 GB (32B)	Il miglior supporto su Unsloth; eccellente per coding, ragionamento e GRPO/RL locale.
+Gemma 3 / Gemma 4	9B, 12B, 27B, 31B	8 GB (9B) – 24 GB (31B)	Ottima resa linguistica (anche in italiano) e qualità molto alta in ragionamento.
+Llama 3.1 / 3.3	8B, 70B	6 GB (8B) – 48 GB (70B)	Ecosistema maturo, compatibile con qualsiasi tool di fine-tuning ed esportazione GGUF.
+Devstral / Mistral	7B, 12B, 24B	6 GB (7B) – 16 GB (24B)	Ideale per task di programmazione e agenti che usano tool.
+
+
+Cosa evitare per il training LoRA in locale
+
+• Modelli Mixture-of-Experts (es. Qwen4-35B-A3B): Anche se in inferenza usano solo 3B parametri, durante il training LoRA/QLoRA devi comunque caricare tutti i 35B parametri in VRAM (oltre ai gradienti e allo stato dell'ottimizzatore), rendendoli molto pesanti e più complessi da addestrare rispetto a un modello denso da 14B o 32B.
+• Modelli già fortemente distillati/quantizzati a 2 o 3 bit: Riducono troppo la precisione dei gradienti durante l'aggiornamento dei pesi.
+
+Flusso consigliato per usarli con Ollama
+
+1. Addestri l'adattatore LoRA sul modello base (es. Qwen/Qwen3-8B o Qwen/Qwen4-14B) usando Unsloth (riduce l'uso di VRAM fino al 70% e raddoppia la velocità).
+2. Esporti direttamente in formato GGUF tramite la funzione integrata di Unsloth (oppure usi il parametro ADAPTER nel Modelfile di Ollama senza nemmeno dover fondere i pesi).
+3. Carichi il risultato su Ollama (ollama create mio-modello -f Modelfile) e lo usi subito in locale.
+-
+
+https://unsloth.ai/
+
+--
+
+Per avere in locale capacità simili a MiniMax-M2.7 (ragionamento agentico, coding avanzato, uso di tool e auto-riscrittura di skill/prompt in loop) ma su un PC consumer o Mac, i modelli migliori oggi sono Qwen4-35B-A3B, Qwen3.8-32B / 14B, Devstral 24B e Gemma 4 31B.
+Come M2.7, anche questi hanno i pesi statici durante l'uso, ma sono addestrati specificamente sul tool-calling e sulla gestione delle Skill, permettendo di replicare il ciclo di auto-rifattorizzazione dello scaffold (memoria + riscrittura regole) direttamente sulla tua macchina.
+
+-
+
+https://github.com/Gen-Verse/OpenClaw-RL
+
+OpenClaw-RL è esattamente il framework che cercavi: permette di far automigliorare un agente (e i suoi pesi LoRA) in tempo reale e in modo completamente asincrono semplicemente conversando con lui o facendolo lavorare.
+A differenza dei modelli statici su Ollama, OpenClaw-RL trasforma ogni tua risposta o il risultato di un tool/terminale in un segnale di addestramento automatico, aggiornando il modello in background senza interrompere l'utilizzo.
+
+Come funziona in pratica
+
+Il sistema separa l'esecuzione dall'addestramento tramite un'architettura asincrona a 4 componenti indipendenti:
+1. Serving & Raccolta Traiettorie: Espone un endpoint API compatibile OpenAI (http://<HOST_IP>:30000/v1) che intercetta le conversazioni multi-turno mentre usi l'agente.
+2. Segnale automatico dal "Next-State": Non serve etichettare nulla a mano; il framework usa la tua risposta successiva, l'output del terminale (stdout/stderr), il risultato dei test o lo stato della GUI per capire se l'azione precedente era giusta o sbagliata.
+3. Valutazione Asincrona (PRM / Judge): Un modello giudice analizza i turni in background, assegna una ricompensa ed estrae suggerimenti testuali (hindsight) sugli errori commessi.
+4. Addestramento Continuo (Hybrid RL + LoRA): Aggiorna continuamente un adattatore LoRA su modelli leggeri (es. Qwen3-4B, Qwen3-8B o Qwen3.5-4B/9B/27B) combinando Binary RL (GRPO) e On-Policy Distillation (OPD).
+
+Come integrarlo nel tuo Swarm Locale
+
+Poiché OpenClaw-RL espone una normale API OpenAI, puoi usarlo come motore centrale per gli agenti del tuo swarm:
+
+Componente	Setup Consigliato	Dettagli Operativi
+Modelli da addestrare	Qwen3-4B, Qwen3-8B, Qwen3.5-9B/27B	Supporta LoRA Training nativo e modelli multimodali (testo + GUI).
+Hardware Locale vs Cloud	Locale (configurabile riducendo NUM_GPUS) oppure Tinker / Fireworks AI	La configurazione di default usa 8 GPU (Slime), ma supporta singole/poche GPU locali o il delegamento del solo training LoRA su Tinker (Zero GPU in locale).
+Ambienti Supportati	Terminal, SWE (codice), GUI, Tool-call	Include script già pronti (terminal-rl, swe-rl, gui-rl, toolcall-rl) per far evolvere agenti specializzati su compiti reali.
+
+
+--
+
+Per dare al tuo swarm locale una memoria dinamica che si aggiorna, collega concetti ed evolve durante l'utilizzo senza dover modificare i pesi dei modelli, la scelta migliore oggi è combinare Mem0 (per la memoria episodica/preferenze degli agenti) con Graphiti / Zep (per un grafo della conoscenza temporale che traccia come cambiano fatti e relazioni nel tempo).
+
+I migliori framework open-source di Memoria Dinamica in locale
+
+
+Strumento	Architettura della Memoria	Punto di forza per uno Swarm Agentico
+Mem0	Ibrida (Vettoriale + Grafo + Key-Value)	Estrae automaticamente fatti, preferenze ed errori dalle conversazioni, risolvendo i conflitti (sovrascrive info obsolete) e condividendo memorie tra più agenti.
+Letta (ex MemGPT)	Memoria gerarchica auto-gestita (Core + Archival)	L'agente stesso decide tramite tool call cosa scrivere, modificare o cancellare nella propria RAM (Core Memory), ideale per agenti autonomi di lunga durata.
+Graphiti (by Zep)	Knowledge Graph Temporale (Neo4j / FalkorDB)	Traccia l'evoluzione storica dei dati e delle relazioni nel tempo (es. "prima usavamo API X, ora API Y"), perfetto per evitare informazioni contraddittorie nei progetti software.
+Cognee	Pipeline ECL (Extract, Cognify, Load) + Grafo	Trasforma conversazioni, log di esecuzione e documenti in un grafo semantico interrogabile, molto facile da collegare a LangGraph o CrewAI.
+
+
+Come strutturare la memoria nel tuo Swarm (3 Livelli)
+
+Per replicare un apprendimento completo insieme a Unsloth / OpenClaw-RL:
+1. Memoria di Lavoro (Short-Term / State): Gestita direttamente dall'orchestratore (es. LangGraph), contiene il contesto della sessione corrente e i passaggi tra gli agenti.
+2. Memoria Episodica e Procedurale (Mem0 o Letta): Salva cosa ha funzionato e cosa ha fallito nelle esecuzioni passate. Quando un agente sbaglia un comando o trova una soluzione, scrive una "lezione appresa" che gli altri agenti recuperano automaticamente al task successivo.
+3. Memoria Semantica Evolutiva (Graphiti / Cognee): Mantiene la mappa aggiornata del dominio (architettura del codice, dipendenze, regole di business), collegando tutte le interazioni tramite server MCP accessibili sia dagli agenti Python sia da AnythingLLM.
+
+Integrazione pratica 100% locale
+
+• Puoi far girare Mem0 o Letta interamente in Python collegandoli al tuo endpoint locale di Ollama o Unsloth Desktop (sia per l'LLM che estrae i ricordi sia per il modello di embedding, es. bge-m3 o nomic-embed-text).
+• Se usi già OpenClaw-RL, i log di conversazione salvati dalla memoria dinamica fungono anche da filtro qualitativo per decidere quali traiettorie inviare al training LoRA.
+Se vuoi integrare subito uno di questi sistemi nel tuo progetto, dimmi:
+• Che tipo di dati deve ricordare lo swarm (es. errori e soluzioni di codice, preferenze utente, stato di un progetto complesso)
+• Quale orchestratore o interfaccia stai usando (LangGraph, CrewAI, OpenClaw o AnythingLLM)
+
+---
+
+https://github.com/Sowiedu/Edict
+
+Edict è un linguaggio di programmazione progettato esclusivamente per gli agenti AI: elimina del tutto la sintassi testuale e il parsing, facendo scrivere agli LLM direttamente l'albero sintattico (AST) in formato JSON, verificandolo formalmente e compilandolo in WebAssembly (WASM) tramite MCP.
+
+Come funziona la pipeline di Edict
+
+Invece di far generare codice Python o JavaScript (soggetto a errori di sintassi, allucinazioni su librerie o rischi di sicurezza), Edict espone un server Model Context Protocol (MCP) (npx edict-lang) con una pipeline deterministica a 6 fasi:
+1. Schema & Name Resolution: L'agente consulta lo schema JSON (edict_schema) e produce il programma come oggetto JSON AST.
+2. Type & Effect System: Il compilatore verifica i tipi statici e controlla gli effetti dichiarati (pure, reads, writes, io, fails), impedendo che una funzione pura esegua operazioni non autorizzate.
+3. Verifica Formale dei Contratti (Z3): Prima ancora di eseguire il codice, il solver SMT Z3 dimostra matematicamente pre-condizioni e post-condizioni; se il contratto è violato, restituisce un controesempio concreto.
+4. Errori Strutturati per Auto-Riparazione: Ogni fallimento restituisce un StructuredError JSON (con nodeId, tipo atteso, suggerimenti e controesempi) pensato affinché l'agente possa applicare una patch chirurgica (edict_patch) e riprovare.
+5. Compilazione ed Esecuzione Sandbox WASM: Il codice verificato viene compilato in binario WebAssembly ed eseguito in isolamento totale senza accesso a rete, file o sistema operativo, salvo permessi espliciti dell'host.
+
+Perché è un pezzo chiave per il tuo Swarm Auto-Migliorante
+
+Nel tuo progetto di swarm agentico con RL e memoria dinamica, Edict risolve due problemi critici contemporaneamente:
+• Segnale di ricompensa (Reward) perfetto per OpenClaw-RL / GRPO: La pipeline di verifica (edict_check + contratti Z3) agisce come un verificatore deterministico istantaneo. Ogni AST compilato con successo (o ogni ciclo di auto-riparazione riuscito tramite StructuredError) fornisce una ricompensa esatta e priva di rumore per addestrare i tuoi adattatori LoRA locali.
+• Skill "Cristallizzate" e Riutilizzabili (Crystallized Intelligence): Tramite gli strumenti edict_export e edict_package, quando un agente risolve un compito complesso e il programma supera la verifica formale Z3, può impacchettarlo come skill UASF portabile (WASM verificato) e salvarlo nella memoria dello swarm per riutilizzarlo in futuro senza dover rigenerare il ragionamento da zero.
+
+Avvio rapido nel tuo ambiente locale
+
+Puoi collegarlo subito a AnythingLLM, OpenClaw o al tuo orchestratore Python tramite MCP con un solo comando (senza installazione manuale):
+bash
+npx edict-lang
+Usa il codice con cautela.
+Oppure avviarlo in container isolato:
+bash
+docker run -i ghcr.io/sowiedu/edict
+
+----
+
+I meccanismi alla base di AutoGPT (pianificazione ricorsiva, scomposizione di obiettivi ad alto livello, ciclo autonomo Pensiero → Azione → Osservazione → Critica e gestione autonoma della memoria) sono fondamentali nello swarm perché trasformano i tuoi modelli locali da semplici risponditori a esecutori autonomi capaci di portare a termine obiettivi complessi senza supervisione costante.
+Tuttavia, rispetto all'AutoGPT classico (che tendeva a entrare in loop infiniti o a bruciare token su un singolo agente generalista), in uno swarm moderno questi meccanismi vanno distribuiti su più ruoli specializzati e ancorati a verificatori deterministici come Edict.
+
+1. Come mappare i meccanismi stile AutoGPT nei ruoli dello Swarm
+
+
+Meccanismo stile AutoGPT	Ruolo nello Swarm	Modello / Tool ideale in locale
+Goal Decomposition (Pianificatore)	Riceve l'obiettivo macro dell'utente, lo spezza in sotto-task atomici con dipendenze e aggiorna la task-list dinamicamente se un passaggio fallisce.	Qwen4-35B-A3B (o Qwen3.8-32B) su Unsloth Desktop.
+Loop Esecutivo (ReAct / Tool-Use)	Esegue i singoli sotto-task chiamando tool MCP, scrivendo programmi AST in Edict o operando nel terminale.	Qwen3-8B o Qwen4-14B (con LoRA specializzati per dominio).
+Self-Critique & Reflection	Prima di passare al task successivo, valuta l'output rispetto all'obiettivo iniziale e decide se approvare, correggere o ripianificare.	Gemma 4 12B/31B oppure il verificatore formale Z3 di Edict.
+Autonomous Memory Management	Decide autonomamente cosa salvare nella memoria a lungo termine (Core/Archival) e quali skill riutilizzabili cristallizzare.	Letta (ex MemGPT) + Mem0 + pacchetti UASF di Edict.
+
+
+2. Tre pattern architetturali per evitare i limiti storici di AutoGPT
+
+I primi agenti autonomi soffrivano di drift (perdevano l'obiettivo dopo 10-15 passaggi) e costi elevati. Nel tuo stack locale puoi risolverli così:
+• Loop gerarchico invece di loop piatto (Supervisor + Worker):
+Invece di un solo agente AutoGPT che fa tutto, il Planner genera un grafo di task (es. tramite LangGraph). Ogni Worker ha un contesto pulito, un budget massimo di iterazioni (es. 3-5 tentativi) e un solo compito preciso. Se fallisce dopo N tentativi, restituisce l'errore strutturato al Planner che ricalcola la rotta.
+• Critica deterministica invece di sola autocritica LLM:
+Un LLM che giudica sé stesso spesso allucina. Sostituisci la fase di Critique di AutoGPT con verificatori oggettivi: i contratti formali Z3 di Edict, l'esecuzione in sandbox WASM o i test pytest. L'agente looppa finché il compilatore/solver non restituisce ok: true.
+• Skill Crystallization (da esecuzione autonoma a tool permanente):
+Quando un ciclo stile AutoGPT risolve un problema nuovo dopo vari tentativi, invece di ripetere tutto il ragionamento la volta successiva, salva la soluzione verificata come skill Edict (edict_export) o aggiorna la memoria procedurale (Mem0). Lo swarm diventa via via più deterministico e meno "esplorativo" sui compiti ricorrenti.
+
+3. Sinergia diretta con OpenClaw-RL (Auto-miglioramento dei pesi)
+
+Ogni ciclo autonomo stile AutoGPT genera naturalmente una traiettoria completa (Stato iniziale → Tentativo 1 [Errore] → Correzione → Tentativo 2 [Successo]):
+1. Segnale RL a costo zero: La differenza tra il tentativo fallito e quello approvato dal Critic (o da Edict) viene intercettata direttamente da OpenClaw-RL.
+2. Addestramento LoRA mirato: Col tempo, i modelli Worker (Qwen3-8B / Qwen4-14B) imparano tramite GRPO / OPD a risolvere il task al primo colpo, riducendo drasticamente il numero di iterazioni necessarie nel loop autonomo.
+
+Flusso operativo completo dello Swarm
+
+1. Input utente (es. via AnythingLLM o CLI).
+2. Planner (Qwen4-35B-A3B) consulta Mem0 / Graphiti per vedere se esiste già una skill o una soluzione passata, poi crea il piano.
+3. Worker (Qwen3-8B + LoRA) esegue il ciclo autonomo stile AutoGPT chiamando Edict (MCP) e auto-riparando gli AST tramite StructuredError.
+4. Verifier / Critic valida il risultato finale e cristallizza la nuova skill.
+5. OpenClaw-RL usa la traiettoria registrata per aggiornare in background i pesi LoRA del Worker.
+
+
+----
+
+Ier implementare nello swarm un meccanismo che funzioni esattamente come la coppia Genoma + Epigenoma nelle cellule biologiche, la soluzione migliore è separare nettamente un nucleo immutabile di regole fondamentali e skill verificate (il Genoma) da uno strato dinamico di pesi di attivazione, adattatori LoRA e contesto ambientale (l'Epigenoma) che attiva, silenzia o modula i comportamenti senza mai riscrivere il codice sorgente di base.
+In biologia, una cellula epatica e un neurone hanno lo stesso DNA, ma esprimono geni diversi grazie ai marcatori epigenetici (metilazione, istoni) che rispondono all'ambiente. Nel tuo stack locale puoi replicare questa architettura con precisione usando gli strumenti che hai già individuato.
+
+1. Mappatura Biologica → Architettura dello Swarm
+
+
+Componente Biologico	Equivalente nello Swarm	Tecnologia / Implementazione
+DNA / Genoma (sequenza stabile, ereditabile, protetta da mutazioni dannose)	Costituzione, Contratti Formali & Libreria Skill Verificate	File GENOME.md in sola lettura + pacchetti UASF / WASM di Edict verificati matematicamente da Z3 + pesi base congelati del modello (Qwen4-35B / Qwen3-8B).
+Epigenoma (marcatori chimici reversibili che attivano o silenziano i geni in base all'ambiente)	Adattatori LoRA dinamici, Pesi di Routing e Prompt Context	Adattatori LoRA (addestrati da OpenClaw-RL) + DSPy / SIA per modulare prompt e routing + Mem0 per i marcatori di contesto.
+Fattori di Trascrizione (proteine che leggono il contesto e decidono quali geni attivare)	Orchestratore / Router Contestuale	LangGraph + Qwen4-35B-A3B che, in base al task, seleziona quali skill UASF attivare e quale LoRA montare sull'agente.
+Riparazione del DNA (meccanismi cellulari che bloccano mutazioni letali)	Pipeline di Verifica Deterministica e Sandbox	Edict (edict_check + Z3) + test automatici: nessuna nuova skill entra nel Genoma se non supera la verifica formale.
+
+
+2. Come funziona il ciclo Genetico-Epigenetico (Senza corrompere il Genoma)
+
+Per evitare il problema principale degli agenti auto-modificanti (cioè che l'agente riscriva le proprie istruzioni di base rompendo il sistema, l'equivalente di una mutazione cancerogena), imponi queste tre regole architetturali:
+
+A. Protezione del Genoma (Immutabilità e "Riparazione")
+
+• Pesi base congelati: I pesi principali dell'LLM non vengono mai sovrascritti; restano intatti su disco.
+• Skill cristallizzate e immutabili: Quando lo swarm inventa una nuova funzione in Edict e questa supera il solver Z3, viene compilata in WASM e aggiunta al "Genoma" come blocco atomico versionato (es. skill_parse_json_v1.uasf). Una volta nel Genoma, non viene mai modificata in-place: se serve una variante, se ne crea una v2 affiancata.
+• Invarianti di sicurezza: Le regole fondamentali (permessi sandbox di Edict, vincoli di sicurezza) risiedono nell'host adapter fuori dalla portata di scrittura degli agenti.
+
+B. Modulazione Epigenetica (Adattamento reversibile e veloce)
+
+Invece di riscrivere le istruzioni base, l'epigenoma agisce come un pannello di regolazione (epigenome_state.json) che controlla come il Genoma viene espresso:
+1. Attivazione / Silenziamento delle Skill (Gene Silencing): Ogni skill nel Genoma ha un punteggio di "espressione" (es. da 0.0 a 1.0). Se una skill produce errori o è lenta su un certo tipo di task, l'epigenoma ne abbassa il peso ("metilazione"), rendendola invisibile al router per quel dominio senza cancellarla.
+2. Differenziazione Cellulare tramite LoRA (Cell Differentiation): Lo stesso modello base (es. Qwen3-8B) assume ruoli diversi montando a caldo (hot-swap) diversi adattatori LoRA addestrati via OpenClaw-RL (lora_architect, lora_debugger, lora_auditor). Se un LoRA peggiora le prestazioni, lo disattivi istantaneamente e il modello torna al suo stato genetico sano.
+3. Memoria Epigenetica (Mem0 + Graphiti): Le esperienze recenti creano "marcatori" contestuali (es. "in questo repository usa sempre la libreria X"). Questi marcatori orientano la generazione del prompt al momento dell'esecuzione, ma sono completamente reversibili e non alterano il Genoma permanente.
+
+C. Ereditarietà Epigenetica ed Evoluzione Lenta (Lamarckismo controllato)
+
+• Solo quando una modifica epigenetica (un nuovo pattern di prompt ottimizzato con DSPy/SIA o una nuova funzione) dimostra su N esecuzioni consecutive di aumentare il tasso di successo senza violare i contratti Z3, un processo supervisore ("Meiosi / Consolidamento") la promuove nel Genoma ufficiale (nuova skill UASF o merge controllato di un LoRA stabile).
+
+3. Struttura pratica delle cartelle del tuo Swarm
+
+Puoi implementare questo schema direttamente sul tuo filesystem locale:
+Nascondi codice
+Scarica SVG del diagramma
+ASCII
+swarm_organism/
+├── genome/                        # [SOLA LETTURA per gli agenti Worker]
+│   ├── constitution.md            # Regole invarianti e obiettivi primari
+│   ├── base_models/               # Pesi originali congelati (es. Qwen4-35B, Qwen3-8B)
+│   └── verified_skills/           # Moduli Edict WASM/UASF verificati con Z3
+│
+├── epigenome/                     # [LETTURA/SCRITTURA dinamica e reversibile]
+│   ├── expression_weights.json    # Pesi di attivazione/silenziamento skill per dominio
+│   ├── lora_adapters/             # Adattatori LoRA generati da OpenClaw-RL (rollback facile)
+│   ├── prompt_overlays/           # Prompt modulari ottimizzati da DSPy / SIA
+│   └── memory_db/                 # Memoria episodica e grafo temporale (Mem0 / Graphiti)
+│
+└── nucleus/                       # Orchestratore (LangGraph + Edict MCP Server)
+    ├── transcription_router.py    # Legge il task + epigenoma -> assembla l'agente attivo
+    └── mitosis_verifier.py        # Esegue Z3/test e promuove solo mutazioni sane
+
+
+----
+
+ Come replicare "Dots" e "Muse" nel tuo Swarm Locale
+
+
+Caratteristica	Come funziona su Dots / Muse	Equivalente Open-Source per il tuo Swarm
+Proattività (Always-on)	Lavorano in background quando chiudi l'app, monitorano fonti e ti avvisano quando serve una decisione.	Un daemon Python con APScheduler / Celery o i trigger temporali di Letta / OpenClaw che svegliano lo swarm su eventi o orari.
+Computer Proprio & Web	Girano su una VM cloud dedicata (Muse Secure VM / computer cloud di Dots) con browser e terminale propri.	Container Docker isolati (es. OpenHands / E2B self-hosted) + Playwright / Browser-Use (integrato anche in Unsloth Desktop) + sandbox WASM di Edict.
+Guardrail & Sicurezza	Un agente supervisore separato (Sentinel su Muse, Auto-review su Dots) blocca azioni non autorizzate.	La pipeline formale di Edict (Z3 + Effect System) + un nodo Gatekeeper in LangGraph che richiede conferma umana per azioni irreversibili.
+Plugin & Skill	Migliaia di connettori app su Dots e file Skill modificabili dall'agente su Muse.	Server MCP (Model Context Protocol) per collegare qualsiasi app/API + pacchetti UASF di Edict per le skill auto-generate.
+Memoria Dinamica & "Soul"	Memoria visibile, scratchpad condivisi e file di identità ("soul" file su Muse, Custom Rules su Dots).	Mem0 + Graphiti (memoria episodica/temporale) affiancati al tuo file GENOME.md (identità/regole) ed epigenome_state.json.
+
+
+Il vantaggio chiave del tuo Swarm Locale rispetto a Dots e Muse
+
+Mentre Dots e Muse dipendono da modelli cloud chiusi e a pagamento (es. piani ChatGPT Plus/Pro per Dots o abbonamenti Power/Maximum per Muse, oltre a rigidi limiti sulle azioni proattive in sola lettura), il tuo swarm locale ha due marce in più:
+• Zero limiti di autonomia e privacy totale: Sei tu a decidere nel tuo Gatekeeper quali azioni lo swarm può eseguire senza chiedere permesso e i dati non escono mai dalla tua macchina.
+• Vero apprendimento dei pesi (RL): Dots e Muse aggiornano solo la loro memoria testuale e i file di istruzioni; il tuo swarm, integrando OpenClaw-RL e Unsloth, aggiorna anche gli adattatori LoRA dei modelli locali mentre lavora, diventando realmente più abile nel dominio specifico.
+
+---
+
+Per portare il tuo swarm genetico-epigenetico da un buon prototipo a un sistema resiliente, economico e realmente evolutivo, ci sono quattro miglioramenti architetturali e risorse open-source che risolvono i punti deboli più comuni degli agenti autonomi.
+
+1. Il "Sistema Immunitario" e il "Sonno REM" dello Swarm
+
+Nelle cellule e negli organismi complessi, la crescita continua senza manutenzione porta al collasso (in AI: accumulo di ricordi contraddittori, prompt gonfi e decadimento dei LoRA). Aggiungi due cicli automatici notturni:
+• Ciclo di "Sonno REM" (Consolidamento e Potatura). Quando il PC è inattivo, un job schedulato analizza i log del giorno:
+	• De-duplicazione memoria: Usa Graphiti o Mem0 per fondere ricordi ridondanti, risolvere contraddizioni e archiviare ("metilare") le informazioni vecchie.
+	• Distillazione delle Skill: Se un agente ha risolto lo stesso tipo di problema 3 volte usando ragionamenti lunghi, il sistema estrae il percorso minimo, lo compila in un modulo Edict verificato da Z3 e lo promuove nel Genoma (verified_skills/), riducendo a zero i token necessari la volta successiva.
+• Test di Regressione Immunitari (Canary Rollout per i LoRA). Prima che un nuovo adattatore LoRA addestrato da OpenClaw-RL sostituisca quello attivo nello swarm, fallo girare su un set fisso di 20-30 task "sentinella" (golden dataset). Se il punteggio scende anche su un solo task fondamentale, il sistema immunitario scarta automaticamente la mutazione e mantiene il vecchio LoRA.
+
+2. Risorse Open-Source "Pronte all'Uso" da Integrare
+
+Invece di scrivere da zero ogni pezzo dell'infrastruttura, puoi innestare questi progetti nel tuo stack MCP:
+
+Esigenza	Risorsa Consigliata	Perché aggiungerla allo Swarm
+Computer Proprio / Sandbox	OpenHands o E2B (self-hosted)	Fornisce ai tuoi agenti un vero desktop Linux containerizzato con terminale persistente, editor di file e browser isolato.
+Navigazione Web Agentica	Browser-Use o Crawl4AI	Permette agli agenti di navigare siti dinamici, compilare form ed estrarre dati puliti in Markdown ottimizzati per LLM locali.
+Evoluzione Topologia Swarm	EvoAgentX o TextGrad	Ottimizza non solo i prompt, ma la struttura stessa del grafo (aggiunge/rimuove nodi di critica o cambia l'ordine degli agenti) tramite "gradienti testuali".
+Osservabilità e Debug	Arize Phoenix (100% locale)	Visualizza ogni chiamata tra agenti, latenza, token spesi e passaggi di ragionamento, essenziale per capire dove lo swarm si inceppa.
+
+
+3. Gestione Intelligente del Budget Computazionale (Compute-Aware Routing)
+
+Su hardware locale la VRAM e la velocità sono risorse finite. Implementa un Router Metabolico (ispirato al consumo energetico cellulare) nel tuo orchestratore:
+• Escalation Progressiva (System 1 → System 2):
+	1. Riflesso immediato (0 LLM): Controlla prima se esiste già una skill WASM compilata in Edict o una risposta esatta in cache semantica (GPTCache).
+	2. Agente Leggero (Qwen3-8B + LoRA): Gestisce l'80% dei task operativi a decine di token al secondo.
+	3. Cervello Profondo (Qwen4-35B-A3B con Thinking attivo): Viene risvegliato solo per la pianificazione iniziale, quando un Worker fallisce 2 volte o per l'audit di sicurezza.
+• Hot-Swap dei LoRA su singolo modello base: Carica in VRAM un solo modello base denso (es. Qwen3-8B o Qwen4-14B) e cambia solo i file .safetensors degli adattatori LoRA (pochi megabyte ciascuno) a seconda dell'agente attivo in quel nodo del grafo. Risparmi decine di GB di VRAM.
+
+4. Interfaccia "Human-in-the-Loop" Asincrona (Modello Dots/Muse)
+
+Per renderlo un vero assistente proattivo che lavora mentre sei lontano dal PC:
+• Canale Telegram / Matrix privato: Collega un bot locale al tuo orchestratore LangGraph. Quando lo swarm trova qualcosa di rilevante (es. un'opportunità, un errore critico o ha bisogno di approvazione per un'azione esterna), ti invia un messaggio con due pulsanti inline: [Approva] / [Rifiuta + Motivo].
+• Feedback umano diretto nel RL: Ogni volta che clicchi [Rifiuta] e scrivi due righe sul perché, quel feedback entra direttamente sia nella memoria epigenetica (Mem0) sia nella coda OPD (On-Policy Distillation) di OpenClaw-RL per correggere il comportamento futuro.
+
+ 

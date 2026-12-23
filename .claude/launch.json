@@ -6,6 +6,12 @@
       "runtimeExecutable": "C:\\Users\\game2\\Desktop\\swarm_ai\\.venv\\Scripts\\python.exe",
       "runtimeArgs": ["C:\\Users\\game2\\Desktop\\swarm_ai\\swarm\\server.py"],
       "port": 8766
+    },
+    {
+      "name": "organismo",
+      "runtimeExecutable": "C:\\Users\\game2\\Desktop\\swarm_ai\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-X", "utf8", "C:\\Users\\game2\\Desktop\\swarm_ai\\swarm_organismo\\avvia.py", "vista"],
+      "port": 9093
     }
   ]
 }

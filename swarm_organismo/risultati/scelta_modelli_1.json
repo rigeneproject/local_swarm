@@ -1,0 +1,15 @@
+{
+ "modello": "mistral-nemo:latest",
+ "pensiero": 0,
+ "risolti": 6,
+ "su": 32,
+ "token": 3626,
+ "j_per_risolto": 632.3,
+ "secondi": 26.0,
+ "energia_lorda_j": 4155,
+ "energia_netta_j": 3794,
+ "ram_picco_gb": 17.7,
+ "vram_picco_gb": 10.3,
+ "server_ram_picco_gb": 7.34,
+ "cpu_server_s": 61.5
+}

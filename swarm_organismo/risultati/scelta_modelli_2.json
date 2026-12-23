@@ -1,0 +1,15 @@
+{
+ "modello": "qwen2.5-coder:14b",
+ "pensiero": 0,
+ "risolti": 17,
+ "su": 32,
+ "token": 3733,
+ "j_per_risolto": 458.6,
+ "secondi": 47.7,
+ "energia_lorda_j": 8918,
+ "energia_netta_j": 7797,
+ "ram_picco_gb": 19.6,
+ "vram_picco_gb": 11.4,
+ "server_ram_picco_gb": 9.26,
+ "cpu_server_s": 84.0
+}

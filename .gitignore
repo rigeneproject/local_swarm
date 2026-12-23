@@ -29,3 +29,6 @@ desktop.ini
 
 # Pacchetti della release: si costruiscono con release/costruisci.py
 dist/
+
+# Swarm organismo: file di lavoro in tempo reale
+swarm_organismo/vivo/

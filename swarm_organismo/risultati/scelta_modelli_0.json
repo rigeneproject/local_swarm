@@ -1,0 +1,15 @@
+{
+ "modello": "hermes3:latest",
+ "pensiero": 0,
+ "risolti": 1,
+ "su": 32,
+ "token": 3332,
+ "j_per_risolto": 2567.0,
+ "secondi": 20.8,
+ "energia_lorda_j": 2769,
+ "energia_netta_j": 2567,
+ "ram_picco_gb": 15.5,
+ "vram_picco_gb": 7.9,
+ "server_ram_picco_gb": 5.06,
+ "cpu_server_s": 51.1
+}

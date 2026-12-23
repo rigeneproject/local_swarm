@@ -1,0 +1,15 @@
+{
+ "modello": "qwen3:4b",
+ "pensiero": 500,
+ "risolti": 13,
+ "su": 32,
+ "token": 22257,
+ "j_per_risolto": 558.7,
+ "secondi": 51.6,
+ "energia_lorda_j": 8403,
+ "energia_netta_j": 7263,
+ "ram_picco_gb": 15.1,
+ "vram_picco_gb": 6.4,
+ "server_ram_picco_gb": 4.79,
+ "cpu_server_s": 87.6
+}
