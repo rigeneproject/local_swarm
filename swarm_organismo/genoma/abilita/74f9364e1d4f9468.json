@@ -1,0 +1,7 @@
+{
+ "id": "corse-0",
+ "versione": 1,
+ "testo": "f(s): comprime le sequenze di caratteri uguali consecutivi della stringa s. Una sequenza lunga almeno 2 diventa: numero seguito dal carattere. Le sequenze piu' corte di 2 restano scritte per intero.",
+ "codice": "import itertools\n\ndef f(s):\n    groups = itertools.groupby(s)\n    result = []\n    for char, group in groups:\n        count = len(list(group))\n        if count >= 2:\n            result.append(f\"{count}{char}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+ "sha256": "46c17b09994be31c6e94a25fc3ca83e3c3202fcca9ab0466dc4530242400d14d"
+}

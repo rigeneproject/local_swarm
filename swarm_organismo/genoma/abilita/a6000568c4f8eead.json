@@ -1,0 +1,7 @@
+{
+ "id": "orario-1",
+ "versione": 1,
+ "testo": "f(o, n): o e' un orario 'HH:MM' a 24 ore, n un intero anche negativo. Aggiunge n periodi di 7 minuti e restituisce l'orario nel formato a 12 ore senza zero iniziale, come '1:05pm' o '12:00am'. Se il giorno cambia aggiunge uno spazio e lo scarto di giorni con segno, come ' (+1g)' o ' (-2g)'.",
+ "codice": "import math\n\ndef f(o, n):\n    total_minutes = int(o.split(':')[0]) * 60 + int(o.split(':')[1])\n    total_minutes += 7 * n\n    days = math.floor(total_minutes / (24 * 60))\n    time_minutes = total_minutes % (24 * 60)\n    hours = int(time_minutes // 60)\n    minutes = int(time_minutes % 60)\n    \n    if hours == 0:\n        time_str = f\"12:{minutes:02d}am\"\n    elif hours == 12:\n        time_str = f\"12:{minutes:02d}pm\"\n    else:\n        time_str = f\"{hours % 12}:{minutes:02d}{('am' if hours < 12 else 'pm')}\"\n    \n    if days != 0:\n        return f\"{time_str} ({days:+d}g)\"\n    return time_str",
+ "sha256": "1845e1028c0671be124dea8179b2246f4b83d7e76596813f7eb6fe91bbd9eb40"
+}

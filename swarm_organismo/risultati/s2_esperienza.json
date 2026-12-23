@@ -1,0 +1,1683 @@
+{
+ "titolo": "Esperienza",
+ "ora": "2026-12-23 14:22:43",
+ "compiti": 64,
+ "risolti": 42,
+ "per_livello": {
+  "riflesso": 0,
+  "rapido": 26,
+  "esperto": 16
+ },
+ "token_out": {
+  "rapido": 42812,
+  "esperto": 4795
+ },
+ "misure": {
+  "secondi": 142.1,
+  "energia_lorda_j": 26083,
+  "energia_netta_j": 22586,
+  "ram_picco_gb": 11.6,
+  "vram_picco_gb": 11.4,
+  "server_ram_picco_gb": 0.94,
+  "cpu_server_s": 156.4
+ },
+ "fondo_w": 24.6,
+ "fenotipo": {
+  "riflesso": true,
+  "rotta": [
+   "rapido",
+   "esperto"
+  ],
+  "silenziati": {},
+  "tentativi": {
+   "rapido": 1,
+   "esperto": 1
+  },
+  "pensiero": {
+   "rapido": 500,
+   "esperto": 0
+  },
+  "esempi": 0,
+  "adattatori": {
+   "rapido": null,
+   "esperto": null
+  }
+ },
+ "j_per_risolto": 537.8,
+ "esiti": [
+  {
+   "id": "corse-0",
+   "famiglia": "corse",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import itertools\n\ndef f(s):\n    groups = itertools.groupby(s)\n    result = []\n    for char, group in groups:\n        count = len(list(group))\n        if count >= 2:\n            result.append(f\"{count}{char}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\n\ndef f(s):\n    groups = itertools.groupby(s)\n    result = []\n    for char, group in groups:\n        count = len(list(group))\n        if count >= 2:\n            result.append(f\"{count}{char}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 201,
+     "token_out": 569,
+     "secondi": 4.58,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "multiplo-0",
+   "famiglia": "multiplo",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import math\n\ndef f(n):\n    return math.floor((n + 2.5) / 5) * 5",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    return math.floor((n + 2.5) / 5) * 5",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 193,
+     "token_out": 533,
+     "secondi": 4.27,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "intervalli-0",
+   "famiglia": "intervalli",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import itertools\n\ndef f(xs):\n    intervals = [[min(x), max(x)] for x in xs]\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or interval[0] > merged[-1][1]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\n\ndef f(xs):\n    intervals = [[min(x), max(x)] for x in xs]\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or interval[0] > merged[-1][1]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 356,
+     "token_out": 597,
+     "secondi": 4.98,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "cesare-0",
+   "famiglia": "cesare",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import string\n\ndef f(s):\n    shift = 0\n    result = []\n    for char in s:\n        if char.islower():\n            shift += 1\n            shifted_char = chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n            result.append(shifted_char)\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import string\n\ndef f(s):\n    shift = 0\n    result = []\n    for char in s:\n        if char.islower():\n            shift += 1\n            shifted_char = chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n            result.append(shifted_char)\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 234,
+     "token_out": 588,
+     "secondi": 4.74,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "controllo-0",
+   "famiglia": "controllo",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import re\n\ndef f(s):\n    digits = [int(c) for c in re.findall(r'\\d', s)]\n    total = 0\n    for i, d in enumerate(digits):\n        weight = 3 if i % 2 == 0 else 1\n        total += d * weight\n    r = total % 10\n    result = (10 - r) % 10\n    return 'X' if result == 10 else str(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    digits = [int(c) for c in re.findall(r'\\d', s)]\n    total = 0\n    for i, d in enumerate(digits):\n        weight = 3 if i % 2 == 0 else 1\n        total += d * weight\n    r = total % 10\n    result = (10 - r) % 10\n    return 'X' if result == 10 else str(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 237,
+     "token_out": 608,
+     "secondi": 4.99,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "orario-0",
+   "famiglia": "orario",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import math\n\ndef f(o, n):\n    total_minutes = int(o.split(':')[0]) * 60 + int(o.split(':')[1])\n    total_minutes += 15 * n\n    days = math.floor(total_minutes / (24 * 60))\n    time_minutes = total_minutes % (24 * 60)\n    hours = int(time_minutes // 60)\n    minutes = int(time_minutes % 60)\n    time_str = f\"{hours % 24:02d}:{minutes:02d}\"\n    if days != 0:\n        return f\"{time_str} ({days:+d}g)\"\n    return time_str",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(o, n):\n    total_minutes = int(o.split(':')[0]) * 60 + int(o.split(':')[1])\n    total_minutes += 15 * n\n    days = math.floor(total_minutes / (24 * 60))\n    time_minutes = total_minutes % (24 * 60)\n    hours = int(time_minutes // 60)\n    minutes = int(time_minutes % 60)\n    time_str = f\"{hours % 24:02d}:{minutes:02d}\"\n    if days != 0:\n        return f\"{time_str} ({days:+d}g)\"\n    return time_str",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 258,
+     "token_out": 647,
+     "secondi": 5.56,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "parentesi-0",
+   "famiglia": "parentesi",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import collections\n\ndef f(s):\n    stack = []\n    max_depth = 0\n    for i, char in enumerate(s):\n        if char in '()[]':\n            if char in '([':\n                stack.append((char, i))\n                max_depth = max(max_depth, len(stack))\n            else:\n                if not stack or stack[-1][0] != ('[' if char == ']' else '('):\n                    return -1 - i\n                stack.pop()\n    if stack:\n        return -1 - stack[0][1]\n    return max_depth",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import collections\n\ndef f(s):\n    stack = []\n    max_depth = 0\n    for i, char in enumerate(s):\n        if char in '()[]':\n            if char in '([':\n                stack.append((char, i))\n                max_depth = max(max_depth, len(stack))\n            else:\n                if not stack or stack[-1][0] != ('[' if char == ']' else '('):\n                    return -1 - i\n                stack.pop()\n    if stack:\n        return -1 - stack[0][1]\n    return max_depth",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 247,
+     "token_out": 623,
+     "secondi": 5.09,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "matrice-0",
+   "famiglia": "matrice",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(m):\n    result = []\n    n = len(m)\n    if n == 0:\n        return result\n    max_cols = max(len(row) for row in m)\n    for j in range(max_cols):\n        if j % 2 == 0:\n            for i in range(n):\n                result.append(m[i][j])\n        else:\n            for i in range(n-1, -1, -1):\n                result.append(m[i][j])\n    return result",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(m):\n    result = []\n    n = len(m)\n    if n == 0:\n        return result\n    max_cols = max(len(row) for row in m)\n    for j in range(max_cols):\n        if j % 2 == 0:\n            for i in range(n):\n                result.append(m[i][j])\n        else:\n            for i in range(n-1, -1, -1):\n                result.append(m[i][j])\n    return result",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 425,
+     "token_out": 607,
+     "secondi": 4.73,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "parole-0",
+   "famiglia": "parole",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom collections import Counter\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t)\n    words = [word.lower() for word in words]\n    counts = Counter(words)\n    result = []\n    for word, count in counts.items():\n        if len(word) >= 1:\n            result.append((count, -len(word), word, count))\n    result.sort(key=lambda x: (-x[0], -x[1], x[2]))\n    return [f\"{word}={count}\" for word, count in result[:1]]",
+     "ok": false,
+     "riscontro": "f('abcd1ab, cde dcba-b1Ab1CDE, Ab, b1CDE xy-dcba, ') ha dato ValueError: too many values to unpack (expected 2, got 4), doveva dare ['cde=3']\nf('b-xy-Ab, xy xy-cde1xy-CDE, abcd-b1abcd-cde1') ha dato ValueError: too many values to unpack (expected 2, got 4), doveva dare ['xy=4']",
+     "token_in": 310,
+     "token_out": 626,
+     "secondi": 5.1,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "import re\nfrom collections import Counter\n\ndef f(t):\n    words = re.findall(r'\\b[a-zA-Z]+\\b', t.lower())\n    word_count = Counter(words)\n    sorted_words = sorted(word_count.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))\n    return [f'{word}={count}' for word, count in sorted_words[:1]]",
+     "ok": false,
+     "riscontro": "f('abcd1ab, cde dcba-b1Ab1CDE, Ab, b1CDE xy-dcba, ') ha dato ['dcba=2'], doveva dare ['cde=3']\nf('b-xy-Ab, xy xy-cde1xy-CDE, abcd-b1abcd-cde1') ha dato ['xy=3'], doveva dare ['xy=4']",
+     "token_in": 308,
+     "token_out": 89,
+     "secondi": 1.93,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "base-0",
+   "famiglia": "base",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    if n == 0:\n        return '0'\n    if n < 0:\n        s = bin(-n)[2:]\n    else:\n        s = bin(n)[2:]\n    s = s.zfill((len(s) + 1) // 2 * 2)\n    pairs = [s[i:i+2] for i in range(0, len(s), 2)]\n    result = '_'.join(pairs)\n    return '~' + result if n < 0 else result",
+     "ok": false,
+     "riscontro": "f(-4497) ha dato '~01_00_01_10_01_00_01', doveva dare '~1_00_01_10_01_00_01'\nf(-4373) ha dato '~01_00_01_00_01_01_01', doveva dare '~1_00_01_00_01_01_01'",
+     "token_in": 275,
+     "token_out": 619,
+     "secondi": 4.93,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    if n == 0:\n        return '0'\n    \n    is_negative = n < 0\n    n = abs(n)\n    \n    binary_str = bin(n)[2:]  # Convert to binary and remove the '0b' prefix\n    binary_str = binary_str.zfill(len(binary_str) + len(binary_str) % 2)  # Pad with zero if necessary\n    \n    # Group the binary string into chunks of 2\n    grouped_str = '_'.join(binary_str[i:i+2] for i in range(0, len(binary_str), 2))\n    \n    if is_negative:\n        return '~' + grouped_str\n    else:\n        return grouped_str",
+     "ok": false,
+     "riscontro": "f(-4497) ha dato '~01_00_01_10_01_00_01', doveva dare '~1_00_01_10_01_00_01'\nf(-4373) ha dato '~01_00_01_00_01_01_01', doveva dare '~1_00_01_00_01_01_01'",
+     "token_in": 273,
+     "token_out": 152,
+     "secondi": 3.15,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "versioni-0",
+   "famiglia": "versioni",
+   "risolto": false,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(xs):\n    def parse_version(v):\n        parts, phase = v.split('-', 1) if '-' in v else (v, '')\n        numbers = tuple(map(int, parts.split('.')))\n        phase_order = {'': 0, 'alfa': 1, 'beta': 2, 'rc': 3}\n        return (numbers, phase_order.get(phase, 4))\n    \n    if not xs:\n        return ''\n    \n    return max(xs, key=parse_version)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom functools import cmp_to_key\n\ndef f(xs):\n    if not xs:\n        return ''\n    \n    def compare_versions(v1, v2):\n        # Split versions into parts\n        parts1 = re.split(r'(\\D+)', v1)\n        parts2 = re.split(r'(\\D+)', v2)\n        \n        # Process numeric parts\n        numeric_parts1 = [int(part) if part.isdigit() else part for part in parts1]\n        numeric_parts2 = [int(part) if part.isdigit() else part for part in parts2]\n        \n        # Compare numeric parts\n        for i in range(min(len(numeric_parts1), len(numeric_parts2))):\n            num1 = numeric_parts1[i]\n            num2 = numeric_parts2[i]\n            if num1 != num2:\n                return num1 - num2\n        # If numeric parts are equal, compare phase\n        phase1 = parts1[-1] if parts1[-1] != '' else 'none'\n        phase2 = parts2[-1] if parts: \n            return 1\n        # Check phase order: alfa < beta < rc < none\n        phase_order = {'alfa': 0, 'beta': 1, 'rc': 2, 'none': 3}\n        if phase1 in phase_order and phase2 in phase_order:\n            return phase_order[phase1] - phase_order[phase2]\n        # If one has phase and the other doesn't, handle accordingly\n        if phase1 == 'none' and phase2 != 'none':\n            return 1\n        elif phase2 == 'none' and phase1 != 'none':\n            return -1\n        return 0\n    \n    return sorted(xs, key=cmp_to_key(lambda a, b: compare_versions(a, b)))[0]",
+     "ok": false,
+     "riscontro": "Errore: SyntaxError: invalid syntax (<unknown>, line 25)",
+     "token_in": 379,
+     "token_out": 890,
+     "secondi": 6.94,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(xs):\n    def parse_version(v):\n        parts, phase = v.split('-', 1) if '-' in v else (v, '')\n        numbers = tuple(map(int, parts.split('.')))\n        phase_order = {'': 0, 'alfa': 1, 'beta': 2, 'rc': 3}\n        return (numbers, phase_order.get(phase, 4))\n    \n    if not xs:\n        return ''\n    \n    return max(xs, key=parse_version)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 377,
+     "token_out": 106,
+     "secondi": 2.1,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "espressione-0",
+   "famiglia": "espressione",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(e):\n    tokens = e.split()\n    result = int(tokens[0])\n    for i in range(1, len(tokens), 2):\n        operator = tokens[i]\n        operand = int(tokens[i + 1])\n        if operator == '+':\n            result += operand\n        elif operator == '-':\n            result -= operand\n        elif operator == '*':\n            result *= operand\n    return result",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(e):\n    tokens = re.findall(r'\\d+|\\+|\\-|\\*', e.split())\n    result = int(tokens[0])\n    for token in tokens[1:]:\n        if token == '+':\n            result += int(tokens[2])\n        elif token == '-':\n            result -= int(tokens[2])\n        elif token == '*':\n            result *= int(tokens[2])\n        tokens = tokens[3:]\n    return result",
+     "ok": false,
+     "riscontro": "f('7 - 2 * 4 * 2 - 7') ha dato TypeError: expected string or bytes-like object, got 'list', doveva dare 33\nf('0 * 7 + 7 - 5 - 4') ha dato TypeError: expected string or bytes-like object, got 'list', doveva dare -2",
+     "token_in": 232,
+     "token_out": 600,
+     "secondi": 4.74,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(e):\n    tokens = e.split()\n    result = int(tokens[0])\n    for i in range(1, len(tokens), 2):\n        operator = tokens[i]\n        operand = int(tokens[i + 1])\n        if operator == '+':\n            result += operand\n        elif operator == '-':\n            result -= operand\n        elif operator == '*':\n            result *= operand\n    return result",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 230,
+     "token_out": 90,
+     "secondi": 1.79,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "automa-0",
+   "famiglia": "automa",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -1\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -1\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -1\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -1\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack[-1], stack[-2] = stack[-2], stack[-1]\n            else:\n                return -1\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -1",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(prog):\n    stack = []\n    tokens = prog.split()\n    for token in tokens:\n        if re.match(r'^-?\\d+$', token):\n            stack.append(int(token))\n        elif token == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n        elif token == 'POP':\n            if stack:\n                stack.pop()\n        elif token == 'ADD':\n            if len(stack) >= 2:\n                a = stack.pop()\n                b = stack.pop()\n                stack.append(a + b)\n        elif token == 'SUB':\n            if len(stack) >= 2:\n                a = stack.pop()\n                b = stack.pop()\n                stack.append(a - b)\n        elif token == 'EXT':\n            if len(stack) >= 2:\n                stack[-1], stack[-2] = stack[-2], stack[-1]\n    return stack[0] if stack else -1",
+     "ok": false,
+     "riscontro": "f('-9 -4 2 POP EXT -2 -3 EXT') ha dato -4, doveva dare -2\nf('0 2 4 POP POP -7 -9 EXT') ha dato 0, doveva dare -7",
+     "token_in": 286,
+     "token_out": 698,
+     "secondi": 5.78,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -1\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -1\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -1\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -1\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack[-1], stack[-2] = stack[-2], stack[-1]\n            else:\n                return -1\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -1",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 284,
+     "token_out": 246,
+     "secondi": 4.55,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "calendario-0",
+   "famiglia": "calendario",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import math\n\ndef f(n):\n    days_per_year = 360\n    days_per_month = 30\n    \n    total_days = n\n    year = 0\n    while total_days >= days_per_year:\n        total_days -= days_per_year\n        year += 1\n    \n    month = (total_days // days_per_month) + 1\n    day = total_days % days_per_month + 1\n    \n    week_day = (n % 5) + 1\n    \n    return f\"{day}/{month}/{year+1} {week_day}\"",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    days_per_year = 360\n    days_per_month = 30\n    \n    total_days = n\n    year = 0\n    while total_days >= days_per_year:\n        total_days -= days_per_year\n        year += 1\n    \n    month = (total_days // days_per_month) + 1\n    day = total_days % days_per_month + 1\n    \n    week_day = (n % 5) + 1\n    \n    return f\"{day}/{month}/{year+1} {week_day}\"",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 253,
+     "token_out": 625,
+     "secondi": 4.99,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "finestra-0",
+   "famiglia": "finestra",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(xs):\n    return [max(xs[i-1], xs[i]) - min(xs[i-1], xs[i]) for i in range(1, len(xs))]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(xs):\n    return [max(xs[i-1], xs[i]) - min(xs[i-1], xs[i]) for i in range(1, len(xs))]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 275,
+     "token_out": 542,
+     "secondi": 4.25,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "campi-0",
+   "famiglia": "campi",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(r):\n    return re.split(r'(?<!^)(;)(?:(?<!^)(?<!\\s)\\'[^\\']*\\')?|(?<!^)(;)(?<!^)(?<!\\s)\\'[^\\']*\\')?', r, flags=re.IGNORECASE)",
+     "ok": false,
+     "riscontro": "f(\"; a '';;b\") ha dato PatternError: unbalanced parenthesis at position 70, doveva dare ['', ' a ', '', 'b']\nf(\";;'; ;b'''\") ha dato PatternError: unbalanced parenthesis at position 70, doveva dare ['', '', \"; ;b'\"]",
+     "token_in": 244,
+     "token_out": 573,
+     "secondi": 4.67,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(r):\n    result = []\n    current_field = []\n    inside_quote = False\n    escape_next = False\n\n    for char in r:\n        if escape_next:\n            current_field.append(char)\n            escape_next = False\n        elif char == \"'\":\n            inside_quote = not inside_quote\n        elif char == ';' and not inside_quote:\n            result.append(''.join(current_field))\n            current_field = []\n        elif char == '\\\\' and not inside_quote:\n            escape_next = True\n        else:\n            current_field.append(char)\n\n    if inside_quote:\n        result.append(''.join(current_field))\n    else:\n        result.append(''.join(current_field))\n\n    return result",
+     "ok": false,
+     "riscontro": "f(\";;'; ;b'''\") ha dato ['', '', '; ;b'], doveva dare ['', '', \"; ;b'\"]",
+     "token_in": 242,
+     "token_out": 146,
+     "secondi": 2.65,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "corse-1",
+   "famiglia": "corse",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(s):\n    from itertools import groupby\n    \n    def compress_group(char, group):\n        length = len(list(group))\n        if length >= 3:\n            return f\"{char}*{length}\"\n        else:\n            return char * length\n    \n    return ''.join(compress_group(char, group) for char, group in groupby(s))",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\n\ndef f(s):\n    groups = [(char, len(group)) for char, group in itertools.groupby(s)]\n    result = []\n    for char, count in groups:\n        if count >= 3:\n            result.append(f\"{char}*{count}\")\n        else:\n            result.append(char * count)\n    return ''.join(result)",
+     "ok": false,
+     "riscontro": "f('cccccaaaaaaccccccbbbb') ha dato TypeError: object of type 'itertools._grouper' has no len(), doveva dare 'c*5a*6c*6b*4'\nf('aaaaacbbbbbbccccca') ha dato TypeError: object of type 'itertools._grouper' has no len(), doveva dare 'a*5cb*6c*5a'",
+     "token_in": 231,
+     "token_out": 576,
+     "secondi": 4.69,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    from itertools import groupby\n    \n    def compress_group(char, group):\n        length = len(list(group))\n        if length >= 3:\n            return f\"{char}*{length}\"\n        else:\n            return char * length\n    \n    return ''.join(compress_group(char, group) for char, group in groupby(s))",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 229,
+     "token_out": 76,
+     "secondi": 1.53,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "multiplo-1",
+   "famiglia": "multiplo",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    if n % 10 == 0:\n        return n\n    half = n / 10\n    rounded = round(half)\n    if abs(rounded - half) == 0.5:\n        return round(half * 10) if rounded % 2 == 0 else round(half * 10) - 10\n    return int(rounded * 10)",
+     "ok": false,
+     "riscontro": "f(-25) ha dato -25, doveva dare -20\nf(-55) ha dato -55, doveva dare -60",
+     "token_in": 191,
+     "token_out": 600,
+     "secondi": 4.8,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    return (n // 10) * 10 if n % 10 != 5 else (n // 10 - 1) * 10 if n < 0 else (n // 10 + 1) * 10",
+     "ok": false,
+     "riscontro": "f(-25) ha dato -40, doveva dare -20\nf(-55) ha dato -70, doveva dare -60",
+     "token_in": 189,
+     "token_out": 67,
+     "secondi": 1.37,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "intervalli-1",
+   "famiglia": "intervalli",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import itertools\n\ndef f(xs):\n    intervals = [(min(a, b), max(a, b)) for a, b in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or interval[0] > merged[-1][1] + 1:\n            merged.append(interval)\n        else:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], interval[1]))\n    \n    total = sum(b - a for a, b in merged)\n    return total",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\n\ndef f(xs):\n    intervals = [(min(a, b), max(a, b)) for a, b in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or interval[0] > merged[-1][1] + 1:\n            merged.append(interval)\n        else:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], interval[1]))\n    \n    total = sum(b - a for a, b in merged)\n    return total",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 325,
+     "token_out": 628,
+     "secondi": 5.06,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "cesare-1",
+   "famiglia": "cesare",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import string\n\ndef f(s):\n    shift = 2\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base - shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 2\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import string\n\ndef f(s):\n    shift = 2\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base - shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 2\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 228,
+     "token_out": 590,
+     "secondi": 4.74,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "controllo-1",
+   "famiglia": "controllo",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import re\n\ndef f(s):\n    digits = re.findall(r'\\d', s)\n    weights = [2, 1]\n    total = 0\n    for i in range(len(digits)):\n        digit = int(digits[-(i + 1)])\n        total += digit * weights[i % len(weights)]\n    r = total % 11\n    result = (11 - r) % 11\n    return 'X' if result == 10 else str(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    digits = re.findall(r'\\d', s)\n    weights = [2, 1]\n    total = 0\n    for i in range(len(digits)):\n        digit = int(digits[-(i + 1)])\n        total += digit * weights[i % len(weights)]\n    r = total % 11\n    result = (11 - r) % 11\n    return 'X' if result == 10 else str(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 238,
+     "token_out": 608,
+     "secondi": 5.0,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "orario-1",
+   "famiglia": "orario",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(o, n):\n    h, m = map(int, o.split(':'))\n    total_minutes = (h * 60 + m) + 7 * n\n    total_days = math.floor(total_minutes / (24 * 60))\n    remaining_minutes = total_minutes % (24 * 60)\n    h = math.floor(remaining_minutes / 60) % 12\n    m = remaining_minutes % 60\n    am_pm = 'am' if h == 0 else 'pm' if h % 12 != 0 else 'am'\n    time_str = f\"{h % 12}:{m:02d}{am_pm}\"\n    day_diff = total_days\n    return f\"{time_str} {f'({day_diff}g' if day_diff == 0 else f'({day_diff}g)'}\" if day_diff != 0 else time_str",
+     "ok": false,
+     "riscontro": "f('12:40', -3) ha dato '0:19am', doveva dare '12:19pm'\nf('00:31', 4) ha dato '0:59am', doveva dare '12:59am'",
+     "token_in": 281,
+     "token_out": 706,
+     "secondi": 5.69,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "from datetime import datetime, timedelta\n\ndef f(o, n):\n    # Parse the input time\n    time_format = \"%H:%M\"\n    time_obj = datetime.strptime(o, time_format)\n    \n    # Calculate the new time\n    new_time_obj = time_obj + timedelta(minutes=n * 7)\n    \n    # Calculate the number of days difference\n    days_diff = new_time_obj.day - time_obj.day\n    \n    # Format the new time in 12-hour format\n    new_time_str = new_time_obj.strftime(\"%I:%M%p\").lstrip('0')\n    \n    # Add the day difference if applicable\n    if days_diff != 0:\n        new_time_str += f\" ({'+' if days_diff > 0 else ''}{days_diff}g)\"\n    \n    return new_time_str",
+     "ok": false,
+     "riscontro": "f('00:26', -12) ha dato ImportError: modulo non ammesso: _strptime, doveva dare '11:02pm (-1g)'\nf('12:40', -3) ha dato ImportError: modulo non ammesso: _strptime, doveva dare '12:19pm'",
+     "token_in": 279,
+     "token_out": 173,
+     "secondi": 3.23,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "parentesi-1",
+   "famiglia": "parentesi",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(s):\n    stack = []\n    pairs = 0\n    for i, char in enumerate(s):\n        if char in '({':\n            stack.append((char, i))\n        elif char in ')}':\n            if not stack:\n                return -1 - i\n            last, last_i = stack.pop()\n            if (char == ')' and last != '(') or (char == '}' and last != '{'):\n                return -1 - i\n            pairs += 1\n    if stack:\n        return -1 - stack[0][1]\n    return pairs",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "Okay, let's try to think through this problem step by step.\n\nThe function f(s) needs to check the parentheses in the string s, ignoring all other characters. The goal is to determine if the parentheses are balanced and properly nested. If they are, return the number of pairs. Otherwise, handle the cases where there's a mismatched closing parenthesis or leftover open parentheses.\n\nFirst, I need to process the string s to extract only the parentheses characters. But wait, the problem says that the position i is in the original string. So when there's a mismatched closing parenthesis, we need to return -1 - i, where i is the position in the original string where the closing parenthesis is wrong.\n\nWait, the problem states: \"alla prima chiusura sbagliata in posizione i (da 0) restituisce -1 - i\". So the first incorrect closing parenthesis is at position i (original string), so return -1 - i.\n\nSimilarly, if there are open parentheses left at the end, return -1 - p, where p is the position of the first open parenthesis remaining.\n\nSo the key is to track the positions of the parentheses in the original string.\n\nHmm, so the approach would be:\n\n1. Iterate through each character in s.\n2. For each character, if it's a parenthesis (either '(', ')', '{', '}'), then process it.\n3. Use a stack to track the positions of open parentheses.\n4. When a closing parenthesis is encountered, check if it matches the top of the stack. If not, return -1 - current position.\n5. If the stack is empty when a closing parenthesis is encountered, that's an error.\n6. After processing the entire string, if the stack is not empty, then the first open parenthesis remaining (the earliest position) is p, and return -1 - p.\n\nWait, but the problem says \"alla prima chiusura sbagliata in posizione i (da 0) restituisce -1 - i\". So the first time a closing parenthesis is mismatched, we return -1 - i.\n\nWait, for example, if the string is '()}', then the closing parenthesis at position 2 (the '}' ) is mismatched with the '(', so the function should return -1 - 2.\n\nWait, but in this case, the stack would have the '(' at position 0. Then when we see the '}' at position 2, it's a closing parenthesis that doesn't match the top of the stack (which is '('), so this is a mismatch. So the function returns -1 - 2.\n\nBut the problem says \"alla prima chiusura sbagliata\", so the first closing parenthesis that is mismatched.\n\nSo the plan is:\n\n- Use a stack to track the positions of open parentheses.\n- For each character in s:\n   - If it's an open parenthesis ( '(', '{' ), push its position.\n   - If it's a closing parenthesis ( ')', '}' ), then:\n      - If stack is empty: return -1 - current position (since there's no open to close)\n      - Else, check if the top of the stack is the matching open parenthesis. For example, if the top is '(', then the closing should be ')'. If not, return -1 - current position.\n      - If it matches, pop the stack.\n-",
+     "ok": false,
+     "riscontro": "Errore: SyntaxError: unterminated string literal (detected at line 1) (<unknown>, line 1)",
+     "token_in": 245,
+     "token_out": 1200,
+     "secondi": 9.67,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    stack = []\n    pairs = 0\n    for i, char in enumerate(s):\n        if char in '({':\n            stack.append((char, i))\n        elif char in ')}':\n            if not stack:\n                return -1 - i\n            last, last_i = stack.pop()\n            if (char == ')' and last != '(') or (char == '}' and last != '{'):\n                return -1 - i\n            pairs += 1\n    if stack:\n        return -1 - stack[0][1]\n    return pairs",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 243,
+     "token_out": 125,
+     "secondi": 2.29,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "matrice-1",
+   "famiglia": "matrice",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(m):\n    if not m:\n        return []\n    max_n = len(m[0])\n    result = []\n    for s in range(0, len(m) + max_n - 1):\n        for i in range(max(0, s - max_n + 1), min(len(m), s + 1)):\n            j = s - i\n            if j >= 0 and j < max_n:\n                result.append(m[i][j])\n    return result",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(m):\n    if not m:\n        return []\n    max_n = len(m[0])\n    result = []\n    for s in range(0, len(m) + max_n - 1):\n        for i in range(max(0, s - max_n + 1), min(len(m), s + 1)):\n            j = s - i\n            if j >= 0 and j < max_n:\n                result.append(m[i][j])\n    return result",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 431,
+     "token_out": 606,
+     "secondi": 4.86,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "parole-1",
+   "famiglia": "parole",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom collections import defaultdict\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t)\n    counts = defaultdict(int)\n    for word in words:\n        word_lower = word.lower()\n        if len(word_lower) >= 2:\n            counts[word_lower] += 1\n    \n    sorted_counts = sorted(counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0][::-1]))\n    return [f\"{word}={count}\" for word, count in sorted_counts[:2]]",
+     "ok": false,
+     "riscontro": "f('cde-cde, CDE-xy-Ab1xy-dcba-ab-CDE, ') ha dato ['cde=4', 'ab=2'], doveva dare ['cde=4', 'xy=2']",
+     "token_in": 309,
+     "token_out": 621,
+     "secondi": 5.15,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "import re\nfrom collections import Counter\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t.lower())\n    word_counts = Counter(words)\n    filtered_words = {word: count for word, count in word_counts.items() if len(word) >= 2}\n    sorted_words = sorted(filtered_words.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))\n    return [f'{word}={count}' for word, count in sorted_words[:2]]",
+     "ok": false,
+     "riscontro": "f('cde-cde, CDE-xy-Ab1xy-dcba-ab-CDE, ') ha dato ['cde=4', 'ab=2'], doveva dare ['cde=4', 'xy=2']",
+     "token_in": 307,
+     "token_out": 112,
+     "secondi": 2.14,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "base-1",
+   "famiglia": "base",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    if n == 0:\n        return 'a'\n    if n < 0:\n        sign = '~'\n        n = -n\n    else:\n        sign = ''\n    digits = []\n    while n:\n        n, r = divmod(n, 3)\n        digits.append('abc'[r])\n    s = ''.join(digits[::-1])\n    groups = [s[i:i+3] for i in range(0, len(s), 3)]\n    return sign + '_'.join(groups)",
+     "ok": false,
+     "riscontro": "f(-3845) ha dato '~bca_cbb_ac', doveva dare '~bc_acb_bac'\nf(-2187) ha dato '~baa_aaa_aa', doveva dare '~ba_aaa_aaa'",
+     "token_in": 220,
+     "token_out": 619,
+     "secondi": 5.18,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    if n == 0:\n        return 'a'\n    \n    is_negative = n < 0\n    n = abs(n)\n    \n    digits = []\n    while n > 0:\n        digits.append(n % 3)\n        n //= 3\n    \n    if is_negative:\n        digits.append('~')\n    \n    result = []\n    for i, digit in enumerate(reversed(digits)):\n        if i % 3 == 0 and i != 0:\n            result.append('_')\n        result.append('abc'[digit])\n    \n    return ''.join(result)",
+     "ok": false,
+     "riscontro": "f(-3845) ha dato TypeError: string indices must be integers, not 'str', doveva dare '~bc_acb_bac'\nf(-2187) ha dato TypeError: string indices must be integers, not 'str', doveva dare '~ba_aaa_aaa'",
+     "token_in": 218,
+     "token_out": 124,
+     "secondi": 2.48,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "versioni-1",
+   "famiglia": "versioni",
+   "risolto": false,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(xs):\n    def parse_version(v):\n        parts = v.split('-')\n        version = parts[0].split('.')\n        version = [int(x) for x in version if x != '0']\n        phase = parts[1] if len(parts) > 1 else 'stable'\n        return (version, phase)\n\n    def compare_versions(v1, v2):\n        v1_parsed = parse_version(v1)\n        v2_parsed = parse_version(v2)\n        if v1_parsed[0] != v2_parsed[0]:\n            return (v1_parsed[0] < v2_parsed[0]) - (v1_parsed[0] > v2_parsed[0])\n        phase_order = {'dev': -1, 'pre': 0, 'stable': 1}\n        return phase_order[v1_parsed[1]] - phase_order[v2_parsed[1]]\n\n    if not xs:\n        return ''\n    return min(xs, key=lambda x: (parse_version(x), xs.index(x)))",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom functools import cmp_to_key\n\ndef f(xs):\n    if not xs:\n        return ''\n    \n    def compare(v1, v2):\n        # Split version into parts and phase\n        parts1 = re.split(r'(\\D+)', v1)\n        parts2 = re.split(r'(\\D+)', v2)\n        \n        # Process numeric parts\n        numeric_parts1 = [int(part) if part.isdigit() else part for part in parts1]\n        numeric_parts2 = [int(part) if part.isdigit() else part for part in parts2]\n        \n        # Compare numeric parts\n        for i in range(min(len(numeric_parts1), len(numeric_parts2))):\n            num1 = numeric_parts1[i]\n            num2 = numeric_parts2[i]\n            if num1 != num2:\n                return num1 - num2\n        \n        # Compare phases\n        phase1 = parts1[-1] if parts1[-1] != '' else 'none'\n        phase2 = parts2[-1] if parts2[-1] != '' else 'none'\n        \n        phase_order = {'dev': 0, 'pre': 1, 'none': 2}\n        return phase_order.get(phase1, 2) - phase_order.get(phase2, 2)\n    \n    return sorted(xs, key=cmp_to_key(lambda a, b: compare(a, b)))[0]",
+     "ok": false,
+     "riscontro": "f(['2.10-pre', '1.10.2-pre', '1-pre', '1.0.1-dev']) ha dato TypeError: unsupported operand type(s) for -: 'str' and 'str', doveva dare '1-pre'\nf(['10.2.2', '10.0.0-pre', '1.2.0', '2.10', '1']) ha dato '1.2.0', doveva dare '1'",
+     "token_in": 338,
+     "token_out": 800,
+     "secondi": 6.48,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(xs):\n    def parse_version(v):\n        parts = v.split('-')\n        version = parts[0].split('.')\n        version = [int(x) for x in version if x != '0']\n        phase = parts[1] if len(parts) > 1 else 'stable'\n        return (version, phase)\n\n    def compare_versions(v1, v2):\n        v1_parsed = parse_version(v1)\n        v2_parsed = parse_version(v2)\n        if v1_parsed[0] != v2_parsed[0]:\n            return (v1_parsed[0] < v2_parsed[0]) - (v1_parsed[0] > v2_parsed[0])\n        phase_order = {'dev': -1, 'pre': 0, 'stable': 1}\n        return phase_order[v1_parsed[1]] - phase_order[v2_parsed[1]]\n\n    if not xs:\n        return ''\n    return min(xs, key=lambda x: (parse_version(x), xs.index(x)))",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 336,
+     "token_out": 216,
+     "secondi": 4.07,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "espressione-1",
+   "famiglia": "espressione",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(e):\n    tokens = e.split()\n    nums = []\n    ops = []\n    for token in tokens:\n        if token.isdigit():\n            nums.append(int(token))\n        else:\n            ops.append(token)\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] in '+-':\n            if ops[i] == '+':\n                nums[i] += nums[i + 1]\n            else:\n                nums[i] -= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '*':\n            nums[i] *= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    return nums[0]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    tokens = re.findall(r'\\d+|\\+|\\-|\\*', s)\n    stack = []\n    for token in tokens:\n        if token == '*':\n            a = stack.pop()\n            b = stack.pop()\n            stack.append(str(int(a) * int(b)))\n        else:\n            stack.append(token)\n    return eval(''.join(stack))",
+     "ok": false,
+     "riscontro": "Errore: nome non ammesso: eval",
+     "token_in": 234,
+     "token_out": 585,
+     "secondi": 4.83,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(e):\n    tokens = e.split()\n    nums = []\n    ops = []\n    for token in tokens:\n        if token.isdigit():\n            nums.append(int(token))\n        else:\n            ops.append(token)\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] in '+-':\n            if ops[i] == '+':\n                nums[i] += nums[i + 1]\n            else:\n                nums[i] -= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '*':\n            nums[i] *= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    return nums[0]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 232,
+     "token_out": 188,
+     "secondi": 3.37,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "automa-1",
+   "famiglia": "automa",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return 0\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return 0\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return 0\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return 0\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(max(a, b))\n            else:\n                return 0\n    \n    if stack:\n        return stack[-1]\n    else:\n        return 0",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(prog):\n    stack = []\n    tokens = prog.split()\n    for token in tokens:\n        if token in ['DUP', 'POP', 'ADD', 'SUB', 'EXT']:\n            if token == 'DUP':\n                if stack:\n                    stack.append(stack[-1])\n            elif token == 'POP':\n                if stack:\n                    stack.pop()\n            elif token == 'ADD':\n                if len(stack) >= 2:\n                    a = stack.pop()\n                    b = stack.pop()\n                    stack.append(a + b)\n                else:\n                    return 0\n            elif token == 'SUB':\n                if len(stack) >= 2:\n                    a = stack.pop()\n                    b = stack.pop()\n                    stack.append(a - b)\n                else:\n                    return 0\n            elif token == 'EXT':\n                if len(stack) >= 2:\n                    a = stack.pop()\n                    b = stack.pop()\n                    stack.append(max(a, b))\n                else:\n                    return 0\n        else:\n            try:\n                num = int(token)\n                stack.append(num)\n            except:\n                pass\n    return stack[0] if stack else 0",
+     "ok": false,
+     "riscontro": "f('7 -8 POP POP 8 -8 -3 -4 -8') ha dato 8, doveva dare -8\nf('2 7 4 7 EXT SUB -8 9') ha dato 2, doveva dare 9",
+     "token_in": 297,
+     "token_out": 748,
+     "secondi": 6.34,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return 0\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return 0\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return 0\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return 0\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(max(a, b))\n            else:\n                return 0\n    \n    if stack:\n        return stack[-1]\n    else:\n        return 0",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 295,
+     "token_out": 248,
+     "secondi": 4.59,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "calendario-1",
+   "famiglia": "calendario",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(n):\n    days_in_year = 13 * 28\n    year = n // days_in_year\n    remaining_days = n % days_in_year\n    month = remaining_days // 28\n    day = remaining_days % 28 + 1\n    week_day = (n % 6) + 1\n    return f\"{day}/{month + 1}/{year + 1} {week_day}\"",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(n):\n    days_in_year = 13 * 28\n    year = n // days_in_year\n    remaining_days = n % days_in_year\n    month = remaining_days // 28\n    day = remaining_days % 28 + 1\n    week_day = (n % 6) + 1\n    return f\"{day}/{month + 1}/{year + 1} {week_day}\"",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 252,
+     "token_out": 599,
+     "secondi": 4.89,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "finestra-1",
+   "famiglia": "finestra",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(xs):\n    return [sum(xs[i-2:i+1]) // 3 for i in range(2, len(xs))]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(xs):\n    return [sum(xs[i-2:i+1]) // 3 for i in range(2, len(xs))]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 299,
+     "token_out": 535,
+     "secondi": 4.51,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "campi-1",
+   "famiglia": "campi",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(r):\n    result = []\n    current_field = []\n    in_quote = False\n    escape_next = False\n\n    for char in r:\n        if escape_next:\n            current_field.append(char)\n            escape_next = False\n        elif char == '\\\\':\n            escape_next = True\n        elif char == '\"':\n            in_quote = not in_quote\n        elif char == ',' and not in_quote:\n            if current_field:\n                result.append(''.join(current_field))\n                current_field = []\n        else:\n            current_field.append(char)\n\n    if current_field or in_quote:\n        result.append(''.join(current_field))\n\n    return [field for field in result if field]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(r):\n    return [field.strip() for field in re.split(r'(?<!^)(?<!\\\\\",)(,)(?!,)', r) if field.strip()]",
+     "ok": false,
+     "riscontro": "f('a ,,b,\"a,\"') ha dato ['a ,', ',', 'b', ',', '\"a', ',', '\"'], doveva dare ['a ', 'b', 'a,']\nf(', , ,,,a\"b') ha dato [',', ',', ',,', ',', 'a\"b'], doveva dare [' ', ' ', 'ab']",
+     "token_in": 236,
+     "token_out": 546,
+     "secondi": 4.63,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(r):\n    result = []\n    current_field = []\n    in_quote = False\n    escape_next = False\n\n    for char in r:\n        if escape_next:\n            current_field.append(char)\n            escape_next = False\n        elif char == '\\\\':\n            escape_next = True\n        elif char == '\"':\n            in_quote = not in_quote\n        elif char == ',' and not in_quote:\n            if current_field:\n                result.append(''.join(current_field))\n                current_field = []\n        else:\n            current_field.append(char)\n\n    if current_field or in_quote:\n        result.append(''.join(current_field))\n\n    return [field for field in result if field]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 234,
+     "token_out": 145,
+     "secondi": 2.62,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "corse-2",
+   "famiglia": "corse",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(s):\n    from itertools import groupby\n    \n    result = []\n    for char, group in groupby(s):\n        count = sum(1 for _ in group)\n        if count >= 4:\n            result.append(f\"{count}:{char}\")\n        else:\n            result.append(char * count)\n    \n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    groups = re.findall(r'(.)(\\d*)', s)\n    parts = []\n    current_char = s[0]\n    count = 1\n    for char in s[1:]:\n        if char == current_char:\n            count += 1\n        else:\n            if count >= 4:\n                parts.append(f\"{count}:{current_char}\")\n            else:\n                parts.append(current_char * count)\n            current_char = char\n            count = 1\n    if count >= 4:\n        parts.append(f\"{count}:{current_char}\")\n    else:\n        parts.append(current_char * count)\n    return ':'.join(parts)",
+     "ok": false,
+     "riscontro": "f('bbbbbbbbbbbbccccc') ha dato '12:b:5:c', doveva dare '12:b5:c'\nf('ccccaaaaaabbcc') ha dato '4:c:6:a:bb:cc', doveva dare '4:c6:abbcc'",
+     "token_in": 210,
+     "token_out": 645,
+     "secondi": 5.23,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    from itertools import groupby\n    \n    result = []\n    for char, group in groupby(s):\n        count = sum(1 for _ in group)\n        if count >= 4:\n            result.append(f\"{count}:{char}\")\n        else:\n            result.append(char * count)\n    \n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 208,
+     "token_out": 74,
+     "secondi": 1.43,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "multiplo-2",
+   "famiglia": "multiplo",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(n):\n    return round(n / 4) * 4",
+     "ok": false,
+     "riscontro": "f(-14) ha dato -16, doveva dare -12\nf(14) ha dato 16, doveva dare 12",
+     "token_in": 182,
+     "token_out": 522,
+     "secondi": 4.23,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    return (n // 4) * 4",
+     "ok": false,
+     "riscontro": "f(-14) ha dato -16, doveva dare -12\nf(-42) ha dato -44, doveva dare -40",
+     "token_in": 180,
+     "token_out": 21,
+     "secondi": 0.58,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "intervalli-2",
+   "famiglia": "intervalli",
+   "risolto": false,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import itertools\n\ndef f(xs):\n    intervals = [(min(x), max(x)) for x in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    start, end = intervals[0]\n    for i in range(1, len(intervals)):\n        a, b = intervals[i]\n        if a <= end + 2:\n            end = max(end, b)\n        else:\n            merged.append([start, end])\n            start, end = a, b\n    merged.append([start, end])\n    return merged",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\n\ndef f(xs):\n    intervals = [(min(x), max(x)) for x in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    start, end = intervals[0]\n    for i in range(1, len(intervals)):\n        a, b = intervals[i]\n        if a <= end + 2:\n            end = max(end, b)\n        else:\n            merged.append([start, end])\n            start, end = a, b\n    merged.append([start, end])\n    return merged",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 347,
+     "token_out": 622,
+     "secondi": 4.97,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "cesare-2",
+   "famiglia": "cesare",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import string\n\ndef f(s):\n    shift = 3\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base + shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 3\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import string\n\ndef f(s):\n    shift = 3\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base + shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 3\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 235,
+     "token_out": 590,
+     "secondi": 4.83,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "controllo-2",
+   "famiglia": "controllo",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "Okay, let's try to break down the problem step by step.\n\nFirst, the function f(s) needs to calculate the checksum based on the given rules. The key points are:\n\n1. Extract all digits from the input string s (ignore non-digit characters).\n2. For each digit (from left to right), multiply by the weights [1, 2, 3] in a repeating cycle.\n3. Sum all the products.\n4. Compute r = sum % 7.\n5. The result is (7 - r) % 7. If this value is 10, return 'X'. But since modulo 7 gives 0-6, (7 - r) %7 can't be 10. Wait, the problem says \"se vale 10 restituisce 'X'\". Hmm, maybe there's a misunderstanding here. Let me check the examples.\n\nLooking at the examples:\n\n- f('865315743') == '5'\n- f('0520334-') == '0'\n- f('82448268') == '5'\n- f('04-50774') == '1'\n\nWait, the problem says \"se vale 10 restituisce 'X'\". But in the examples, the results are single digits (0-5) or '1', so maybe the '10' case is a special case where the (7 - r) mod7 is 10? But modulo 7 can't be 10. Wait, perhaps the problem statement has a typo. Alternatively, maybe the step is: after computing the sum modulo 7, the result is (7 - r) mod 7, but if that value is 10 (which is impossible), then return 'X'. But in the examples, the results are single digits. Let me check the examples.\n\nLet's take the first example: '865315743'.\n\nFirst, extract digits: all are digits here, so '865315743'.\n\nNow, apply weights [1,2,3] repeating.\n\nLet's index the digits from 0 to 8 (since the string is 9 digits).\n\nDigit positions (0-based):\n\n0: 8 → weight 1 → 8*1=8\n\n1: 6 → weight 2 → 6*2=12\n\n2: 5 → weight 3 → 5*3=15\n\n3: 3 → weight 1 → 3*1=3\n\n4: 1 → weight 2 → 1*2=2\n\n5: 5 → weight 3 → 5*3=15\n\n6: 7 → weight 1 → 7*1=7\n\n7: 4 → weight 2 → 4*2=8\n\n8: 3 → weight 3 → 3*3=9\n\nSum these products: 8 +12=20, +15=35, +3=38, +2=40, +15=55, +7=62, +8=70, +9=79.\n\nSum is 79. 79 mod7: 79",
+     "ok": false,
+     "riscontro": "Errore: SyntaxError: unterminated string literal (detected at line 1) (<unknown>, line 1)",
+     "token_in": 237,
+     "token_out": 1200,
+     "secondi": 9.74,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    weights = [1, 2, 3]\n    total = 0\n    for i, char in enumerate(s):\n        if char.isdigit():\n            total += int(char) * weights[i % 3]\n    r = total % 7\n    result = (7 - r) % 7\n    return 'X' if result == 10 else str(result)",
+     "ok": false,
+     "riscontro": "f('04-50774') ha dato '0', doveva dare '1'",
+     "token_in": 235,
+     "token_out": 89,
+     "secondi": 1.76,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "orario-2",
+   "famiglia": "orario",
+   "risolto": false,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import math\n\ndef f(o, n):\n    h, m = map(int, o.split(':'))\n    total_minutes = h * 60 + m\n    total_minutes += n * 90\n    days = math.floor(total_minutes / 1440)\n    remaining_minutes = total_minutes % 1440\n    new_h = int(remaining_minutes // 60)\n    new_m = int(remaining_minutes % 60)\n    return f\"{new_h:02d}:{new_m:02d} ({'+' if days > 0 else ''}{days}g)\"",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(o, n):\n    h, m = map(int, o.split(':'))\n    total_minutes = h * 60 + m\n    total_minutes += n * 90\n    days = math.floor(total_minutes / 1440)\n    remaining_minutes = total_minutes % 1440\n    new_h = int(remaining_minutes // 60)\n    new_m = int(remaining_minutes % 60)\n    return f\"{new_h:02d}:{new_m:02d} ({'+' if days > 0 else ''}{days}g)\"",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 267,
+     "token_out": 635,
+     "secondi": 5.13,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "parentesi-2",
+   "famiglia": "parentesi",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import collections\n\ndef f(s):\n    stack = []\n    max_depth = 0\n    depth = 0\n    for i, c in enumerate(s):\n        if c in '[]<>':\n            if c == '[' or c == '<':\n                stack.append((c, i))\n                depth += 1\n                max_depth = max(max_depth, depth)\n            else:\n                if not stack:\n                    return -1 - i\n                last_c, last_i = stack.pop()\n                if (last_c == '[' and c != ']') or (last_c == '<' and c != '>'):\n                    return -1 - i\n                depth -= 1\n    if stack:\n        return -1 - stack[0][1]\n    return max_depth",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import collections\n\ndef f(s):\n    stack = []\n    max_depth = 0\n    depth = 0\n    for i, c in enumerate(s):\n        if c in '[]<>':\n            if c == '[' or c == '<':\n                stack.append((c, i))\n                depth += 1\n                max_depth = max(max_depth, depth)\n            else:\n                if not stack:\n                    return -1 - i\n                last_c, last_i = stack.pop()\n                if (last_c == '[' and c != ']') or (last_c == '<' and c != '>'):\n                    return -1 - i\n                depth -= 1\n    if stack:\n        return -1 - stack[0][1]\n    return max_depth",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 251,
+     "token_out": 663,
+     "secondi": 5.29,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "matrice-2",
+   "famiglia": "matrice",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(m):\n    if not m:\n        return []\n    rows, cols = len(m), len(m[0])\n    top, bottom = 0, rows - 1\n    left, right = 0, cols - 1\n    res = []\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            res.append(m[top][i])\n        top += 1\n        if top > bottom:\n            break\n        for i in range(top, bottom + 1):\n            res.append(m[i][right])\n        right -= 1\n        if left > right:\n            break\n        for i in range(right, left - 1, -1):\n            res.append(m[bottom][i])\n        bottom -= 1\n        if top > bottom:\n            break\n        for i in range(bottom, top - 1, -1):\n            res.append(m[i][left])\n        left += 1\n    return res",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(m):\n    if not m:\n        return []\n    rows, cols = len(m), len(m[0])\n    top, bottom = 0, rows - 1\n    left, right = 0, cols - 1\n    res = []\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            res.append(m[top][i])\n        top += 1\n        if top > bottom:\n            break\n        for i in range(top, bottom + 1):\n            res.append(m[i][right])\n        right -= 1\n        if left > right:\n            break\n        for i in range(right, left - 1, -1):\n            res.append(m[bottom][i])\n        bottom -= 1\n        if top > bottom:\n            break\n        for i in range(bottom, top - 1, -1):\n            res.append(m[i][left])\n        left += 1\n    return res",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 358,
+     "token_out": 713,
+     "secondi": 5.78,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "parole-2",
+   "famiglia": "parole",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import re\nfrom collections import defaultdict\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t.lower())\n    counts = defaultdict(int)\n    for word in words:\n        if len(word) >= 3:\n            counts[word] += 1\n    \n    sorted_words = sorted(counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))\n    return [f\"{word}={count}\" for word, count in sorted_words[:3]]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom collections import defaultdict\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t.lower())\n    counts = defaultdict(int)\n    for word in words:\n        if len(word) >= 3:\n            counts[word] += 1\n    \n    sorted_words = sorted(counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))\n    return [f\"{word}={count}\" for word, count in sorted_words[:3]]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 322,
+     "token_out": 610,
+     "secondi": 5.09,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "base-2",
+   "famiglia": "base",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    if n == 0:\n        return '0'\n    negative = n < 0\n    n = abs(n)\n    digits = []\n    while n:\n        n, r = divmod(n, 4)\n        digits.append(str(r))\n    s = ''.join(digits[::-1])\n    if negative:\n        s = '~' + s\n    return '_'.join([s[i:i+4] for i in range(0, len(s), 4)])",
+     "ok": false,
+     "riscontro": "f(-3580) ha dato '~313_330', doveva dare '~31_3330'\nf(-2977) ha dato '~232_201', doveva dare '~23_2201'",
+     "token_in": 231,
+     "token_out": 611,
+     "secondi": 4.94,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    if n == 0:\n        return '0'\n    \n    is_negative = n < 0\n    n = abs(n)\n    \n    digits = []\n    while n > 0:\n        digits.append(str(n % 4))\n        n //= 4\n    \n    if is_negative:\n        digits.append('~')\n    \n    digits.reverse()\n    \n    grouped_digits = []\n    for i in range(0, len(digits), 4):\n        grouped_digits.append(''.join(digits[i:i+4]))\n    \n    return '_'.join(grouped_digits)",
+     "ok": false,
+     "riscontro": "f(-3580) ha dato '~313_330', doveva dare '~31_3330'\nf(-2977) ha dato '~232_201', doveva dare '~23_2201'",
+     "token_in": 229,
+     "token_out": 122,
+     "secondi": 2.36,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "versioni-2",
+   "famiglia": "versioni",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom functools import cmp_to_key\n\ndef f(xs):\n    if not xs:\n        return ''\n    \n    def compare_versions(v1, v2):\n        # Split versions into parts\n        parts1 = re.split(r'[.-]', v1)\n        parts2 = re.split(r'[.-]', v2)\n        \n        # Convert numeric parts to integers, ignoring trailing zeros\n        def parse_part(part):\n            if part == '':\n                return 0\n            try:\n                return int(part)\n            except:\n                return part\n        \n        # Compare numeric parts\n        for i in range(max(len(parts1), len(parts2))):\n            num1 = parse_part(parts1[i]) if i < len(parts1) else 0\n            num2 = parse_part(parts2[i]) if i < len(parts2) else 0\n            \n            if isinstance(num1, int) and isinstance(num2, int):\n                if num1 != num2:\n                    return num1 - num2\n            else:\n                # Handle phase parts (a, b, c)\n                if num1 == num2:\n                    return 0\n                else:\n                    return 1 if num1 > num2 else -1\n        \n        # Compare phases if numeric parts are equal\n        phase1 = v1.split('-')[-1] if '-' in v1 else ''\n        phase2 = v2.split('-')[-1] if '-' in v2 else ''\n        \n        if phase1 == 'a' and phase2 == 'a':\n            return 0\n        elif phase1 == 'a' and phase2 == 'b':\n            return -1\n        elif phase1 == 'a' and phase2 == 'c':\n            return -1\n        elif phase1 == 'b' and phase2 == 'b':\n            return 0\n        elif phase1 == 'b' and phase2 == 'c':\n            return -1\n        elif phase1 == 'c' and phase2 == 'c':\n            return 0\n        elif phase1 == '' and phase2 == '':\n            return 0\n        elif phase1 == '' and phase2 != '':\n            return 1\n        elif phase1 != '' and phase2 == '':\n            return -1\n        else:\n            return 0\n    \n    return max(xs, key=cmp_to_key(lambda a, b: compare_versions(a, b)))",
+     "ok": false,
+     "riscontro": "f(['0.10', '0.10-c', '1-a', '2.1.10', '10']) ha dato TypeError: '>' not supported between instances of 'str' and 'int', doveva dare '10'\nf(['0', '0.10.2', '0-a', '0.1', '10']) ha dato TypeError: '>' not supported between instances of 'str' and 'int', doveva dare '10'",
+     "token_in": 339,
+     "token_out": 1000,
+     "secondi": 8.04,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(xs):\n    def parse_version(v):\n        parts = v.split('-')\n        version = parts[0].split('.')\n        version = [int(x) for x in version if x != '0']\n        phase = parts[1] if len(parts) > 1 else ''\n        return (version, phase)\n\n    def compare_versions(v1, v2):\n        v1_parsed = parse_version(v1)\n        v2_parsed = parse_version(v2)\n        if v1_parsed[0] != v2_parsed[0]:\n            return v1_parsed[0] > v2_parsed[0]\n        if v1_parsed[1] != v2_parsed[1]:\n            phases = ['a', 'b', 'c', '']\n            return phases.index(v1_parsed[1]) > phases.index(v2_parsed[1])\n        return False\n\n    if not xs:\n        return ''\n    return max(xs, key=lambda x: (parse_version(x), xs.index(x)), default='')",
+     "ok": false,
+     "riscontro": "f(['0.10', '0.10-c', '1-a', '2.1.10', '10']) ha dato '0.10-c', doveva dare '10'\nf(['0', '0.10.2', '0-a', '0.1', '10']) ha dato '0.10.2', doveva dare '10'",
+     "token_in": 337,
+     "token_out": 211,
+     "secondi": 3.87,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "espressione-2",
+   "famiglia": "espressione",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(e):\n    tokens = e.split()\n    nums = []\n    ops = []\n    for token in tokens:\n        if token.isdigit():\n            nums.append(int(token))\n        else:\n            ops.append(token)\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '-':\n            nums[i] -= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '*':\n            nums[i] *= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '+':\n            nums[i] += nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    return nums[0]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    tokens = re.findall(r'\\d+|\\+|\\-|\\*', s)\n    stack = []\n    for token in tokens:\n        if token == '+':\n            stack.append('+')\n        elif token == '-':\n            stack.append('-')\n        elif token == '*':\n            stack.append('*')\n        else:\n            num = int(token)\n            if stack and stack[-1] == '*':\n                stack.pop()\n                prev = stack.pop()\n                if prev == '+':\n                    stack.append(str(int(prev) * num))\n                else:\n                    stack.append(str(int(prev) * num))\n            else:\n                stack.append(num)\n    return eval(''.join(map(str, stack)))",
+     "ok": false,
+     "riscontro": "Errore: nome non ammesso: eval",
+     "token_in": 231,
+     "token_out": 651,
+     "secondi": 5.13,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(e):\n    tokens = e.split()\n    nums = []\n    ops = []\n    for token in tokens:\n        if token.isdigit():\n            nums.append(int(token))\n        else:\n            ops.append(token)\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '-':\n            nums[i] -= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '*':\n            nums[i] *= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '+':\n            nums[i] += nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    return nums[0]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 229,
+     "token_out": 220,
+     "secondi": 4.0,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "automa-2",
+   "famiglia": "automa",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -99\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -99\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -99\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -99\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack.append(stack[-2])\n            else:\n                return -99\n        else:\n            return -99\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -99",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "Wait, the problem says: \"Un intero si mette sulla pila\" — so maybe the program starts by pushing an integer? But the examples have multiple numbers and instructions.\n\nWait, perhaps the description is that the program is a sequence of tokens where each token is either a number (pushed onto the stack) or an instruction. So the stack starts empty, and the program processes each token in order.\n\nWait, the problem says: \"Un intero si mette sulla pila\" — maybe that's part of the instruction description. Wait, the problem statement says: \"f(prog): esegue un programma per una macchina a pila; le istruzioni sono separate da spazi. Un intero si mette sulla pila; DUP duplica la cima; ...\"\n\nHmm, perhaps the initial state is that the stack has one integer? But the examples don't seem to start with a stack having an integer. Let me check the examples.\n\nFirst example: f('7 2 ADD -7 EXT EXT 6 7 SUB') == -1\n\nLet's simulate this step by step.\n\nThe tokens are: '7', '2', 'ADD', '-7', 'EXT', 'EXT', '6', '7', 'SUB'\n\nStack starts empty.\n\nProcess each token:\n\n1. '7' → push 7 → stack [7]\n2. '2' → push 2 → stack [7, 2]\n3. 'ADD' → pop 2 and 7, add → 7+2=9 → stack [9]\n4. '-7' → push -7 → stack [9, -7]\n5. 'EXT' → copy the second value from top (which is -7) to top → stack [9, -7, -7]\n6. 'EXT' → copy the second value from top (which is -7) → stack [9, -7, -7, -7]\n7. '6' → push 6 → stack [9, -7, -7, -7, 6]\n8. '7' → push 7 → stack [9, -7, -7, -7, 6, 7]\n9. 'SUB' → pop 7 and 6 → 6 -7 = -1 → stack [9, -7, -7, -7, -1]\n\nWait, but the problem says: \"SUB tolgono b (cima) e a (sotto) e mettono a - b\". Wait, the description says: \"SUB tolgono b (cima) e a (sotto) e mettono a - b\". So when you do SUB, you pop the top (b) and the next (a), then push a - b.\n\nWait, in the example, after step 9: the stack is [9, -7, -7, -7, -1]. So the top is -1. So the function returns -1, which matches the example.\n\nSo the simulation for the first example gives -1, which is correct.\n\nAnother example: f('7 5 -1 ADD SUB EXT') == -99.\n\nLet's see.\n\nTokens: '7', '5', '-1', 'ADD', 'SUB', 'EXT'\n\nProcess:\n\n1. push 7 → [7",
+     "ok": false,
+     "riscontro": "Errore: SyntaxError: invalid character '—' (U+2014) (<unknown>, line 1)",
+     "token_in": 286,
+     "token_out": 1200,
+     "secondi": 9.81,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -99\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -99\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -99\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -99\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack.append(stack[-2])\n            else:\n                return -99\n        else:\n            return -99\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -99",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 284,
+     "token_out": 250,
+     "secondi": 4.53,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "calendario-2",
+   "famiglia": "calendario",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import math\n\ndef f(n):\n    days_in_year = 10 * 25\n    days_in_month = 25\n    total_days = n + 1\n    year = (total_days - 1) // days_in_year\n    remaining_days = (total_days - 1) % days_in_year\n    month = remaining_days // days_in_month\n    day = remaining_days % days_in_month + 1\n    day_of_week = (n % 7) + 1\n    return f\"{day:0d}/{month + 1}/{year + 1} {day_of_week}\"",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    days_in_year = 10 * 25\n    days_in_month = 25\n    total_days = n + 1\n    year = (total_days - 1) // days_in_year\n    remaining_days = (total_days - 1) % days_in_year\n    month = remaining_days // days_in_month\n    day = remaining_days % days_in_month + 1\n    day_of_week = (n % 7) + 1\n    return f\"{day:0d}/{month + 1}/{year + 1} {day_of_week}\"",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 249,
+     "token_out": 637,
+     "secondi": 5.17,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "finestra-2",
+   "famiglia": "finestra",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "from itertools import islice\nfrom math import floor\n\ndef f(xs):\n    res = []\n    for i in range(3, len(xs)):\n        window = xs[i-3:i+1]\n        window_sorted = sorted(window)\n        median_low = window_sorted[floor((len(window)-1)/2)]\n        res.append(median_low)\n    return res",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "from itertools import islice\nfrom math import floor\n\ndef f(xs):\n    res = []\n    for i in range(3, len(xs)):\n        window = xs[i-3:i+1]\n        window_sorted = sorted(window)\n        median_low = window_sorted[floor((len(window)-1)/2)]\n        res.append(median_low)\n    return res",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 276,
+     "token_out": 581,
+     "secondi": 4.88,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "campi-2",
+   "famiglia": "campi",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(r):\n    result = []\n    current_field = []\n    inside_protected = False\n    i = 0\n    while i < len(r):\n        if r[i] == '|':\n            if inside_protected:\n                current_field.append('|')\n            else:\n                result.append(''.join(current_field))\n                current_field = []\n        elif r[i] == \"'\":\n            if inside_protected and i + 1 < len(r) and r[i + 1] == \"'\":\n                current_field.append(\"'\")\n                i += 1\n            else:\n                inside_protected = not inside_protected\n        else:\n            current_field.append(r[i])\n        i += 1\n    if inside_protected:\n        result.append(''.join(current_field))\n    else:\n        result.append(''.join(current_field))\n    return result",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(r):\n    r = r.rstrip()\n    protected = []\n    stack = []\n    i = 0\n    n = len(r)\n    while i < n:\n        if r[i] == \"'\":\n            if not stack:\n                stack.append(i)\n            else:\n                start = stack.pop()\n                protected.append(r[start+1:i])\n        elif r[i] == '|' and not stack:\n            if protected:\n                protected[-1] += r[i]\n            else:\n                yield from [''] * (i - len(protected) + 1)\n        i += 1\n    if stack:\n        yield from [''] * (n - len(stack) + 1)\n    else:\n        yield from protected",
+     "ok": false,
+     "riscontro": "f('||||b|a ') ha dato <generator object f at 0x000001C0BDE5B040>, doveva dare ['', '', '', '', 'b', 'a ']\nf('||aabaa aa') ha dato <generator object f at 0x000001C0BDECD840>, doveva dare ['', '', 'aabaa aa']",
+     "token_in": 246,
+     "token_out": 659,
+     "secondi": 5.67,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(r):\n    result = []\n    current_field = []\n    inside_protected = False\n    i = 0\n    while i < len(r):\n        if r[i] == '|':\n            if inside_protected:\n                current_field.append('|')\n            else:\n                result.append(''.join(current_field))\n                current_field = []\n        elif r[i] == \"'\":\n            if inside_protected and i + 1 < len(r) and r[i + 1] == \"'\":\n                current_field.append(\"'\")\n                i += 1\n            else:\n                inside_protected = not inside_protected\n        else:\n            current_field.append(r[i])\n        i += 1\n    if inside_protected:\n        result.append(''.join(current_field))\n    else:\n        result.append(''.join(current_field))\n    return result",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 244,
+     "token_out": 179,
+     "secondi": 3.22,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "corse-3",
+   "famiglia": "corse",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(s):\n    from itertools import groupby\n    result = []\n    for char, group in groupby(s):\n        count = sum(1 for _ in group)\n        if count > 1:\n            result.append(f\"{char}{count}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    matches = re.findall(r'([a-z])\\1*', s)\n    result = []\n    for char, group in matches:\n        count = len(group)\n        if count >= 2:\n            result.append(f\"{char}{count}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": false,
+     "riscontro": "f('aaaaaaaaaaaaccccc') ha dato ValueError: not enough values to unpack (expected 2, got 1), doveva dare 'a12c5'\nf('bbbbbaaaaaaaaaa') ha dato ValueError: not enough values to unpack (expected 2, got 1), doveva dare 'b5a10'",
+     "token_in": 201,
+     "token_out": 577,
+     "secondi": 4.75,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    from itertools import groupby\n    result = []\n    for char, group in groupby(s):\n        count = sum(1 for _ in group)\n        if count > 1:\n            result.append(f\"{char}{count}\")\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 199,
+     "token_out": 71,
+     "secondi": 1.48,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "multiplo-3",
+   "famiglia": "multiplo",
+   "risolto": false,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(n):\n    return 6 * round(n / 6 + 0.5)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    return math.floor(n / 6 + 0.5) * 6 if n >= 0 else math.ceil(n / 6 - 0.5) * 6",
+     "ok": false,
+     "riscontro": "f(-27) ha dato -30, doveva dare -24\nf(-15) ha dato -18, doveva dare -12",
+     "token_in": 193,
+     "token_out": 552,
+     "secondi": 4.47,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    return 6 * round(n / 6 + 0.5)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 191,
+     "token_out": 25,
+     "secondi": 0.63,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "intervalli-3",
+   "famiglia": "intervalli",
+   "risolto": false,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import itertools\nimport math\n\ndef f(xs):\n    intervals = [(min(a, b), max(a, b)) for a, b in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged:\n            merged.append(interval)\n        else:\n            last = merged[-1]\n            if interval[0] <= last[1] or interval[1] >= last[0] or abs(interval[0] - last[1]) <= 3 or abs(interval[1] - last[0]) <= 3:\n                start = min(last[0], interval[0])\n                end = max(last[1], interval[1])\n                merged[-1] = (start, end)\n            else:\n                merged.append(interval)\n    \n    total = 0\n    for a, b in merged:\n        total += (b - a)\n    return total",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import itertools\nimport math\n\ndef f(xs):\n    intervals = [(min(a, b), max(a, b)) for a, b in xs]\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged:\n            merged.append(interval)\n        else:\n            last = merged[-1]\n            if interval[0] <= last[1] or interval[1] >= last[0] or abs(interval[0] - last[1]) <= 3 or abs(interval[1] - last[0]) <= 3:\n                start = min(last[0], interval[0])\n                end = max(last[1], interval[1])\n                merged[-1] = (start, end)\n            else:\n                merged.append(interval)\n    \n    total = 0\n    for a, b in merged:\n        total += (b - a)\n    return total",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 333,
+     "token_out": 699,
+     "secondi": 5.66,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "cesare-3",
+   "famiglia": "cesare",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import string\n\ndef f(s):\n    shift = 4\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base - shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 1\n        else:\n            result.append(char)\n    return ''.join(result)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import string\n\ndef f(s):\n    shift = 4\n    result = []\n    for char in s:\n        if char.islower():\n            base = ord('a')\n            shifted_char = chr((ord(char) - base - shift) % 26 + base)\n            result.append(shifted_char)\n            shift += 1\n        else:\n            result.append(char)\n    return ''.join(result)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 224,
+     "token_out": 590,
+     "secondi": 4.79,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "controllo-3",
+   "famiglia": "controllo",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "import re\n\ndef f(s):\n    digits = re.findall(r'\\d', s)\n    weights = [7, 3, 1]\n    total = 0\n    for i, digit in enumerate(reversed(digits)):\n        total += int(digit) * weights[i % len(weights)]\n    r = total % 10\n    return 'X' if (10 - r) % 10 == 10 else str((10 - r) % 10)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(s):\n    digits = re.findall(r'\\d', s)\n    weights = [7, 3, 1]\n    total = 0\n    for i, digit in enumerate(reversed(digits)):\n        total += int(digit) * weights[i % len(weights)]\n    r = total % 10\n    return 'X' if (10 - r) % 10 == 10 else str((10 - r) % 10)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 240,
+     "token_out": 609,
+     "secondi": 5.08,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "orario-3",
+   "famiglia": "orario",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(o, n):\n    h, m = map(int, o.split(':'))\n    total_minutes = (h * 60 + m) + n * 45\n    total_minutes %= 1440\n    if total_minutes < 0:\n        total_minutes += 1440\n    hours = total_minutes // 60\n    minutes = total_minutes % 60\n    period = 'am' if hours < 12 else 'pm'\n    hours = hours % 12 if hours != 0 else 12\n    time_str = f\"{hours}:{minutes:02d}{period}\"\n    days = (total_minutes - (hours * 60 + minutes)) // 1440\n    return f\"{time_str} ({days:+d}g)\"",
+     "ok": false,
+     "riscontro": "f('02:31', -23) ha dato '9:16am (+0g)', doveva dare '9:16am (-1g)'\nf('02:11', -14) ha dato '3:41pm (+0g)', doveva dare '3:41pm (-1g)'",
+     "token_in": 289,
+     "token_out": 682,
+     "secondi": 5.65,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "from datetime import datetime, timedelta\n\ndef f(o, n):\n    # Convert the input time to a datetime object\n    time_format = \"%I:%M%p\"\n    time_obj = datetime.strptime(o, \"%H:%M\")\n    \n    # Calculate the new time by adding n * 45 minutes\n    new_time_obj = time_obj + timedelta(minutes=n * 45)\n    \n    # Calculate the difference in days\n    day_diff = (new_time_obj.day - time_obj.day) % 2\n    \n    # Format the new time in 12-hour format\n    new_time_str = new_time_obj.strftime(time_format).lower()\n    \n    # Add the day difference if it's not zero\n    if day_diff != 0:\n        new_time_str += f\" ({'+' if day_diff == 1 else '-'}1g)\"\n    \n    return new_time_str",
+     "ok": false,
+     "riscontro": "f('02:31', -23) ha dato ImportError: modulo non ammesso: _strptime, doveva dare '9:16am (-1g)'\nf('02:11', -14) ha dato ImportError: modulo non ammesso: _strptime, doveva dare '3:41pm (-1g)'",
+     "token_in": 287,
+     "token_out": 188,
+     "secondi": 3.56,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "parentesi-3",
+   "famiglia": "parentesi",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import collections\n\ndef f(s):\n    stack = []\n    for i, c in enumerate(s):\n        if c in '([{':\n            stack.append((i, c))\n        elif c in ')]}':\n            if not stack:\n                return -1 - i\n            i_stack, c_stack = stack.pop()\n            if (c == ')' and c_stack != '(') or (c == ']' and c_stack != '[') or (c == '}' and c_stack != '{'):\n                return -1 - i\n    if stack:\n        return -1 - stack[0][0]\n    return len(stack)",
+     "ok": false,
+     "riscontro": "f('{[[]a][]}[()]') ha dato 0, doveva dare 6\nf('[[][]]([]){a}') ha dato 0, doveva dare 6",
+     "token_in": 237,
+     "token_out": 634,
+     "secondi": 5.3,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for i, char in enumerate(s):\n        if char in '([{':\n            stack.append((char, i))\n        elif char in ')]}':\n            if not stack or stack[-1][0] != pairs[char]:\n                return -1 - i\n            stack.pop()\n    if stack:\n        return -1 - stack[0][1]\n    return len(s) - len([c for c in s if c not in '([{])}]'])",
+     "ok": false,
+     "riscontro": "f('{[[]a][]}[()]') ha dato 12, doveva dare 6\nf('[[][]]([]){a}') ha dato 12, doveva dare 6",
+     "token_in": 235,
+     "token_out": 124,
+     "secondi": 2.25,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "matrice-3",
+   "famiglia": "matrice",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(m):\n    if not m:\n        return []\n    n = len(m[0])\n    result = []\n    for j in range(n):\n        if j % 2 == 0:\n            for i in range(len(m)):\n                result.append(m[i][j])\n        else:\n            for i in range(len(m)-1, -1, -1):\n                result.append(m[i][j])\n    return result[::-1]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(m):\n    if not m:\n        return []\n    n = len(m[0])\n    result = []\n    for j in range(n):\n        if j % 2 == 0:\n            for i in range(len(m)):\n                result.append(m[i][j])\n        else:\n            for i in range(len(m)-1, -1, -1):\n                result.append(m[i][j])\n    return result[::-1]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 532,
+     "token_out": 596,
+     "secondi": 4.94,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "parole-3",
+   "famiglia": "parole",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom collections import defaultdict\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t.lower())\n    counts = defaultdict(int)\n    for word in words:\n        if len(word) >= 4:\n            counts[word] += 1\n    \n    sorted_words = sorted(counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0][::-1]))\n    return [f\"{word}= {count}\" for word, count in sorted_words[:1]]",
+     "ok": false,
+     "riscontro": "f('CDE-CDE, dcba1dcba-Ab, cde-b-ab, ab1cde, cde, ') ha dato ['dcba= 2'], doveva dare ['dcba=2']\nf('dcba, dcba1Ab, CDE1cde1CDE1dcba, cde1b, CDE-') ha dato ['dcba= 3'], doveva dare ['dcba=3']",
+     "token_in": 313,
+     "token_out": 613,
+     "secondi": 5.17,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "import re\nfrom collections import Counter\n\ndef f(t):\n    words = re.findall(r'\\b[a-z]{4,}\\b', t.lower())\n    word_count = Counter(words)\n    sorted_words = sorted(word_count.items(), key=lambda x: (-x[1], -len(x[0]), x[0][::-1]))\n    return [f'{word}={count}' for word, count in sorted_words[:1]]",
+     "ok": false,
+     "riscontro": "f('CDE-CDE, dcba1dcba-Ab, cde-b-ab, ab1cde, cde, ') ha dato [], doveva dare ['dcba=2']\nf('dcba, dcba1Ab, CDE1cde1CDE1dcba, cde1b, CDE-') ha dato ['dcba=1'], doveva dare ['dcba=3']",
+     "token_in": 311,
+     "token_out": 94,
+     "secondi": 1.87,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "base-3",
+   "famiglia": "base",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import math\n\ndef f(n):\n    if n == 0:\n        return 'Z'\n    sign = '-' if n < 0 else ''\n    n = abs(n)\n    digits = []\n    base = 5\n    char_map = {0: 'Z', 1: 'Y', 2: 'X', 3: 'W', 4: 'V'}\n    while n:\n        n, r = divmod(n, base)\n        digits.append(char_map[r])\n    digits = ''.join(digits[::-1])\n    if len(digits) % 2 == 1:\n        digits = '0' + digits\n    return sign + '_'.join([digits[i:i+2] for i in range(0, len(digits), 2)])",
+     "ok": false,
+     "riscontro": "f(-4454) ha dato '-YX_ZW_ZV', doveva dare '~YX_ZW_ZV'\nf(-2214) ha dato '-0W_XW_XV', doveva dare '~W_XW_XV'",
+     "token_in": 224,
+     "token_out": 665,
+     "secondi": 5.48,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(n):\n    if n == 0:\n        return 'Z'\n    \n    digits = 'ZYXWV'\n    result = []\n    is_negative = n < 0\n    n = abs(n)\n    \n    while n > 0:\n        result.append(digits[n % 5])\n        n //= 5\n    \n    if is_negative:\n        result.append('~')\n    \n    result.reverse()\n    \n    # Group digits in pairs\n    grouped_result = []\n    for i in range(0, len(result), 2):\n        grouped_result.append(''.join(result[i:i+2]))\n    \n    return '_'.join(grouped_result)",
+     "ok": false,
+     "riscontro": "f(-4454) ha dato '~Y_XZ_WZ_V', doveva dare '~YX_ZW_ZV'",
+     "token_in": 222,
+     "token_out": 138,
+     "secondi": 2.64,
+     "nascosti_ok": false
+    }
+   ]
+  },
+  {
+   "id": "versioni-3",
+   "famiglia": "versioni",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(xs):\n    def parse_version(v):\n        parts, phase = v.rsplit('-', 1) if '-' in v else (v, 'nessuna')\n        numbers = tuple(map(int, parts.split('.')))\n        return (numbers, {'bozza': 0, 'prova': 1, 'nessuna': 2}[phase])\n    \n    if not xs:\n        return ''\n    \n    return min(xs, key=parse_version)",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\nfrom functools import cmp_to_key\n\ndef f(xs):\n    if not xs:\n        return ''\n    \n    def compare_versions(v1, v2):\n        # Split versions into parts\n        parts1 = re.split(r'[.-]', v1)\n        parts2 = re.split(r'[.-]', v2)\n        \n        # Process numeric parts\n        numeric_parts1 = [int(part) if part != '' else 0 for part in parts1]\n        numeric_parts2 = [int(part) if part != '' else 0 for part in parts2]\n        \n        # Compare numeric parts\n        for i in range(min(len(numeric_parts1), len(numeric_parts2))):\n            if numeric_parts1[i] != numeric_parts2[i]:\n                return numeric_parts1[i] - numeric_parts2[i]\n        \n        # Compare phases\n        phase1 = re.search(r'-(bozza|prova|nessuna fase)', v1)\n        phase2 = re.search(r'-(bozza|prova|nessuna fase)', v2)\n        \n        if phase1 and phase2:\n            phase_order = {'bozza': 0, 'prova': 1, 'nessuna fase': 2}\n            return phase_order[phase1.group(1)] - phase_order[phase2.group(1)]\n        elif phase1:\n            return -1\n        elif phase2:\n            return 1\n        else:\n            return 0\n    \n    return min(xs, key=cmp_to_key(lambda a, b: compare_versions(a, b)))",
+     "ok": false,
+     "riscontro": "f(['2.1', '0.1.10-bozza', '2-bozza', '10.1.2-prova', '0.10']) ha dato ValueError: invalid literal for int() with base 10: 'bozza', doveva dare '0.1.10-bozza'\nf(['0.0.10', '10.2-prova', '1.10-prova', '10.0-bozza']) ha dato ValueError: invalid literal for int() with base 10: 'prova', doveva dare '0.0.10'",
+     "token_in": 370,
+     "token_out": 829,
+     "secondi": 6.93,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(xs):\n    def parse_version(v):\n        parts, phase = v.rsplit('-', 1) if '-' in v else (v, 'nessuna')\n        numbers = tuple(map(int, parts.split('.')))\n        return (numbers, {'bozza': 0, 'prova': 1, 'nessuna': 2}[phase])\n    \n    if not xs:\n        return ''\n    \n    return min(xs, key=parse_version)",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 368,
+     "token_out": 98,
+     "secondi": 1.96,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "espressione-3",
+   "famiglia": "espressione",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(e):\n    tokens = e.split()\n    numbers = [int(tokens[i]) for i in range(0, len(tokens), 2)]\n    operators = tokens[1::2]\n    \n    while operators:\n        for i in range(len(operators) - 1, -1, -1):\n            if operators[i] == '+':\n                numbers[i] += numbers[i + 1]\n            elif operators[i] == '-':\n                numbers[i] -= numbers[i + 1]\n            elif operators[i] == '*':\n                numbers[i] *= numbers[i + 1]\n            del numbers[i + 1]\n            del operators[i]\n    \n    return numbers[0]",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(expr):\n    tokens = re.findall(r'\\d+|\\+|\\-|\\*', expr.split())\n    stack = []\n    for token in reversed(tokens):\n        if token in ['+', '-']:\n            stack.append(token)\n        else:\n            stack.append(int(token))\n    result = stack[0]\n    for i in range(1, len(stack)):\n        if stack[i] == '+':\n            result += stack[i+1]\n        elif stack[i] == '-':\n            result -= stack[i+1]\n        elif stack[i] == '*':\n            result *= stack[i+1]\n    return result",
+     "ok": false,
+     "riscontro": "f('1 + 2 + 8 - 8 * 5') ha dato TypeError: expected string or bytes-like object, got 'list', doveva dare -29\nf('3 - 8 - 8 + 1 + 0') ha dato TypeError: expected string or bytes-like object, got 'list', doveva dare 4",
+     "token_in": 230,
+     "token_out": 634,
+     "secondi": 5.14,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(e):\n    tokens = e.split()\n    numbers = [int(tokens[i]) for i in range(0, len(tokens), 2)]\n    operators = tokens[1::2]\n    \n    while operators:\n        for i in range(len(operators) - 1, -1, -1):\n            if operators[i] == '+':\n                numbers[i] += numbers[i + 1]\n            elif operators[i] == '-':\n                numbers[i] -= numbers[i + 1]\n            elif operators[i] == '*':\n                numbers[i] *= numbers[i + 1]\n            del numbers[i + 1]\n            del operators[i]\n    \n    return numbers[0]",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 228,
+     "token_out": 146,
+     "secondi": 2.73,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "automa-3",
+   "famiglia": "automa",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -5\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -5\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -5\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -5\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack[-1], stack[-2] = stack[-2], stack[-1]\n            else:\n                return -5\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -5",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "Wait, the problem says: \"ADD e SUB tolgono b (cima) e a (sotto) e mettono a+b o a-b\". So for ADD: it takes b (top) and a (below), then pushes a + b. Wait, but in standard stack operations, when you do ADD, you pop two elements: the top is the second operand, the next is the first. For example, if the stack is [a, b], then ADD would pop b and a, compute a + b, and push the result. Wait, but the problem says \"b (cima)\" so the top is b, and \"a (sotto)\" is below b. So the stack has elements in order from bottom to top: ... , a, b. So when you pop, you get b first (top), then a (next). So for ADD, it's a + b? Wait, the problem says \"mettono a+b o a-b\". So the result is a + b for ADD, a - b for SUB.\n\nWait, the problem says: \"ADD e SUB tolgono b (cima) e a (sotto) e mettono a+b o a-b\". So the operation takes b (top) and a (below), then computes a + b (for ADD) or a - b (for SUB). Wait, that seems a bit odd because usually, in stack operations, the top is the second operand. But according to the problem's description, it's a and b where b is the top, a is below. So for example, if the stack is [a, b], then when you do ADD, you pop b and a, then compute a + b.\n\nWait, but in the example f('0 -1 DUP ADD -8 -2 8 8') == 8. Let's see.\n\nLet's process the example step by step.\n\nThe input string is '0 -1 DUP ADD -8 -2 8 8'.\n\nSplit into tokens: ['0', '-1', 'DUP', 'ADD', '-8', '-2', '8', '8']\n\nProcessing:\n\nStart with stack = []\n\nFirst token: '0' → push 0 → stack = [0]\n\nSecond token: '-1' → push -1 → stack = [0, -1]\n\nThird token: 'DUP' → duplicate top → stack = [0, -1, -1]\n\nFourth token: 'ADD' → pop two elements: top is -1, next is -1 → compute (-1) + (-1) = -2? Wait, but according to the problem's description, ADD takes b (top) and a (below), so a is the next one. Wait, the problem says: \"to lgono b (cima) e a (sotto)\" → so when you pop, you get b (top) first, then a (below). So for ADD, it's a + b? Wait, the problem says \"mettono a+b o a-b\". So the result is a + b. So a is the one below b.\n\nWait, this is confusing. Let's take the example.\n\nThe example says f('0 -1 DUP ADD -8 -2 8 8') == 8.\n\nLet's process step by step.\n\nTokens: ['0",
+     "ok": false,
+     "riscontro": "Errore: SyntaxError: unterminated string literal (detected at line 1) (<unknown>, line 1)",
+     "token_in": 281,
+     "token_out": 1200,
+     "secondi": 11.95,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(prog):\n    stack = []\n    instructions = prog.split()\n    \n    for inst in instructions:\n        if inst.isdigit() or (inst.startswith('-') and inst[1:].isdigit()):\n            stack.append(int(inst))\n        elif inst == 'DUP':\n            if stack:\n                stack.append(stack[-1])\n            else:\n                return -5\n        elif inst == 'POP':\n            if stack:\n                stack.pop()\n            else:\n                return -5\n        elif inst == 'ADD':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a + b)\n            else:\n                return -5\n        elif inst == 'SUB':\n            if len(stack) >= 2:\n                b = stack.pop()\n                a = stack.pop()\n                stack.append(a - b)\n            else:\n                return -5\n        elif inst == 'EXT':\n            if len(stack) >= 2:\n                stack[-1], stack[-2] = stack[-2], stack[-1]\n            else:\n                return -5\n    \n    if stack:\n        return stack[-1]\n    else:\n        return -5",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 279,
+     "token_out": 246,
+     "secondi": 4.56,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "calendario-3",
+   "famiglia": "calendario",
+   "risolto": true,
+   "visibili": true,
+   "livello": "rapido",
+   "codice": "def f(n):\n    days_per_year = 360\n    days_per_month = 36\n    total_days = n + 1  # since n=0 is the first day\n    \n    # Calculate year\n    year = (total_days - 1) // days_per_year\n    # Calculate remaining days in the year\n    remaining_days = (total_days - 1) % days_per_year\n    \n    # Calculate month\n    month = (remaining_days // days_per_month) + 1\n    \n    # Calculate day in month\n    day_in_month = remaining_days % days_per_month + 1\n    \n    # Calculate day of week\n    day_of_week = (n % 8) + 1\n    \n    return f\"{day_in_month}/{month}/{year+1} {day_of_week}\"",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(n):\n    days_per_year = 360\n    days_per_month = 36\n    total_days = n + 1  # since n=0 is the first day\n    \n    # Calculate year\n    year = (total_days - 1) // days_per_year\n    # Calculate remaining days in the year\n    remaining_days = (total_days - 1) % days_per_year\n    \n    # Calculate month\n    month = (remaining_days // days_per_month) + 1\n    \n    # Calculate day in month\n    day_in_month = remaining_days % days_per_month + 1\n    \n    # Calculate day of week\n    day_of_week = (n % 8) + 1\n    \n    return f\"{day_in_month}/{month}/{year+1} {day_of_week}\"",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 252,
+     "token_out": 676,
+     "secondi": 5.52,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "finestra-3",
+   "famiglia": "finestra",
+   "risolto": true,
+   "visibili": true,
+   "livello": "esperto",
+   "codice": "def f(xs):\n    result = []\n    for i in range(len(xs)):\n        window = xs[max(0, i-1):i+1]\n        result.append(max(window) - min(window))\n    return result",
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "def f(xs):\n    res = []\n    for i in range(len(xs)):\n        window = xs[:i+1]\n        res.append(max(window) - min(window))\n    return res",
+     "ok": false,
+     "riscontro": "f([1, 5, -8, 2, -3, 2, -3]) ha dato [0, 4, 13, 13, 13, 13, 13], doveva dare [0, 4, 13, 10, 5, 5, 5]\nf([7, -3, 5, 1, -9, -7, 2]) ha dato [0, 10, 10, 10, 16, 16, 16], doveva dare [0, 10, 8, 4, 10, 2, 9]",
+     "token_in": 303,
+     "token_out": 545,
+     "secondi": 5.61,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(xs):\n    result = []\n    for i in range(len(xs)):\n        window = xs[max(0, i-1):i+1]\n        result.append(max(window) - min(window))\n    return result",
+     "ok": true,
+     "riscontro": "",
+     "token_in": 301,
+     "token_out": 51,
+     "secondi": 1.08,
+     "nascosti_ok": true
+    }
+   ]
+  },
+  {
+   "id": "campi-3",
+   "famiglia": "campi",
+   "risolto": false,
+   "visibili": false,
+   "livello": null,
+   "codice": null,
+   "passi": [
+    {
+     "livello": "rapido",
+     "codice": "import re\n\ndef f(r):\n    fields = []\n    current = []\n    in_quote = False\n    for char in r:\n        if char == '\"':\n            if in_quote:\n                in_quote = False\n                current.append(char)\n            else:\n                in_quote = True\n                current.append(char)\n        elif char == ';' and not in_quote:\n            if current:\n                fields.append(''.join(current))\n                current = []\n            current.append(';')\n        else:\n            if in_quote:\n                current.append(char)\n            else:\n                if char == ';' and not in_quote:\n                    pass\n                else:\n                    current.append(char)\n    if current:\n        fields.append(''.join(current))\n    return [field for field in fields if field]",
+     "ok": false,
+     "riscontro": "f('b;;b;;\"\"\"') ha dato ['b', ';', ';b', ';', ';\"\"\"'], doveva dare ['b', 'b', '\"']\nf(';aaaaa  aa') ha dato [';aaaaa  aa'], doveva dare ['aaaaa  aa']",
+     "token_in": 233,
+     "token_out": 660,
+     "secondi": 7.47,
+     "nascosti_ok": false
+    },
+    {
+     "livello": "esperto",
+     "codice": "def f(r):\n    result = []\n    current_field = []\n    in_quote = False\n    escape_next = False\n\n    for char in r:\n        if escape_next:\n            current_field.append(char)\n            escape_next = False\n        elif char == '\\\\':\n            escape_next = True\n        elif char == '\"':\n            in_quote = not in_quote\n        elif char == ';' and not in_quote:\n            if current_field:\n                result.append(''.join(current_field))\n                current_field = []\n        else:\n            current_field.append(char)\n\n    if current_field or in_quote:\n        result.append(''.join(current_field))\n\n    return [field for field in result if field]",
+     "ok": false,
+     "riscontro": "f('b;;b;;\"\"\"') ha dato ['b', 'b'], doveva dare ['b', 'b', '\"']",
+     "token_in": 231,
+     "token_out": 145,
+     "secondi": 2.57,
+     "nascosti_ok": false
+    }
+   ]
+  }
+ ],
+ "dati_lora": {
+  "sft": 42,
+  "coppie": 16
+ }
+}

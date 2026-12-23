@@ -1,0 +1,24 @@
+{
+ "generazione": 0,
+ "fenotipo": {
+  "riflesso": true,
+  "rotta": [
+   "rapido",
+   "esperto"
+  ],
+  "silenziati": {},
+  "tentativi": {
+   "rapido": 1,
+   "esperto": 1
+  },
+  "pensiero": {
+   "rapido": 500,
+   "esperto": 0
+  },
+  "esempi": 0,
+  "adattatori": {
+   "rapido": null,
+   "esperto": null
+  }
+ }
+}

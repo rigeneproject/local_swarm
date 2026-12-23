@@ -1,0 +1,7 @@
+{
+ "id": "matrice-0",
+ "versione": 1,
+ "testo": "f(m): m e' una lista di righe di uguale lunghezza (puo' essere vuota); percorre la matrice per colonne da sinistra: colonne di indice pari dall'alto in basso, dispari dal basso in alto. Restituisce la lista dei valori.",
+ "codice": "def f(m):\n    result = []\n    n = len(m)\n    if n == 0:\n        return result\n    max_cols = max(len(row) for row in m)\n    for j in range(max_cols):\n        if j % 2 == 0:\n            for i in range(n):\n                result.append(m[i][j])\n        else:\n            for i in range(n-1, -1, -1):\n                result.append(m[i][j])\n    return result",
+ "sha256": "cefcb84af961e35a3293cd6d689118cadb0e91ebc9440a1234cee7a10c2de144"
+}

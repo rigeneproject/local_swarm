@@ -1,0 +1,36 @@
+{
+ "generazione": 1,
+ "fenotipo": {
+  "riflesso": true,
+  "rotta": [
+   "rapido",
+   "esperto"
+  ],
+  "silenziati": {},
+  "tentativi": {
+   "rapido": 1,
+   "esperto": 1
+  },
+  "pensiero": {
+   "rapido": 500,
+   "esperto": 0
+  },
+  "esempi": 1,
+  "adattatori": {
+   "rapido": null,
+   "esperto": null
+  }
+ },
+ "motivo": "un esempio simile dalla memoria: risolti +21.9 punti (p 0.012), energia -20%",
+ "misure": {
+  "risolti": 78,
+  "su": 96,
+  "secondi": 186.2,
+  "energia_lorda_j": 33838,
+  "energia_netta_j": 29368,
+  "ram_picco_gb": 11.6,
+  "vram_picco_gb": 11.3,
+  "server_ram_picco_gb": 0.95,
+  "cpu_server_s": 205.5
+ }
+}

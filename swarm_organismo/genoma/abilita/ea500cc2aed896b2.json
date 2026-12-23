@@ -1,0 +1,7 @@
+{
+ "id": "matrice-1",
+ "versione": 1,
+ "testo": "f(m): m e' una lista di righe di uguale lunghezza (puo' essere vuota); percorre le antidiagonali (celle con i + j costante) da i + j = 0 in su, ognuna con la riga i crescente. Restituisce la lista dei valori.",
+ "codice": "def f(m):\n    if not m:\n        return []\n    max_n = len(m[0])\n    result = []\n    for s in range(0, len(m) + max_n - 1):\n        for i in range(max(0, s - max_n + 1), min(len(m), s + 1)):\n            j = s - i\n            if j >= 0 and j < max_n:\n                result.append(m[i][j])\n    return result",
+ "sha256": "75e1a7fabf566f8a565c8b6b300d32135673ecf47340aad3138e6b26ca8b95ee"
+}

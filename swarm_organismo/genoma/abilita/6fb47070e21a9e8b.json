@@ -1,0 +1,7 @@
+{
+ "id": "calendario-1",
+ "versione": 1,
+ "testo": "f(n): in un calendario immaginario ogni anno ha 13 mesi di 28 giorni e la settimana ha 6 giorni. Il giorno numero 0 e' l'1/1/1, primo giorno della settimana. Per n >= 0 restituisce 'giorno/mese/anno s', con s giorno della settimana da 1 a 6, senza zeri iniziali.",
+ "codice": "def f(n):\n    days_in_year = 13 * 28\n    year = n // days_in_year\n    remaining_days = n % days_in_year\n    month = remaining_days // 28\n    day = remaining_days % 28 + 1\n    week_day = (n % 6) + 1\n    return f\"{day}/{month + 1}/{year + 1} {week_day}\"",
+ "sha256": "d6714e69ebb45c45468139d44211db989f1f11397fe16fff743265ae6b7e5436"
+}

@@ -1,0 +1,7 @@
+{
+ "id": "intervalli-2",
+ "versione": 1,
+ "testo": "f(xs): xs e' una lista di coppie di interi; gli estremi di una coppia possono essere in ordine inverso e vanno prima ordinati. Unisce gli intervalli che si toccano, si sovrappongono o distano al massimo 2. Restituisce la lista di liste [a, b] uniti, in ordine crescente.",
+ "codice": "import itertools\n\ndef f(xs):\n    intervals = [[min(x), max(x)] for x in xs]\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or interval[0] > merged[-1][1] + 2:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged",
+ "sha256": "7bfa84c72c6223663a9a9d55a45fa7b95c3f81b6e1d9425447c8a65912048cb1"
+}

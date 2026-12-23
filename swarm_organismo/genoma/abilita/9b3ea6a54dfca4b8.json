@@ -1,0 +1,7 @@
+{
+ "id": "multiplo-0",
+ "versione": 1,
+ "testo": "f(n): arrotonda l'intero n (anche negativo) al multiplo di 5 piu' vicino. Se n e' esattamente a meta' tra due multipli, arrotonda verso l'alto (verso piu' infinito). Restituisce un intero.",
+ "codice": "import math\n\ndef f(n):\n    return math.floor((n + 2.5) / 5) * 5",
+ "sha256": "3de363ea0809f49efd5cb6265b345f10c42b33bb093dfb868f37c8e138d1b572"
+}

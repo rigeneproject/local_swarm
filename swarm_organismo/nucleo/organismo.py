@@ -29,8 +29,10 @@ class Organismo:
         self.radice, self.genoma = radice, json.loads((RADICE / "genoma" / "genoma.json").read_text("utf-8"))
         self.epi, self.vivo, self.silenzioso = Epigenoma(radice), radice / "vivo", silenzioso
         self.vivo.mkdir(parents=True, exist_ok=True)
-        self._lk, self._stato, self.fondo = threading.Lock(), {}, None
+        self._lk, self._stato = threading.Lock(), {}
         lim = self.genoma["limiti"]
+        # valore fisso, misurato a GPU fredda: letto subito dopo un lavoro sale a 24-28 W e falsa i confronti
+        self.fondo = lim["fondo_gpu_w"]
         self.motori = motori or {n: Motore(n, m, self.vivo / f"{n}.log", paralleli=m["paralleli"], sonno_s=lim["secondi_prima_del_sonno"]) for n, m in self.genoma["modelli"].items()}
 
     # --- osservazione: l'interfaccia legge questi file
@@ -71,8 +73,6 @@ class Organismo:
         fen = fen or self.epi.fenotipo
         lim = self.genoma["limiti"]
         metabolismo.aspetta_via_libera(lim, lambda t: (self.evento("attesa", testo=t), self.stato(fase=t)))
-        if self.fondo is None:
-            self.fondo = metabolismo.fondo_w()
         esiti = {c.id: {"id": c.id, "famiglia": c.famiglia, "risolto": False, "visibili": False, "livello": None, "codice": None, "passi": []} for c in compiti}
         self.stato(titolo=titolo, celle={c.id: "attesa" for c in compiti}, attivo=True, fase="riflesso", fenotipo=fen)
         self.evento("lotto", titolo=titolo, compiti=len(compiti))

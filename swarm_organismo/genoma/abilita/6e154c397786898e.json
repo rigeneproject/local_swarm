@@ -1,0 +1,7 @@
+{
+ "id": "finestra-1",
+ "versione": 1,
+ "testo": "f(xs): per ogni posizione della lista di interi xs calcola la media con divisione intera // di Python della finestra formata dall'elemento e dai 2 precedenti. Si parte dalla prima posizione in cui la finestra e' completa. Restituisce la lista.",
+ "codice": "def f(xs):\n    return [sum(xs[i-2:i+1]) // 3 for i in range(2, len(xs))]",
+ "sha256": "ffd887c08937f00658065a693919c6b14b6dfc21a600ba7ea4571d08e1128cf7"
+}

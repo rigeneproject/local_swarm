@@ -1,0 +1,7 @@
+{
+ "id": "espressione-1",
+ "versione": 1,
+ "testo": "f(e): calcola un'espressione con interi non negativi e operatori + - * separati da spazi, con regole insolite: + e - hanno la stessa precedenza e si calcolano PRIMA di *. A parita' di precedenza si procede da sinistra a destra. Restituisce un intero.",
+ "codice": "def f(e):\n    tokens = e.split()\n    nums = []\n    ops = []\n    for token in tokens:\n        if token.isdigit():\n            nums.append(int(token))\n        else:\n            ops.append(token)\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] in '+-':\n            if ops[i] == '+':\n                nums[i] += nums[i + 1]\n            else:\n                nums[i] -= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    i = 0\n    while i < len(ops):\n        if ops[i] == '*':\n            nums[i] *= nums[i + 1]\n            del nums[i + 1]\n            del ops[i]\n        else:\n            i += 1\n    \n    return nums[0]",
+ "sha256": "b2b3294885348d7214d0588b65a7dd390f994fe5570879d37ed981d9d3dbb024"
+}

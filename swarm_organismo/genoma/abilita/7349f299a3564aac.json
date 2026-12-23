@@ -1,0 +1,7 @@
+{
+ "id": "campi-2",
+ "versione": 1,
+ "testo": "f(r): divide la riga r in campi separati da '|'. Il carattere \"'\" apre e chiude un tratto protetto e non compare nel risultato; dentro il tratto il separatore e' testo normale e due \"'\" di fila valgono un solo \"'\" letterale. Un tratto non chiuso arriva a fine riga. I campi vuoti si conservano (la riga vuota da' ['']).",
+ "codice": "def f(r):\n    result = []\n    current_field = []\n    inside_protected = False\n    i = 0\n    while i < len(r):\n        if r[i] == '|':\n            if inside_protected:\n                current_field.append('|')\n            else:\n                result.append(''.join(current_field))\n                current_field = []\n        elif r[i] == \"'\":\n            if inside_protected and i + 1 < len(r) and r[i + 1] == \"'\":\n                current_field.append(\"'\")\n                i += 1\n            else:\n                inside_protected = not inside_protected\n        else:\n            current_field.append(r[i])\n        i += 1\n    if inside_protected:\n        result.append(''.join(current_field))\n    else:\n        result.append(''.join(current_field))\n    return result",
+ "sha256": "bf4d16a6f51fd60df7dfbbe48c8f5921c47e8d62376b4224b953c5b9e491ecc9"
+}

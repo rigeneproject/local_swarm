@@ -1,0 +1,7 @@
+{
+ "id": "multiplo-3",
+ "versione": 1,
+ "testo": "f(n): arrotonda l'intero n (anche negativo) al multiplo di 6 piu' vicino. Se n e' esattamente a meta' tra due multipli, arrotonda verso l'alto (verso piu' infinito). Restituisce un intero.",
+ "codice": "import math\n\ndef f(n):\n    return math.floor((n + 3.0) / 6) * 6",
+ "sha256": "e527125cffe9b36801c29a2196e0cd47a95cf6fe2e7f0c231a28c766a38416e2"
+}

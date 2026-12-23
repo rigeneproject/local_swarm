@@ -1,0 +1,89 @@
+{
+ "diario": [
+  {
+   "proposta": "un esempio simile dalla memoria",
+   "accettata": true,
+   "motivo": "risolti +21.9 punti (p 0.012), energia -20%",
+   "risolti": 78,
+   "su": 96,
+   "energia_netta_j": 29368,
+   "secondi": 186.2
+  },
+  {
+   "proposta": "due esempi simili dalla memoria",
+   "accettata": false,
+   "motivo": "risolti -9.4 punti (p 1.000), energia +4%",
+   "risolti": 69,
+   "su": 96,
+   "energia_netta_j": 30470,
+   "secondi": 189.9
+  },
+  {
+   "proposta": "modello rapido silenziato dove non riesce mai",
+   "accettata": false,
+   "motivo": "risolti -6.2 punti (p 1.000), energia -9%",
+   "risolti": 72,
+   "su": 96,
+   "energia_netta_j": 26701,
+   "secondi": 156.8
+  },
+  {
+   "proposta": "un secondo tentativo del rapido con l'errore",
+   "accettata": false,
+   "motivo": "risolti -0.0 punti (p 0.626), energia +17%",
+   "risolti": 78,
+   "su": 96,
+   "energia_netta_j": 34466,
+   "secondi": 225.9
+  },
+  {
+   "proposta": "un secondo tentativo dell'esperto con l'errore",
+   "accettata": false,
+   "motivo": "risolti +2.1 punti (p 0.496), energia +9%",
+   "risolti": 80,
+   "su": 96,
+   "energia_netta_j": 31991,
+   "secondi": 198.4
+  },
+  {
+   "proposta": "ragionamento breve del rapido",
+   "accettata": false,
+   "motivo": "risolti -7.3 punti (p 1.000), energia -21%",
+   "risolti": 71,
+   "su": 96,
+   "energia_netta_j": 23317,
+   "secondi": 145.1
+  },
+  {
+   "proposta": "ragionamento lungo del rapido",
+   "accettata": false,
+   "motivo": "risolti -4.2 punti (p 0.969), energia +113%",
+   "risolti": 74,
+   "su": 96,
+   "energia_netta_j": 62475,
+   "secondi": 402.9
+  }
+ ],
+ "generazione": 1,
+ "fenotipo": {
+  "riflesso": true,
+  "rotta": [
+   "rapido",
+   "esperto"
+  ],
+  "silenziati": {},
+  "tentativi": {
+   "rapido": 1,
+   "esperto": 1
+  },
+  "pensiero": {
+   "rapido": 500,
+   "esperto": 0
+  },
+  "esempi": 1,
+  "adattatori": {
+   "rapido": null,
+   "esperto": null
+  }
+ }
+}

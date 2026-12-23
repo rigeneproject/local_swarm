@@ -1,0 +1,7 @@
+{
+ "id": "controllo-1",
+ "versione": 1,
+ "testo": "f(s): calcola la cifra di controllo di s. Considera solo le cifre, da destra a sinistra, e moltiplicale per i pesi [2, 1] ripetuti in ciclo. Sia r la somma modulo 11: il risultato e' (11 - r) modulo 11, come stringa; se vale 10 restituisce 'X'.",
+ "codice": "import re\n\ndef f(s):\n    digits = re.findall(r'\\d', s)\n    weights = [2, 1]\n    total = 0\n    for i in range(len(digits)):\n        digit = int(digits[-(i + 1)])\n        total += digit * weights[i % len(weights)]\n    r = total % 11\n    result = (11 - r) % 11\n    return 'X' if result == 10 else str(result)",
+ "sha256": "06c73f7cf6c0950cabc9b469ce15e4cbede43c12ebd1c0fbd8aaae570cab887f"
+}

@@ -1,0 +1,7 @@
+{
+ "id": "parole-2",
+ "versione": 1,
+ "testo": "f(t): conta le parole di t senza distinguere maiuscole e minuscole; ogni carattere non alfabetico separa le parole. Ignora le parole con meno di 3 lettere. Restituisce le prime 3 come lista di stringhe 'parola=conteggio' (parola in minuscolo), ordinate per conteggio decrescente, poi lunghezza decrescente, poi ordine alfabetico normale.",
+ "codice": "import re\nfrom collections import defaultdict\n\ndef f(t):\n    words = re.findall(r'[a-zA-Z]+', t.lower())\n    counts = defaultdict(int)\n    for word in words:\n        if len(word) >= 3:\n            counts[word] += 1\n    \n    sorted_words = sorted(counts.items(), key=lambda x: (-x[1], -len(x[0]), x[0]))\n    return [f\"{word}={count}\" for word, count in sorted_words[:3]]",
+ "sha256": "3a44fccd73383e5577ea6af000c276a7a2fb22bfcde52107716d53ddec67fa5d"
+}

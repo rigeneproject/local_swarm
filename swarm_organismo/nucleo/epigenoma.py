@@ -57,10 +57,11 @@ class Epigenoma:
         """Solo compiti di esperienza: sentinelle e prova non devono mai entrare in memoria."""
         if compito.insieme != "esperienza" or "#" in compito.id:
             raise ValueError(f"{compito.id}: un compito di '{compito.insieme}' non puo' entrare in memoria")
+        vecchi = [t for x in self.episodi if x["id"] == compito.id for t in x["tentativi"]]     # gli errori passati restano: servono da lezione
         self.episodi = [x for x in self.episodi if x["id"] != compito.id]
         self.episodi.append({"id": compito.id, "famiglia": compito.famiglia, "testo": compito.testo, "risolto": esito["risolto"],
                              "livello": esito["livello"], "codice": esito["codice"] if esito["risolto"] else None,
-                             "tentativi": [{k: t[k] for k in ("livello", "codice", "ok", "nascosti_ok", "riscontro")} for t in esito["passi"]]})
+                             "tentativi": vecchi + [{k: t[k] for k in ("livello", "codice", "ok", "nascosti_ok", "riscontro")} for t in esito["passi"]]})
         self.e.mkdir(parents=True, exist_ok=True)
         (self.e / "episodi.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in self.episodi), "utf-8", newline="\n")
         if esito["risolto"] and not self.abilita(compito.impronta):

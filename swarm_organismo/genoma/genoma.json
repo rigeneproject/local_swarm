@@ -5,6 +5,7 @@
     "esperto": {"ollama": "qwen2.5-coder:14b", "porta": 9095, "contesto": 4096, "paralleli": 2, "base_hf": "Qwen/Qwen2.5-Coder-14B-Instruct"}
   },
   "limiti": {
+    "fondo_gpu_w": 8.0,
     "ram_libera_min_gb": 4.0,
     "vram_libera_min_gb": 0.7,
     "secondi_prima_del_sonno": 45,

@@ -1,0 +1,7 @@
+{
+ "id": "calendario-2",
+ "versione": 1,
+ "testo": "f(n): in un calendario immaginario ogni anno ha 10 mesi di 25 giorni e la settimana ha 7 giorni. Il giorno numero 0 e' l'1/1/1, primo giorno della settimana. Per n >= 0 restituisce 'giorno/mese/anno s', con s giorno della settimana da 1 a 7, senza zeri iniziali.",
+ "codice": "import math\n\ndef f(n):\n    days_in_year = 10 * 25\n    days_in_month = 25\n    total_days = n + 1\n    year = (total_days - 1) // days_in_year\n    remaining_days = (total_days - 1) % days_in_year\n    month = remaining_days // days_in_month\n    day = remaining_days % days_in_month + 1\n    day_of_week = (n % 7) + 1\n    return f\"{day:0d}/{month + 1}/{year + 1} {day_of_week}\"",
+ "sha256": "10eb3b795b9061c6963a88a2a17ad31a714cacb85a0a7dbcb20027da012b122c"
+}

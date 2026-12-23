@@ -1,0 +1,7 @@
+{
+ "id": "campi-1",
+ "versione": 1,
+ "testo": "f(r): divide la riga r in campi separati da ','. Il carattere '\"' apre e chiude un tratto protetto e non compare nel risultato; dentro il tratto il separatore e' testo normale e due '\"' di fila valgono un solo '\"' letterale. Un tratto non chiuso arriva a fine riga. I campi vuoti si scartano.",
+ "codice": "def f(r):\n    result = []\n    current_field = []\n    in_quote = False\n    escape_next = False\n\n    for char in r:\n        if escape_next:\n            current_field.append(char)\n            escape_next = False\n        elif char == '\\\\':\n            escape_next = True\n        elif char == '\"':\n            in_quote = not in_quote\n        elif char == ',' and not in_quote:\n            if current_field:\n                result.append(''.join(current_field))\n                current_field = []\n        else:\n            current_field.append(char)\n\n    if current_field or in_quote:\n        result.append(''.join(current_field))\n\n    return [field for field in result if field]",
+ "sha256": "4df2004d8dc65cbc4d8cb8835a2176a93bfcc57f68bfe842db4d7208c2c14a08"
+}

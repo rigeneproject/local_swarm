@@ -1,0 +1,7 @@
+{
+ "id": "orario-2",
+ "versione": 1,
+ "testo": "f(o, n): o e' un orario 'HH:MM' a 24 ore, n un intero anche negativo. Aggiunge n periodi di 90 minuti e restituisce l'orario nel formato 'HH:MM'. Se il giorno cambia aggiunge uno spazio e lo scarto di giorni con segno, come ' (+1g)' o ' (-2g)'.",
+ "codice": "import math\n\ndef f(o, n):\n    total_minutes = int(o.split(':')[0]) * 60 + int(o.split(':')[1])\n    total_minutes += 90 * n\n    days = math.floor(total_minutes / (24 * 60))\n    time_minutes = total_minutes % (24 * 60)\n    hours = int(time_minutes // 60)\n    minutes = int(time_minutes % 60)\n    time_str = f\"{hours % 24:02d}:{minutes:02d}\"\n    if days != 0:\n        return f\"{time_str} ({days:+d}g)\"\n    return time_str",
+ "sha256": "eb49cd7c512427b9d1fcb82c460b98da76ecbe2f8ae6e494fe7b331560d0d519"
+}

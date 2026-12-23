@@ -1,0 +1,7 @@
+{
+ "id": "parentesi-3",
+ "versione": 1,
+ "testo": "f(s): controlla le parentesi () [] {} in s; ogni altro carattere si ignora. Se sono bilanciate e annidate bene restituisce il numero di coppie (0 se non ce ne sono). Alla prima chiusura sbagliata in posizione i (da 0) restituisce -1 - i. Se alla fine resta qualcosa di aperto restituisce -1 - p, con p posizione della prima parentesi rimasta aperta.",
+ "codice": "def f(s):\n    stack = []\n    pairs = 0\n    for i, char in enumerate(s):\n        if char in '({[':\n            stack.append((char, i))\n        elif char in ')}]':\n            if not stack:\n                return -1 - i\n            last, last_i = stack.pop()\n            if (char == ')' and last != '(') or (char == ']' and last != '[') or (char == '}' and last != '{'):\n                return -1 - i\n            pairs += 1\n    if stack:\n        return -1 - stack[0][1]\n    return pairs",
+ "sha256": "412fb8c1b326f99a7f72bf86e35d2fbb75847d9fea46ca9f7367146abae0c88b"
+}

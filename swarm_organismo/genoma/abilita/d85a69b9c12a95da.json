@@ -1,0 +1,7 @@
+{
+ "id": "parentesi-0",
+ "versione": 1,
+ "testo": "f(s): controlla le parentesi () [] in s; ogni altro carattere si ignora. Se sono bilanciate e annidate bene restituisce la profondita' massima di annidamento (0 se non ce ne sono). Alla prima chiusura sbagliata in posizione i (da 0) restituisce -1 - i. Se alla fine resta qualcosa di aperto restituisce -1 - p, con p posizione della prima parentesi rimasta aperta.",
+ "codice": "import collections\n\ndef f(s):\n    stack = []\n    max_depth = 0\n    for i, char in enumerate(s):\n        if char in '()[]':\n            if char in '([':\n                stack.append((char, i))\n                max_depth = max(max_depth, len(stack))\n            else:\n                if not stack or stack[-1][0] != ('[' if char == ']' else '('):\n                    return -1 - i\n                stack.pop()\n    if stack:\n        return -1 - stack[0][1]\n    return max_depth",
+ "sha256": "3d8887606cc453a25b146d43a550317f2fb1c6c268d3a8ec8b6ca3bbb3122520"
+}

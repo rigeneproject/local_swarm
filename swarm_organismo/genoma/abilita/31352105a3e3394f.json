@@ -1,0 +1,7 @@
+{
+ "id": "matrice-3",
+ "versione": 1,
+ "testo": "f(m): m e' una lista di righe di uguale lunghezza (puo' essere vuota); percorre la matrice per colonne da sinistra: colonne di indice pari dall'alto in basso, dispari dal basso in alto. Restituisce la lista dei valori in ordine inverso rispetto al percorso.",
+ "codice": "def f(m):\n    if not m:\n        return []\n    n = len(m[0])\n    result = []\n    for j in range(n):\n        if j % 2 == 0:\n            for i in range(len(m)):\n                result.append(m[i][j])\n        else:\n            for i in range(len(m)-1, -1, -1):\n                result.append(m[i][j])\n    return result[::-1]",
+ "sha256": "4a45a4e06df6576bd0241b6aed87766b21e3b68ab704c66108ecc7e46c5d4ddf"
+}

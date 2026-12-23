@@ -37,10 +37,9 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
         self.addCleanup(self.d.cleanup)
-        for nome, val in (("aspetta_via_libera", None), ("fondo_w", 5.0)):
-            p = mock.patch.object(metabolismo, nome, return_value=val)
-            p.start()
-            self.addCleanup(p.stop)
+        p = mock.patch.object(metabolismo, "aspetta_via_libera", return_value=None)
+        p.start()
+        self.addCleanup(p.stop)
         self.c = compiti.crea("multiplo", 0)
 
     def org(self, rapido=(), lento=()):
@@ -73,6 +72,14 @@ class Ciclo(Base):
         r = o2.lotto([self.c])
         self.assertEqual((r["risolti"], r["per_livello"]["riflesso"], o2.motori["rapido"].acceso), (1, 1, 0))
 
+    def test_gli_errori_passati_restano(self):
+        male = "```python\ndef f(n):\n    return 0\n```"
+        self.org([male], [male]).lotto([self.c], impara=True)
+        o = self.org([GIUSTO])
+        o.lotto([self.c], impara=True)
+        self.assertEqual([t["nascosti_ok"] for t in o.epi.episodi[0]["tentativi"]], [False, False, True])
+        self.assertEqual(len(sonno.dati_lora(o.epi.episodi)[1]), 1)
+
     def test_abilita_alterata_non_si_usa(self):
         o = self.org([GIUSTO])
         o.lotto([self.c], impara=True)
@@ -90,6 +97,15 @@ class Ciclo(Base):
         self.assertEqual(o.epi.episodi, [])
         with self.assertRaises(ValueError):
             Epigenoma(Path(self.d.name)).ricorda(compiti.insieme("esperienza", 2)[-1], {"risolto": True})
+
+
+class Energia(unittest.TestCase):
+    def test_netta_toglie_il_fondo_e_non_va_sotto_zero(self):
+        for consumo, atteso in ((1000, 1000), (0, 0)):
+            with mock.patch.object(metabolismo, "energia_j", side_effect=[0, consumo]), metabolismo.Misura(8.0) as m:
+                pass
+            self.assertAlmostEqual(m.dati["energia_netta_j"], atteso, delta=5)
+            self.assertEqual(m.dati["energia_lorda_j"], consumo)
 
 
 class Sonno(Base):

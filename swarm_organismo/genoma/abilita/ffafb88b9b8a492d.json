@@ -1,0 +1,7 @@
+{
+ "id": "finestra-0",
+ "versione": 1,
+ "testo": "f(xs): per ogni posizione della lista di interi xs calcola la differenza tra massimo e minimo della finestra formata dall'elemento e dai 1 precedenti. Si parte dalla prima posizione in cui la finestra e' completa. Restituisce la lista.",
+ "codice": "def f(xs):\n    return [max(xs[i-1], xs[i]) - min(xs[i-1], xs[i]) for i in range(1, len(xs))]",
+ "sha256": "fa2a4bd8992527ce5c4196df61ab519f50a3f1b2d2bfe06b4d273d29c6a45ca1"
+}

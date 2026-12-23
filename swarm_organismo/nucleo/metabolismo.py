@@ -56,15 +56,6 @@ def aspetta_via_libera(limiti: dict, avvisa=lambda t: None) -> None:
         time.sleep(5)
 
 
-def fondo_w(secondi: float = 3) -> float | None:
-    """Potenza della GPU a riposo, da togliere alle misure."""
-    e, t = energia_j(), time.monotonic()
-    if e is None:
-        return None
-    time.sleep(secondi)
-    return round((energia_j() - e) / (time.monotonic() - t), 1)
-
-
 class Misura:
     """Energia lorda e netta, durata, picchi di RAM e VRAM e secondi di CPU dei server, dentro un blocco with."""
 

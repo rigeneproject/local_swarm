@@ -1,0 +1,7 @@
+{
+ "id": "versioni-3",
+ "versione": 1,
+ "testo": "f(xs): xs e' una lista di versioni come '1.10.2' o '1.2-bozza'. I numeri si confrontano come interi, gli zeri finali non contano (1.0 = 1). A parita' di numeri le fasi crescono in quest'ordine: bozza < prova < nessuna fase. Restituisce la versione piu' vecchia, scritta come nella lista; a parita' la prima; '' se la lista e' vuota.",
+ "codice": "def f(xs):\n    def parse_version(v):\n        parts, phase = v.rsplit('-', 1) if '-' in v else (v, 'nessuna')\n        numbers = tuple(map(int, parts.split('.')))\n        return (numbers, {'bozza': 0, 'prova': 1, 'nessuna': 2}[phase])\n    \n    if not xs:\n        return ''\n    \n    return min(xs, key=parse_version)",
+ "sha256": "21a27bafe61313bf6064a1fe8bcc33f9fe5e180cfb7f72e8527a1a7103cb9717"
+}

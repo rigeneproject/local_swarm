@@ -46,31 +46,35 @@ def leggi(percorso: Path) -> tuple[dict, dict]:
     return meta, tensori
 
 
+def scrivi_lora(uscita: Path, architettura: str, alfa: float, tensori: list[tuple[str, tuple[int, int], bytes]]) -> None:
+    """Scrive un adattatore: di ogni tensore il nome GGUF, le dimensioni (la piu' interna per prima) e i dati float32."""
+    def s(t):
+        b = t.encode()
+        return struct.pack("<Q", len(b)) + b
+
+    kv = [s("general.type") + struct.pack("<I", 8) + s("adapter"),
+          s("general.architecture") + struct.pack("<I", 8) + s(architettura),
+          s("adapter.type") + struct.pack("<I", 8) + s("lora"),
+          s("adapter.lora.alpha") + struct.pack("<If", 6, float(alfa))]
+    testa, spost = b"GGUF" + struct.pack("<IQQ", 3, len(tensori), len(kv)) + b"".join(kv), 0
+    for nome, (a, b), dati in tensori:
+        if len(dati) != 4 * a * b:
+            raise ValueError(f"{nome}: {len(dati)} byte invece di {4 * a * b}")
+        testa += s(nome) + struct.pack("<IQQIQ", 2, a, b, 0, spost)
+        spost += len(dati) + -len(dati) % 32
+    with open(uscita, "wb") as f:
+        f.write(testa + b"\0" * (-len(testa) % 32))
+        for _, _, dati in tensori:
+            f.write(dati + b"\0" * (-len(dati) % 32))
+
+
 def scrivi_lora_finto(base: Path, uscita: Path, ampiezza: float, rango: int = 4, seme: int = 1) -> None:
     """Adattatore LoRA con valori casuali su blk.0.attn_q; ampiezza 0 = adattatore nullo."""
     meta, tensori = leggi(base)
     n_in, n_out = tensori["blk.0.attn_q.weight"]
     rng = random.Random(seme)
 
-    def s(t):
-        b = t.encode()
-        return struct.pack("<Q", len(b)) + b
-
     def dati(n):
         return struct.pack(f"<{n}f", *(rng.gauss(0, 1) * ampiezza for _ in range(n)))
-
-    kv = [s("general.type") + struct.pack("<I", 8) + s("adapter"),
-          s("general.architecture") + struct.pack("<I", 8) + s(meta["general.architecture"]),
-          s("adapter.type") + struct.pack("<I", 8) + s("lora"),
-          s("adapter.lora.alpha") + struct.pack("<If", 6, float(rango))]
-    pezzi = [("blk.0.attn_q.weight.lora_a", (n_in, rango)), ("blk.0.attn_q.weight.lora_b", (rango, n_out))]
-    testa = b"GGUF" + struct.pack("<IQQ", 3, len(pezzi), len(kv)) + b"".join(kv)
-    corpo, spost = b"", 0
-    for nome, (a, b) in pezzi:
-        testa += s(nome) + struct.pack("<IQQIQ", 2, a, b, 0, spost)
-        blocco = dati(a * b)
-        blocco += b"\0" * (-len(blocco) % 32)
-        corpo += blocco
-        spost += len(blocco)
-    testa += b"\0" * (-len(testa) % 32)
-    uscita.write_bytes(testa + corpo)
+    scrivi_lora(uscita, meta["general.architecture"], rango,
+                [("blk.0.attn_q.weight.lora_a", (n_in, rango), dati(n_in * rango)), ("blk.0.attn_q.weight.lora_b", (rango, n_out), dati(rango * n_out))])

@@ -1,0 +1,7 @@
+{
+ "id": "calendario-0",
+ "versione": 1,
+ "testo": "f(n): in un calendario immaginario ogni anno ha 12 mesi di 30 giorni e la settimana ha 5 giorni. Il giorno numero 0 e' l'1/1/1, primo giorno della settimana. Per n >= 0 restituisce 'giorno/mese/anno s', con s giorno della settimana da 1 a 5, senza zeri iniziali.",
+ "codice": "import math\n\ndef f(n):\n    days_per_year = 360\n    days_per_month = 30\n    \n    total_days = n\n    year = 0\n    while total_days >= days_per_year:\n        total_days -= days_per_year\n        year += 1\n    \n    month = (total_days // days_per_month) + 1\n    day = total_days % days_per_month + 1\n    \n    week_day = (n % 5) + 1\n    \n    return f\"{day}/{month}/{year+1} {week_day}\"",
+ "sha256": "200bea4044fced00d49e02163c2bb31fef719f96ff505862d62764a3689b45b6"
+}

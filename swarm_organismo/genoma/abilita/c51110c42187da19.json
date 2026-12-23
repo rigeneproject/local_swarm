@@ -1,0 +1,7 @@
+{
+ "id": "finestra-2",
+ "versione": 1,
+ "testo": "f(xs): per ogni posizione della lista di interi xs calcola la mediana bassa (elemento di indice (k-1)//2 dei k valori ordinati) della finestra formata dall'elemento e dai 3 precedenti. Si parte dalla prima posizione in cui la finestra e' completa. Restituisce la lista.",
+ "codice": "from itertools import islice\nfrom math import floor\n\ndef f(xs):\n    res = []\n    for i in range(3, len(xs)):\n        window = xs[i-3:i+1]\n        window_sorted = sorted(window)\n        median_low = window_sorted[floor((len(window)-1)/2)]\n        res.append(median_low)\n    return res",
+ "sha256": "314072844410bda16a509963a92c86751b3f5a5d02412f8bce5f9a781ad659df"
+}

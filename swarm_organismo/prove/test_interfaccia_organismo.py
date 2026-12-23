@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -34,6 +35,12 @@ class Vista(unittest.TestCase):
         s, d = self.chiedi("GET", "/api/quadro")
         self.assertEqual(s, 200)
         self.assertIn("pc", json.loads(d))
+
+    def test_cpu_da_thread_diversi(self):
+        fine = time.monotonic() + 0.8
+        while time.monotonic() < fine:
+            pass
+        self.assertGreater(json.loads(self.chiedi("GET", "/api/quadro")[1])["pc"]["cpu_pct"], 0)
 
     def test_sola_lettura_e_solo_da_qui(self):
         self.assertEqual(self.chiedi("GET", "/", "sito.esempio")[0], 403)
