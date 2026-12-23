@@ -6,6 +6,7 @@ Il più recente è in alto.
 
 | Report | Finestra | In una riga |
 |---|---|---|
+| [2026-12-23_1309](2026-12-23_1309.md) | 16,0 ore | Nessun evento: server mai avviato in circa 4,3 ore di PC acceso; tutte le tappe rimaste di dot_agi (DA-14…DA-20) sono senza test di accettazione; nessun suggerimento applicato; integrità a posto. |
 | [2026-12-22_2110](2026-12-22_2110.md) | 11,3 ore | Nessun compito: DA-14 ancora senza test di accettazione, server spento; la Rete di default ripete gli stessi 3 titoli per tre cicli (9 doppioni su 9); autonomia accesa con approvazione automatica spenta; l'Intermediario dichiara un'analisi non fatta. |
 | [2026-12-22_0953](2026-12-22_0953.md) | 19,0 ore | Solo la prova FH-01 del Moderatore: i contratti fermano 3 operazioni fuori ruolo su 3, ma la consegna fallisce (file nella radice, `write_file` crea le cartelle e nessuno lo usa); CPM01 impara `verified: true` da un compito fermato dalla Selezione; DA-14 senza test di accettazione, swarm spento dalle 16:39. |
 | [2026-12-21_1455](2026-12-21_1455.md) | 17,2 ore | DA-12 e DA-13 chiuse (20/20 e 23/23); il Revisore dichiara test mai eseguiti in 3 turni su 9 e il controllo lo ferma; un tentativo perso perché il Coder si è creduto Revisore; 25 ricaricamenti del modello in DA-12; `orari` ancora rotto; swarm spento. |
