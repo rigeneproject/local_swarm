@@ -41,7 +41,7 @@ ESITO_C = PROG / "ESITO_CONTROLLO.json"
 ESITO_P = PROG / "ESITO_PUBBLICAZIONE.json"
 CAMPI = ("tipo", "testo", "fonti", "limiti", "risponde_a")
 MAX_GIORNO, COOLDOWN_S = 12, 60
-ATTESA_VERIFICA_S = 240
+ATTESA_VERIFICA_S = 90     # sotto il tempo massimo dei comandi dello swarm (120 s)
 _ID = re.compile(r"[a-z0-9-]{8,64}")
 _SEGRETO = re.compile(
     r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|"

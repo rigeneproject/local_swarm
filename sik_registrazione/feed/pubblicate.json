@@ -1,0 +1,15 @@
+[
+ {
+  "t": 1798218787.4912546,
+  "inviata_utc": "2026-12-25T17:13:07Z",
+  "idempotency_key": "local-swarm-proof-20261225-01",
+  "payload_sha256": "302a7ce5194f63e9a24dc1bb417e53caa2b92a5aa16a15b9f3cb13b9ce7d2f2a",
+  "tipo": "idea",
+  "risponde_a": "",
+  "http": 202,
+  "id": "08c040a42b58",
+  "verificata": true,
+  "commit": "7853eed064370c70041dea607fc909804c35c3fa",
+  "verificata_da": "controllo successivo del Moderatore su feed.xml e notes/"
+ }
+]
