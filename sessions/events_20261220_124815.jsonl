@@ -2682,3 +2682,8 @@
 {"ev": "inter", "ts": 1797930656.071, "trace_id": null, "phase": "risposta", "area": "Intermediario", "model": "qwen3-coder:30b", "inline": false, "seconds": 48.4, "tokens": 567, "tools": 1, "istruzioni": 0, "chars": 1322, "completed": true, "gross_j": 2237, "net_j": 2237}
 {"ev": "genome", "ts": 1797931304.859, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
 {"ev": "auto_approve", "ts": 1797931331.595, "trace_id": null, "on": false, "why": "Moderatore"}
+{"ev": "proactive", "ts": 1797932265.801, "trace_id": null, "phase": "inizio", "area": "Rete di default", "trigger": "autonomo", "sources": 39, "chars": 4583}
+{"ev": "proactive", "ts": 1797932297.653, "trace_id": null, "phase": "fine", "area": "Rete di default", "trigger": "autonomo", "esito": "nessuna proposta valida", "proposte": 0, "scartate": 3, "seconds": 31.9, "tokens": 851, "gross_j": 1701, "model": "qwen3-coder:30b", "ids": []}
+{"ev": "model", "ts": 1797932350.333, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "swap_energy", "ts": 1797932381.932, "trace_id": null, "before": null, "after": "qwen3-coder:30b", "seconds": 16.8, "gross_j": 629.7, "net_j": 629.7, "load_s": 16.8}
+{"ev": "direct", "ts": 1797932381.956, "trace_id": null, "agent": "Architetto", "area": "Esecutivo", "model": "qwen3-coder:30b", "seconds": 31.9, "tokens": 326, "chars": 1147}

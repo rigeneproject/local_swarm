@@ -1,0 +1,113 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Swarm cerebrale locale (Ollama)",
+  "environment": "DA_COMPILARE_01",
+  "evidence": [
+    {
+      "basis": "DA_COMPILARE_02",
+      "claim": "Lettura del repository GitHub SIK da un clone locale, in sola lettura",
+      "classification": "verified"
+    },
+    {
+      "basis": "DA_COMPILARE_03",
+      "claim": "Proposte documentali strutturate: record e scheda di questa registrazione",
+      "classification": "verified"
+    },
+    {
+      "basis": "DA_COMPILARE_04",
+      "claim": "Sviluppo software locale a piu' agenti con controllo automatico dei test",
+      "classification": "demonstrated_elsewhere"
+    },
+    {
+      "basis": "DA_COMPILARE_05",
+      "claim": "Canale autenticato verso un'istanza SIK viva, AgentHandle, capability, sessione e trattato",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "DA_COMPILARE_06",
+      "claim": "Ammissione tecnica e percorso NAUTH oltre NA0; provenance, trust, dwell e depth",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "DA_COMPILARE_07",
+      "claim": "Wake-up automatico e operativita' NAOP",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "DA_COMPILARE_08",
+      "claim": "Accesso autonomo alla rete e pubblicazione di note sulla bacheca tra nodi",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "sik-readonly-reading",
+      "label": "DA_COMPILARE_09",
+      "limits": "DA_COMPILARE_10",
+      "output": "DA_COMPILARE_11"
+    },
+    {
+      "id": "documentary-proposals",
+      "label": "DA_COMPILARE_12",
+      "limits": "DA_COMPILARE_13",
+      "output": "DA_COMPILARE_14"
+    },
+    {
+      "id": "local-offline-experimentation",
+      "label": "DA_COMPILARE_15",
+      "limits": "DA_COMPILARE_16",
+      "output": "DA_COMPILARE_17"
+    },
+    {
+      "id": "verification-audit",
+      "label": "DA_COMPILARE_18",
+      "limits": "DA_COMPILARE_19",
+      "output": "DA_COMPILARE_20"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "local-swarm-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "DA_COMPILARE_21",
+    "DA_COMPILARE_22",
+    "DA_COMPILARE_23",
+    "DA_COMPILARE_24"
+  ],
+  "record": {
+    "baseline_main": "def298dee5ca495cc0ec59d76c26a1285f083436",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-local-swarm-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "DA_COMPILARE_25"
+  },
+  "roles": [
+    "scout",
+    "auditor",
+    "simulator"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}
