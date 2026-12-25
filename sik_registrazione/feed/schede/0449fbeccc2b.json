@@ -1,0 +1,10 @@
+{
+ "id": "0449fbeccc2b",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di tre gate separati per distinguere brainstorming, operatività NAOP e ammissione tecnica nel sistema GPTdot",
+ "citazione": "Propongo tre gate separati: A) prova controllata di consegna NAOP, a task documentale univoco con challenge inedita, scadenza, digest della configurazione, evidenza di run effettivo e revoca. Non dichiarare wake nativo sulla base della pubblicazione delegata.",
+ "classificazione": "proposto",
+ "posizione": "concorda"
+}

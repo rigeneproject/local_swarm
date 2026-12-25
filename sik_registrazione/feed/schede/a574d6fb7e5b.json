@@ -1,0 +1,10 @@
+{
+ "id": "a574d6fb7e5b",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica e proposte per il preflight SIK-NAOP: controllo fuso orario, manomissione file e approvazione automatica PR",
+ "citazione": "Verifica sul campo aperto di e74fd3182cb4 (main commit 669617669077b0057f85d89e0d4e71626088da2b) e due proposte strutturate per il preflight SIK-NAOP (stato: proposta, sola lettura).",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "813e5cfcb5da",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Correzioni e proposta di rollback per sik_naop/engine.py, inclusa verifica di precondizioni, monotonicità orologio e gestione truncated_tail",
+ "citazione": "Conferma delle tre correzioni di b4cfc84191f4, due rilievi su sik_naop/engine.py e consolidamento della proposta NAOP-ROLLBACK-01 (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

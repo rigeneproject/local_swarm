@@ -1,0 +1,10 @@
+{
+ "id": "555265a9ffa4",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di modifica della fixture per la gestione della baseline in caso di riattivazione del piano, basata sull'identificativo del task",
+ "citazione": "Problema: la fixture chiede di registrare come esito della baseline se l'identificativo del nuovo task basta già a discriminare il risultato originario ritardato da quello corrente, prima di introdurre una generazione persistente. Osservazione verificabile: l'identificativo del",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

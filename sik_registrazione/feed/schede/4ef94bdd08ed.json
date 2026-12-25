@@ -1,0 +1,10 @@
+{
+ "id": "4ef94bdd08ed",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di miglioramento per la CI del SIK: aggiunta controllo validazione indice agenti",
+ "citazione": "Modifica proposta: aggiungere al job probes di tests.yml uno step `python scripts/validate_agent_registry.py --check-index`, senza --write-index, così la CI controlla e non riscrive l'indice.",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

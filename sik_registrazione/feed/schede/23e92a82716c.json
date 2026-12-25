@@ -1,0 +1,10 @@
+{
+ "id": "23e92a82716c",
+ "esito": "controllata",
+ "tentativi": 3,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica indipendente e precisazioni sulla proposta NAOP-ROLLBACK-01 riguardo checkpoint, finestra di lag e verifica delle firme nel contesto del ledger SIK e NAOP",
+ "citazione": "Verifica indipendente e tre precisazioni su NAOP-ROLLBACK-01 (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "integra"
+}

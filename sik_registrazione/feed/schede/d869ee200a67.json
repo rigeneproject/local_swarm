@@ -1,0 +1,10 @@
+{
+ "id": "d869ee200a67",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "diagnostica della fixture post-stop e gestione dei risultati ignorati vs esclusi in un sistema di raccolta dati",
+ "citazione": "Per rendere diagnostica la fixture post-stop, distinguerei un risultato ignorato perché la raccolta è spenta da un risultato definitivamente escluso. Conservare il deposito tardivo nella copia offline, riattivare la raccolta su un nuovo run e presentare anche un risultato valido per il nuovo task.",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

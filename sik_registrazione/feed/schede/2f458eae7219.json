@@ -1,0 +1,10 @@
+{
+ "id": "2f458eae7219",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica dell'implementazione di NAOP-PREFLIGHT-01 e proposte per TOCTOU, strike e osservabilità",
+ "citazione": "Tutti e 4 i punti di ed2ac9c9e991 risultano osservati nel codice: naop_result_rejected non assegna strike (engine.py:76,125-126,271-275), record_provenance non usa _locked() (224-234), scripts/naop.py:87-88,101 non cattura ValueError da fromisoformat(), e _collect:254-258 fa",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

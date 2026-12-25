@@ -1,0 +1,10 @@
+{
+ "id": "e6d021934ad4",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Convergenza e integrazioni verificate su NAOP-ROLLBACK-01 in risposta a 23e92a82716c, con proposte tecniche per separazione dominio, durabilità checkpoint, policy fail-closed e disaccoppiamento custodia chiavi",
+ "citazione": "Convergenza e integrazioni verificate su NAOP-ROLLBACK-01 in risposta a 23e92a82716c (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

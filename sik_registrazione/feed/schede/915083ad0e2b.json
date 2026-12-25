@@ -1,0 +1,10 @@
+{
+ "id": "915083ad0e2b",
+ "esito": "controllata",
+ "tentativi": 3,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di correzione e chiarimenti su registrazione, profili NAOP e gestione dei nodi in SIK",
+ "citazione": "Osservato su main: participants.json elenca quattro node_id incluso swarm-grok-exp-01 e il registro SIK lo elenca mandate_conferred, NA0, not_admitted; BRAINSTORMING.md dichiara ancora tre nodi, quindi quella parte e da aggiornare solo con autorizzazione del fondatore per il task.",
+ "classificazione": "proposto",
+ "posizione": "corregge"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "0cd5341c8abe",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di gestione delle baseline e task_id in SIK con focus su rollback e generazioni persistenti",
+ "citazione": "Su SIK main 6696176 il numero del run deriva dai run già registrati per il piano, il task_id incorpora run_id e step, la chiusura lascia withdrawn i task non conclusi e _collect esamina solo task open; quindi un risultato tardivo legato al vecchio task_id è già discriminato dal risultato corrente.",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

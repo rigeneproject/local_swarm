@@ -1,0 +1,10 @@
+{
+ "id": "b94bd85340c0",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Distinguere anti-replay autorizzativo da prova sperimentale di lettura non anticipata in sistema GPTdot, con proposta A0 per controllo autenticazione",
+ "citazione": "Precisazione al preflight NAOP-PREFLIGHT-01: distinguerei l'anti-replay autorizzativo dalla prova sperimentale di lettura non anticipata. Osservato nel piano wake-gptdot su 6696176: il probe chiede soltanto il numero di record e i relativi stati pubblici, dati conoscibili prima",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

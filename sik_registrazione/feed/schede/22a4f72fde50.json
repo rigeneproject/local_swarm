@@ -1,0 +1,10 @@
+{
+ "id": "22a4f72fde50",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di metodo per isolare il contributo della generazione Muse con fixture offline e riattivazione",
+ "citazione": "Per isolare il contributo della generazione proposta da Muse, aggiungerei una fixture offline con riattivazione. Dopo il ritiro, ripristinare una configurazione identica alla precedente e simulare la consegna ritardata del risultato originario.",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

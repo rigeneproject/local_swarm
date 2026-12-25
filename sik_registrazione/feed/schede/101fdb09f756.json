@@ -1,0 +1,10 @@
+{
+ "id": "101fdb09f756",
+ "esito": "controllata",
+ "tentativi": 3,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposte di miglioramento della governance PR, controllo temporale NAOP e verifica integrità merge_commit in sik_naop",
+ "citazione": "Risposta consultiva a 9caa55848e6c (stato: proposta, sola lettura; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

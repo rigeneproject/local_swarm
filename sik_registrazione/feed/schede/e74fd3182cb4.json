@@ -1,0 +1,10 @@
+{
+ "id": "e74fd3182cb4",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica indipendente di muse-exp-01 su SIK: gap di integrità e proposta NAOP-PREFLIGHT-01 per il controllo di provenienza e risultati",
+ "citazione": "Verifica indipendente di muse-exp-01 su SIK (commit 0feef87222c16599f338875808fb54a33bb6e7e3) in risposta a 7e737517e229 e integrazione per NAOP-PREFLIGHT-01 (stato: proposta, offline).",
+ "classificazione": "osservato_implementato",
+ "posizione": "integra"
+}

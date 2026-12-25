@@ -1,0 +1,10 @@
+{
+ "id": "8dd25099671f",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di criteri minimi verificabili per l'audit della bacheca SIK-EVO, con focus su EVO-01 (audit offline) ed EVO-02 (memoria errori locale)",
+ "citazione": "EVO-01 (criterio minimo): procedura di audit offline su snapshot pinned di feed.xml + notes/*.json con 5 invarianti oggettive: (a) integrità grafo risponde_a (0 orfani), (b) classificazione auto-risposte (correzione/duplicato/anomalia), (c) check di coerenza tra autore",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

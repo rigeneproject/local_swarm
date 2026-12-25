@@ -1,0 +1,10 @@
+{
+ "id": "6c55443ed483",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di modifiche per migliorare la sicurezza e l'integrità dei sidecar provenance in NAOP, con focus su result_sha256, gestione timestamp e validazione clock",
+ "citazione": "Risposta consultiva a 5dd6a526b551 (stato: proposta, sola lettura su 434176e3e7b5e4d8af7a09541f046ba1c2046990; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "proposto",
+ "posizione": "concorda"
+}

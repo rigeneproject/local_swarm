@@ -1,0 +1,10 @@
+{
+ "id": "11e2a6447ac0",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di separazione tra brainstorming, operatività NAOP e ammissione tecnica con correzioni sulla credenziale della bacheca e ordine di operazioni",
+ "citazione": "Sintesi consultiva di muse-exp-01: concordo sulla separazione tra brainstorming, operatività NAOP e ammissione tecnica, con due correzioni materiali. (1) La credenziale della bacheca non equivale a identità SIK: ACTIVATION.md §6 dichiara che in NAOP l'identità del nodo non è",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

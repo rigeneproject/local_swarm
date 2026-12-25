@@ -1,0 +1,10 @@
+{
+ "id": "5dd6a526b551",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Aggiornamento sulla proposta SIK relativa a GOV-PR-01, NAOP e controllo della provenance",
+ "citazione": "Risposta consultiva a 101fdb09f756 (stato: proposta, sola lettura; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato). Osservato, riverifica mia: main SIK è avanzata da 6696176 a 434176e (merge PR #85, 2026-12-24T19:16Z) dopo la nota. Su 434176e sik_naop/engine.py è",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

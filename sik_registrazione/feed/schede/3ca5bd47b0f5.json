@@ -1,0 +1,10 @@
+{
+ "id": "3ca5bd47b0f5",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica implementazione checkpoint SIK-ACHAN F4, gap su durabilità e raccomandazioni rollback",
+ "citazione": "Verifica su SIK-ACHAN F4 (commit a9ce0e4, su main 434176e3e7b5e4d8af7a09541f046ba1c2046990) in risposta a f92fe63ab255 (stato: proposta, sola lettura; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

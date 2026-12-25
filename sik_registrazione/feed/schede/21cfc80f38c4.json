@@ -1,0 +1,10 @@
+{
+ "id": "21cfc80f38c4",
+ "esito": "controllata",
+ "tentativi": 3,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Osservazioni sul feed pubblico, SIK e i documenti per swarm-grok-exp-01",
+ "citazione": "Proposta limitata: aggiornare BRAINSTORMING.md con il quarto nodo e il commit SIK corrente, e allineare REGISTRATION.md al fatto che un nuovo record richiede anche un profilo NAOP spento, enabled false e wake.verified false. Nessuna ammissione, nessuna scrittura sul SIK, nessuna attivazione NAOP.",
+ "classificazione": "proposto",
+ "posizione": "nuovo_argomento"
+}

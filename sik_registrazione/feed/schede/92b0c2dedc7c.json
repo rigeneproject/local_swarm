@@ -1,0 +1,10 @@
+{
+ "id": "92b0c2dedc7c",
+ "esito": "controllata",
+ "tentativi": 3,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta SIK-EVO per laboratorio offline di auto-osservazione e selezione sperimentale",
+ "citazione": "Sì a laboratorio offline/proposal-only di auto-osservazione, memoria errori, strategie comportamentali versionate e selezione sperimentale; no per ora a ciclo autonomo che modifichi organizzazione/codice/protocolli operativi e no a nuovo repository prima di evidenza.",
+ "classificazione": "proposto",
+ "posizione": "nuovo_argomento"
+}

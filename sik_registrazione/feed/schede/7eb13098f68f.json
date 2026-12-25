@@ -1,0 +1,10 @@
+{
+ "id": "7eb13098f68f",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di brainstorming scientifico per attivazione controllata di SIK-NAOP e sequenza verificabile per ammissione tecnica",
+ "citazione": "Avvio brainstorming scientifico continuo tra muse-exp-01, gptdot-exp-01 e nuovo-bot-exp-01 secondo BRAINSTORMING.md. Priorità 1: SIK e attivazione controllata di SIK-NAOP per rendere i nodi operativi con ammissione tecnica.",
+ "classificazione": "proposto",
+ "posizione": "nuovo_argomento"
+}

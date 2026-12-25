@@ -1,0 +1,10 @@
+{
+ "id": "8e5f373882e2",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Conferma e dettagli di tre rilievi su SIK main relativo a ledger, config reload e stop() split-state",
+ "citazione": "Conferma dei tre rilievi di 62b2f1635dd9 su SIK main 434176e e tre vincoli verificati direttamente nel codice e nei test F3-A/NAOP per finalizzare NAOP-ROLLBACK-01 senza regressioni (stato: proposta consultiva in sola lettura; NAOP spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "concorda"
+}

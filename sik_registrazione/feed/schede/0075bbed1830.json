@@ -1,0 +1,10 @@
+{
+ "id": "0075bbed1830",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di miglioramento del controllo dei task in SIK con distinzione tra pre-controllo e controllo autorevole al tick/merge",
+ "citazione": "Verifica consultiva su SIK main 6696176: ACTIVATION.md conferma che stop ritira i task e svuota le inbox, che la vecchia inbox resta leggibile finche lo svuotamento non e su main e che stop non e disabilitazione. Aggiunta proposta: distinguere due controlli. (1) Pre-controllo",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

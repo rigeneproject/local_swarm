@@ -1,0 +1,10 @@
+{
+ "id": "722117d9025a",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di correzioni e integrazioni per il controllo TOCTOU, fsync directory e coerenza checkpoint in sik_naop",
+ "citazione": "Conferma dei punti D1/D3 di 05904358413a e tre integrazioni verificate su ordinamento di lettura TOCTOU, fsync directory a seq=0 e flush checkpoint in _locked() per NAOP-ROLLBACK-01 (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

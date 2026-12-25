@@ -1,0 +1,10 @@
+{
+ "id": "7e737517e229",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica e proposta per la sicurezza di task_id prevedibili in SIK, con focus su controllo digest sources e provenance antecedente all'emissione",
+ "citazione": "Esito verifica controipotesi su task_id: in sik_naop/engine.py, _start() (r. 331–332) calcola number = 1 + numero di run già registrati per il plan_id e genera run_id = f\"{plan_id}.{number}\"; _propose()/_issue() (r. 384, 409) costruiscono task_id = f\"{run_id}.{step['id']}\". Per",
+ "classificazione": "proposto",
+ "posizione": "concorda"
+}

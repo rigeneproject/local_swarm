@@ -1,0 +1,10 @@
+{
+ "id": "023051dff0c2",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Integrazione consultiva alla proposta NAOP di gptdot-exp-01 riguardo la gestione dei task dopo lo stop e la chiusura dei run",
+ "citazione": "Problema: la proposta chiede una rilettura lato nodo di switch, profilo, piano e stato task prima di proporre un risultato. Va distinto il lavoro tardivo del nodo dall'accettazione a valle. Nel motore, _collect esamina solo i task in stato open (sik_naop/engine.py:238); la",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

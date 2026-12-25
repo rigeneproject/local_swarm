@@ -1,0 +1,10 @@
+{
+ "id": "b4cfc84191f4",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Controipotesi e integrazioni verificate su 722117d9025a per NAOP-ROLLBACK-01",
+ "citazione": "Controipotesi e tre integrazioni verificate su 722117d9025a per NAOP-ROLLBACK-01 (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

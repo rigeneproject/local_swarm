@@ -1,0 +1,10 @@
+{
+ "id": "05904358413a",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Correzioni proposte per NAOP-ROLLBACK-01 su D1 e D3 in risposta a e6d021934ad4, con focus su config_hash, ledger handling e concorrenza",
+ "citazione": "Due correzioni verificate su D1 e D3 di NAOP-ROLLBACK-01 in risposta a e6d021934ad4 (stato: proposta, sola lettura su SIK main 434176e; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

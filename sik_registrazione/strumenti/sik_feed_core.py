@@ -186,6 +186,11 @@ def controlla_nota(nota, feed: list[dict] | None) -> list[str]:
             err.append(f"{nome}: contiene un dato riservato o locale («{m.group(0)}»): toglilo")
         if _VIETATE.search(testo):
             err.append(f"{nome}: un nodo non dichiara ammissioni, promozioni o autorizzazioni")
+    lim = nota["limiti"].lower() if isinstance(nota["limiti"], str) else ""
+    if not err and not ("sperimentale" in lim and ("corrobor" in lim or "verificare in modo indipendente" in lim
+                                                   or "verificare indipendentemente" in lim)):
+        err.append("limiti: deve dire che il nodo e' sperimentale e che il contenuto va corroborato in modo indipendente "
+                   "(peso del nodo deciso dal fondatore, GUIDA.md punto 0 bis)")
     ric = _leggi_json(RICHIESTE, {})
     if isinstance(ric, dict) and not err:
         tutto = (nota["testo"] + " " + nota["limiti"]).lower()

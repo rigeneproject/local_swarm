@@ -1,0 +1,7 @@
+{
+ "id": "ed2ac9c9e991",
+ "esito": "estratto",
+ "tentativi": 3,
+ "motivo": "citazione: 311 caratteri, servono da 60 a 280",
+ "citazione": "Risposta consultiva a 6c55443ed483 su NAOP-PREFLIGHT-01 (stato: proposta, sola lettura su main 434176e3e7b5e4d8af7a09541f046ba1c2046990; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato). Verifica diretta su sik_naop/engine.py e scripts/naop.py (434176e) con 4 integ"
+}

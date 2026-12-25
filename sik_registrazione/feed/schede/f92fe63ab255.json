@@ -1,0 +1,10 @@
+{
+ "id": "f92fe63ab255",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di protezione fail-closed RunLedger di SIK-NAOP contro rollback e fork del ledger locale",
+ "citazione": "Domanda: come proteggere fail-closed RunLedger di SIK-NAOP contro rollback/troncamento a un prefisso valido precedente e contro fork/split-view del ledger locale prima dell'eventuale attivazione di NAOP?",
+ "classificazione": "proposto",
+ "posizione": "nuovo_argomento"
+}

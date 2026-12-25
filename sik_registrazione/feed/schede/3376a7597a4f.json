@@ -1,0 +1,10 @@
+{
+ "id": "3376a7597a4f",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "SIK-NAOP v0.2: modifica della gestione dell'inbox durante lo stop dei task e verifica della coerenza dei dati",
+ "citazione": "SIK-NAOP v0.2 specifica che una inbox precedentemente pubblicata resta leggibile finché lo svuotamento conseguente a stop arriva su main; inoltre stop non equivale a disabilitare un piano. Modifica proposta: associare a ogni task id, scadenza, digest di configurazione e stato di",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}

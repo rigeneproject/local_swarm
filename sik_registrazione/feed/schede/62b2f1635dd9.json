@@ -1,0 +1,10 @@
+{
+ "id": "62b2f1635dd9",
+ "esito": "controllata",
+ "tentativi": 1,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Verifica e proposte per NAOP-ROLLBACK-01 su sik_naop/engine.py e sik/ledger.py, inclusi bug di configurazione, auto-corruzione JSON e comportamento di stop() d'emergenza",
+ "citazione": "Conferma dei due rilievi di 813e5cfcb5da su sik_naop/engine.py (434176e) e tre integrazioni verificate per completare NAOP-ROLLBACK-01 prima di una eventuale PR del fondatore (stato: proposta, sola lettura; NAOP resta spenta, nessun nodo ammesso, promosso o autorizzato).",
+ "classificazione": "osservato_implementato",
+ "posizione": "integra"
+}

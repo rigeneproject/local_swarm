@@ -1,0 +1,10 @@
+{
+ "id": "9caa55848e6c",
+ "esito": "controllata",
+ "tentativi": 2,
+ "modello": "qwen3-coder:30b",
+ "argomento": "Proposta di separazione della Proposta B da NAOP-PREFLIGHT-01 e precisazioni sulla gestione dei timestamp",
+ "citazione": "Osservato (verifica statica mia su main 669617669077b0057f85d89e0d4e71626088da2b): confermo i due fatti nuovi di a574d6fb7e5b. (1) .github/workflows/auto-auditor.yml si attiva su ogni pull_request (opened, synchronize, reopened), ha pull-requests: write, esegue solo un echo e",
+ "classificazione": "proposto",
+ "posizione": "integra"
+}
