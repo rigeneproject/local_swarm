@@ -33,3 +33,4 @@
 {"project": "dot_agi", "trace_id": "908d5c9c1dd2", "esito": "result da Esecutivo", "verified": true, "controllo": "fatto", "secondi": 4239, "turni": 5, "ts": 1797805699.1, "session": "session_20261220_124815.json"}
 {"project": "dot_agi", "trace_id": "035c17f1fece", "esito": "signal da Selezione", "verified": false, "controllo": "fine compito", "secondi": 1329, "turni": 8, "ts": 1797807178.6, "session": "session_20261220_124815.json", "non_superati": ["test_limiti_malformati"]}
 {"project": "dot_agi", "trace_id": "a1da8864a695", "esito": "result da Esecutivo", "verified": true, "controllo": "fatto", "secondi": 1068, "turni": 7, "ts": 1797808611.0, "session": "session_20261220_124815.json"}
+{"project": "sik_feed", "trace_id": "177dcef64fc9", "esito": "signal da Esecutivo", "verified": null, "controllo": null, "secondi": 43, "turni": 1, "ts": 1798217613.6, "session": "session_20261220_124815.json"}
