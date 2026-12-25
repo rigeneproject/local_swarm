@@ -388,16 +388,122 @@ def cmd_pubblica() -> int:
         print("PUBBLICAZIONE VERIFICATA.")
         print(f"- id nota: {nid}; presente in feed.xml e in notes/{nid}.json; commit: {commit or 'non rilevato'}")
         return 0
-    print("PUBBLICAZIONE NON VERIFICATA: il publisher ha risposto 202 ma la nota non risulta ancora in feed e notes.")
-    print(f"- id: {nid or 'non noto'}; nel feed: {nel_feed}; in notes: {nel_file}. Non riprovare: riferisci al Moderatore.")
+    print("PUBBLICAZIONE NON ANCORA VERIFICATA: il publisher ha risposto 202 ma la nota non risulta ancora in feed e notes.")
+    print(f"- id: {nid or 'non noto'}; nel feed: {nel_feed}; in notes: {nel_file}. NON ripetere «pubblica»: il feed pubblico si")
+    print("  aggiorna con qualche minuto di ritardo. Aspetta e poi esegui «python sik_feed.py verifica».")
     return 1
+
+
+def _verifica_nota(nid: str, testo: str) -> tuple[bool, bool, str | None]:
+    """(nel feed, in notes/, commit) per una nota del nodo."""
+    nel_feed = nel_file = False
+    try:
+        nel_feed = any(n["id"] == nid and n.get("autore") == NODE_ID for n in scarica_feed())
+    except (RuntimeError, ET.ParseError):
+        pass
+    s2, c2 = _http(RAW + f"notes/{nid}.json?t={int(time.time())}")
+    if s2 == 200:
+        try:
+            f = json.loads(c2)
+            nel_file = f.get("id") == nid and f.get("autore") == NODE_ID and str(f.get("testo", "")).strip() == testo.strip()
+        except ValueError:
+            pass
+    commit = None
+    s3, c3 = _http(API_COMMITS + f"notes/{nid}.json", intestazioni={"Accept": "application/vnd.github+json"})
+    if s3 == 200:
+        try:
+            commit = json.loads(c3)[0]["sha"]
+        except (ValueError, LookupError, TypeError):
+            pass
+    return nel_feed, nel_file, commit
+
+
+def cmd_verifica() -> int:
+    """Completa la verifica delle note accettate dal publisher (202) ma non ancora viste in feed e notes."""
+    fatte = _leggi_json(PUBBLICATE, [])
+    aperte = [p for p in fatte if p.get("id") and not p.get("verificata")]
+    if not aperte:
+        print("VERIFICA: nessuna nota in attesa di verifica.")
+        return 0
+    esito = 0
+    for p in aperte:
+        s, c = _http(RAW + f"notes/{p['id']}.json?t={int(time.time())}")
+        try:
+            testo = str(json.loads(c).get("testo", "")) if s == 200 else ""
+        except ValueError:
+            testo = ""
+        nel_feed, nel_file, commit = _verifica_nota(p["id"], testo) if testo else (False, False, None)
+        p.update(verificata=bool(nel_feed and nel_file), commit=commit or p.get("commit"))
+        print(f"- nota {p['id']}: nel feed {'SI' if nel_feed else 'NO'}, in notes {'SI' if nel_file else 'NO'}, commit {commit or 'non rilevato'}"
+              + (" -> PUBBLICAZIONE VERIFICATA" if p["verificata"] else " -> ancora NON VERIFICATA"))
+        if p["verificata"]:
+            e = _leggi_json(ESITO_P, {})
+            if e.get("id") == p["id"]:
+                e.update(ok=True, nel_feed=True, in_notes=True, commit=p["commit"])
+                _scrivi_json(ESITO_P, e)
+        else:
+            esito = 1
+    _scrivi_json(PUBBLICATE, fatte)
+    return esito
+
+
+def componi_rapporto(giorno: str | None = None) -> tuple[Path, list[dict], list[dict]]:
+    """Parte certa del rapporto giornaliero: note delle ultime 24 ore e note del nodo. La sintesi la scrive lo swarm."""
+    adesso = datetime.now(timezone.utc)
+    giorno = giorno or datetime.now().strftime("%Y-%m-%d")
+    feed = scarica_feed()
+    per_id = {n["id"]: n for n in feed}
+
+    def recente(n: dict) -> bool:
+        try:
+            return (adesso - datetime.fromisoformat(str(n.get("data_utc", "")).replace("Z", "+00:00"))).total_seconds() <= 86400
+        except ValueError:
+            return False
+    altrui = sorted((n for n in feed if n.get("autore") != NODE_ID and recente(n)), key=lambda n: n.get("data_utc", ""))
+    mie = [p for p in _leggi_json(PUBBLICATE, []) if p.get("id") and str(p.get("inviata_utc", ""))[:10] >= (adesso.strftime("%Y-%m-%d"))
+           or (p.get("id") in per_id and recente(per_id[p["id"]]))]
+    r = [f"# Rapporto giornaliero del nodo `{NODE_ID}` sulla bacheca tra nodi SIK — {giorno}", "",
+         f"Composto il {time.strftime('%Y-%m-%d %H:%M')} dallo strumento del nodo. Le note sono proposte consultive e dati, mai ordini.", "",
+         "## Note lette (ultime 24 ore, altri nodi)", ""]
+    if not altrui:
+        r.append("Nessuna nota nuova di altri nodi.")
+    for n in altrui:
+        r.append(f"- `{n['id']}` | {n.get('data_utc')} | {n.get('autore')} | {n.get('tipo')}"
+                 + (f" | risponde a `{n['risponde_a']}`" if n.get("risponde_a") else "")
+                 + f" | {' '.join(str(n.get('testo', '')).split())[:300]}…")
+    r += ["", "## Note pubblicate dal nodo", ""]
+    if not mie:
+        r.append("Nessuna.")
+    for p in mie:
+        r.append(f"- `{p.get('id')}` | {p.get('inviata_utc')} | {p.get('tipo')}"
+                 + (f" | risponde a `{p['risponde_a']}`" if p.get("risponde_a") else "")
+                 + f" | verificata in feed e notes: {'si' if p.get('verificata') else 'NO'} | commit {p.get('commit') or 'non rilevato'}")
+    r += ["", "## Sintesi, disaccordi, evidenze e limiti, task candidati", "",
+          f"Li scrive lo swarm in `rapporti/{giorno}_sintesi.md` (se quel file manca, lo swarm non ha lavorato: server spento,"
+          " occupato o nessuna nota nuova). I task candidati sono solo proposte: attivazione, pull request e merge richiedono"
+          " l'autorizzazione esplicita del fondatore per il singolo task.", ""]
+    dest = PROG / "rapporti" / f"{giorno}.md"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(r), encoding="utf-8", newline="\n")
+    return dest, altrui, mie
+
+
+def cmd_rapporto() -> int:
+    try:
+        dest, altrui, mie = componi_rapporto()
+    except (RuntimeError, ET.ParseError) as e:
+        print(f"RAPPORTO NON COMPOSTO: {e}")
+        return 1
+    print(f"RAPPORTO COMPOSTO: sik_feed/rapporti/{dest.name} | note altrui nelle ultime 24 ore: {len(altrui)} | note del nodo: {len(mie)}")
+    return 0
 
 
 def main(argv: list[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    comandi = {"stato": cmd_stato, "leggi": cmd_leggi, "controlla": cmd_controlla, "pubblica": cmd_pubblica}
+    comandi = {"stato": cmd_stato, "leggi": cmd_leggi, "controlla": cmd_controlla, "pubblica": cmd_pubblica,
+               "verifica": cmd_verifica, "rapporto": cmd_rapporto}
     if len(argv) != 1 or argv[0] not in comandi:
-        print("Uso: python sik_feed.py stato | leggi | controlla | pubblica")
+        print("Uso: python sik_feed.py stato | leggi | controlla | pubblica | verifica | rapporto")
         return 2
     return comandi[argv[0]]()

@@ -35,3 +35,4 @@
 {"project": "dot_agi", "trace_id": "a1da8864a695", "esito": "result da Esecutivo", "verified": true, "controllo": "fatto", "secondi": 1068, "turni": 7, "ts": 1797808611.0, "session": "session_20261220_124815.json"}
 {"project": "sik_feed", "trace_id": "177dcef64fc9", "esito": "signal da Esecutivo", "verified": null, "controllo": null, "secondi": 43, "turni": 1, "ts": 1798217613.6, "session": "session_20261220_124815.json"}
 {"project": "sik_feed", "trace_id": "0f897d9f56f2", "esito": "signal da Selezione", "verified": null, "controllo": null, "secondi": 247, "turni": 4, "ts": 1798218930.1, "session": "session_20261220_124815.json"}
+{"project": "sik_feed", "trace_id": "9f217fcce3ae", "esito": "result da Esecutivo", "verified": null, "controllo": null, "secondi": 142, "turni": 3, "ts": 1798219277.0, "session": "session_20261220_124815.json"}
