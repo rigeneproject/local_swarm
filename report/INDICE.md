@@ -6,6 +6,7 @@ Il più recente è in alto.
 
 | Report | Finestra | In una riga |
 |---|---|---|
+| [2026-12-25_1304](2026-12-25_1304.md) | 15,9 ore | Nessuna attività: 0 eventi, 0 file cambiati, server spento, PC acceso solo dalle 11:58; swarm fermo da 74 ore e DA-14 ancora senza test di accettazione; disco libero −4,1 GB; integrità a posto; nessun suggerimento applicato. |
 | [2026-12-24_2110](2026-12-24_2110.md) | 3,9 ore | Nessuna attività: 0 eventi, 0 file cambiati, e anche il server dell'altra copia ora è spento; disco libero −11,5 GB in 3,9 ore senza causa nello swarm; integrità a posto; nessun suggerimento applicato. |
 | [2026-12-24_1718](2026-12-24_1718.md) | 20,1 ore | 0 eventi nei registri, ma il server acceso è di una seconda copia dello swarm che scrive in questo workspace (percorso assoluto in `config.json`): nasce `prova_cloud`, corretto alla lettura; il raccoglitore non se ne accorge; `edit_file` converte i fine riga; dot_agi ancora fermo a DA-14. |
 | [2026-12-23_2110](2026-12-23_2110.md) | 8,0 ore | Swarm principale ancora fermo (0 eventi, 0 ore di server su 8 di PC acceso); nasce il prototipo parallelo `swarm_organismo`: 94 → 124 compiti su 144, ma 18 dei 30 successi in più da 2 famiglie su 16, e un varco probabile nel verificatore; disco libero −16 GB senza causa trovata. |
