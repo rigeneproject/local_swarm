@@ -383,7 +383,7 @@ class TestPianoDotAgi(unittest.TestCase):
 
     def test_plan_is_valid(self):
         ready = [t["id"] for t in self.plan["tappe"] if t["pronta"]]
-        self.assertEqual(ready, ["DA-10", "DA-11", "DA-12", "DA-13"])
+        self.assertEqual(ready, ["DA-10", "DA-11", "DA-12", "DA-13", "DA-14"])
         self.assertEqual(len(self.plan["tappe"]), 11)
         raw = json.loads((PIANI / "dot_agi" / "piano.json").read_text(encoding="utf-8"))
         for t in raw["tappe"]:                                                           # nessuna consegna viene troncata
