@@ -12415,5 +12415,40 @@
   "level": "ok",
   "id": "1ed216c00c",
   "ts": 1798219271.9777243
+ },
+ {
+  "kind": "system",
+  "text": "Rete di default: nessuna proposta valida in questo ciclo (3 lette, 3 scartate; i motivi sono nella scheda Proposte).",
+  "level": "warn",
+  "id": "00bf3b3cb0",
+  "ts": 1798221547.779598
+ },
+ {
+  "kind": "system",
+  "text": "Approvazione automatica accesa: il server approva da solo i test del server e i comandi python semplici dentro il workspace (python -m unittest, python script.py) e rifiuta gli altri con una nota per l'agente. I blocchi dell'Amigdala restano.",
+  "level": "warn",
+  "id": "60bc4698a0",
+  "ts": 1798238998.0731595
+ },
+ {
+  "kind": "system",
+  "text": "Rete di default: nessuna proposta valida in questo ciclo (3 lette, 3 scartate; i motivi sono nella scheda Proposte).",
+  "level": "warn",
+  "id": "f08abab70b",
+  "ts": 1798275804.5502086
+ },
+ {
+  "kind": "system",
+  "text": "1 progetti messi in coda: lo swarm li affronta uno alla volta.",
+  "level": "ok",
+  "id": "c62dc27f0c",
+  "ts": 1798277170.2429957
+ },
+ {
+  "kind": "system",
+  "text": "Progetto dot_agi fermo alla tappa DA-14 (Classificatore degli eventi reali dello swarm, misurato su eventi etichettati): non ha ancora un criterio di accettazione scritto dal Moderatore, quindi non parte.",
+  "level": "warn",
+  "id": "64c18c23c2",
+  "ts": 1798277170.2653344
  }
 ]

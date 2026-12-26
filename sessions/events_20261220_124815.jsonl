@@ -2873,3 +2873,13 @@
 {"ev": "cpm_learn", "ts": 1798219272.004, "trace_id": "9f217fcce3ae", "verified": null, "learned": []}
 {"ev": "energia", "ts": 1798219277.046, "trace_id": "9f217fcce3ae", "esito": "result da Esecutivo", "talamo": "ESECUTIVO", "turni": 3, "seconds": 136.7, "gross_j": 8566.2, "base_w": 19.7, "base_before_w": 18.6, "base_after_w": 20.8, "net_j": 5873.2, "model_changes": 1, "swaps": 1, "swap_gross_j": 807.5, "swap_net_j": 450.2}
 {"ev": "genome", "ts": 1798219400.314, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "proactive", "ts": 1798221501.787, "trace_id": null, "phase": "inizio", "area": "Rete di default", "trigger": "autonomo", "sources": 40, "chars": 4851}
+{"ev": "model", "ts": 1798221501.794, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "swap_energy", "ts": 1798221547.63, "trace_id": null, "before": null, "after": "qwen3-coder:30b", "seconds": 16.6, "gross_j": 695.0, "net_j": 695.0, "load_s": 16.6}
+{"ev": "proactive", "ts": 1798221547.767, "trace_id": null, "phase": "fine", "area": "Rete di default", "trigger": "autonomo", "esito": "nessuna proposta valida", "proposte": 0, "scartate": 3, "seconds": 46.0, "tokens": 710, "gross_j": 1925, "model": "qwen3-coder:30b", "ids": []}
+{"ev": "auto_approve", "ts": 1798238998.073, "trace_id": null, "on": true, "why": "Moderatore"}
+{"ev": "genome", "ts": 1798275325.597, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "proactive", "ts": 1798275720.767, "trace_id": null, "phase": "inizio", "area": "Rete di default", "trigger": "autonomo", "sources": 40, "chars": 4851}
+{"ev": "model", "ts": 1798275720.774, "trace_id": null, "before": null, "after": "qwen3-coder:30b"}
+{"ev": "swap_energy", "ts": 1798275804.524, "trace_id": null, "before": null, "after": "qwen3-coder:30b", "seconds": 45.1, "gross_j": 1035.4, "net_j": 1035.4, "load_s": 45.1}
+{"ev": "proactive", "ts": 1798275804.55, "trace_id": null, "phase": "fine", "area": "Rete di default", "trigger": "autonomo", "esito": "nessuna proposta valida", "proposte": 0, "scartate": 3, "seconds": 83.9, "tokens": 693, "gross_j": 1923, "model": "qwen3-coder:30b", "ids": []}
