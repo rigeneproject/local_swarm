@@ -56,7 +56,7 @@ Studio in sola lettura, 26 dicembre 2026. Nessun codice esterno installato o ese
 ### 7. Identità congelata della corsa
 
 - **Co-RSI.** Ricetta, componenti, impronte dei sorgenti e dello stato iniziale si congelano alla partenza. Se qualcosa cambia la ripresa è rifiutata: serve una cartella nuova o un ramo da un punto salvato.
-- **Da noi.** Uguale: protocollo registrato una volta sola, impronta in ogni riga, rifiuto se protocollo, sorgenti, compiti, modelli o configurazione sono cambiati; per cambiare serve un protocollo con un altro nome. **Nessuna lacuna.** Co-RSI ammette invece un comando che cambia operatori e limiti fra un giro e l'altro. → **R7**
+- **Da noi.** Uguale: protocollo registrato una volta sola, impronta in ogni riga, rifiuto se protocollo, sorgenti, compiti, modelli o configurazione sono cambiati; per cambiare serve un protocollo con un altro nome. Controllato oggi: P02 non riparte più, perché 6 dei suoi 14 sorgenti sono cambiati dopo la registrazione. **Nessuna lacuna.** Co-RSI ammette invece un comando che cambia operatori e limiti fra un giro e l'altro. → **R7**
 
 ### 8. Genealogia delle versioni e catena delle prove
 
@@ -92,7 +92,7 @@ Studio in sola lettura, 26 dicembre 2026. Nessun codice esterno installato o ese
 | P6 | La promozione del genoma non fissa i file dei risultati | Aggiungere alla prova registrata l'impronta dei file dei risultati e dell'analisi, i blocchi completi e il numero di coppie | `swarm/core/genome.py` | Piccola |
 | P7 | swarm_organismo: nessuna misura della sovrapposizione fra esempi di addestramento e sentinelle; il sonno ricomincia da capo | Prima della tappa S4: misura automatica della sovrapposizione (sequenze di parole in comune, solo impronte) riportata con i dati LoRA, e almeno alcune famiglie tenute del tutto fuori dall'esperienza per la conferma. Il sonno rilegge dal registro degli eventi le proposte già provate nella generazione in corso | progetto swarm_organismo | Media, prima di S4 |
 
-P1, P2 e P4-P6 toccano sorgenti congelati dal protocollo P02: valgono per i protocolli nuovi, P01 e P02 restano analizzabili come sono. Nessuna proposta è stata applicata.
+Nessuna proposta è stata applicata. P1, P2 e P4-P6 valgono per i protocolli nuovi. Non tolgono niente a P02: 6 dei suoi 14 sorgenti congelati sono già cambiati dopo la registrazione per le correzioni successive (`bench/explore.py`, `swarm/core/advisor.py`, `swarm/core/explore.py`, `swarm/core/testgate.py`, `swarm/monitor.py`, `swarm/tools.py`), quindi con il codice di oggi il banco rifiuta già di rieseguirla o rianalizzarla, com'è giusto. Di P02 fa fede l'analisi salvata; per questo P6 chiede di fissarne l'impronta.
 
 ## Idee respinte
 
