@@ -1,0 +1,964 @@
+{
+ "da": 1798200249.9,
+ "a": 1798277095.8840559,
+ "ultimo_evento_ts": 1798275804.55,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": true,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "genome": 3,
+   "sent": 23,
+   "note": 9,
+   "model": 10,
+   "swap_energy": 10,
+   "route": 4,
+   "cpm": 13,
+   "tool": 60,
+   "contract_violation": 2,
+   "turn": 13,
+   "selection": 14,
+   "turn_demand": 4,
+   "cpm_learn": 4,
+   "energia": 4,
+   "amigdala": 11,
+   "gate": 5,
+   "snapshot": 2,
+   "proactive": 4,
+   "auto_approve": 1
+  },
+  "compiti": [
+   {
+    "trace": "177dcef64fc9",
+    "fine": 1798217613.552,
+    "progetto": "sik_feed",
+    "esito": "signal da Esecutivo",
+    "verificato": null,
+    "controllo": null,
+    "turni": 1,
+    "secondi": 37.9,
+    "joule_netti": 989.9,
+    "cambi_modello": 1
+   },
+   {
+    "trace": "d553a2e9e39e",
+    "fine": 1798218094.123,
+    "progetto": null,
+    "esito": "result da Esecutivo",
+    "verificato": null,
+    "controllo": null,
+    "turni": 5,
+    "secondi": 449.0,
+    "joule_netti": 18321.7,
+    "cambi_modello": 3
+   },
+   {
+    "trace": "0f897d9f56f2",
+    "fine": 1798218930.05,
+    "progetto": "sik_feed",
+    "esito": "signal da Selezione",
+    "verificato": null,
+    "controllo": null,
+    "turni": 4,
+    "secondi": 241.7,
+    "joule_netti": 3732.0,
+    "cambi_modello": 3
+   },
+   {
+    "trace": "9f217fcce3ae",
+    "fine": 1798219277.046,
+    "progetto": "sik_feed",
+    "esito": "result da Esecutivo",
+    "verificato": null,
+    "controllo": null,
+    "turni": 3,
+    "secondi": 136.7,
+    "joule_netti": 5873.2,
+    "cambi_modello": 1
+   }
+  ],
+  "turni_per_agente": {
+   "Architetto (qwen3-coder:30b)": {
+    "turni": 4,
+    "secondi": 98.0,
+    "token": 1293,
+    "joule_netti": 4867.1,
+    "max_s": 49.9
+   },
+   "Coder (qwen3-coder:30b)": {
+    "turni": 5,
+    "secondi": 450.3,
+    "token": 3945,
+    "joule_netti": 17507.8,
+    "max_s": 233.3
+   },
+   "Revisore (glm-4.7-flash:latest)": {
+    "turni": 4,
+    "secondi": 272.6,
+    "token": 1122,
+    "joule_netti": 4589.9,
+    "max_s": 141.7
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "list_dir:ok": 7,
+    "read_file:ok": 15,
+    "run_command:errore": 2
+   },
+   "Coder": {
+    "list_dir:ok": 5,
+    "read_file:ok": 10,
+    "write_file:ok": 2,
+    "run_command:rifiutato": 5
+   },
+   "Revisore": {
+    "read_file:ok": 8,
+    "run_command:rifiutato": 3,
+    "run_command:ok": 2,
+    "run_command:fallito": 1
+   }
+  },
+  "errori_strumenti": [
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Comando bloccato dall'Amigdala. Se e' uno dei comandi am",
+    5
+   ],
+   [
+    "Revisore · run_command · COMANDO RIFIUTATO dal moderatore. Comando non ammesso in questo compito. Sono ammessi solo",
+    3
+   ],
+   [
+    "Architetto · run_command · ERRORE: run_command non e' tra le operazioni dell'area Esecutivo. Strumenti permessi: list",
+    2
+   ],
+   [
+    "Revisore · run_command · exit code 1",
+    1
+   ]
+  ],
+  "comandi_ripetuti": [
+   {
+    "trace": "0f897d9f56f2",
+    "agente": "Coder",
+    "volte": 3,
+    "stesso_esito": 3,
+    "comando": "python sik_feed.py leggi"
+   }
+  ],
+  "comandi_con_codice_in_linea": {},
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {
+   "BLOCK": 5,
+   "ALLOW": 6
+  },
+  "amigdala_dettaglio": [
+   [
+    "regola=None modello=ALLOW finale=ALLOW",
+    3
+   ],
+   [
+    "regola=ALLOW modello=BLOCK finale=BLOCK",
+    3
+   ],
+   [
+    "regola=ALLOW modello=ALLOW finale=ALLOW",
+    3
+   ],
+   [
+    "regola=None modello=BLOCK finale=BLOCK",
+    2
+   ]
+  ],
+  "approvazione_automatica": {},
+  "rifiuti_automatici": [],
+  "interruttori": [
+   {
+    "ts": 1798238998.073,
+    "cosa": "auto_approve",
+    "acceso": true,
+    "da": "Moderatore"
+   }
+  ],
+  "controlli_test": [
+   {
+    "ts": 1798217795.601,
+    "motivo": "revisione",
+    "trace": "d553a2e9e39e",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1798218089.035,
+    "motivo": "fatto",
+    "trace": "d553a2e9e39e",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1798218889.167,
+    "motivo": "revisione",
+    "trace": "0f897d9f56f2",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1798218925.014,
+    "motivo": "fine compito",
+    "trace": "0f897d9f56f2",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   },
+   {
+    "ts": 1798219271.949,
+    "motivo": "fatto",
+    "trace": "9f217fcce3ae",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [],
+    "prove": [],
+    "mancanti": [],
+    "ridotti": []
+   }
+  ],
+  "tappe": [],
+  "arresti_selezione": [
+   {
+    "ts": 1798218744.396,
+    "agente": "Coder",
+    "arresto": null,
+    "ciclo_strumenti": "avviso"
+   },
+   {
+    "ts": 1798218924.973,
+    "agente": "Coder",
+    "arresto": "stallo: 2 turni di Esecuzione di fila senza modifiche al workspace",
+    "ciclo_strumenti": null
+   }
+  ],
+  "messaggi": [
+   [
+    "Moderatore → Talamo [percept]",
+    4
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    4
+   ],
+   [
+    "Coder → Cervelletto [result]",
+    4
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    3
+   ],
+   [
+    "Revisore → Esecuzione [review]",
+    2
+   ],
+   [
+    "Revisore → Esecutivo [result]",
+    2
+   ],
+   [
+    "Esecutivo → Moderatore [result]",
+    2
+   ],
+   [
+    "Architetto → Moderatore [signal]",
+    1
+   ],
+   [
+    "Selezione → Moderatore [signal]",
+    1
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 10,
+   "secondi": 213.1,
+   "joule_netti": 4706.6
+  },
+  "cpm_in_disaccordo": {
+   "n": 9,
+   "su": 13
+  },
+  "proposte": [
+   {
+    "ts": 1798221501.787,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "autonomo"
+   },
+   {
+    "ts": 1798221547.767,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "autonomo",
+    "esito": "nessuna proposta valida",
+    "proposte": 0
+   },
+   {
+    "ts": 1798275720.767,
+    "ev": "proactive",
+    "phase": "inizio",
+    "trigger": "autonomo"
+   },
+   {
+    "ts": 1798275804.55,
+    "ev": "proactive",
+    "phase": "fine",
+    "trigger": "autonomo",
+    "esito": "nessuna proposta valida",
+    "proposte": 0
+   }
+  ],
+  "riavvii": []
+ },
+ "esiti_progetti": [
+  {
+   "project": "sik_feed",
+   "trace_id": "177dcef64fc9",
+   "esito": "signal da Esecutivo",
+   "verified": null,
+   "controllo": null,
+   "secondi": 43,
+   "turni": 1,
+   "ts": 1798217613.6,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "sik_feed",
+   "trace_id": "0f897d9f56f2",
+   "esito": "signal da Selezione",
+   "verified": null,
+   "controllo": null,
+   "secondi": 247,
+   "turni": 4,
+   "ts": 1798218930.1,
+   "session": "session_20261220_124815.json"
+  },
+  {
+   "project": "sik_feed",
+   "trace_id": "9f217fcce3ae",
+   "esito": "result da Esecutivo",
+   "verified": null,
+   "controllo": null,
+   "secondi": 142,
+   "turni": 3,
+   "ts": 1798219277.0,
+   "session": "session_20261220_124815.json"
+  }
+ ],
+ "workspace": {
+  "sik_feed": {
+   "cartella_nuova": true,
+   "file": 58,
+   "py": 1,
+   "modificati": [
+    {
+     "file": "ARRIVI.md",
+     "modificato": "26/12 10:24",
+     "nuovo": true,
+     "byte": 12876
+    },
+    {
+     "file": "COMPITO.md",
+     "modificato": "25/12 18:27",
+     "nuovo": true,
+     "byte": 566
+    },
+    {
+     "file": "ESITO_CONTROLLO.json",
+     "modificato": "25/12 18:01",
+     "nuovo": true,
+     "byte": 237
+    },
+    {
+     "file": "ESITO_PUBBLICAZIONE.json",
+     "modificato": "25/12 18:16",
+     "nuovo": true,
+     "byte": 435
+    },
+    {
+     "file": "GUIDA.md",
+     "modificato": "25/12 18:32",
+     "nuovo": true,
+     "byte": 3995
+    },
+    {
+     "file": "sik_feed.py",
+     "modificato": "25/12 17:51",
+     "nuovo": true,
+     "byte": 746,
+     "righe": 18,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [
+      "pathlib",
+      "sik_feed_core",
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "arrivi/0075bbed1830.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1911
+    },
+    {
+     "file": "arrivi/023051dff0c2.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2921
+    },
+    {
+     "file": "arrivi/0449fbeccc2b.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2950
+    },
+    {
+     "file": "arrivi/05904358413a.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4934
+    },
+    {
+     "file": "arrivi/0b17cd2067e4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5008
+    },
+    {
+     "file": "arrivi/0cd5341c8abe.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2881
+    },
+    {
+     "file": "arrivi/101fdb09f756.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4989
+    },
+    {
+     "file": "arrivi/11e2a6447ac0.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 3079
+    },
+    {
+     "file": "arrivi/17651b84ddc9.json",
+     "modificato": "26/12 10:16",
+     "nuovo": true,
+     "byte": 4389
+    },
+    {
+     "file": "arrivi/21cfc80f38c4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1950
+    },
+    {
+     "file": "arrivi/22a4f72fde50.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1121
+    },
+    {
+     "file": "arrivi/23e92a82716c.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4709
+    },
+    {
+     "file": "arrivi/2f458eae7219.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4860
+    },
+    {
+     "file": "arrivi/331cc6a1adc4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4163
+    },
+    {
+     "file": "arrivi/3376a7597a4f.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1733
+    },
+    {
+     "file": "arrivi/3ca5bd47b0f5.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5488
+    },
+    {
+     "file": "arrivi/414d46c3ed68.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5269
+    },
+    {
+     "file": "arrivi/4ef94bdd08ed.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2324
+    },
+    {
+     "file": "arrivi/555265a9ffa4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 3005
+    },
+    {
+     "file": "arrivi/5dd6a526b551.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 3422
+    },
+    {
+     "file": "arrivi/62b2f1635dd9.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5103
+    },
+    {
+     "file": "arrivi/6a6d3c5af4ea.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 776
+    },
+    {
+     "file": "arrivi/6c55443ed483.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4785
+    },
+    {
+     "file": "arrivi/722117d9025a.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5332
+    },
+    {
+     "file": "arrivi/77ab8636189c.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1128
+    },
+    {
+     "file": "arrivi/7c0ac49f47e1.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 655
+    },
+    {
+     "file": "arrivi/7cb40228e56b.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 777
+    },
+    {
+     "file": "arrivi/7e737517e229.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4485
+    },
+    {
+     "file": "arrivi/7eb13098f68f.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1557
+    },
+    {
+     "file": "arrivi/813e5cfcb5da.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5209
+    },
+    {
+     "file": "arrivi/866f6677825d.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2048
+    },
+    {
+     "file": "arrivi/893d9d5dd46d.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 595
+    },
+    {
+     "file": "arrivi/8dd25099671f.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4747
+    },
+    {
+     "file": "arrivi/8e5f373882e2.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4847
+    },
+    {
+     "file": "arrivi/915083ad0e2b.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 3149
+    },
+    {
+     "file": "arrivi/92b0c2dedc7c.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2177
+    },
+    {
+     "file": "arrivi/9caa55848e6c.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4056
+    },
+    {
+     "file": "arrivi/9e3f59a1015d.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1312
+    },
+    {
+     "file": "arrivi/a574d6fb7e5b.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5120
+    },
+    {
+     "file": "arrivi/b4cfc84191f4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5209
+    },
+    {
+     "file": "arrivi/b5800346f3dc.json",
+     "modificato": "25/12 18:32",
+     "nuovo": true,
+     "byte": 1122
+    },
+    {
+     "file": "arrivi/b94bd85340c0.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 2470
+    },
+    {
+     "file": "arrivi/d1bb7f1ad8e6.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1289
+    },
+    {
+     "file": "arrivi/d869ee200a67.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1071
+    },
+    {
+     "file": "arrivi/e65f046f6315.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 1879
+    },
+    {
+     "file": "arrivi/e6d021934ad4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5315
+    },
+    {
+     "file": "arrivi/e74fd3182cb4.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4960
+    },
+    {
+     "file": "arrivi/ed2ac9c9e991.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 4969
+    },
+    {
+     "file": "arrivi/f92fe63ab255.json",
+     "modificato": "25/12 17:52",
+     "nuovo": true,
+     "byte": 5254
+    },
+    {
+     "file": "bozza/nota.json",
+     "modificato": "25/12 17:55",
+     "nuovo": true,
+     "byte": 759
+    },
+    {
+     "file": "rapporti/2026-12-25.md",
+     "modificato": "25/12 23:39",
+     "nuovo": true,
+     "byte": 7826
+    },
+    {
+     "file": "rapporti/2026-12-25_sintesi.md",
+     "modificato": "25/12 23:39",
+     "nuovo": true,
+     "byte": 12109
+    }
+   ],
+   "file_di_prova_lasciati": []
+  },
+  "sik_nodo": {
+   "cartella_nuova": true,
+   "file": 11,
+   "py": 2,
+   "modificati": [
+    {
+     "file": "COMPITO.md",
+     "modificato": "25/12 17:10",
+     "nuovo": true,
+     "byte": 2065
+    },
+    {
+     "file": "DOMANDE.md",
+     "modificato": "25/12 16:49",
+     "nuovo": true,
+     "byte": 6026
+    },
+    {
+     "file": "ESITO_PUBBLICAZIONE.json",
+     "modificato": "25/12 17:12",
+     "nuovo": true,
+     "byte": 629
+    },
+    {
+     "file": "ESITO_VERIFICA.json",
+     "modificato": "25/12 17:08",
+     "nuovo": true,
+     "byte": 554
+    },
+    {
+     "file": "FATTI.md",
+     "modificato": "25/12 16:22",
+     "nuovo": true,
+     "byte": 3973
+    },
+    {
+     "file": "GUIDA.md",
+     "modificato": "25/12 16:50",
+     "nuovo": true,
+     "byte": 6221
+    },
+    {
+     "file": "PR_CORPO.md",
+     "modificato": "25/12 17:12",
+     "nuovo": true,
+     "byte": 2637
+    },
+    {
+     "file": "sik_nodo.py",
+     "modificato": "25/12 16:20",
+     "nuovo": true,
+     "byte": 668,
+     "righe": 17,
+     "funzioni": 0,
+     "classi": 0,
+     "moduli": [
+      "pathlib",
+      "sik_nodo_core",
+      "sys"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "test_registrazione.py",
+     "modificato": "25/12 16:20",
+     "nuovo": true,
+     "byte": 1261,
+     "righe": 32,
+     "funzioni": 2,
+     "classi": 1,
+     "test": 2,
+     "moduli": [
+      "json",
+      "pathlib",
+      "sik_nodo_core",
+      "sys",
+      "unittest"
+     ],
+     "segnali": []
+    },
+    {
+     "file": "bozza/local-swarm-exp-01.json",
+     "modificato": "25/12 17:12",
+     "nuovo": true,
+     "byte": 4947
+    },
+    {
+     "file": "bozza/sik-local-swarm-associative-node-record.md",
+     "modificato": "25/12 17:12",
+     "nuovo": true,
+     "byte": 6604
+    }
+   ],
+   "file_di_prova_lasciati": []
+  }
+ },
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/.env",
+    "modificato": "25/12 18:08"
+   },
+   {
+    "file": "swarm/config.json",
+    "modificato": "25/12 23:49"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": [
+   " M swarm/config.json"
+  ]
+ },
+ "processi": {
+  "server": {
+   "pid": 22072,
+   "acceso_da_min": 30,
+   "ram_mb": 18
+  },
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [
+   {
+    "pid": 8416,
+    "nome": "ollama app.exe",
+    "ram_mb": 81
+   },
+   {
+    "pid": 22068,
+    "nome": "ollama.exe",
+    "ram_mb": 73
+   }
+  ],
+  "porta_in_ascolto": true
+ },
+ "ollama": [],
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.2,
+   "sessions": 6.0,
+   "snapshots": 2.9,
+   "memory": 2.9,
+   "report": 0.3
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 195.1
+ },
+ "segnali": [
+  "Compiti chiusi nella finestra: 4, con test superati: 0, senza verdetto o respinti: 4",
+  "NON VERIFICATO: sik_feed · signal da Esecutivo · 1 turni, 38 s (traccia 177dcef64fc9)",
+  "NON VERIFICATO: (chat) · result da Esecutivo · 5 turni, 449 s (traccia d553a2e9e39e)",
+  "NON VERIFICATO: sik_feed · signal da Selezione · 4 turni, 242 s (traccia 0f897d9f56f2)",
+  "NON VERIFICATO: sik_feed · result da Esecutivo · 3 turni, 137 s (traccia 9f217fcce3ae)",
+  "Compiti fermati (limite di turni o Selezione): 1, di cui senza alcun controllo dei test: 1 (1 perche' nel compito non e' stato scritto alcun file)",
+  "ARRESTO della Selezione: stallo: 2 turni di Esecuzione di fila senza modifiche al workspace (25/12 18:15)",
+  "Comandi ripetuti 3 o piu' volte nello stesso compito: 1, di cui con lo stesso identico risultato: 1",
+  "GIRO A VUOTO: Coder ha ripetuto 3 volte con lo stesso risultato (traccia 0f897d9f56f2): python sik_feed.py leggi",
+  "FILE PROTETTI diversi dall'ultimo commit (1):  M swarm/config.json (lavoro non ancora pubblicato oppure modifica non attesa: da distinguere)",
+  "Pareri BLOCK dell'Amigdala: 5"
+ ]
+}

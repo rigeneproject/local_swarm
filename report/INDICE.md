@@ -6,6 +6,7 @@ Il più recente è in alto.
 
 | Report | Finestra | In una riga |
 |---|---|---|
+| [2026-12-26_1024](2026-12-26_1024.md) | 21,3 ore | Lo swarm torna a lavorare come nodo SIK: 4 compiti `sik_feed`, 0 chiusi con una prova; l'Amigdala blocca 5 comandi su 5 al Coder e ne ammette 6 su 6 al Revisore, che pubblica la nota al posto del Coder; sintesi di sei note scritta senza leggerle e dichiarata «fedele»; `sik_nodo` senza eventi nei registri; dot_agi ancora fermo a DA-14; disco −12,1 GB. |
 | [2026-12-25_1304](2026-12-25_1304.md) | 15,9 ore | Nessuna attività: 0 eventi, 0 file cambiati, server spento, PC acceso solo dalle 11:58; swarm fermo da 74 ore e DA-14 ancora senza test di accettazione; disco libero −4,1 GB; integrità a posto; nessun suggerimento applicato. |
 | [2026-12-24_2110](2026-12-24_2110.md) | 3,9 ore | Nessuna attività: 0 eventi, 0 file cambiati, e anche il server dell'altra copia ora è spento; disco libero −11,5 GB in 3,9 ore senza causa nello swarm; integrità a posto; nessun suggerimento applicato. |
 | [2026-12-24_1718](2026-12-24_1718.md) | 20,1 ore | 0 eventi nei registri, ma il server acceso è di una seconda copia dello swarm che scrive in questo workspace (percorso assoluto in `config.json`): nasce `prova_cloud`, corretto alla lettura; il raccoglitore non se ne accorge; `edit_file` converte i fine riga; dot_agi ancora fermo a DA-14. |
