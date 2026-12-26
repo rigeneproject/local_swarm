@@ -1,0 +1,322 @@
+{
+ "da": 1798277095.9,
+ "a": 1798325705.567567,
+ "ultimo_evento_ts": 1798313482.189,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": false,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "stage": 1,
+   "sent": 3,
+   "note": 1,
+   "model": 1,
+   "swap_energy": 1,
+   "route": 1,
+   "cpm": 2,
+   "tool": 5,
+   "turn": 1,
+   "selection": 1,
+   "autonomy": 1,
+   "genome": 2
+  },
+  "compiti": [],
+  "turni_per_agente": {
+   "Architetto (qwen3-coder:30b)": {
+    "turni": 1,
+    "secondi": 17.4,
+    "token": 194,
+    "joule_netti": 667.6,
+    "max_s": 17.4
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "list_dir:ok": 1,
+    "read_file:ok": 2
+   },
+   "Coder": {
+    "read_file:ok": 2
+   }
+  },
+  "errori_strumenti": [],
+  "comandi_ripetuti": [],
+  "comandi_con_codice_in_linea": {},
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {},
+  "amigdala_dettaglio": [],
+  "approvazione_automatica": {},
+  "rifiuti_automatici": [],
+  "interruttori": [
+   {
+    "ts": 1798279999.361,
+    "cosa": "autonomy",
+    "acceso": false,
+    "da": "Stop del Moderatore"
+   }
+  ],
+  "controlli_test": [],
+  "tappe": [
+   {
+    "ts": 1798279842.385,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-14",
+    "tentativo": 1
+   }
+  ],
+  "arresti_selezione": [],
+  "messaggi": [
+   [
+    "Moderatore → Talamo [percept]",
+    1
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    1
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    1
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 1,
+   "secondi": 36.2,
+   "joule_netti": 0
+  },
+  "cpm_in_disaccordo": {
+   "n": 1,
+   "su": 2
+  },
+  "proposte": [],
+  "riavvii": []
+ },
+ "esiti_progetti": [
+  {
+   "project": "dot_agi",
+   "trace_id": "cbcef7fc18a2",
+   "esito": "interrotto",
+   "verified": null,
+   "controllo": null,
+   "secondi": 152,
+   "turni": 2,
+   "ts": 1798279999.5,
+   "session": "session_20261220_124815.json"
+  }
+ ],
+ "workspace": {
+  "dot_agi": {
+   "cartella_nuova": false,
+   "file": 16,
+   "py": 15,
+   "modificati": [
+    {
+     "file": "test_acc_classificatore.py",
+     "modificato": "26/12 11:10",
+     "nuovo": true,
+     "byte": 47604,
+     "righe": 431,
+     "funzioni": 42,
+     "classi": 1,
+     "test": 35,
+     "moduli": [
+      "classificatore_eventi",
+      "copy",
+      "unittest"
+     ],
+     "segnali": [
+      "percorso assoluto nel codice (riga 32)",
+      "percorso assoluto nel codice (riga 34)",
+      "test senza asserzioni: test_veri_verificato, test_veri_fallito_verificato, test_veri_nuova_evidenza, test_veri_contesto_cambiato, test_veri_lacuna (+7)"
+     ]
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "debug_test.py",
+    "test_debug.py",
+    "test_final.py",
+    "test_isinstance.py",
+    "test_modulo.py"
+   ]
+  },
+  "sik_feed": {
+   "cartella_nuova": false,
+   "file": 61,
+   "py": 1,
+   "modificati": [
+    {
+     "file": "ARRIVI.md",
+     "modificato": "26/12 23:54",
+     "nuovo": false,
+     "byte": 13139
+    },
+    {
+     "file": "arrivi/43d091aabf69.json",
+     "modificato": "26/12 21:35",
+     "nuovo": true,
+     "byte": 1387
+    },
+    {
+     "file": "rapporti/2026-12-26.md",
+     "modificato": "26/12 20:30",
+     "nuovo": true,
+     "byte": 1015
+    },
+    {
+     "file": "rapporti/2026-12-26_sintesi.md",
+     "modificato": "26/12 20:30",
+     "nuovo": true,
+     "byte": 1568
+    }
+   ],
+   "file_di_prova_lasciati": []
+  }
+ },
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_classificatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "piani/dot_agi/piano.json",
+    "modificato": "26/12 10:50"
+   },
+   {
+    "file": "piani/dot_agi/stato.json",
+    "modificato": "26/12 10:51"
+   },
+   {
+    "file": "piani/dot_agi/STATO.md",
+    "modificato": "26/12 10:51"
+   },
+   {
+    "file": "piani/dot_agi/accettazione/test_acc_classificatore.py",
+    "modificato": "26/12 10:36"
+   },
+   {
+    "file": "piani/dot_agi/riferimento/classificatore_eventi.py",
+    "modificato": "26/12 10:30"
+   },
+   {
+    "file": "tests/test_tappe.py",
+    "modificato": "26/12 10:50"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": []
+ },
+ "processi": {
+  "server": {
+   "pid": 844,
+   "acceso_da_min": 204,
+   "ram_mb": 11
+  },
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [
+   {
+    "pid": 4460,
+    "nome": "ollama.exe",
+    "ram_mb": 37
+   },
+   {
+    "pid": 14812,
+    "nome": "ollama.exe",
+    "ram_mb": 44
+   }
+  ],
+  "porta_in_ascolto": true
+ },
+ "ollama": "Ollama non risponde (URLError)",
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.3,
+   "sessions": 6.1,
+   "snapshots": 2.9,
+   "memory": 3.3,
+   "report": 0.3
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 29.8
+ },
+ "segnali": [
+  "CODICE da guardare, dot_agi/test_acc_classificatore.py: percorso assoluto nel codice (riga 32)",
+  "CODICE da guardare, dot_agi/test_acc_classificatore.py: percorso assoluto nel codice (riga 34)",
+  "CODICE da guardare, dot_agi/test_acc_classificatore.py: test senza asserzioni: test_veri_verificato, test_veri_fallito_verificato, test_veri_nuova_evidenza, test_veri_contesto_cambiato, test_veri_lacuna (+7)",
+  "File di prova lasciati in dot_agi: debug_test.py, test_debug.py, test_final.py, test_isinstance.py, test_modulo.py",
+  "Disco libero basso: 29.8 GB"
+ ]
+}
