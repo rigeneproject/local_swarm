@@ -13033,5 +13033,12 @@
    "ctx_pct": 45,
    "done_reason": "end_turn"
   }
+ },
+ {
+  "kind": "system",
+  "text": "Autonomia accesa: a PC libero lo swarm riprende la coda ripristinata e scrive proposte. Non avvia compiti nuovi.",
+  "level": "ok",
+  "id": "e6c42692e8",
+  "ts": 1798409195.007213
  }
 ]

@@ -3,7 +3,7 @@
  "versione": 1,
  "nota": "Piano a tappe del progetto DOT->AGI. Sta fuori dal workspace: gli agenti lo leggono ma non lo scrivono. Una tappa parte solo se ha test di accettazione scritti prima (criterio C1). Le tappe senza 'accettazione' sono in programma ma non pronte.",
  "max_tentativi": 2,
- "tappe_per_avvio": 2,
+ "tappe_per_avvio": 12,
  "timeout_s": 120,
  "turni": 10,
  "tappe": [

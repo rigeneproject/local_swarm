@@ -2993,3 +2993,4 @@
 {"ev": "stage", "ts": 1798398370.315, "trace_id": "f200deb313c6", "phase": "fine", "project": "dot_agi", "id": "DA-14", "ok": true, "why": "accettazione superata: 35 test su 35", "passed": 35, "failed": 0, "errors": 0, "expected": 35, "missing": [], "done": 5, "total": 11}
 {"ev": "inter", "ts": 1798403211.509, "trace_id": null, "phase": "domanda", "area": "Intermediario", "chars": 326}
 {"ev": "inter", "ts": 1798403221.628, "trace_id": null, "phase": "risposta", "area": "Intermediario", "model": "@anthropic/claude-haiku-5-5", "inline": false, "seconds": 10.1, "tokens": 1655, "tools": 4, "istruzioni": 0, "chars": 932, "completed": true, "gross_j": 148, "net_j": 32.7}
+{"ev": "autonomy", "ts": 1798409195.005, "trace_id": null, "on": true, "why": "Moderatore"}
