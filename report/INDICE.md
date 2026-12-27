@@ -6,6 +6,7 @@ Il più recente è in alto.
 
 | Report | Finestra | In una riga |
 |---|---|---|
+| [2026-12-27_1535](2026-12-27_1535.md) | 15,7 ore | Nessuna attività: 1 evento (avvio del server), 0 file scritti dagli agenti; PC spento 12,6 ore, swarm fermo da 28,4 ore dopo lo Stop su DA-14; Ollama di nuovo acceso; `read_file` non corretto; 2 note SIK nuove non ancora lavorate; disco 28,7 GB; integrità a posto. |
 | [2026-12-26_2355](2026-12-26_2355.md) | 13,5 ore | DA-14 parte con il suo test di accettazione ma lo Stop del Moderatore la ferma dopo 2 minuti e 37 secondi, senza codice; `read_file` ha mostrato agli agenti 6.000 caratteri su 50.275 del test dichiarandolo intero; Ollama non risponde; disco libero −165 GB, ne restano 29,8. |
 | [2026-12-26_1024](2026-12-26_1024.md) | 21,3 ore | Lo swarm torna a lavorare come nodo SIK: 4 compiti `sik_feed`, 0 chiusi con una prova; l'Amigdala blocca 5 comandi su 5 al Coder e ne ammette 6 su 6 al Revisore, che pubblica la nota al posto del Coder; sintesi di sei note scritta senza leggerle e dichiarata «fedele»; `sik_nodo` senza eventi nei registri; dot_agi ancora fermo a DA-14; disco −12,1 GB. |
 | [2026-12-25_1304](2026-12-25_1304.md) | 15,9 ore | Nessuna attività: 0 eventi, 0 file cambiati, server spento, PC acceso solo dalle 11:58; swarm fermo da 74 ore e DA-14 ancora senza test di accettazione; disco libero −4,1 GB; integrità a posto; nessun suggerimento applicato. |
