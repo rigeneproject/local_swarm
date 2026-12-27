@@ -42,6 +42,8 @@ POSIX_ONE = re.compile(rf"^{POSIX_PYTHON}$")
 POSIX_CD = re.compile(rf"""^cd[ \t]+(?:"([^"$`\\!\r\n]+)"|'([^'\r\n]+)'|([\w.:/\-]+))[ \t]*(?:;|&&)[ \t]*({POSIX_PYTHON})$""")
 
 SERVER_AGENTS = ("Controllo test",)                      # richieste che scrive il server, non un modello
+# FA-16: la prova del criterio la chiede il server con il nome "Prova del criterio": NON e' tra gli agenti del server,
+# quindi passa dalla regola del comando python come ogni altra richiesta (python -m unittest nella cartella del progetto).
 MODULES = ("unittest", "pytest", "doctest", "py_compile")
 FLAGS = ("-B", "-u", "-v", "-q", "-O", "-OO", "-b", "-I", "-E", "-s")
 FLAGS_WITH_VALUE = ("-X", "-W")

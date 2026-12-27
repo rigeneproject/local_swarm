@@ -41,15 +41,15 @@ def structure(cfg: dict, agents: list[dict], profiles: dict | None = None, area_
             n.update(agent=ag["name"], model=ag["model"], color=ag.get("color"), tools=ag.get("tools"),
                      num_ctx=ag.get("num_ctx"), temperature=ag.get("temperature"),
                      routes=[{"when": r["when"], "to": r["to"], "type": r["type"]} for r in a.get("routes", [])])
-        elif a["kind"] in ("deterministic", "background", "interface"):
+        elif a["kind"] in ("deterministic", "background", "interface", "acceptance"):
             n["handler"] = a.get("handler")
             prof = (a.get("params") or {}).get("profile")
             if prof and profiles and prof in profiles:
                 # area a regole che usa un modello per una chiamata breve
                 n["model"] = (area_models or {}).get(a["name"]) or profiles[prof]["model"]
-            if a["kind"] in ("background", "interface"):
+            if a["kind"] in ("background", "interface", "acceptance"):
                 n["params"] = {k: v for k, v in (a.get("params") or {}).items() if k != "profile"}
-            if a["kind"] == "interface":
+            if a["kind"] in ("interface", "acceptance"):
                 n["color"] = (a.get("params") or {}).get("color")
         nodes.append(n)
     edges: dict[tuple[str, str], dict] = {}

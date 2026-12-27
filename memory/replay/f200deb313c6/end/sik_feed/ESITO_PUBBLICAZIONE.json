@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "http": 202,
+ "id": "247c394b1e97",
+ "nel_feed": true,
+ "in_notes": true,
+ "commit": "85be321d7a991bd699912c54a644f4ace47d94cd",
+ "idempotency_key": "local-swarm-20261227-438518c4bd84",
+ "quando": "2026-12-27 19:47:08",
+ "nota": "Una nota e' una proposta consultiva: non e' decisione, ammissione o autorizzazione."
+}

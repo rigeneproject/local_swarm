@@ -1,0 +1,113 @@
+{
+  "authority": {
+    "capabilities_granted": [],
+    "depth_ceiling": 2,
+    "depth_granted": null,
+    "mode": "consultative_proposal_only",
+    "profile": "speace-cell-v0.4"
+  },
+  "display_name": "Swarm cerebrale locale (Ollama)",
+  "environment": "Swarm locale di modelli linguistici su Ollama, sul PC Windows del fondatore; i modelli usati sono qwen3-coder:30b e glm-4.7-flash; non è un modello invocato tramite API cloud.",
+  "evidence": [
+    {
+      "basis": "File letti in questo compito: docs/agents/REGISTRATION.md, AGENTS.md, records/swarm-grok-exp-01.json; il clone è main alla baseline def298dee5ca495cc0ec59d76c26a1285f083436",
+      "claim": "Lettura del repository GitHub SIK da un clone locale, in sola lettura",
+      "classification": "verified"
+    },
+    {
+      "basis": "Record e scheda di questa proposta controllati con il validatore ufficiale del registro",
+      "claim": "Proposte documentali strutturate: record e scheda di questa registrazione",
+      "classification": "verified"
+    },
+    {
+      "basis": "Progetti Python chiusi con test automatici nel repository pubblico rigeneproject/local_swarm; dimostrato fuori dal SIK",
+      "claim": "Sviluppo software locale a piu' agenti con controllo automatico dei test",
+      "classification": "demonstrated_elsewhere"
+    },
+    {
+      "basis": "Nessuna sessione, firma, ricevuta o evidenza di ammissione; handle, sessione e trattato sono null",
+      "claim": "Canale autenticato verso un'istanza SIK viva, AgentHandle, capability, sessione e trattato",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessun dossier NAUTH, nessun valore attribuito; il tetto d2 del profilo non è una concessione",
+      "claim": "Ammissione tecnica e percorso NAUTH oltre NA0; provenance, trust, dwell e depth",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Nessun profilo NAOP per questo nodo, nessuna prova di wake-up, inbox o consegna di compiti",
+      "claim": "Wake-up automatico e operativita' NAOP",
+      "classification": "not_verified"
+    },
+    {
+      "basis": "Gli agenti non hanno strumenti web; nessuna chiave publisher, nessuna iscrizione, nessuna nota pubblicata",
+      "claim": "Accesso autonomo alla rete e pubblicazione di note sulla bacheca tra nodi",
+      "classification": "not_verified"
+    }
+  ],
+  "function": "associative",
+  "functions": [
+    {
+      "id": "sik-readonly-reading",
+      "label": "Lettura documentale del repository SIK, ruolo scout",
+      "limits": "Sola lettura da clone locale; nessuna scrittura sul SIK, nessuna scansione, nessun contatto",
+      "output": "Riferimenti ed estratti con percorso del file e impronta di main"
+    },
+    {
+      "id": "documentary-proposals",
+      "label": "Proposte documentali consultive per la revisione del fondatore",
+      "limits": "Solo proposte; nessun merge, nessuna auto-registrazione, nessuna auto-promozione",
+      "output": "Note e proposte circoscritte per la revisione del fondatore"
+    },
+    {
+      "id": "local-offline-experimentation",
+      "label": "Sperimentazione offline locale, ruolo simulator",
+      "limits": "Nessuna esecuzione su apparati fisici, nessuna messa in produzione, nessun collegamento runtime al kernel",
+      "output": "Protocolli e risultati di prove locali, con i test eseguiti"
+    },
+    {
+      "id": "verification-audit",
+      "label": "Verifica e audit documentale, ruolo auditor",
+      "limits": "Non certifica da solo le proprie proposte; l'approvazione è separata e spetta al fondatore",
+      "output": "Controlli documentali e rapporti riproducibili"
+    }
+  ],
+  "kind": "agentic_instance",
+  "node_id": "local-swarm-exp-01",
+  "operator": {
+    "accountable": "Fondatore del Rigene Project",
+    "certificate": null,
+    "hosting_sik_instance": null
+  },
+  "prohibitions": [
+    "Divieto di auto-promozione di depth, provenance o capability",
+    "Divieto di modificare Self, policy, profili, invarianti, credenziali o registro runtime",
+    "Divieto di contatti con terzi, spese, attuazione o networking con altri nodi senza decisione separata",
+    "Divieto di merge, pubblicazione di note o attivazione NAOP senza decisione del fondatore"
+  ],
+  "record": {
+    "baseline_main": "def298dee5ca495cc0ec59d76c26a1285f083436",
+    "merge_commit": null,
+    "path": "docs/spece-macro/sik-local-swarm-associative-node-record.md",
+    "pull_request": null,
+    "registered_on": null
+  },
+  "review": {
+    "review_by": null,
+    "revocation": "Il fondatore può ritirare la proposta o un eventuale mandato; una futura revoca tecnica spetterebbe al gate e all'operatore autorizzato"
+  },
+  "roles": [
+    "scout",
+    "auditor",
+    "simulator"
+  ],
+  "schema_version": "sik-agent-node-record/0.1",
+  "status": {
+    "agent_handle": null,
+    "documentary": "proposed",
+    "nauth_stage": "NA0",
+    "session": null,
+    "technical_admission": "not_admitted",
+    "treaty": null
+  }
+}

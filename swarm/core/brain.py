@@ -10,6 +10,8 @@ Brain legge brain.json, costruisce connettoma, bus e registro, e iscrive al bus 
   parametri e il profilo del modello, ma senza gestore sul bus. Non riceve compiti e non ne avvia.
 - "interface": area che parla con il Moderatore fuori dal bus (FA-10, Intermediario): analizza l'attivita' e
   prepara istruzioni tecniche; come "background" ha parametri e profilo, non un gestore sul bus.
+- "acceptance": area che scrive il criterio di accettazione di una tappa che non lo ha (FA-16, Collaudatore):
+  fuori dal bus, la chiama il server dalla coda dei progetti.
 Aggiungere un'area o cambiare il flusso si fa nel file, senza toccare il codice (RF-01).
 Ogni area dichiara anche un contratto (FH-01, contract.py): senza un contratto valido il cervello non nasce; mentre
 lavora, messaggi, operazioni e bilanci fuori contratto diventano eventi `contract_violation`.
@@ -34,8 +36,8 @@ from .reserve import reserve_due
 from .selection import STOP, Selection
 
 RunAgent = Callable[[dict, dict], Awaitable[str]]
-KINDS = ("llm", "deterministic", "inactive", "background", "interface")
-OFF_BUS = ("background", "interface")       # aree con un modello che lavorano fuori dal bus
+KINDS = ("llm", "deterministic", "inactive", "background", "interface", "acceptance")
+OFF_BUS = ("background", "interface", "acceptance")       # aree con un modello che lavorano fuori dal bus
 WHEN = ("moderatore", "done", "default")
 DONE_MARK = "[FATTO]"
 # I-49: motivo per cui parte il controllo dei test. Solo il primo e' una dichiarazione del Revisore.
@@ -72,7 +74,7 @@ def check_config(cfg: dict, profiles: list[dict]):
         if kind == "deterministic" and a.get("handler") not in HANDLERS:
             raise ConfigError(f"area {a['name']}: gestore '{a.get('handler')}' sconosciuto ({sorted(HANDLERS)})")
         if kind in OFF_BUS:
-            if kind == "interface" and sum(1 for x in cfg["areas"] if x.get("kind") == kind) > 1:
+            if kind in ("interface", "acceptance") and sum(1 for x in cfg["areas"] if x.get("kind") == kind) > 1:
                 raise ConfigError(f"area {a['name']}: una sola area di tipo '{kind}'")
             p = (a.get("params") or {}).get("profile")
             if p not in prof:

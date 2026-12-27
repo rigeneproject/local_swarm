@@ -46,7 +46,7 @@ from core import explore
 from core import brainview, projects
 import sik_api
 from core import persist, proactive, stages
-from core import intermediary
+from core import collaudo, intermediary
 from core import approval
 from core import providers
 from core import shell
@@ -75,6 +75,7 @@ PROPOSALS_PATH = DATA / "memory" / "proposte.json"   # FA-02: proposte della Ret
 PLANS_DIR = DATA / "piani"                           # FA-06: piani a tappe, fuori dal workspace
 STAGES_PATH = DATA / "memory" / "tappe.json"         # FA-06: tappe chiuse e tentativi
 INTER_PATH = DATA / "memory" / "intermediario.json"  # FA-10: istruzioni preparate dall'Intermediario
+COLLAUDO_PATH = DATA / "memory" / "collaudo.json"    # FA-16: tentativi del Collaudatore per tappa
 REPORT_DIR = DATA / "report"                         # report di monitoraggio (l'Intermediario li puo' leggere)
 CHARS_PER_TOKEN = 3.2  # stima prudente per codice + italiano
 READ_TOOLS = ("list_dir", "read_file", "search_files")     # F2-04: la chat diretta e' di sola lettura
@@ -210,6 +211,7 @@ class Swarm:
         self.cycle_poll_s = 2.0                      # ogni quanto un ciclo di proposte controlla i suoi tetti
         # FA-10: Intermediario (fuori dal bus). Risponde subito a swarm fermo, altrimenti tra un passo e l'altro.
         self.inter = intermediary.InstructionStore(INTER_PATH)
+        self.collaudo = collaudo.Store(COLLAUDO_PATH)   # FA-16: criterio di accettazione scritto dal Collaudatore
         self.inter_busy = False                      # un suo turno e' in corso
         self.inter_analysis = False                  # l'ultima domanda chiede solo un'analisi: niente strumento istruzione
         self.inter_todo = False                      # il Moderatore gli ha scritto e aspetta la risposta
@@ -1227,7 +1229,7 @@ File nel workspace (indice della Memoria):
                 stage_info[p["name"]] = {"ultimo": self.stages.last(p["name"], pl["id"]),
                                          "nota": self.stages.note(p["name"], pl["id"])}
         events = await asyncio.to_thread(self._session_events, ps["eventi"])
-        working = bool(self.run_task) and not self.run_channel and self.run_kind != "ciclo"
+        working = bool(self.run_task) and not self.run_channel and self.run_kind not in ("ciclo", "collaudo")
         trace = self.current_trace if working else None
         res = await asyncio.to_thread(monitor.snapshot)
         state = {"state": self.state, "working": working, "kind": self.run_kind, "channel": self.run_channel,
@@ -1585,6 +1587,204 @@ File nel workspace (indice della Memoria):
                           "warn" if self.inter.direct else "info")
         await self.broadcast_inter()
 
+    # ------------------------------------------------- FA-16: Collaudatore (criterio di accettazione delle tappe)
+    def col_area(self) -> dict | None:
+        return next((a for a in self.brain.areas.values() if a["kind"] == "acceptance"), None)
+
+    def col_settings(self) -> dict:
+        return collaudo.settings((self.col_area() or {}).get("params"))
+
+    def col_agent(self) -> dict | None:
+        """Profilo del Collaudatore: un profilo di config.json e i quattro strumenti del suo contratto (FH-01).
+        Senza tutti e quattro non puo' lavorare: l'area resta spenta."""
+        area = self.col_area()
+        if area is None or not self.bus_engine:
+            return None
+        ops = self.brain.contracts.operations(area["name"])
+        if any(t not in ops for t in collaudo.TOOLS):
+            return None
+        ps = self.col_settings()
+        a = self.brain.area_profile(area["name"], ps["profile"])
+        a.update(name=area["name"], area=area["name"], color=ps["color"], num_predict=ps["num_predict"],
+                 temperature=ps["temperature"], tools=list(collaudo.TOOLS), specs=list(collaudo.SPECS))
+        return a
+
+    def col_ready(self, name: str, pos: dict) -> bool:
+        """La tappa su cui il progetto e' fermo non ha un criterio e il Collaudatore puo' ancora provare a scriverlo."""
+        if pos.get("stato") != "non pronta" or not collaudo.can_write(pos.get("stage")) or self.col_agent() is None:
+            return False
+        return self.collaudo.attempts(name, pos["stage"]["id"]) < self.col_settings()["max_tentativi"]
+
+    def col_why(self, name: str, pos: dict) -> str:
+        """Per l'avviso di progetto fermo: che cosa ha fatto il Collaudatore su questa tappa."""
+        if pos.get("stato") != "non pronta" or not pos.get("stage"):
+            return ""
+        if self.col_area() is None:
+            return ""
+        sid = pos["stage"]["id"]
+        n = self.collaudo.attempts(name, sid)
+        if not collaudo.can_write(pos["stage"]):
+            return " Il Collaudatore non puo' scriverlo: nel piano la tappa non dice quale file .py va consegnato."
+        if self.col_agent() is None:
+            return " Il Collaudatore non e' disponibile (contratto incompleto o motore classico)."
+        if n:
+            return (f" Il Collaudatore ha provato {n} volte senza riuscire a scriverne uno che superi le prove "
+                    f"(ultimo esito: {self.collaudo.last(name, sid)[:300]}). Serve una decisione del Moderatore.")
+        return ""
+
+    async def col_wait(self, name: str, plan: dict, pos: dict):
+        """Dalla coda dei progetti: fa lavorare il Collaudatore sulla tappa non pronta e aspetta che finisca."""
+        self.run_project = name
+        self.save_state()              # FA-01: un arresto a meta' riporta il progetto in testa alla coda
+        self.run_kind = "collaudo"
+        self.run_task = asyncio.create_task(self.run_collaudo(name, plan, pos))
+        try:
+            await self.broadcast_projects()
+            while self.run_task:
+                await asyncio.sleep(0.5)
+        finally:
+            self.run_project = None
+            self.save_state()
+
+    async def run_collaudo(self, name: str, plan: dict, pos: dict):
+        """Un tentativo del Collaudatore su una tappa: scrive consegna, test e riferimento con il modello, il codice
+        li prova (collaudo.trial) e solo se passano li mette nel piano. Non avvia la tappa: lo fa la coda."""
+        a, ps, stage = self.col_agent(), self.col_settings(), pos["stage"]
+        sid = stage["id"]
+        ws = Path(self.cfg["workspace"])
+        module, test_name = collaudo.names(stage)
+        t0, e0 = time.time(), monitor.energy_j()
+        self.turn_tokens = 0
+        eid = uuid.uuid4().hex[:10]
+        entry = {"id": eid, "kind": "agent", "agent": a["name"], "model": a["model"], "text": "", "thinking": "",
+                 "tools": [], "ts": time.time(), "area": a["area"]}
+        out = {"ok": False, "perche": "errore", "passi": 0, "prove": 0, "ultima": None, "draft": {}}
+        counted, refused, broken = True, [], False
+        try:
+            if self.inter_busy:
+                await self.inter_quiet()
+            self.current_agent = a["name"]
+            await self.set_state("running", f"Collaudatore: scrivo il criterio di accettazione della tappa {sid} di "
+                                            f"{name} con {a['model']}")
+            await self.notice(f"Progetto {name}: la tappa {sid} ({stage['titolo']}) non ha un criterio di accettazione. "
+                              f"Lo prepara il Collaudatore (tentativo {self.collaudo.attempts(name, sid) + 1} di "
+                              f"{ps['max_tentativi']}); entra nel piano solo se supera le prove del codice.", "info")
+            self.events.emit("collaudo", None, phase="inizio", area=a["area"], project=name, id=sid, model=a["model"],
+                             tentativo=self.collaudo.attempts(name, sid) + 1)
+            await self.broadcast({"type": "stream_start", "entry": entry})
+            raw = await asyncio.to_thread(lambda: json.loads((PLANS_DIR / name / stages.PLAN).read_text(encoding="utf-8")))
+            facts = await asyncio.to_thread(collaudo.context, raw, sid, ws / name, PLANS_DIR / name / stages.ACC_DIR,
+                                            projects.brief(ws, name) or "")
+            system = collaudo.system_prompt(facts, module, test_name, ps)
+
+            async def chat(msgs: list[dict]):
+                await self.ensure_model(a["model"])
+                think = a.get("think")
+                content, thinking, calls = await self.chat(a, msgs, eid, True, False if think == "first" else think)
+                entry["thinking"] += thinking
+                return content, calls, self.last_stats.get("done_reason") == "length"
+
+            async def prove(draft: dict) -> dict:
+                ok, note = await self.request_approval("Prova del criterio", f"python -m unittest -v {test_name[:-3]}",
+                                                       str(ws / name))
+                await self.set_state(detail=f"Collaudatore: provo il criterio della tappa {sid} (riferimento, modulo "
+                                            f"vuoto, varianti sbagliate)")
+                if not ok:
+                    refused.append(str(note)[:200])
+                    raise collaudo.CollaudoError(f"prova del criterio non approvata ({str(note)[:200]})")
+                return await asyncio.to_thread(collaudo.trial, draft, stage, ws / name, ps)
+
+            async def on_tool(tname: str, args: dict, result: str):
+                shown = dict(args)
+                if shown.get("parte") == "riferimento":       # la soluzione non entra nella chat ne' nella sessione
+                    for k in ("testo", "vecchio", "nuovo"):
+                        if isinstance(shown.get(k), str):
+                            shown[k] = f"(soluzione di riferimento: {len(shown[k])} caratteri, non mostrata)"
+                    if tname == collaudo.T_READ:
+                        result = "(soluzione di riferimento riletta: non mostrata)"
+                brief = ", ".join(f"{k}={str(v)[:60]!r}" for k, v in shown.items() if k == "parte")
+                await self.broadcast({"type": "tool_call", "id": eid, "name": tname, "args": shown})
+                entry["tools"].append({"name": tname, "args": shown, "brief": brief, "result": result[:4000]})
+                await self.broadcast({"type": "tool_result", "id": eid, "name": tname, "result": result[:4000]})
+
+            def over_budget() -> str | None:
+                if time.time() - t0 > ps["budget_s"]:
+                    return f"budget di tempo superato ({ps['budget_s']} s)"
+                e = monitor.energy_j()
+                if e0 is not None and e is not None and e - e0 > ps["budget_j"]:
+                    return f"budget di energia superato ({ps['budget_j']} J)"
+                return None
+
+            out = await collaudo.run(chat, prove, system, ps, on_tool=on_tool, over_budget=over_budget,
+                                     shrink=not providers.is_cloud(a["model"]))
+            if out["ok"]:
+                last = out["ultima"]
+                meta = {"modello": a["model"], "test": last["test"], "varianti": last["varianti"],
+                        "scoperte": last["scoperte"], "passi": out["passi"], "prove": out["prove"]}
+                await asyncio.to_thread(collaudo.promote, PLANS_DIR, name, sid, out["draft"], meta)
+                entry["text"] = (f"Criterio di accettazione della tappa {sid} scritto e accettato dalle prove: "
+                                 f"{last['test']} test in {test_name}; varianti sbagliate del riferimento scoperte: "
+                                 f"{last['scoperte']} su {last['varianti']}. Consegna:\n\n{out['draft']['consegna']}")
+        except asyncio.CancelledError:
+            counted = False                               # uno Stop del Moderatore non consuma un tentativo
+            out["perche"] = "interrotto dal Moderatore"
+            if not self.shutting_down:
+                await self.notice(f"Collaudatore interrotto: la tappa {sid} di {name} resta senza criterio.", "warn")
+        except collaudo.CollaudoError as e:
+            counted = not refused                         # una prova non approvata non e' un tentativo fallito
+            out.update(ok=False, perche=str(e))
+        except Exception as e:  # noqa: BLE001  (piano illeggibile, modello che non risponde, disco)
+            counted, broken = False, True                 # un guasto non e' un tentativo fallito del Collaudatore
+            out.update(ok=False, perche=f"errore: {type(e).__name__}: {str(e)[:200]}")
+        finally:
+            secs, tokens = time.time() - t0, self.turn_tokens
+            e1 = monitor.energy_j()
+            gross = round(e1 - e0) if e0 is not None and e1 is not None and e1 >= e0 else None
+            last = out.get("ultima") or {}
+            if counted:
+                self.collaudo.record(name, sid, out["ok"], out["perche"],
+                                     {"passi": out["passi"], "prove": out["prove"], "secondi": round(secs, 1),
+                                      "modello": a["model"], "test": last.get("test"), "varianti": last.get("varianti"),
+                                      "scoperte": last.get("scoperte")})
+            self.events.emit("collaudo", None, phase="fine", area=a["area"], project=name, id=sid, ok=out["ok"],
+                             why=out["perche"][:300], passi=out["passi"], prove=out["prove"], test=last.get("test"),
+                             varianti=last.get("varianti"), scoperte=last.get("scoperte"), counted=counted,
+                             seconds=round(secs, 1), tokens=tokens, gross_j=gross, model=a["model"])
+            if not entry["text"]:
+                entry["text"] = f"Criterio della tappa {sid} non scritto: {out['perche']}"
+            entry["stats"] = self.last_stats
+            self.transcript.append(entry)
+            self.save()
+            self.run_kind = None
+            self.run_task = None
+            self.current_agent = None
+            self.resume_event.set()
+            try:
+                await self.broadcast({"type": "entry", "entry": entry})
+                if out["ok"]:
+                    await self.notice(f"Collaudatore: criterio di accettazione della tappa {sid} di {name} pronto "
+                                      f"({last.get('test')} test, {last.get('scoperte')} varianti sbagliate scoperte su "
+                                      f"{last.get('varianti')}; {secs:.0f} s). La tappa puo' partire.", "ok")
+                elif counted:
+                    left = ps["max_tentativi"] - self.collaudo.attempts(name, sid)
+                    await self.notice(f"Collaudatore: criterio della tappa {sid} di {name} non accettato: "
+                                      f"{out['perche'][:400]}. "
+                                      + (f"Restano {left} tentativi." if left > 0 else
+                                         "Tentativi finiti: serve una decisione del Moderatore."), "warn")
+                elif broken:
+                    await self.notice(f"Collaudatore: lavoro sulla tappa {sid} di {name} interrotto da un guasto "
+                                      f"({out['perche'][:300]}). La tappa resta senza criterio; il tentativo non e' "
+                                      f"contato: rimanda il progetto quando il guasto e' risolto.", "error")
+                elif refused:
+                    await self.notice(f"Collaudatore: la prova del criterio della tappa {sid} non e' stata approvata "
+                                      f"({refused[-1]}). La tappa resta senza criterio; il tentativo non e' contato.",
+                                      "warn")
+                await self.brain.account(None, a["area"], secs, tokens, energy.net(gross, self.energy.base_w, secs))
+                await self.set_state("idle", "")
+                await self.broadcast_projects()
+            except Exception:  # noqa: BLE001
+                pass
+
     # ------------------------------------------------- F2-04: cartella condivisa e coda dei progetti
     async def projects_payload(self) -> dict:
         ws = Path(self.cfg["workspace"])
@@ -1596,6 +1796,12 @@ File nel workspace (indice della Memoria):
             try:                                   # FA-06: tappe del piano e indicatore, se il progetto li ha
                 plan = stages.load_plan(PLANS_DIR, p["name"])
                 p["plan"] = stages.summary(plan, self.stages) if plan else None
+                if p["plan"] and p["plan"].get("stato") == "non pronta" and self.col_area() is not None:   # FA-16
+                    pos = stages.position(plan, self.stages)
+                    p["plan"]["collaudo"] = {"puo": self.col_ready(p["name"], pos),
+                                             "tentativi": self.collaudo.attempts(p["name"], pos["stage"]["id"]),
+                                             "max": self.col_settings()["max_tentativi"],
+                                             "esito": self.collaudo.last(p["name"], pos["stage"]["id"])[:300]}
             except stages.PlanError as e:
                 p["plan"] = {"error": str(e)}
             if p["plan"]:
@@ -1649,8 +1855,16 @@ File nel workspace (indice della Memoria):
                     plan = stages.load_plan(PLANS_DIR, name)
                     if plan:
                         pos = stages.position(plan, self.stages)
+                        if self.col_ready(name, pos):          # FA-16: manca il criterio, lo scrive il Collaudatore
+                            stops = self.stops
+                            await self.col_wait(name, plan, pos)
+                            if self.shutting_down or stops != self.stops:
+                                continue
+                            plan = stages.load_plan(PLANS_DIR, name)
+                            pos = stages.position(plan, self.stages)
                         if pos["stato"] != "aperta":
-                            await self.notice(stages.why_stopped(plan, pos), "ok" if pos["stato"] == "finito" else "warn")
+                            await self.notice(stages.why_stopped(plan, pos) + self.col_why(name, pos),
+                                              "ok" if pos["stato"] == "finito" else "warn")
                             self.save_state()
                             continue
                         stage = pos["stage"]
@@ -1713,8 +1927,10 @@ File nel workspace (indice della Memoria):
         self.stage_runs[name] = self.stage_runs.get(name, 0) + 1
         head = (f"Tappa {sid} di {name} chiusa ({res['why']}). Tappe chiuse: {pos['done']} di {pos['total']}."
                 if res["ok"] else f"Tappa {sid} di {name} non chiusa: {res['why']}.")
-        if pos["stato"] != "aperta":
-            await self.notice(head + " " + stages.why_stopped(plan, pos), "ok" if pos["stato"] == "finito" else "warn")
+        writable = self.col_ready(name, pos)        # FA-16: tappa senza criterio che il Collaudatore puo' scrivere
+        if pos["stato"] != "aperta" and not writable:
+            await self.notice(head + " " + stages.why_stopped(plan, pos) + self.col_why(name, pos),
+                              "ok" if pos["stato"] == "finito" else "warn")
         elif self.stage_runs[name] >= plan["tappe_per_avvio"]:
             await self.notice(head + f" Limite di {plan['tappe_per_avvio']} giri per invio raggiunto: per proseguire "
                                      f"invia di nuovo il progetto allo swarm.", "ok" if res["ok"] else "warn")
@@ -1722,7 +1938,9 @@ File nel workspace (indice della Memoria):
             self.queue.insert(0, name)             # obiettivo a catena: prossima tappa, o un altro tentativo
             self.save_state()
             nxt = pos["stage"]
-            await self.notice(head + (f" Prossima tappa: {nxt['id']} ({nxt['titolo']})." if res["ok"] else
+            await self.notice(head + (f" Prossima tappa: {nxt['id']} ({nxt['titolo']}): non ha un criterio di "
+                                      f"accettazione, lo prepara il Collaudatore." if writable else
+                                      f" Prossima tappa: {nxt['id']} ({nxt['titolo']})." if res["ok"] else
                                       f" Nuovo tentativo ({pos['tentativi'] + 1} di {plan['max_tentativi']})."),
                               "ok" if res["ok"] else "warn")
         await self.broadcast_projects()
@@ -2273,6 +2491,10 @@ File nel workspace (indice della Memoria):
             await self.busy(ws, text, None, f"E' in corso una chat diretta con {self.run_channel}: aspetta la "
                             "risposta oppure premi Stop, poi scrivi al gruppo.")
             return
+        if self.run_task and self.run_kind == "collaudo":     # FA-16
+            await self.busy(ws, text, None, "Il Collaudatore sta scrivendo il criterio di accettazione di una tappa: "
+                            "aspetta che finisca oppure premi Stop, poi scrivi al gruppo.")
+            return
         if self.run_task and self.run_kind == "ciclo":
             if project:      # la coda aspetta: il progetto torna in testa e riparte a ciclo finito
                 self.queue.insert(0, project)
@@ -2568,6 +2790,11 @@ async def ws_endpoint(ws: WebSocket):
             elif t == "stage_unblock":       # FA-06: il Moderatore riapre una tappa bloccata
                 if s.stages.unblock(str(msg.get("project") or ""), str(msg.get("id") or "")):
                     await s.notice(f"Tappa {msg.get('id')} di {msg.get('project')} riaperta dal Moderatore.", "ok")
+                await s.broadcast_projects()
+            elif t == "collaudo_reset":      # FA-16: il Moderatore fa riprovare il Collaudatore su una tappa
+                if s.collaudo.reset(str(msg.get("project") or ""), str(msg.get("id") or "")):
+                    await s.notice(f"Tappa {msg.get('id')} di {msg.get('project')}: il Collaudatore puo' riprovare a "
+                                   f"scrivere il criterio di accettazione (al prossimo invio del progetto).", "ok")
                 await s.broadcast_projects()
             elif t == "queue_clear":
                 s.queue.clear()

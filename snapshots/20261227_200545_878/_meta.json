@@ -1,0 +1,10 @@
+{
+ "id": "20261227_200545_878",
+ "ts": 1798398346.369396,
+ "label": "prima di: python -m unittest test_acc_classificatore",
+ "trace_id": "f200deb313c6",
+ "files": 143,
+ "bytes": 455104,
+ "skipped_large": [],
+ "signature": "c71716f02a5e62ecf814551ab62a804bdd17ea21"
+}

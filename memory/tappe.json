@@ -20,13 +20,19 @@
     "ts": 1797808612.7,
     "tentativi": 2,
     "trace": "a1da8864a695"
+   },
+   "DA-14": {
+    "ts": 1798398370.3,
+    "tentativi": 1,
+    "trace": "f200deb313c6"
    }
   },
   "tentativi": {
    "DA-10": 1,
    "DA-11": 1,
    "DA-12": 2,
-   "DA-13": 2
+   "DA-13": 2,
+   "DA-14": 1
   },
   "ultimo": {},
   "riaperte": [

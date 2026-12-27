@@ -29,6 +29,7 @@ from . import envelope
 from .connectome import MODERATORE, Connectome
 
 STRUMENTI = ("list_dir", "read_file", "write_file", "edit_file", "search_files", "run_command", "istruzione")
+COLLAUDO = ("bozza", "correggi", "rileggi", "prova")      # FA-16: strumenti del Collaudatore, su bozze in memoria
 SERVIZI = ("llm", "memory", "amigdala", "stats", "unload", "ws_signature", "loaded_model", "test_gate", "tell",
            "advisor")
 PROVE = ("test", "nessuna")
@@ -42,6 +43,7 @@ TIPI = {
     "regole":      {"kind": "deterministic", "operazioni": SERVIZI, "bilanci": ()},
     "sfondo":      {"kind": "background", "operazioni": STRUMENTI, "bilanci": ("secondi", "joule")},
     "interfaccia": {"kind": "interface", "operazioni": STRUMENTI, "bilanci": ("secondi", "token", "joule")},
+    "collaudo":    {"kind": "acceptance", "operazioni": COLLAUDO, "bilanci": ("secondi", "token", "joule")},
     "inattiva":    {"kind": "inactive", "operazioni": (), "bilanci": ()},
     "formule":     {"kind": None, "operazioni": None, "bilanci": ("secondi",)},
     "connettore":  {"kind": None, "operazioni": None, "bilanci": ("secondi",)},

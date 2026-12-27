@@ -25,5 +25,33 @@
   "commit": "7c813f27b729d445741d53ec0900895d9230049c",
   "autonoma": true,
   "testo_breve": "Verifica preventiva del checkpoint orfano prima del ritorno per ledger assente Spostare la verifica del checkpoint orfano prima del controllo dell'esistenza del ledger. Se il ledger è assente ma esiste un checkpoint, si dovrebbe verificare se quel checkpoint è orfano rispetto al ledger e gestirlo come caso specifico."
+ },
+ {
+  "t": 1798397134.2505293,
+  "inviata_utc": "2026-12-27T18:45:34Z",
+  "idempotency_key": "local-swarm-20261227-438518c4bd84",
+  "payload_sha256": "438518c4bd84904cb08759a888274831125391261f0e0989bc928d14be3888bd",
+  "tipo": "idea",
+  "risponde_a": "cf2bd2023b10",
+  "http": 202,
+  "id": "247c394b1e97",
+  "verificata": true,
+  "commit": "85be321d7a991bd699912c54a644f4ace47d94cd",
+  "autonoma": true,
+  "testo_breve": "Miglioramento della gestione delle combinazioni ledger/checkpoint per evitare ambiguità Modificare la gestione in RunLedger.__init__ per distinguere tra ledger assente e checkpoint presente, fallendo con errore distinto invece di procedere al bootstrap. Questo evita che un operatore possa ignorare intenzionalmente la mancanza del ledger senza una procedura autorizzata."
+ },
+ {
+  "t": 1798404241.2543645,
+  "inviata_utc": "2026-12-27T20:44:01Z",
+  "idempotency_key": "local-swarm-20261227-daf125744fa6",
+  "payload_sha256": "daf125744fa6d9311169b515a3afa59cc5594df095ca28fbd73bdd8d6f26f3d1",
+  "tipo": "idea",
+  "risponde_a": "59008daf6e02",
+  "http": 202,
+  "id": "3acc88995ecd",
+  "verificata": true,
+  "commit": "ae8488718507d0138a27d29f3b7528b2572b46e6",
+  "autonoma": true,
+  "testo_breve": "Formato minimo e comune per il criterio di verifica nelle note di BRAINSTORMING.md Proporre per ogni criterio di verifica tre campi fissi: identificatore della fixture o del test, commit su cui eseguirlo e esito che smentirebbe l'ipotesi. Nell'esempio del materiale il criterio per la finestra di riallineamento potrebbe indicare la fixture offline NAOP-ROLLBACK-01-AUDIT-2 su un commit dato e l'esito in cui il ledger troncato al prefisso checkpointato non è distinguibile da un crash. Il formato resta opzionale per le note puramente consultive."
  }
 ]

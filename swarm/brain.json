@@ -85,7 +85,8 @@
       "contract": {"tipo": "interfaccia", "ingressi": ["percept", "result"], "uscite": {"Moderatore": ["task"]}, "operazioni": ["list_dir", "read_file", "search_files", "istruzione"], "limiti": {"secondi": 300, "token": 6000, "joule": 15000}, "prova": "nessuna", "violazione": "segnala"},
       "params": {"profile": "Coder", "color": "#2dd4bf", "num_predict": 1500, "temperature": 0.3, "digest_chars": 6500,
                  "storia": 16, "max_passi": 4, "max_passi_lavoro": 1, "max_in_attesa": 5, "eventi": 4000},
-      "_nota": "FA-10: agente intermediario tra il Moderatore e lo swarm, fuori dal bus. Analizza l'attivita' dello swarm su un quadro dei fatti costruito dal codice (stato, compito in corso, tappe, esiti) e trasforma le istruzioni generali del Moderatore in istruzioni tecniche: messaggio al gruppo, nota di tappa, progetto in coda, progetto nuovo. Un'istruzione parte quando il Moderatore la conferma (o subito, con l'invio diretto acceso da lui). Legge i file, non scrive e non esegue; non approva comandi, non tocca interruttori, tappe, test di accettazione o piani."}
+      "_nota": "FA-10: agente intermediario tra il Moderatore e lo swarm, fuori dal bus. Analizza l'attivita' dello swarm su un quadro dei fatti costruito dal codice (stato, compito in corso, tappe, esiti) e trasforma le istruzioni generali del Moderatore in istruzioni tecniche: messaggio al gruppo, nota di tappa, progetto in coda, progetto nuovo. Un'istruzione parte quando il Moderatore la conferma (o subito, con l'invio diretto acceso da lui). Legge i file, non scrive e non esegue; non approva comandi, non tocca interruttori, tappe, test di accettazione o piani."},
+    {"name": "Collaudatore", "kind": "acceptance", "contract": {"tipo": "collaudo", "ingressi": ["result"], "uscite": {"Moderatore": ["result"]}, "operazioni": ["bozza", "correggi", "rileggi", "prova"], "limiti": {"secondi": 1800, "token": 80000, "joule": 150000}, "prova": "nessuna", "violazione": "segnala"}, "params": {"profile": "Coder", "color": "#f59e0b", "num_predict": 6000, "temperature": 0.2, "max_passi": 24, "max_tentativi": 2, "budget_s": 1800, "budget_j": 150000, "min_test": 10, "mutanti": 30, "mutanti_min": 60, "timeout_s": 60}, "_nota": "FA-16: scrive il criterio di accettazione di una tappa che non lo ha (consegna, test, soluzione di riferimento), fuori dal bus, quando la coda dei progetti trova una tappa non pronta. Il criterio entra nel piano solo se supera le prove del codice: il riferimento supera tutti i test, un modulo vuoto no, le varianti sbagliate vengono scoperte. Non lavora alle tappe, non le chiude, non tocca quelle gia' pronte."}
   ],
   "connectome": [
     {"from": "Moderatore", "to": "Talamo", "kind": "interfaccia", "types": ["percept"]},
@@ -104,6 +105,8 @@
     {"from": "Moderatore", "to": "Intermediario", "kind": "interfaccia", "types": ["percept"]},
     {"from": ["Memoria"], "to": ["Intermediario"], "kind": "eccitatoria", "types": ["result"]},
     {"from": ["Intermediario"], "to": "Moderatore", "kind": "interfaccia", "types": ["task"]},
+    {"from": ["Memoria"], "to": ["Collaudatore"], "kind": "eccitatoria", "types": ["result"]},
+    {"from": ["Collaudatore"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
     {"from": ["Esecutivo", "Cervelletto"], "to": "Moderatore", "kind": "interfaccia"},
     {"from": ["Memoria", "Amigdala", "Omeostasi"], "to": "Moderatore", "kind": "interfaccia", "types": ["result"]},
     {"from": "*", "to": "Moderatore", "kind": "interfaccia", "types": ["signal", "error"]}

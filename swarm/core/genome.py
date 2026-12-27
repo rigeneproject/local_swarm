@@ -29,7 +29,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import contract, envelope, intermediary, persist, proactive
+from . import collaudo, contract, envelope, intermediary, persist, proactive
 from .brain import ConfigError, check_config
 from .connectome import ConnectomeError
 
@@ -128,6 +128,7 @@ PARAMS_BY_HANDLER = {"talamo": {"profile": t_str, "fallback": t_str, "map": t_an
 PARAMS_BY_KIND = {
     "background": dict({k: _limit(*v) for k, v in proactive.LIMITS.items()}, profile=t_str),
     "interface": dict({k: _limit(*v) for k, v in intermediary.LIMITS.items()}, profile=t_str, color=t_color),
+    "acceptance": dict({k: _limit(*v) for k, v in collaudo.LIMITS.items()}, profile=t_str, color=t_color),
 }
 EDGE_KEYS = ("from", "to", "kind", "types")
 

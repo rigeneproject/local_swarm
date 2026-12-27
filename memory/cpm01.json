@@ -18,6 +18,24 @@
    "seconds": 273.19509852718716,
    "count": 41,
    "joules": 9848.845057821009
+  },
+  "[\"@anthropic/claude-opus-5-5\", \"@anthropic/claude-opus-5-5\", \"Esecutivo\"]": {
+   "quality": 1.0,
+   "seconds": 19.52351951599121,
+   "joules": 0.001,
+   "count": 1
+  },
+  "[\"@anthropic/claude-opus-5-5\", \"@anthropic/claude-opus-5-5\", \"Esecuzione\"]": {
+   "quality": 1.0,
+   "seconds": 36.3635995388031,
+   "joules": 0.001,
+   "count": 1
+  },
+  "[\"@anthropic/claude-haiku-5-5\", \"@anthropic/claude-haiku-5-5\", \"Cervelletto\"]": {
+   "quality": 1.0,
+   "seconds": 9.781985998153687,
+   "joules": 0.001,
+   "count": 1
   }
  },
  "joules": "netti",

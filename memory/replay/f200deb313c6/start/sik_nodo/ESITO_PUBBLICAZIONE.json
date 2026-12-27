@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "quando": "2026-12-25 17:12:54",
+  "ramo": "agents/local-swarm/2026-12-25",
+  "commit": "96323f87acb7f01c791946530134ed8e5d5b2904",
+  "baseline_main": "def298dee5ca495cc0ec59d76c26a1285f083436",
+  "file": [
+    "docs/agents/README.md",
+    "docs/agents/records/local-swarm-exp-01.json",
+    "docs/spece-macro/sik-local-swarm-associative-node-record.md"
+  ],
+  "confronto": "https://github.com/rigeneproject/Speace_Integration-Kernel_-SIK-/compare/main...agents/local-swarm/2026-12-25",
+  "pull_request": null,
+  "nota": "La pull request la apre il Moderatore; il merge lo decide il fondatore."
+}

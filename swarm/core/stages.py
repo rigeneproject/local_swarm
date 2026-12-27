@@ -78,8 +78,10 @@ def check_plan(raw, folder: Path, project: str) -> dict:
         brief = t.get("consegna") if isinstance(t.get("consegna"), str) else ""
         params = [p for p in (t.get("parametri") or []) if isinstance(p, str)] if isinstance(t.get("parametri"), list) else []
         ready = bool(acc) and bool(brief.strip()) and bool(files) and (folder / ACC_DIR / acc).is_file()
+        crit = t.get("criterio") if isinstance(t.get("criterio"), dict) else {}     # FA-16: chi ha scritto il criterio
         out.append({"id": sid, "titolo": title.strip(), "parametri": params, "consegna": brief.strip()[:MAX_BRIEF],
-                    "file": files, "accettazione": acc, "pronta": ready})
+                    "file": files, "accettazione": acc, "pronta": ready,
+                    "origine": (str(crit.get("autore") or "Moderatore")[:40] if acc else None)})
     return {"progetto": project, "folder": str(folder), "tappe": out,
             **{k: _limit(raw, k) for k in LIMITS}}
 
@@ -224,7 +226,7 @@ def summary(plan: dict, store: StageStore) -> dict:
             "max_tentativi": plan["max_tentativi"], "tappe_per_avvio": plan["tappe_per_avvio"],
             "id": t["id"] if t else None, "titolo": t["titolo"] if t else None,
             "tappe": [{"id": s["id"], "titolo": s["titolo"], "pronta": s["pronta"], "parametri": s["parametri"],
-                       "fatta": store.done(plan["progetto"], s["id"])} for s in plan["tappe"]]}
+                       "origine": s.get("origine"), "fatta": store.done(plan["progetto"], s["id"])} for s in plan["tappe"]]}
 
 
 def why_stopped(plan: dict, pos: dict) -> str:

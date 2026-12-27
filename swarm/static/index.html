@@ -400,7 +400,7 @@ function toast(text){ const t=$('#toast'); t.textContent=text; t.style.display='
 const SIZE = {moderatore:[150,34], llm:[144,56], deterministic:[116,40], inactive:[116,40], background:[150,40], interface:[150,40]};
 const FIXED = {Moderatore:[310,22], Intermediario:[524,24], Memoria:[88,104], Talamo:[310,104], Omeostasi:[532,104],
   Linguaggio:[88,200], Esecutivo:[310,200], Selezione:[532,200],
-  Amigdala:[88,306], Esecuzione:[262,306], Cervelletto:[452,306], 'Rete di default':[310,386]};
+  Amigdala:[88,306], Esecuzione:[262,306], Cervelletto:[452,306], 'Rete di default':[310,386], Collaudatore:[524,386]};
 function svg(tag, attrs, parent){ const e=document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
 
 function layout(){
@@ -476,7 +476,7 @@ function drawBrain(){
     const g = geo[n.name];
     const el = svg('g', {class:`node ${n.kind}`, transform:`translate(${g.x},${g.y})`, tabindex:0}, gN);
     const r = svg('rect', {x:-g.hw, y:-g.hh, width:g.hw*2, height:g.hh*2, rx:n.kind==='moderatore'?17:10}, el);
-    if((n.kind==='llm' || n.kind==='interface') && n.color) r.style.stroke = n.color;
+    if((n.kind==='llm' || n.kind==='interface' || n.kind==='acceptance') && n.color) r.style.stroke = n.color;
     if(n.kind==='llm'){
       svg('text', {class:'nt', y:-9}, el).textContent = n.name;
       const a = svg('text', {class:'ns', y:6}, el); a.textContent = n.agent; if(n.color) a.style.fill = n.color;
@@ -485,7 +485,7 @@ function drawBrain(){
       svg('text', {class:'nt', y:5}, el).textContent = '👤 Moderatore';
     } else {
       svg('text', {class:'nt', y:-2}, el).textContent = n.name;
-      svg('text', {class:'ns', y:12}, el).textContent = n.kind==='inactive' ? 'non attiva' : n.kind==='background' ? 'proposte · a swarm fermo' : n.kind==='interface' ? 'analisi · istruzioni' : (n.model ? 'regole + modello' : 'regole');
+      svg('text', {class:'ns', y:12}, el).textContent = n.kind==='inactive' ? 'non attiva' : n.kind==='background' ? 'proposte · a swarm fermo' : n.kind==='interface' ? 'analisi · istruzioni' : n.kind==='acceptance' ? 'criteri delle tappe' : (n.model ? 'regole + modello' : 'regole');
     }
     svg('circle', {class:'mem', cx:-g.hw+9, cy:-g.hh+9, r:4}, el);
     const b = svg('g', {class:'badge', transform:`translate(${g.hw-3},${-g.hh+3})`}, el);
@@ -504,10 +504,10 @@ function updateBrain(){
   brain.nodes.forEach(n=>{
     const el = nodeEls[n.name]; if(!el) return;
     const c = (counters.areas||{})[n.name] || {};
-    el.classList.toggle('active', n.name===active || (n.kind==='background' && props.busy) || (n.kind==='interface' && inter.busy));
+    el.classList.toggle('active', n.name===active || (n.kind==='background' && props.busy) || (n.kind==='interface' && inter.busy) || (n.kind==='acceptance' && st.agent===n.name && st.state!=='idle'));
     el.classList.toggle('loaded', !!n.model && n.model===st.loaded_model);
     el.classList.toggle('sel', n.name===sel);
-    const v = (n.kind==='llm' || n.kind==='background' || n.kind==='interface') ? (c.turns||0) : (c.in||0);
+    const v = (n.kind==='llm' || n.kind==='background' || n.kind==='interface' || n.kind==='acceptance') ? (c.turns||0) : (c.in||0);
     el.classList.toggle('count', v>0);
     el.querySelector('.badge text').textContent = v>99 ? '99+' : v;
   });
@@ -592,6 +592,14 @@ function renderArea(){
       <div class="kv"><span>Tetto di un ciclo</span><span>${p.budget_s} s · ${Math.round((p.budget_j||0)/1000)} kJ</span></div>
       <div class="kv"><span>Intervallo tra cicli autonomi</span><span>${p.intervallo_h} h</span></div>
       <div class="ctrl" style="margin:8px 0"><button class="primary" id="goProp">Apri le proposte</button></div>`;
+  } else if(n.kind==='acceptance'){   // FA-16
+    const p = n.params||{};
+    h += `<div class="kv"><span>Modello</span><span>${esc(n.model)}${n.model===st.loaded_model?' · in memoria':''}</span></div>
+      <div class="kv"><span>Quando lavora</span><span>da solo, quando un progetto arriva a una tappa senza criterio di accettazione</span></div>
+      <div class="kv"><span>Strumenti</span><span>bozza, correggi, rileggi, prova: scrive solo bozze, non file</span></div>
+      <div class="kv"><span>Il criterio entra nel piano solo se</span><span>il riferimento supera tutti i test, un modulo vuoto no, e i test scoprono almeno ${p.mutanti_min} varianti sbagliate su 100</span></div>
+      <div class="kv"><span>Test minimi · tentativi per tappa</span><span>${p.min_test} · ${p.max_tentativi}</span></div>
+      <div class="kv"><span>Tetto di un tentativo</span><span>${p.max_passi} passi · ${p.budget_s} s · ${Math.round((p.budget_j||0)/1000)} kJ</span></div>`;
   } else if(n.kind==='interface'){
     const s = inter.stats||{};
     h += `<div class="kv"><span>Modello</span><span>${esc(n.model)}${n.model===st.loaded_model?' · in memoria':''}</span></div>
@@ -648,17 +656,24 @@ function outcomeChip(p){
   const txt = e.startsWith('signal') ? 'domanda al Moderatore' : e.startsWith('result') ? 'chiuso senza test' : e;
   return `<span class="chip warn" title="${esc(e)}">${esc(txt)}${when}</span>`;
 }
+function colLine(p){   // FA-16: che cosa fa il Collaudatore su una tappa senza criterio
+  const c = p.plan.collaudo; if(!c) return '';
+  if(c.puo) return ` · lo scrive il Collaudatore quando il progetto parte (tentativo ${c.tentativi+1} di ${c.max})`;
+  if(c.tentativi) return ` · il Collaudatore ha provato ${c.tentativi} volte senza riuscirci <button class="small" data-colreset="${esc(p.name)}" data-id="${esc(p.plan.id)}" title="${esc(c.esito||'')}">Fai riprovare</button>`;
+  return ' · il Collaudatore non può scriverlo: serve il Moderatore';
+}
 function planLine(p){   // FA-06: tappe del piano e indicatore del progetto
   const pl = p.plan; if(!pl) return '';
   if(pl.error) return `<div class="plan"><small>piano delle tappe non valido: ${esc(pl.error)}</small></div>`;
   const ind = p.indicator;
   const where = pl.stato==='finito' ? 'tutte le tappe chiuse' :
     `tappa ${esc(pl.id)}: ${esc(pl.titolo)}` + (pl.stato==='bloccata' ? ` · <b>bloccata</b> dopo ${pl.tentativi} tentativi <button class="small" data-unblock="${esc(p.name)}" data-id="${esc(pl.id)}">Riapri</button>`
-      : pl.stato==='non pronta' ? ' · <b>non pronta</b>: manca il criterio di accettazione'
+      : pl.stato==='non pronta' ? ' · <b>non pronta</b>: manca il criterio di accettazione' + colLine(p)
       : pl.tentativi ? ` · tentativo ${pl.tentativi+1} di ${pl.max_tentativi}` : '');
   return `<div class="plan">
     <div class="bar" role="progressbar" aria-label="tappe chiuse" aria-valuemin="0" aria-valuemax="${pl.total}" aria-valuenow="${pl.done}"><i style="width:${Math.round(100*pl.done/pl.total)}%"></i></div>
     <small>Tappe chiuse ${pl.done} di ${pl.total} · ${where}</small>
+    ${(pl.tappe||[]).some(t=>t.origine==='Collaudatore') ? `<small title="Criterio di accettazione scritto dal Collaudatore e accettato dalle prove del codice: ${esc(pl.tappe.filter(t=>t.origine==='Collaudatore').map(t=>t.id).join(', '))}">Criteri scritti dal Collaudatore: ${pl.tappe.filter(t=>t.origine==='Collaudatore').length} · dal Moderatore: ${pl.tappe.filter(t=>t.origine==='Moderatore').length}</small>` : ''}
     ${ind ? `<small class="ind" title="Cambia solo con le misure, non con le tappe chiuse. Aggiornato il ${esc(ind.data||'')}">Indicatore di sviluppo ${esc(String(ind.indice))} su 100 · livello ${esc(ind.livello||'nessuno')}${ind.livello_nome?' ('+esc(ind.livello_nome)+')':''} · misure valide ${ind.misure_valide} di ${ind.parametri}${ind.veto?' · <b>veto attivo</b>':''}</small>` : ''}
   </div>`;
 }
@@ -708,6 +723,7 @@ function renderProjects(){
   box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ c.checked ? picked.add(c.dataset.n) : picked.delete(c.dataset.n); });
   box.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{ sendWS({type:'queue_add', names:[b.dataset.send]}); setChannel(GROUP); });
   box.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=()=>sendWS({type:'stage_unblock', project:b.dataset.unblock, id:b.dataset.id}));
+  box.querySelectorAll('[data-colreset]').forEach(b=>b.onclick=()=>sendWS({type:'collaudo_reset', project:b.dataset.colreset, id:b.dataset.id}));
   box.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{ setChannel(GROUP); setView('chat'); const i=$('#input'); i.value = `Nel progetto '${b.dataset.write}' (cartella condivisa): `; i.focus(); });
 }
 

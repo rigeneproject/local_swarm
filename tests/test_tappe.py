@@ -17,7 +17,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "swarm"))
 
-from core import brainview, stages  # noqa: E402
+from core import brainview, collaudo, stages  # noqa: E402
 from tools import ToolError, Tools  # noqa: E402
 import server  # noqa: E402
 
@@ -35,6 +35,85 @@ ACC = ("import unittest\nimport calc\n\n\nclass T(unittest.TestCase):\n    def t
        "        self.assertEqual(calc.somma(0, 0), 0)\n")
 ACC2 = ("import unittest\nimport testo\n\n\nclass T(unittest.TestCase):\n    def test_maiuscole(self):\n"
         "        self.assertEqual(testo.grida('a'), 'A')\n")
+
+
+# FA-16: le tre parti che un Collaudatore finto scrive per la tappa T-3 (dopo.py)
+DOPO_BRIEF = ("Scrivi dopo.py usando solo la libreria standard. Funzioni da scrivere:\n"
+              "1. doppio(n) -> int: il doppio di un intero. TypeError se n non e' un intero (un booleano non e' un "
+              "intero).\n"
+              "2. pari(n) -> bool: True se l'intero n e' pari, False altrimenti. TypeError se n non e' un intero.\n"
+              "3. limita(n, minimo, massimo) -> int: n riportato dentro l'intervallo chiuso [minimo, massimo]. "
+              "ValueError se minimo e' maggiore di massimo.")
+DOPO_REF = """def _intero(n):
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise TypeError("serve un intero")
+
+
+def doppio(n):
+    _intero(n)
+    return n * 2
+
+
+def pari(n):
+    _intero(n)
+    return n % 2 == 0
+
+
+def limita(n, minimo, massimo):
+    if minimo > massimo:
+        raise ValueError("intervallo vuoto")
+    if n < minimo:
+        return minimo
+    if n > massimo:
+        return massimo
+    return n
+"""
+DOPO_TEST = """import unittest
+import dopo
+
+
+class T(unittest.TestCase):
+    def test_doppio(self):
+        self.assertEqual(dopo.doppio(4), 8)
+
+    def test_doppio_negativo(self):
+        self.assertEqual(dopo.doppio(-3), -6)
+
+    def test_doppio_non_intero(self):
+        with self.assertRaises(TypeError):
+            dopo.doppio("4")
+
+    def test_doppio_booleano(self):
+        with self.assertRaises(TypeError):
+            dopo.doppio(True)
+
+    def test_pari(self):
+        self.assertIs(dopo.pari(10), True)
+
+    def test_dispari(self):
+        self.assertIs(dopo.pari(7), False)
+
+    def test_pari_non_intero(self):
+        with self.assertRaises(TypeError):
+            dopo.pari(2.0)
+
+    def test_limita_dentro(self):
+        self.assertEqual(dopo.limita(5, 1, 9), 5)
+
+    def test_limita_sotto_e_sopra(self):
+        self.assertEqual((dopo.limita(-2, 1, 9), dopo.limita(40, 1, 9)), (1, 9))
+
+    def test_limita_bordi(self):
+        self.assertEqual((dopo.limita(1, 1, 9), dopo.limita(9, 1, 9)), (1, 9))
+
+    def test_limita_intervallo_vuoto(self):
+        with self.assertRaises(ValueError):
+            dopo.limita(5, 9, 1)
+"""
+
+
+def tool_call(name, **args):
+    return {"function": {"name": name, "arguments": args}}
 
 
 def make_plan(plans: Path, name="demo", **kw):
@@ -383,7 +462,9 @@ class TestPianoDotAgi(unittest.TestCase):
 
     def test_plan_is_valid(self):
         ready = [t["id"] for t in self.plan["tappe"] if t["pronta"]]
-        self.assertEqual(ready, ["DA-10", "DA-11", "DA-12", "DA-13", "DA-14"])
+        self.assertEqual(ready[:5], ["DA-10", "DA-11", "DA-12", "DA-13", "DA-14"])
+        # FA-16: dopo DA-14 i criteri li scrive il Collaudatore; le tappe pronte restano un prefisso del piano
+        self.assertEqual(ready, [t["id"] for t in self.plan["tappe"]][:len(ready)])
         self.assertEqual(len(self.plan["tappe"]), 11)
         raw = json.loads((PIANI / "dot_agi" / "piano.json").read_text(encoding="utf-8"))
         for t in raw["tappe"]:                                                           # nessuna consegna viene troncata
@@ -435,7 +516,8 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
             ("SESS_DIR", self.base / "sessions"), ("PROJECTS_PATH", mem / "progetti.jsonl"),
             ("MEMORY_PATH", mem / "episodes.jsonl"), ("STATE_PATH", mem / "stato.json"),
             ("PROPOSALS_PATH", mem / "proposte.json"), ("PLANS_DIR", self.base / "piani"),
-            ("STAGES_PATH", mem / "tappe.json"), ("load_cfg", self.load_cfg))]
+            ("STAGES_PATH", mem / "tappe.json"), ("COLLAUDO_PATH", mem / "collaudo.json"),
+            ("load_cfg", self.load_cfg))]
         for p in self.patches:
             p.start()
         self.swarms = []
@@ -446,10 +528,29 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
         cfg.update(workspace=str(self.ws), write_roots=[str(self.ws)], read_roots=[str(self.ws)])
         return cfg
 
-    def new_swarm(self, work=None, approve=True):
+    def new_swarm(self, work=None, approve=True, collaudatore=None):
+        """collaudatore = lista di risposte del modello finto del Collaudatore (FA-16); None = area non disponibile,
+        cosi' i test della catena non chiamano mai un modello vero."""
         s = server.Swarm()
         s.briefs, s.asked = [], []
         work = work if work is not None else {}
+        s.col_chats = []
+        if collaudatore is None:
+            s.col_agent = lambda: None
+        else:
+            script = list(collaudatore)
+
+            async def fake_chat(a, msgs, eid, use_tools, think=None):
+                s.col_chats.append((a["name"], [t["function"]["name"] for t in a["specs"]]))
+                s.last_stats = {"done_reason": "stop"}
+                step = script.pop(0) if script else []
+                if isinstance(step, Exception):
+                    raise step
+                return "", "", step
+
+            async def no_model(model):
+                return None
+            s.chat, s.ensure_model = fake_chat, no_model
 
         async def approval(agent, command, cwd):
             s.asked.append((agent, command, Path(cwd).name))
@@ -536,6 +637,106 @@ class TestCatena(unittest.IsolatedAsyncioTestCase):
         await s.queue_add(["demo"])                                 # rimandarlo non fa partire una tappa non pronta
         await self.finished(s)
         self.assertEqual(len(s.briefs), before)
+
+    # ------------------------------------------------------------------ FA-16: Collaudatore nella coda
+    def col_script(self, **kw):
+        parts = dict({"consegna": DOPO_BRIEF, "test": DOPO_TEST, "riferimento": DOPO_REF}, **kw)
+        return [[tool_call("bozza", parte=p, testo=parts[p])] for p in collaudo.PARTS] + [[tool_call("prova")]]
+
+    WORK3 = {1: {"files": {"calc.py": GOOD}}, 2: {"files": {"testo.py": "def grida(s):\n    return s.upper()\n"}},
+             3: {"files": {"dopo.py": DOPO_REF}}}
+
+    async def test_collaudatore_writes_the_missing_criterion_and_the_chain_goes_on(self):
+        s = self.new_swarm(self.WORK3, collaudatore=self.col_script())
+        await s.queue_add(["demo"])                                 # un solo invio del Moderatore
+        await self.finished(s)
+        self.assertEqual(len(s.briefs), 3)                          # anche T-3 e' partita, senza altri interventi
+        self.assertIn("TAPPA 3 di 3: T-3", s.briefs[2])
+        self.assertIn("Scrivi dopo.py", s.briefs[2])                # la consegna e' quella del Collaudatore
+        self.assertTrue(s.stages.done("demo", "T-3"))
+        self.assertIn("tutte le 3 tappe del piano sono chiuse", self.notes(s))
+        self.assertIn(("Prova del criterio", "python -m unittest -v test_acc_dopo", "demo"), s.asked)
+        self.assertEqual(s.asked[-1], ("Accettazione tappa", "python -m unittest -v test_acc_dopo", "demo"))
+        self.assertEqual(s.col_chats[0], ("Collaudatore", list(collaudo.TOOLS)))
+        plan = stages.load_plan(self.base / "piani", "demo")
+        self.assertEqual([t["origine"] for t in plan["tappe"]], ["Moderatore", "Moderatore", "Collaudatore"])
+        self.assertTrue((self.base / "piani" / "demo" / "riferimento" / "dopo.py").is_file())
+        ev = [e for e in s.events.events if e["ev"] == "collaudo"]
+        self.assertEqual([(e["phase"], e["id"], e.get("ok")) for e in ev], [("inizio", "T-3", None), ("fine", "T-3", True)])
+        self.assertEqual((ev[1]["test"], ev[1]["counted"]), (11, True))
+        self.assertEqual((s.run_kind, s.run_project, s.state), (None, None, "idle"))
+        # la soluzione di riferimento non e' nella sessione, ne' nella cartella prima che la tappa parta
+        entry = next(e for e in s.transcript if e.get("agent") == "Collaudatore")
+        self.assertNotIn("serve un intero", json.dumps(entry))
+        self.assertNotIn("serve un intero", json.dumps(s.events.events))
+        self.assertNotIn("serve un intero", json.dumps(s.transcript))
+        self.assertIn("Scrivi dopo.py", entry["text"])
+
+    async def test_collaudatore_rejected_criterion_leaves_the_stage_not_ready(self):
+        weak = DOPO_TEST.replace("self.assertEqual(dopo.doppio(4), 8)", "self.assertEqual(dopo.doppio(4), 9)")
+        s = self.new_swarm(self.WORK3, collaudatore=self.col_script(test=weak) + self.col_script(test=weak))
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertEqual(len(s.briefs), 2)                          # T-3 non parte con un criterio non accettato
+        self.assertEqual(s.collaudo.attempts("demo", "T-3"), 1)
+        self.assertFalse(stages.load_plan(self.base / "piani", "demo")["tappe"][2]["pronta"])
+        self.assertFalse((self.base / "piani" / "demo" / "accettazione" / "test_acc_dopo.py").exists())
+        self.assertIn("non accettato", self.notes(s))
+        await s.queue_add(["demo"])                                 # secondo e ultimo tentativo
+        await self.finished(s)
+        self.assertEqual(s.collaudo.attempts("demo", "T-3"), 2)
+        self.assertIn("Tentativi finiti", self.notes(s))
+        n = len(s.col_chats)
+        await s.queue_add(["demo"])                                 # tentativi finiti: non riprova da solo
+        await self.finished(s)
+        self.assertEqual(len(s.col_chats), n)
+        self.assertIn("Serve una decisione del Moderatore", self.notes(s))
+        plan = next(p for p in (await s.projects_payload())["items"] if p["name"] == "demo")["plan"]
+        self.assertEqual((plan["collaudo"]["puo"], plan["collaudo"]["tentativi"]), (False, 2))
+        self.assertTrue(s.collaudo.reset("demo", "T-3"))            # decisione del Moderatore: puo' riprovare
+        self.assertTrue(s.col_ready("demo", stages.position(stages.load_plan(self.base / "piani", "demo"), s.stages)))
+
+    async def test_collaudatore_model_failure_is_not_an_attempt(self):
+        s = self.new_swarm(self.WORK3, collaudatore=[RuntimeError("Anthropic HTTP 529: sovraccarico")])
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertEqual((len(s.briefs), s.collaudo.attempts("demo", "T-3")), (2, 0))
+        self.assertIn("interrotto da un guasto", self.notes(s))
+        self.assertEqual((s.run_kind, s.run_project, s.queue), (None, None, []))
+
+    async def test_collaudatore_trial_not_approved_is_not_an_attempt(self):
+        s = self.new_swarm(self.WORK3, collaudatore=self.col_script())
+        real = s.request_approval
+
+        async def approval(agent, command, cwd):
+            if agent == "Prova del criterio":
+                s.asked.append((agent, command, Path(cwd).name))
+                return False, "negato dal Moderatore"
+            return await real(agent, command, cwd)
+        s.request_approval = approval
+        await s.queue_add(["demo"])
+        await self.finished(s)
+        self.assertEqual((len(s.briefs), s.collaudo.attempts("demo", "T-3")), (2, 0))
+        self.assertIn("non e' stata approvata", self.notes(s))
+        self.assertFalse(stages.load_plan(self.base / "piani", "demo")["tappe"][2]["pronta"])
+
+    async def test_stop_during_collaudatore_is_not_an_attempt(self):
+        s = self.new_swarm(self.WORK3, collaudatore=[])
+        gate = asyncio.Event()
+
+        async def slow_chat(a, msgs, eid, use_tools, think=None):
+            gate.set()
+            await asyncio.sleep(30)
+        s.chat = slow_chat
+        s.stages.record("demo", "T-1", True, "ok", None)
+        s.stages.record("demo", "T-2", True, "ok", None)
+        await s.queue_add(["demo"])
+        await asyncio.wait_for(gate.wait(), 5)
+        self.assertEqual((s.run_kind, s.run_project), ("collaudo", "demo"))
+        await s.stop_all()
+        await self.finished(s)
+        self.assertEqual((s.collaudo.attempts("demo", "T-3"), len(s.briefs), s.run_kind), (0, 0, None))
+        self.assertIn("Collaudatore interrotto", self.notes(s))
 
     async def test_failed_stage_is_retried_with_the_failure_then_blocked(self):
         s = self.new_swarm({1: {"files": {"calc.py": BAD}}, 2: {"files": {"calc.py": BAD}}})

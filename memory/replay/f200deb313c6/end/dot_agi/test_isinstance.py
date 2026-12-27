@@ -1,0 +1,5 @@
+print('isinstance(True, int):', isinstance(True, int))
+print('isinstance(1, int):', isinstance(1, int))
+print('True == 1:', True == 1)
+print('type(True):', type(True))
+print('type(1):', type(1))
