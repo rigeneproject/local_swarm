@@ -36,3 +36,7 @@ swarm_organismo/vivo/
 # Registrazione SIK: clone di lavoro del repository SIK e nulla osta locale
 sik_registrazione/repo/
 sik_registrazione/nulla_osta.json
+# Nodo SIK: chat della sezione, idee lasciate al nodo e interruttori (stato locale, cambia a ogni lettura)
+sik_registrazione/feed/chat.json
+sik_registrazione/feed/idee.json
+sik_registrazione/feed/nodo.json

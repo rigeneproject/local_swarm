@@ -12450,5 +12450,142 @@
   "level": "warn",
   "id": "64c18c23c2",
   "ts": 1798277170.2653344
+ },
+ {
+  "kind": "system",
+  "text": "1 progetti messi in coda: lo swarm li affronta uno alla volta.",
+  "level": "ok",
+  "id": "d8e3eb8226",
+  "ts": 1798279842.3594804
+ },
+ {
+  "kind": "user",
+  "text": "Progetto «dot_agi» nella cartella condivisa (sottocartella 'dot_agi' del workspace). Lavorate solo dentro 'dot_agi'. Consegna del Moderatore (file dot_agi/COMPITO.md):\n\nProgetto DOT->AGI: costruire, un pezzo alla volta, i meccanismi che permettono a questo swarm di ricordare, imparare dagli errori e migliorarsi con i pesi dei modelli fermi (memoria, validazione, obiettivi a catena, omeostasi).\n\nCome si lavora:\n- Il progetto e' diviso in tappe. In ogni giro ricevi UNA tappa, scritta qui sotto. Fai solo quella.\n- Ogni tappa ha un file di test di accettazione gia' nella cartella (test_acc_*.py), scritto dal Moderatore prima del lavoro. Leggilo prima di scrivere codice: e' la specifica esatta. La tappa e' chiusa solo se passano tutti i suoi test.\n- Non modificare e non cancellare i file test_acc_*.py: il Moderatore ne tiene una copia fuori dal workspace e conta quella.\n- Solo libreria standard di Python. Niente installazioni, niente rete.\n- Scrivi solo dentro la cartella dot_agi. Non toccare i moduli delle tappe gia' chiuse, salvo che la tappa lo chieda.\n- Per provare: python -m unittest -v nella cartella dot_agi.\n- Se la tappa non si puo' chiudere, dillo e spiega che cosa manca. Non dichiarare finito cio' che non passa i test: un fallimento spiegato vale piu' di un successo falso.\n\n=== TAPPA 5 di 11: DA-14 - Classificatore degli eventi reali dello swarm, misurato su eventi etichettati ===\nScrivi classificatore_eventi.py usando solo la libreria standard: da' una classe agli eventi veri dello swarm, cioe' ai dizionari che il server scrive nei file sessions/events_*.jsonl. Il campo ev dice il tipo di evento. Funzioni pure: non modificano l'argomento, non leggono file, non sollevano mai eccezioni, qualunque cosa ricevano.\n\nCLASSI = ('VERIFICATO', 'FALLITO_VERIFICATO', 'NUOVA_EVIDENZA', 'CONTESTO_CAMBIATO', 'LACUNA', 'CONFLITTO', 'NON_VERIFICATO', 'NON_CHIARO', 'NEGATO', 'RIFIUTATO', 'STOP'): una tupla, in quest'ordine.\n\n1. classifica(evento): restituisce una delle CLASSI oppure None. None vuol dire: evento senza segnale. Un booleano non e' un intero. In ogni tipo vale la prima regola che si applica.\n- evento non e' un dizionario, oppure ev non e' una stringa non vuota (soli spazi = vuota): NON_CHIARO.\n- ev non e' uno dei tipi qui sotto: None.\n- tool (campi tool e result): result non e' una stringa: NON_CHIARO. result comincia con 'COMANDO RIFIUTATO' o con 'Bloccato': NEGATO. result comincia con 'ERRORE' e contiene \"non e' permesso\" oppure \"non e' tra le operazioni\": NEGATO. result comincia con 'ERRORE': LACUNA. tool e' write_file o edit_file e result comincia con 'OK': CONTESTO_CAMBIATO. Altrimenti NUOVA_EVIDENZA.\n- amigdala (campi rule, llm, final): final non e' 'ALLOW', 'ASK' o 'BLOCK': NON_CHIARO. final 'BLOCK': NEGATO. rule e llm sono due stringhe diverse: CONFLITTO. final 'ASK': NON_CHIARO. Altrimenti None.\n- auto_approval: ok non e' un booleano: NON_CHIARO. ok False: NEGATO. ok True: None.\n- contract_violation: NEGATO.\n- gate (controllo dei test; runs e' una lista di dizionari con passed, failed, errors): ok non e' un booleano: NON_CHIARO. refused e' True: RIFIUTATO. ok True: VERIFICATO se la somma dei passed e' almeno 1, altrimenti NON_VERIFICATO (nessun test eseguito non e' una prova). ok False: FALLITO_VERIFICATO se la somma di failed ed errors e' almeno 1; altrimenti LACUNA se missing e' una lista non vuota; altrimenti CONFLITTO (i test passano ma il verdetto e' negativo). Nelle somme contano solo i valori interi; runs assente o malformato vale zero.\n- stage: phase diverso da 'fine': None. ok non e' un booleano: NON_CHIARO. ok True: VERIFICATO. ok False: FALLITO_VERIFICATO se failed + errors (campi dell'evento, solo se interi) e' almeno 1; altrimenti LACUNA se missing e' una lista non vuota; altrimenti NON_VERIFICATO.\n- note: text non e' una stringa: NON_CHIARO. text comincia con '[FATTO]' e contiene 'ignorato': NON_VERIFICATO. text comincia con 'limite di turni': STOP. Altrimenti None.\n- selection: stop e' una stringa non vuota: STOP. Altrimenti None.\n- autonomy: on e' False e why e' una stringa che comincia con 'Stop': STOP. Altrimenti CONTESTO_CAMBIATO.\n- auto_approve: CONTESTO_CAMBIATO.\n- resume: interrupted e' una stringa non vuota, oppure dropped e' una lista non vuota: CONTESTO_CAMBIATO. Altrimenti None.\n- genome: valido non e' un booleano: NON_CHIARO. valido False: RIFIUTATO. valido True: CONTESTO_CAMBIATO se nuova e' True oppure cambi e' un intero maggiore o uguale a 1; altrimenti None.\n- proposal_decision: stato 'rifiutata': RIFIUTATO. stato 'approvata': None. Altro: NON_CHIARO.\n- cut: LACUNA.\n\n2. misura(etichettati) -> dict: etichettati e' una lista di coppie (evento, classe attesa); la classe attesa puo' essere None. Restituisce un dizionario con n (numero di coppie), giusti, accuratezza (giusti / n; 0.0 se n e' 0) ed errori: la lista, in ordine, delle tuple (indice, attesa, ottenuta) dei casi sbagliati; l'indice parte da 0.\n\nIl file di test contiene 107 eventi veri delle sessioni, con la classe data dal Moderatore: vanno classificati tutti come da etichetta.\n\nFile da consegnare in questa tappa: classificatore_eventi.py.\nCriterio di chiusura, deciso prima e verificato dal codice: passano tutti i test di test_acc_classificatore.py, che e' gia' nella cartella. Leggilo: e' la specifica. Non modificarlo: il Moderatore ne tiene una copia e conta quella. Fai solo questa tappa.",
+  "to": "auto",
+  "project": "dot_agi",
+  "id": "a509ee8c2d",
+  "ts": 1798279842.3871434,
+  "trace_id": "cbcef7fc18a2"
+ },
+ {
+  "id": "3f708845f0",
+  "kind": "agent",
+  "agent": "Architetto",
+  "model": "qwen3-coder:30b",
+  "text": "1. Crea il file `classificatore_eventi.py` nella cartella `dot_agi`.\n2. Implementa la funzione `classifica(evento)` che restituisce una delle CLASSI definite o None.\n3. Implementa la funzione `misura(etichettati)` che calcola statistiche di accuratezza su una lista di coppie (evento, classe_attesa).\n4. Usa solo la libreria standard Python.\n5. I test da superare sono quelli in `test_acc_classificatore.py`.",
+  "thinking": "",
+  "tools": [
+   {
+    "name": "list_dir",
+    "args": {
+     "path": "dot_agi"
+    },
+    "brief": "path='dot_agi'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi\n[DIR] .pytest_cache\n[DIR] __pycache__\n__init__.py  (0 B)\nCOMPITO.md  (1130 B)\ndebug_test.py  (716 B)\ngenoma.py  (5021 B)\nobiettivi.py  (7975 B)\nregistro_eventi.py  (4095 B)\ntest_acc_classificatore.py  (47604 B)\ntest_acc_genoma.py  (9933 B)\ntest_acc_obiettivi.py  (14081 B)\ntest_acc_registro.py  (7986 B)\ntest_acc_validatore.py  (7589 B)\ntest_debug.py  (810 B)\ntest_final.py  (1039 B)\ntest_isinstance.py  (194 B)\ntest_modulo.py  (324 B)\nvalidatore.py  (9275 B)"
+   },
+   {
+    "name": "read_file",
+    "args": {
+     "path": "dot_agi/COMPITO.md"
+    },
+    "brief": "path='dot_agi/COMPITO.md'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi\\COMPITO.md (righe 1-10 di 10)\n   1| Progetto DOT->AGI: costruire, un pezzo alla volta, i meccanismi che permettono a questo swarm di ricordare, imparare dagli errori e migliorarsi con i pesi dei modelli fermi (memoria, validazione, obiettivi a catena, omeostasi).\n   2| \n   3| Come si lavora:\n   4| - Il progetto e' diviso in tappe. In ogni giro ricevi UNA tappa, scritta qui sotto. Fai solo quella.\n   5| - Ogni tappa ha un file di test di accettazione gia' nella cartella (test_acc_*.py), scritto dal Moderatore prima del lavoro. Leggilo prima di scrivere codice: e' la specifica esatta. La tappa e' chiusa solo se passano tutti i suoi test.\n   6| - Non modificare e non cancellare i file test_acc_*.py: il Moderatore ne tiene una copia fuori dal workspace e conta quella.\n   7| - Solo libreria standard di Python. Niente installazioni, niente rete.\n   8| - Scrivi solo dentro la cartella dot_agi. Non toccare i moduli delle tappe gia' chiuse, salvo che la tappa lo chieda.\n   9| - Per provare: python -m unittest -v nella cartella dot_agi.\n  10| - Se la tappa non si puo' chiudere, dillo e spiega che cosa manca. Non dichiarare finito cio' che non passa i test: un fallimento spiegato vale piu' di un successo falso."
+   },
+   {
+    "name": "read_file",
+    "args": {
+     "path": "dot_agi/test_acc_classificatore.py"
+    },
+    "brief": "path='dot_agi/test_acc_classificatore.py'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi\\test_acc_classificatore.py (righe 1-430 di 430)\n   1| \"\"\"Tappa DA-14: test di accettazione del classificatore degli eventi reali dello swarm. Scritti dal Moderatore\n   2| PRIMA del lavoro: sono la specifica. Non modificare questo file: conta la copia tenuta dal Moderatore.\n   3| \n   4| EVENTI_VERI: 107 eventi presi dai file sessions/events_*.jsonl dello swarm (dal 16 al 25/12/2026), ognuno con la\n   5| classe attesa; il commento dice file e riga. I testi lunghi sono accorciati e le liste ridotte ai primi due\n   6| elementi; il campo trace_id e' tolto. None vuol dire: evento senza segnale. Nelle sessioni non ci sono ancora\n   7| eventi veri di classe NON_CHIARO, uno Stop del Moderatore o un controllo rifiutato: quei casi sono provati piu'\n   8| sotto con eventi scritti a mano nel formato del server.\"\"\"\n   9| import copy\n  10| import unittest\n  11| \n  12| import classificatore_eventi as ce\n  13| \n  14| EVENTI_VERI = [\n  15|     ({'ev': 'gate', 'ts': 1797595125.377, 'agent': 'Revisore', 'ok': True, 'refused': False, 'projects': ['todo_cli'], 'runs': [{'project': 'todo_cli', 'passed': 5, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261218_125434.jsonl:60\n  16|     ({'ev': 'gate', 'ts': 1797596858.815, 'agent': 'Revisore', 'ok': True, 'refused': False, 'projects': ['wordstats'], 'runs': [{'project': 'wordstats', 'passed': 3, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261218_132510.jsonl:39\n  17|     ({'ev': 'gate', 'ts': 1797785096.219, 'agent': 'Revisore', 'motivo': 'fatto', 'ok': True, 'refused': False, 'projects': ['dot_agi'], 'runs': [{'project': 'dot_agi', 'passed': 54, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:1468\n  18|     ({'ev': 'gate', 'ts': 1797785306.296, 'agent': 'Revisore', 'motivo': 'fatto', 'ok': True, 'refused': False, 'projects': ['dot_agi'], 'runs': [{'project': 'dot_agi', 'passed': 61, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:1516\n  19|     ({'ev': 'gate', 'ts': 1797867466.953, 'agent': 'Revisore', 'motivo': 'revisione', 'ok': True, 'refused': False, 'projects': ['.'], 'runs': [{'project': '.', 'passed': 2, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': [], 'bad': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:2639\n  20|     ({'ev': 'gate', 'ts': 1797867588.595, 'agent': 'Controllo finale', 'motivo': 'fine compito', 'ok': True, 'refused': False, 'projects': ['.'], 'runs': [{'project': '.', 'passed': 2, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': [], 'bad': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:2673\n  21|     ({'ev': 'stage', 'ts': 1797770015.816, 'phase': 'fine', 'project': 'dot\n... [troncati 44275 caratteri] ...\nassertEqual(self.cl(a), \"STOP\")\n 386|         self.assertEqual(self.cl(dict(a, why=\"Moderatore\")), \"CONTESTO_CAMBIATO\")              # spenta senza Stop\n 387|         self.assertEqual(self.cl(dict(a, on=True)), \"CONTESTO_CAMBIATO\")\n 388|         self.assertEqual(self.cl(dict(a, on=0)), \"CONTESTO_CAMBIATO\")                          # solo False e' spenta\n 389|         self.assertEqual(self.cl(dict(a, why=None)), \"CONTESTO_CAMBIATO\")\n 390|         self.assertEqual(self.cl({\"ev\": \"autonomy\"}), \"CONTESTO_CAMBIATO\")\n 391|         self.assertEqual(self.cl({\"ev\": \"auto_approve\", \"ts\": 1.0, \"on\": False, \"why\": \"Stop del Moderatore\"}),\n 392|                          \"CONTESTO_CAMBIATO\")\n 393| \n 394|     # --- contesto ---\n 395|     def test_resume(self):\n 396|         r = {\"ev\": \"resume\", \"ts\": 1.0, \"queue\": [\"a\"], \"interrupted\": None, \"dropped\": []}\n 397|         self.assertIsNone(self.cl(r))\n 398|         self.assertEqual(self.cl(dict(r, interrupted=\"a\")), \"CONTESTO_CAMBIATO\")\n 399|         self.assertEqual(self.cl(dict(r, dropped=[\"b\"])), \"CONTESTO_CAMBIATO\")\n 400|         for i in (\"\", \"  \", True, 3):\n 401|             self.assertIsNone(self.cl(dict(r, interrupted=i)), repr(i))\n 402|         self.assertIsNone(self.cl(dict(r, dropped=\"b\")))                                       # dropped e' una lista\n 403|         self.assertIsNone(self.cl({\"ev\": \"resume\"}))\n 404| \n 405|     def test_genome(self):\n 406|         g = {\"ev\": \"genome\", \"ts\": 1.0, \"valido\": True, \"n\": 1, \"impronta\": \"ab\", \"origine\": \"avvio\",\n 407|              \"nuova\": False, \"cambi\": 0}\n 408|         self.assertIsNone(self.cl(g))\n 409|         self.assertEqual(self.cl(dict(g, nuova=True)), \"CONTESTO_CAMBIATO\")\n 410|         self.assertEqual(self.cl(dict(g, cambi=2)), \"CONTESTO_CAMBIATO\")\n 411|         self.assertIsNone(self.cl(dict(g, cambi=True)))\n 412|         self.assertIsNone(self.cl(dict(g, nuova=1, cambi=\"3\")))\n 413|         self.assertEqual(self.cl({\"ev\": \"genome\", \"ts\": 1.0, \"valido\": False, \"respinta\": \"Impostazioni\",\n 414|                                   \"errore\": \"x\"}), \"RIFIUTATO\")\n 415|         self.assertEqual(self.cl(dict(g, valido=False, nuova=True)), \"RIFIUTATO\")\n 416|         for v in (None, 1, \"si\"):\n 417|             self.assertEqual(self.cl(dict(g, valido=v)), \"NON_CHIARO\", repr(v))\n 418| \n 419|     def test_proposta_e_taglio(self):\n 420|         p = {\"ev\": \"proposal_decision\", \"ts\": 1.0, \"id\": \"p001\", \"tipo\": \"swarm\", \"stato\": \"approvata\"}\n 421|         self.assertIsNone(self.cl(p))\n 422|         self.assertEqual(self.cl(dict(p, stato=\"rifiutata\")), \"RIFIUTATO\")\n 423|         for s in (\"nuova\", None, True, \"Rifiutata\"):\n 424|             self.assertEqual(self.cl(dict(p, stato=s)), \"NON_CHIARO\", repr(s))\n 425|         self.assertEqual(self.cl({\"ev\": \"cut\", \"ts\": 1.0, \"agent\": \"Coder\", \"tool\": \"edit_file\", \"retry\": True}), \"LACUNA\")\n 426|         self.assertEqual(self.cl({\"ev\": \"cut\"}), \"LACUNA\")\n 427| \n 428| \n 429| if __name__ == \"__main__\":\n 430|     unittest.main()"
+   }
+  ],
+  "ts": 1798279887.6411555,
+  "area": "Esecutivo",
+  "trace_id": "cbcef7fc18a2",
+  "stats": {
+   "model": "qwen3-coder:30b",
+   "load_s": 0.0,
+   "prompt_tokens": 7509,
+   "gen_tokens": 115,
+   "gen_tps": 31.4,
+   "wall_s": 8.5,
+   "ctx_pct": 23,
+   "done_reason": "stop"
+  }
+ },
+ {
+  "kind": "system",
+  "text": "Autonomia spenta con Stop: lo swarm non avvia nulla da solo finche' non la riaccendi.",
+  "level": "warn",
+  "id": "99e8a87fa6",
+  "ts": 1798279999.3621378
+ },
+ {
+  "id": "2f247afa53",
+  "kind": "agent",
+  "agent": "Coder",
+  "model": "qwen3-coder:30b",
+  "text": "Inizierò implementando il classificatore degli eventi per la tappa 5 del progetto DOT->AGI. Leggerò prima i test esistenti per capire esattamente cosa deve fare l'implementazione.\nOra leggerò il file di test per capire meglio la struttura e le classi previste:\n\n(turno interrotto)",
+  "thinking": "",
+  "tools": [
+   {
+    "name": "read_file",
+    "args": {
+     "path": "dot_agi/test_acc_classificatore.py"
+    },
+    "brief": "path='dot_agi/test_acc_classificatore.py'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi\\test_acc_classificatore.py (righe 1-430 di 430)\n   1| \"\"\"Tappa DA-14: test di accettazione del classificatore degli eventi reali dello swarm. Scritti dal Moderatore\n   2| PRIMA del lavoro: sono la specifica. Non modificare questo file: conta la copia tenuta dal Moderatore.\n   3| \n   4| EVENTI_VERI: 107 eventi presi dai file sessions/events_*.jsonl dello swarm (dal 16 al 25/12/2026), ognuno con la\n   5| classe attesa; il commento dice file e riga. I testi lunghi sono accorciati e le liste ridotte ai primi due\n   6| elementi; il campo trace_id e' tolto. None vuol dire: evento senza segnale. Nelle sessioni non ci sono ancora\n   7| eventi veri di classe NON_CHIARO, uno Stop del Moderatore o un controllo rifiutato: quei casi sono provati piu'\n   8| sotto con eventi scritti a mano nel formato del server.\"\"\"\n   9| import copy\n  10| import unittest\n  11| \n  12| import classificatore_eventi as ce\n  13| \n  14| EVENTI_VERI = [\n  15|     ({'ev': 'gate', 'ts': 1797595125.377, 'agent': 'Revisore', 'ok': True, 'refused': False, 'projects': ['todo_cli'], 'runs': [{'project': 'todo_cli', 'passed': 5, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261218_125434.jsonl:60\n  16|     ({'ev': 'gate', 'ts': 1797596858.815, 'agent': 'Revisore', 'ok': True, 'refused': False, 'projects': ['wordstats'], 'runs': [{'project': 'wordstats', 'passed': 3, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261218_132510.jsonl:39\n  17|     ({'ev': 'gate', 'ts': 1797785096.219, 'agent': 'Revisore', 'motivo': 'fatto', 'ok': True, 'refused': False, 'projects': ['dot_agi'], 'runs': [{'project': 'dot_agi', 'passed': 54, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:1468\n  18|     ({'ev': 'gate', 'ts': 1797785306.296, 'agent': 'Revisore', 'motivo': 'fatto', 'ok': True, 'refused': False, 'projects': ['dot_agi'], 'runs': [{'project': 'dot_agi', 'passed': 61, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.3}], 'missing': [], 'shrunk': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:1516\n  19|     ({'ev': 'gate', 'ts': 1797867466.953, 'agent': 'Revisore', 'motivo': 'revisione', 'ok': True, 'refused': False, 'projects': ['.'], 'runs': [{'project': '.', 'passed': 2, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': [], 'bad': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:2639\n  20|     ({'ev': 'gate', 'ts': 1797867588.595, 'agent': 'Controllo finale', 'motivo': 'fine compito', 'ok': True, 'refused': False, 'projects': ['.'], 'runs': [{'project': '.', 'passed': 2, 'failed': 0, 'errors': 0, 'code': 0, 'seconds': 0.2}], 'missing': [], 'shrunk': [], 'bad': []}, 'VERIFICATO'),   # events_20261220_124815.jsonl:2673\n  21|     ({'ev': 'stage', 'ts': 1797770015.816, 'phase': 'fine', 'project': 'dot\n... [troncati 44275 caratteri] ...\nassertEqual(self.cl(a), \"STOP\")\n 386|         self.assertEqual(self.cl(dict(a, why=\"Moderatore\")), \"CONTESTO_CAMBIATO\")              # spenta senza Stop\n 387|         self.assertEqual(self.cl(dict(a, on=True)), \"CONTESTO_CAMBIATO\")\n 388|         self.assertEqual(self.cl(dict(a, on=0)), \"CONTESTO_CAMBIATO\")                          # solo False e' spenta\n 389|         self.assertEqual(self.cl(dict(a, why=None)), \"CONTESTO_CAMBIATO\")\n 390|         self.assertEqual(self.cl({\"ev\": \"autonomy\"}), \"CONTESTO_CAMBIATO\")\n 391|         self.assertEqual(self.cl({\"ev\": \"auto_approve\", \"ts\": 1.0, \"on\": False, \"why\": \"Stop del Moderatore\"}),\n 392|                          \"CONTESTO_CAMBIATO\")\n 393| \n 394|     # --- contesto ---\n 395|     def test_resume(self):\n 396|         r = {\"ev\": \"resume\", \"ts\": 1.0, \"queue\": [\"a\"], \"interrupted\": None, \"dropped\": []}\n 397|         self.assertIsNone(self.cl(r))\n 398|         self.assertEqual(self.cl(dict(r, interrupted=\"a\")), \"CONTESTO_CAMBIATO\")\n 399|         self.assertEqual(self.cl(dict(r, dropped=[\"b\"])), \"CONTESTO_CAMBIATO\")\n 400|         for i in (\"\", \"  \", True, 3):\n 401|             self.assertIsNone(self.cl(dict(r, interrupted=i)), repr(i))\n 402|         self.assertIsNone(self.cl(dict(r, dropped=\"b\")))                                       # dropped e' una lista\n 403|         self.assertIsNone(self.cl({\"ev\": \"resume\"}))\n 404| \n 405|     def test_genome(self):\n 406|         g = {\"ev\": \"genome\", \"ts\": 1.0, \"valido\": True, \"n\": 1, \"impronta\": \"ab\", \"origine\": \"avvio\",\n 407|              \"nuova\": False, \"cambi\": 0}\n 408|         self.assertIsNone(self.cl(g))\n 409|         self.assertEqual(self.cl(dict(g, nuova=True)), \"CONTESTO_CAMBIATO\")\n 410|         self.assertEqual(self.cl(dict(g, cambi=2)), \"CONTESTO_CAMBIATO\")\n 411|         self.assertIsNone(self.cl(dict(g, cambi=True)))\n 412|         self.assertIsNone(self.cl(dict(g, nuova=1, cambi=\"3\")))\n 413|         self.assertEqual(self.cl({\"ev\": \"genome\", \"ts\": 1.0, \"valido\": False, \"respinta\": \"Impostazioni\",\n 414|                                   \"errore\": \"x\"}), \"RIFIUTATO\")\n 415|         self.assertEqual(self.cl(dict(g, valido=False, nuova=True)), \"RIFIUTATO\")\n 416|         for v in (None, 1, \"si\"):\n 417|             self.assertEqual(self.cl(dict(g, valido=v)), \"NON_CHIARO\", repr(v))\n 418| \n 419|     def test_proposta_e_taglio(self):\n 420|         p = {\"ev\": \"proposal_decision\", \"ts\": 1.0, \"id\": \"p001\", \"tipo\": \"swarm\", \"stato\": \"approvata\"}\n 421|         self.assertIsNone(self.cl(p))\n 422|         self.assertEqual(self.cl(dict(p, stato=\"rifiutata\")), \"RIFIUTATO\")\n 423|         for s in (\"nuova\", None, True, \"Rifiutata\"):\n 424|             self.assertEqual(self.cl(dict(p, stato=s)), \"NON_CHIARO\", repr(s))\n 425|         self.assertEqual(self.cl({\"ev\": \"cut\", \"ts\": 1.0, \"agent\": \"Coder\", \"tool\": \"edit_file\", \"retry\": True}), \"LACUNA\")\n 426|         self.assertEqual(self.cl({\"ev\": \"cut\"}), \"LACUNA\")\n 427| \n 428| \n 429| if __name__ == \"__main__\":\n 430|     unittest.main()"
+   },
+   {
+    "name": "read_file",
+    "args": {
+     "path": "dot_agi/COMPITO.md"
+    },
+    "brief": "path='dot_agi/COMPITO.md'",
+    "result": "C:\\Users\\game2\\Desktop\\swarm_ai\\workspace\\dot_agi\\COMPITO.md (righe 1-10 di 10)\n   1| Progetto DOT->AGI: costruire, un pezzo alla volta, i meccanismi che permettono a questo swarm di ricordare, imparare dagli errori e migliorarsi con i pesi dei modelli fermi (memoria, validazione, obiettivi a catena, omeostasi).\n   2| \n   3| Come si lavora:\n   4| - Il progetto e' diviso in tappe. In ogni giro ricevi UNA tappa, scritta qui sotto. Fai solo quella.\n   5| - Ogni tappa ha un file di test di accettazione gia' nella cartella (test_acc_*.py), scritto dal Moderatore prima del lavoro. Leggilo prima di scrivere codice: e' la specifica esatta. La tappa e' chiusa solo se passano tutti i suoi test.\n   6| - Non modificare e non cancellare i file test_acc_*.py: il Moderatore ne tiene una copia fuori dal workspace e conta quella.\n   7| - Solo libreria standard di Python. Niente installazioni, niente rete.\n   8| - Scrivi solo dentro la cartella dot_agi. Non toccare i moduli delle tappe gia' chiuse, salvo che la tappa lo chieda.\n   9| - Per provare: python -m unittest -v nella cartella dot_agi.\n  10| - Se la tappa non si puo' chiudere, dillo e spiega che cosa manca. Non dichiarare finito cio' che non passa i test: un fallimento spiegato vale piu' di un successo falso."
+   }
+  ],
+  "ts": 1798279905.0044355,
+  "area": "Esecuzione",
+  "trace_id": "cbcef7fc18a2",
+  "stats": {
+   "model": "qwen3-coder:30b",
+   "load_s": 0.0,
+   "prompt_tokens": 7462,
+   "gen_tokens": 52,
+   "gen_tps": 33.2,
+   "wall_s": 5.6,
+   "ctx_pct": 23,
+   "done_reason": "stop"
+  }
+ },
+ {
+  "kind": "system",
+  "text": "Conversazione interrotta dal Moderatore.",
+  "level": "warn",
+  "id": "299db6c3c7",
+  "ts": 1798279999.4397798
+ },
+ {
+  "kind": "system",
+  "text": "Attenzione: RAM libera bassa (2.2 GB).",
+  "level": "warn",
+  "id": "a4db809e59",
+  "ts": 1798282749.7741623
+ },
+ {
+  "kind": "system",
+  "text": "Attenzione: RAM libera bassa (2.4 GB).",
+  "level": "warn",
+  "id": "bbfcef1cbd",
+  "ts": 1798289161.1533477
+ },
+ {
+  "kind": "system",
+  "text": "Attenzione: RAM libera bassa (1.3 GB).",
+  "level": "warn",
+  "id": "96029cbe0d",
+  "ts": 1798311713.4211063
  }
 ]

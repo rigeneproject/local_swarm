@@ -111,6 +111,18 @@ class TestPcLibero(unittest.TestCase):
 
 
 class TestCustode(unittest.TestCase):
+    def test_custode_unico(self):
+        """Un secondo custode, lanciato mentre il primo riavvia il server, deve trovare la guardia occupata."""
+        primo = custode.solo_io(39111)
+        self.assertIsNotNone(primo)
+        try:
+            self.assertIsNone(custode.solo_io(39111))
+        finally:
+            primo.close()
+        dopo = custode.solo_io(39111)
+        self.assertIsNotNone(dopo)
+        dopo.close()
+
     def test_backoff(self):
         self.assertEqual([custode.backoff_s(n) for n in (1, 2, 3, 4, 5, 9)], [3, 6, 12, 24, 30, 30])
 

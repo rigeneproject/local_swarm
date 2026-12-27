@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "http": 202,
+ "id": "08c040a42b58",
+ "nel_feed": true,
+ "in_notes": true,
+ "commit": "7853eed064370c70041dea607fc909804c35c3fa",
+ "idempotency_key": "local-swarm-proof-20261225-01",
+ "quando": "2026-12-25 18:14:41",
+ "nota": "Una nota e' una proposta consultiva: non e' decisione, ammissione o autorizzazione.",
+ "verifica_successiva": "feed.xml e notes/ controllati dal Moderatore dopo i 90 secondi dello strumento"
+}

@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "quando": "2026-12-25 17:08:06",
+  "node_id": "local-swarm-exp-01",
+  "baseline_main": "def298dee5ca495cc0ec59d76c26a1285f083436",
+  "ramo": "agents/local-swarm/2026-12-25",
+  "record_sha256": "fb85b5f906a5b46da0bc9dcdc45a252d0b7bdc71d2e693dad49325904c3cb627",
+  "scheda_sha256": "fd852425da509b919560b6ac704adc924519215bc1af79eb024fe1222b820602",
+  "file_nel_clone": [
+    "docs/agents/README.md",
+    "docs/agents/records/local-swarm-exp-01.json",
+    "docs/spece-macro/sik-local-swarm-associative-node-record.md"
+  ]
+}

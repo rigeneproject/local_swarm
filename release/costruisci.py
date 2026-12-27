@@ -13,7 +13,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SKIP = {"swarm/config.json", "swarm/custode.py", "swarm/rules/amigdala.py"}   # del PC di sviluppo, o non usati
+SKIP = {"swarm/config.json", "swarm/custode.py", "swarm/rules/amigdala.py",
+        "swarm/.env"}   # del PC di sviluppo, o non usati; .env: segreti locali (chiave del nodo SIK), mai nel pacchetto
 EXTRA = {"release/avvia.py": "avvia.py", "release/avvia.bat": "avvia.bat", "release/avvia.sh": "avvia.sh",
          "release/LEGGIMI.md": "LEGGIMI.md", "release/VERSIONE": "VERSIONE", "requirements.txt": "requirements.txt",
          "LICENSE": "LICENSE", "release/docker/Dockerfile": "docker/Dockerfile", "release/docker/avvio.py": "docker/avvio.py",

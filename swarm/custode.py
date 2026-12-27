@@ -59,8 +59,27 @@ def log(text: str):
         print(line, flush=True)
 
 
+def solo_io(port: int) -> socket.socket | None:
+    """Un custode solo per volta. Mentre il custode riavvia il server la porta resta chiusa per qualche secondo: chi
+    in quel momento guarda solo la porta (l'attivita' pianificata) ne avvierebbe un secondo, e i due si conterebbero
+    a vicenda le cadute. Il segno che un custode c'e' e' una porta di guardia tenuta occupata finche' vive."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    if sys.platform == "win32":
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+    try:
+        s.bind(("127.0.0.1", port + 10000 if port + 10000 < 65536 else port - 10000))
+        s.listen(1)
+    except OSError:
+        s.close()
+        return None
+    return s
+
+
 def main() -> int:
     port = int(json.loads((BASE / "config.json").read_text(encoding="utf-8")).get("port", 8766))
+    guardia = solo_io(port)
+    if guardia is None:
+        return 1                      # c'e' gia' un custode: esco in silenzio
     if port_open(port):
         log(f"la porta {port} risponde gia': un server e' acceso, non ne avvio un altro")
         return 1

@@ -1,0 +1,3 @@
+{"t": 1798384123.6759431, "quando": "2026-12-27 16:08:43", "tipo": "bozza", "testo": "bozza di prova pronta (non pubblicata): Verifica preventiva del checkpoint orfano prima del ritorno per ledger assente", "id": null}
+{"t": 1798384272.5426428, "quando": "2026-12-27 16:11:12", "tipo": "interruttore", "testo": "nodo SIK (lettura e scrittura sulla bacheca): SPENTO dal fondatore, dall'interfaccia"}
+{"t": 1798384274.059299, "quando": "2026-12-27 16:11:14", "tipo": "interruttore", "testo": "nodo SIK (lettura e scrittura sulla bacheca): ACCESO dal fondatore, dall'interfaccia"}

@@ -1,6 +1,6 @@
 """Attivita' pianificate del nodo local-swarm-exp-01 sulla bacheca tra nodi SIK. Le lancia Windows, senza finestra.
 
-    sik_feed_pianificato.py lettura     ogni minuto: riaccende lo swarm se e' spento, legge il feed (deduplica) e completa le verifiche aperte
+    sik_feed_pianificato.py lettura     ogni minuto: riaccende lo swarm se e' spento; a nodo acceso legge il feed se nessuno lo legge da 5 minuti
     sik_feed_pianificato.py rapporto    alle 20:30: compone il rapporto del giorno e la sintesi (una scheda per nota,
                                         compilata dal modello locale e controllata: vedi sik_feed_sintesi.py)
 
@@ -78,14 +78,16 @@ def tieni_acceso_lo_swarm() -> None:
 
 def lettura() -> int:
     tieni_acceso_lo_swarm()
-    r, out = esegui(c.cmd_leggi)
-    prima = out.splitlines()[0] if out else ""
-    if r != 0 or "nuove per te: 0" not in prima:
-        annota("lettura | " + prima)
-    if any(p.get("id") and not p.get("verificata") for p in c._leggi_json(c.PUBBLICATE, [])):
-        r2, out2 = esegui(c.cmd_verifica)
-        annota("verifica | " + " | ".join(out2.splitlines()))
-    return r
+    import sik_nodo_motore as motore
+    d = motore.leggi_nodo()
+    if not d["attivo"]:
+        return 0                      # nodo spento dal fondatore, dall'interfaccia: nessuna lettura
+    if time.time() - float(d["ultima_lettura"] or 0) < 290:
+        return 0                      # ha gia' letto il server dello swarm (ogni 4 minuti): qui solo la rete di sicurezza
+    r = motore.ciclo_lettura()
+    if r.get("nuove") or not r.get("ok"):
+        annota(f"lettura di riserva (il server dello swarm non leggeva) | ok={r.get('ok')} | nuove: {len(r.get('nuove', []))}")
+    return 0 if r.get("ok") else 1
 
 
 def stato_swarm() -> str:
@@ -123,6 +125,10 @@ def rapporto() -> int:
         if st not in ("idle", "spento"):
             esito = f"sintesi rimandata: lo swarm sta lavorando (stato {st}) e il modello locale e' occupato"
         else:
+            import sik_nodo_motore as motore
+            fine = time.time() + 600          # PC appena acceso: Ollama puo' non rispondere ancora, lo aspetto 10 minuti
+            while not motore.modelli_locali() and time.time() < fine:
+                time.sleep(20)
             try:
                 f, ok, estratti, saltate = sintesi.esegui(giorno, altrui, feed)
                 esito = f"sintesi {f.name}: {ok} note schedate e controllate, {estratti} non schedate dal modello, {saltate} non lavorate"

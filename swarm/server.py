@@ -44,6 +44,7 @@ from core.reserve import TurnDemand
 from core import energy
 from core import explore
 from core import brainview, projects
+import sik_api
 from core import persist, proactive, stages
 from core import intermediary
 from core import approval
@@ -2273,17 +2274,21 @@ async def lifespan(_app):
     pump = asyncio.create_task(swarm.event_pump())
     auto = asyncio.create_task(swarm.autonomy_loop())
     inter = asyncio.create_task(swarm.inter_loop())
+    sik_api.stato_swarm = lambda: swarm.state          # sezione «Nodo SIK»: propone solo a swarm fermo
+    sik_api.origine_locale = local_origin
+    sik = asyncio.create_task(sik_api.giro())
     await swarm.after_start()
     yield
     # FA-01: in chiusura lo stato salvato non si tocca piu': al riavvio coda e progetto in corso riprendono
     swarm.shutting_down = True
-    for t in (guard, pump, auto, inter, swarm.inter_task, swarm.queue_task):
+    for t in (guard, pump, auto, inter, sik, swarm.inter_task, swarm.queue_task):
         if t is not None:
             t.cancel()
     await swarm.stop()
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(sik_api.router)
 
 
 @app.get("/")

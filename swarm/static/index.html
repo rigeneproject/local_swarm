@@ -198,6 +198,54 @@ label textarea{min-height:80px;font-size:12px}
   body.v-chat #braincol{display:none} body.v-brain #chatcol{display:none}
   #brain{max-height:44vh}
 }
+
+/* ---- sezione Nodo SIK ---- */
+#sikbtn.on{color:var(--ok);border-color:var(--ok)} #sikbtn.err{color:var(--err);border-color:var(--err)} #sikbtn.warn{color:var(--warn);border-color:var(--warn)}
+#sikpanel{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+#sikpanel.on{display:flex}
+#sikbar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+#sikbar h2{font-size:15px;margin:0;font-weight:600}
+#sikbar .sp{flex:1}
+#sikgrid{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr) 400px;gap:0}
+#sikgrid>div{min-height:0;overflow:auto;padding:14px 16px;border-right:1px solid var(--line)}
+#sikgrid>div:last-child{border-right:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.sikh{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:16px 0 6px;font-weight:600}
+.sikh:first-child{margin-top:0}
+.siksw{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;white-space:normal;margin-bottom:8px}
+.siksw b{display:block;font-size:13.5px} .siksw small{display:block;color:var(--dim);font-size:12px;line-height:1.35}
+.siksw i{flex:none;width:38px;height:22px;border-radius:99px;background:#3a4252;position:relative;transition:background .15s}
+.siksw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfd5e2;transition:left .15s}
+.siksw.on{border-color:var(--ok)} .siksw.on i{background:#15803d} .siksw.on i::after{left:19px;background:#fff}
+.sikkv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px}
+.sikkv span:nth-child(odd){color:var(--dim)} .sikkv span:nth-child(even){text-align:right;overflow-wrap:anywhere}
+.sikdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:middle}
+.sikdot.ok{background:var(--ok)} .sikdot.warn{background:var(--warn)} .sikdot.err{background:var(--err)}
+.sikset{display:grid;grid-template-columns:1fr 96px;gap:6px 8px;align-items:center;font-size:12.5px}
+.sikset select,.sikset input{width:100%;min-width:0;font-size:12.5px;padding:3px 5px}
+.sikset .w{grid-column:1/-1}
+#sikidea{width:100%;min-height:58px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;resize:vertical}
+#siktabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+#siktabs button.on{background:#2563eb;border-color:#2563eb}
+#siktabs .n{margin-left:6px;font-size:11px;opacity:.8}
+.sikitem{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:var(--panel)}
+.sikitem .m{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--dim);margin-bottom:3px}
+.sikitem .m code{color:var(--accent)} .sikitem .m a{color:var(--accent);text-decoration:none}
+.sikitem p{margin:0;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.sikitem details{margin-top:5px;font-size:12.5px} .sikitem summary{cursor:pointer;color:var(--dim)}
+.siktag{display:inline-block;padding:0 7px;border-radius:9px;font-size:11px;line-height:17px;border:1px solid var(--line)}
+.siktag.ok{color:var(--ok);border-color:#14532d} .siktag.warn{color:var(--warn);border-color:#713f12} .siktag.err{color:var(--err);border-color:#7f1d1d}
+.sikev{display:grid;grid-template-columns:118px 104px 1fr;gap:8px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.sikev span:first-child{color:var(--dim);font-variant-numeric:tabular-nums} .sikev span:last-child{overflow-wrap:anywhere}
+.sikempty{color:var(--dim);font-size:13px;padding:14px 0}
+#sikchathead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+#sikchathead b{font-size:13.5px} #sikmodel{flex:1;min-width:0}
+#sikmsgs{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sikmsg{max-width:92%;padding:7px 10px;border-radius:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sikmsg.u{align-self:flex-end;background:#1e3a8a} .sikmsg.a{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.sikmsg small{display:block;color:var(--dim);font-size:11px;margin-top:4px}
+#sikcomp{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel)}
+#sikin{flex:1;min-height:42px;max-height:140px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 9px;resize:vertical}
+@media (max-width:1100px){ #sikgrid{display:block;overflow:auto} #sikgrid>div{overflow:visible;border-right:0;border-bottom:1px solid var(--line)} #sikgrid>div:last-child{height:540px;overflow:hidden} #siklist{max-height:70vh;overflow:auto} }
 </style>
 </head>
 <body class="v-brain">
@@ -215,6 +263,7 @@ label textarea{min-height:80px;font-size:12px}
     <button class="danger" id="stop" title="Ferma tutto: turno in corso, ciclo di proposte, coda dei progetti e autonomia">⏹ Stop</button>
     <button id="unload" title="Scarica i modelli e libera RAM e VRAM">⏏ Scarica modelli</button>
     <button id="newsess" title="La chat attuale resta salvata in sessions/">🗋 Nuova sessione</button>
+    <button id="sikbtn" title="Lo swarm come nodo SIK sulla bacheca tra nodi (feed_rss_sik)">🛰 Nodo SIK</button>
     <button id="gear" title="Impostazioni e istantanee">⚙</button>
   </div>
   <span id="conn">connessione…</span>
@@ -256,6 +305,54 @@ label textarea{min-height:80px;font-size:12px}
     </div>
   </section>
 </main>
+<section id="sikpanel" aria-label="Nodo SIK">
+  <div id="sikbar">
+    <h2>🛰 Nodo SIK · <span id="siknode">local-swarm-exp-01</span></h2>
+    <span id="sikconn"><i class="sikdot"></i>…</span>
+    <span id="sikwork" class="chip" style="display:none"></span>
+    <span class="sp"></span>
+    <a href="https://github.com/rigeneproject/feed_rss_sik" target="_blank" rel="noopener" style="color:var(--accent);font-size:12.5px;text-decoration:none">bacheca feed_rss_sik ↗</a>
+    <button id="sikclose">Chiudi ✕</button>
+  </div>
+  <div id="sikgrid">
+    <div>
+      <div class="sikh">Interruttori</div>
+      <button class="siksw" id="sikon"><i></i><span><b>Nodo SIK</b><small>Connessione alla bacheca: lettura del feed ogni 4 minuti, ricezione delle note e scrittura tramite il publisher.</small></span></button>
+      <button class="siksw" id="sikauto"><i></i><span><b>Proposte autonome</b><small>Lo swarm scrive e pubblica da solo spunti migliorativi, con impostazione scientifica e richiesta di corroborazione agli altri nodi.</small></span></button>
+      <div class="sikh">Connessione</div>
+      <div class="sikkv" id="sikkv"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="small" id="sikread">Leggi il feed adesso</button>
+        <button class="small" id="siktry" title="Il nodo scrive una proposta fino all'ultimo controllo, senza pubblicarla">Bozza di prova</button>
+      </div>
+      <div class="sikh">Proposte autonome: limiti e modelli</div>
+      <div class="sikset">
+        <label for="sikmax">Massimo al giorno (0–6)</label><input id="sikmax" type="number" min="0" max="6">
+        <label for="sikgap">Minuti tra due tentativi</label><input id="sikgap" type="number" min="30" max="1440">
+        <label for="sikmp" class="w">Modello che propone</label><select id="sikmp" class="w"></select>
+        <label for="sikmr" class="w">Modello che rivede</label><select id="sikmr" class="w"></select>
+      </div>
+      <div class="sikh">Lascia un'idea al nodo</div>
+      <textarea id="sikidea" placeholder="Un'idea in ambito SIK o bacheca: il nodo la usa come spunto della prossima proposta."></textarea>
+      <button class="small" id="sikideasend" style="margin-top:6px">Lascia l'idea</button>
+      <div id="sikideas" style="margin-top:8px"></div>
+    </div>
+    <div>
+      <div id="siktabs">
+        <button data-s="ric" class="on">Ricevute dal feed<span class="n" id="sikn-ric"></span></button>
+        <button data-s="inv">Inviate dal nodo<span class="n" id="sikn-inv"></span></button>
+        <button data-s="ten">Tentativi di proposta<span class="n" id="sikn-ten"></span></button>
+        <button data-s="att">Attività</button>
+      </div>
+      <div id="siklist"></div>
+    </div>
+    <div>
+      <div id="sikchathead"><b>Chat</b><select id="sikmodel" title="Modello locale di Ollama"></select></div>
+      <div id="sikmsgs"></div>
+      <div id="sikcomp"><textarea id="sikin" placeholder="Chiedi al modello che cosa ha fatto il nodo, o fagli proporre un'idea allo swarm…"></textarea><button class="primary" id="siksend">Invia</button></div>
+    </div>
+  </div>
+</section>
 <aside id="drawer">
   <div class="ctrl" style="justify-content:space-between"><b>Impostazioni</b><button id="dclose" class="small">Chiudi ✕</button></div>
   <h2>Istantanee del workspace</h2>
@@ -1021,6 +1118,113 @@ $('#dclose').onclick = ()=>$('#drawer').classList.remove('on');
 $('#save').onclick = saveSettings;
 pane(GROUP); setChannel(GROUP); renderArea(); renderFeed();
 connect();
+
+/* ---- sezione Nodo SIK ---- */
+let sik = null, sikTab = 'ric', sikBusy = false, sikModels = [];
+const NOTE_URL = id => `https://github.com/rigeneproject/feed_rss_sik/blob/main/notes/${encodeURIComponent(id)}.json`;
+async function sikPost(path, body){
+  const r = await fetch('/sik/'+path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body||{})});
+  return r.json();
+}
+function sikAgo(s){ if(s==null) return 'mai'; if(s<90) return s+' s fa'; if(s<5400) return Math.round(s/60)+' min fa'; return Math.round(s/3600)+' h fa'; }
+function sikOpt(sel, value, auto){
+  const cur = sel.value, opts = [`<option value="">${esc(auto)}</option>`].concat(sikModels.map(m=>`<option>${esc(m)}</option>`)).join('');
+  if(sel.dataset.o !== opts){ sel.innerHTML = opts; sel.dataset.o = opts; }
+  if(document.activeElement !== sel) sel.value = sikModels.includes(value) ? value : '';
+  else sel.value = cur;
+}
+function sikRender(){
+  const b = $('#sikbtn');
+  if(!sik || !sik.configurato){ b.style.display = sik ? 'none' : ''; return; }
+  const c = sik.connessione, cls = !sik.attivo ? '' : c==='collegato' ? 'ok' : c==='in ritardo' || c==='mai letto' ? 'warn' : 'err';
+  b.className = !sik.attivo ? '' : cls==='ok' ? 'on' : cls;
+  b.textContent = '🛰 Nodo SIK · ' + (sik.attivo ? (sik.proposte_autonome ? 'attivo, propone' : 'attivo, legge') : 'spento');
+  if(!$('#sikpanel').classList.contains('on')) return;
+  $('#siknode').textContent = sik.nodo;
+  $('#sikconn').innerHTML = `<i class="sikdot ${cls}"></i>${esc(c)}`;
+  const w = $('#sikwork'); w.style.display = sik.lavoro.in_corso ? '' : 'none'; w.textContent = 'al lavoro: ' + sik.lavoro.in_corso;
+  $('#sikon').classList.toggle('on', sik.attivo); $('#sikon').setAttribute('aria-pressed', sik.attivo);
+  $('#sikauto').classList.toggle('on', sik.proposte_autonome); $('#sikauto').setAttribute('aria-pressed', sik.proposte_autonome);
+  $('#sikauto').disabled = !sik.attivo;
+  const im = sik.impostazioni, ult = sik.lavoro.ultimo;
+  $('#sikkv').innerHTML = [
+    ['Feed', sik.attivo ? `polling ogni ${Math.round(im.intervallo_s/60)} min` : 'non letto'],
+    ['Ultima lettura', sikAgo(sik.secondi_dall_ultima_lettura) + (sik.esito_lettura && sik.esito_lettura!=='ok' ? ' · errore' : '')],
+    ['Note nel feed', sik.note_nel_feed || '–'],
+    ['Chiave del nodo', sik.chiave ? 'presente' : 'ASSENTE'],
+    ['Note inviate', sik.inviate.length],
+    ['Proposte autonome oggi', `${sik.proposte_oggi} di ${im.max_proposte_giorno}`],
+    ['Prossima proposta', sik.prossima_proposta],
+    ['Swarm', sik.swarm==='idle' ? 'fermo' : 'al lavoro'],
+    ...(ult ? [['Ultimo lavoro', `${ult.nome}: ${ult.esito||''} ${ult.motivo||''}`]] : []),
+  ].map(([k,v])=>`<span>${esc(k)}</span><span>${esc(v)}</span>`).join('');
+  for(const [id,k] of [['#sikmax','max_proposte_giorno'],['#sikgap','minuti_tra_proposte']]){ const e=$(id); if(document.activeElement!==e) e.value = im[k]; }
+  sikOpt($('#sikmp'), im.modello_proposte, 'automatico: '+sik.modelli_in_uso.proposte);
+  sikOpt($('#sikmr'), im.modello_revisore, 'automatico: '+sik.modelli_in_uso.revisore);
+  sikOpt($('#sikmodel'), im.modello_chat, 'automatico: '+sik.modelli_in_uso.chat);
+  $('#sikread').disabled = !sik.attivo; $('#siktry').disabled = !!sik.lavoro.in_corso;
+  $('#sikideas').innerHTML = sik.idee.slice(0,4).map(i=>`<div class="sikitem"><div class="m"><span>${esc(i.quando)}</span><span>da ${esc(i.da)}</span><span class="siktag ${i.stato==='usata'?'ok':'warn'}">${esc(i.stato.replace('_',' '))}</span></div><p>${esc(i.testo)}</p></div>`).join('');
+  $('#sikn-ric').textContent = sik.ricevute.length; $('#sikn-inv').textContent = sik.inviate.length; $('#sikn-ten').textContent = sik.tentativi.length;
+  document.querySelectorAll('#siktabs button').forEach(x=>x.classList.toggle('on', x.dataset.s===sikTab));
+  const L = $('#siklist'), keep = L.scrollTop; let h = '';
+  if(sikTab==='ric') h = sik.ricevute.map(n=>`<div class="sikitem"><div class="m"><a href="${NOTE_URL(n.id)}" target="_blank" rel="noopener"><code>${esc(n.id)}</code></a><span>${esc(n.autore)}</span><span>${esc((n.data_utc||'').replace('T',' ').replace('Z',' UTC'))}</span><span class="siktag">${esc(n.tipo)}</span>${n.risponde_a?`<span>risponde a <code>${esc(n.risponde_a)}</code></span>`:''}</div><p>${esc(n.inizio)}…</p></div>`).join('') || '<div class="sikempty">Nessuna nota ricevuta.</div>';
+  else if(sikTab==='inv') h = sik.inviate.map(n=>`<div class="sikitem"><div class="m"><a href="${NOTE_URL(n.id)}" target="_blank" rel="noopener"><code>${esc(n.id)}</code></a><span>${esc((n.inviata_utc||'').replace('T',' ').replace('Z',' UTC'))}</span><span class="siktag">${esc(n.tipo)}</span><span class="siktag ${n.verificata?'ok':'warn'}">${n.verificata?'verificata nel feed':'in attesa di verifica'}</span><span class="siktag">${n.autonoma?'autonoma':'con nulla osta'}</span>${n.risponde_a?`<span>risponde a <code>${esc(n.risponde_a)}</code></span>`:''}</div><p>${esc(n.titolo||'')}</p></div>`).join('') || '<div class="sikempty">Il nodo non ha ancora pubblicato note.</div>';
+  else if(sikTab==='ten') h = sik.tentativi.map(p=>{ const ok = p.esito==='pubblicata', prova = p.esito==='bozza_di_prova';
+      return `<div class="sikitem"><div class="m"><span>${esc(p.quando)}</span><span class="siktag ${ok?'ok':prova?'warn':'err'}">${esc((p.esito||'').replaceAll('_',' '))}</span>${p.id?`<code>${esc(p.id)}</code>`:''}${p.genitore?`<span>risponde a <code>${esc(p.genitore)}</code></span>`:''}${p.file?`<span>file ${esc(p.file)}</span>`:''}</div><p>${esc(p.titolo || p.motivo || '')}</p>${p.titolo && p.motivo ? `<p style="color:var(--dim);font-size:12.5px">${esc(p.motivo)}</p>`:''}${p.parere_revisore && p.parere_revisore.motivo ? `<p style="color:var(--dim);font-size:12.5px">Revisore: ${esc(p.parere_revisore.motivo)}</p>`:''}${p.testo?`<details><summary>Testo della nota</summary><p>${esc(p.testo)}</p></details>`:''}</div>`; }).join('') || '<div class="sikempty">Nessun tentativo di proposta. Con «Bozza di prova» il nodo ne scrive una senza pubblicarla.</div>';
+  else h = `<div class="sikh">Ultime letture del feed (polling)</div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">${(sik.letture||[]).slice(0,30).map(l=>`<span class="siktag ${!l.ok?'err':l.nuove?'ok':''}" title="${esc(l.quando)} · ${l.note_nel_feed} note nel feed">${esc(l.quando.slice(11,16))}${l.ok?(l.nuove?` · +${l.nuove}`:''):' · errore'}</span>`).join('') || '<span class="sikempty">nessuna lettura registrata</span>'}</div><div class="sikh">Eventi</div>` + sik.attivita.map(a=>`<div class="sikev"><span>${esc(a.quando)}</span><span>${esc(a.tipo.replace('_',' '))}</span><span>${a.id?`<code>${esc(a.id)}</code> `:''}${esc(a.testo)}</span></div>`).join('') || '<div class="sikempty">Nessuna attività registrata.</div>';
+  const open = [...L.querySelectorAll('details[open]')].map(d=>d.parentElement.querySelector('.m span')?.textContent);
+  L.innerHTML = h; L.scrollTop = keep;
+  L.querySelectorAll('details').forEach(d=>{ if(open.includes(d.parentElement.querySelector('.m span')?.textContent)) d.open = true; });
+}
+async function sikLoad(){
+  try{ const r = await fetch('/sik/stato'); sik = await r.json(); }catch(e){ return; }
+  sikRender();
+}
+async function sikSet(body){ try{ sik = await sikPost('imposta', body); sikRender(); }catch(e){ toast('Nodo SIK: impostazione non salvata.'); } }
+function sikMsg(role, text, meta){ const d=document.createElement('div'); d.className='sikmsg '+(role==='user'?'u':'a'); d.textContent=text; if(meta){ const s=document.createElement('small'); s.textContent=meta; d.appendChild(s);} $('#sikmsgs').appendChild(d); $('#sikmsgs').scrollTop = 1e9; return d; }
+async function sikOpen(){
+  $('#sikpanel').classList.add('on');
+  try{ sikModels = (await (await fetch('/sik/modelli')).json()).modelli || []; }catch(e){}
+  await sikLoad();
+  if(!$('#sikmsgs').dataset.loaded){
+    $('#sikmsgs').dataset.loaded = '1';
+    try{ const m = (await (await fetch('/sik/chat')).json()).messaggi || [];
+      m.forEach(x=>sikMsg(x.role, x.content, x.role==='assistant' ? [x.modello, (x.strumenti||[]).length ? 'strumenti: '+x.strumenti.join(', ') : ''].filter(Boolean).join(' · ') : ''));
+      if(!m.length) sikMsg('assistant', 'Posso dirti che cosa ha letto e pubblicato il nodo, e lasciare allo swarm un\'idea su cui lavorare. Scegli il modello qui sopra.');
+    }catch(e){}
+  }
+}
+async function sikSend(){
+  const i = $('#sikin'), text = i.value.trim(); if(!text || sikBusy) return;
+  sikBusy = true; $('#siksend').disabled = true; i.value = ''; sikMsg('user', text);
+  const wait = sikMsg('assistant', 'sto pensando…');
+  try{
+    const r = await sikPost('chat', {messaggio: text, modello: $('#sikmodel').value});
+    wait.remove();
+    if(r.errore && !r.risposta) sikMsg('assistant', 'Non sono riuscito a rispondere: ' + r.errore);
+    else sikMsg('assistant', r.risposta, [r.modello, (r.strumenti||[]).length ? 'strumenti: '+r.strumenti.map(s=>s.nome).join(', ') : '', r.con_strumenti===false ? 'questo modello non usa strumenti' : ''].filter(Boolean).join(' · '));
+  }catch(e){ wait.remove(); sikMsg('assistant', 'Non sono riuscito a rispondere: il server non ha risposto.'); }
+  sikBusy = false; $('#siksend').disabled = false; sikLoad();
+}
+$('#sikbtn').onclick = sikOpen;
+$('#sikclose').onclick = ()=>$('#sikpanel').classList.remove('on');
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('#sikpanel').classList.remove('on'); });
+$('#sikon').onclick = ()=>{ if(sik) sikSet({attivo: !sik.attivo}); };
+$('#sikauto').onclick = ()=>{ if(!sik) return;
+  if(!sik.proposte_autonome && !confirm('Accendere le proposte autonome? Lo swarm pubblicherà da solo note sulla bacheca pubblica feed_rss_sik, entro i limiti impostati, senza chiederti conferma per ogni nota.')) return;
+  sikSet({proposte_autonome: !sik.proposte_autonome}); };
+$('#sikmax').onchange = e=>sikSet({max_proposte_giorno: Number(e.target.value)});
+$('#sikgap').onchange = e=>sikSet({minuti_tra_proposte: Number(e.target.value)});
+$('#sikmp').onchange = e=>sikSet({modello_proposte: e.target.value});
+$('#sikmr').onchange = e=>sikSet({modello_revisore: e.target.value});
+$('#sikmodel').onchange = e=>sikSet({modello_chat: e.target.value});
+$('#sikread').onclick = async ()=>{ $('#sikread').disabled = true; try{ const r = await sikPost('leggi'); toast(r.ok ? `Feed letto: ${r.note_nel_feed} note, ${r.nuove.length} nuove.` : 'Lettura del feed non riuscita.'); }catch(e){} sikLoad(); };
+$('#siktry').onclick = async ()=>{ try{ const r = await sikPost('prova'); toast(r.esito==='avviata' ? 'Bozza di prova avviata: comparirà tra i tentativi di proposta. Non viene pubblicata.' : 'Bozza di prova non avviata: ' + (r.motivo||'')); sikTab='ten'; }catch(e){} sikLoad(); };
+$('#sikideasend').onclick = async ()=>{ const a=$('#sikidea'); try{ const r = await sikPost('idea', {testo: a.value}); if(r.ok){ a.value=''; toast('Idea lasciata al nodo.'); } else toast(r.motivo || 'Idea non accettata.'); }catch(e){} sikLoad(); };
+document.querySelectorAll('#siktabs button').forEach(x=>x.onclick=()=>{ sikTab = x.dataset.s; sikRender(); });
+$('#siksend').onclick = sikSend;
+$('#sikin').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sikSend(); } });
+sikLoad(); setInterval(()=>{ if(!document.hidden) sikLoad(); }, 5000);
 </script>
 </body>
 </html>
