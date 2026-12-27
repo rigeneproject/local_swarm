@@ -25,7 +25,7 @@ import re
 from pathlib import Path
 from typing import Awaitable, Callable
 
-from . import contract, envelope, homeostasis
+from . import contract, envelope, homeostasis, providers
 from .areas import HANDLERS
 from .bus import Bus
 from .connectome import MODERATORE, Connectome
@@ -167,6 +167,7 @@ class Brain:
         check_config(cfg, profiles)
         self.cfg = cfg
         self.profiles = {p["name"]: p for p in profiles}
+        self.area_models: dict[str, str] = {}   # I-66: modello scelto dal Moderatore per un'area (config area_models)
         self.log = log
         self.run_agent = run_agent
         self.notify = notify
@@ -208,9 +209,11 @@ class Brain:
         if not a:
             return None
         if a["kind"] == "llm":
-            return self.agent_for(a)["model"]
-        prof = (a.get("params") or {}).get("profile")
-        return self.profiles[prof]["model"] if prof else None
+            m = self.agent_for(a)["model"]
+        else:
+            prof = (a.get("params") or {}).get("profile")
+            m = self.area_profile(a["name"], prof)["model"] if prof else None
+        return None if providers.is_cloud(m) else m      # un modello in cloud non si carica: costa zero scambi
 
     def _pick(self, queue: list[dict]) -> int:
         loaded = self.services["loaded_model"]() if "loaded_model" in self.services else None
@@ -308,10 +311,20 @@ class Brain:
         g = area["swarms"][0]["agents"][0]
         merged = dict(self.profiles[g["profile"]])
         merged.update({k: v for k, v in g.items() if k != "profile"})
+        if self.area_models.get(area["name"]):
+            merged["model"] = self.area_models[area["name"]]
         merged["tools"] = self.contracts.operations(area["name"])   # FH-01: gli strumenti sono quelli del contratto
         merged["area"] = area["name"]
         merged["address"] = f"{area['name']}/{area['swarms'][0]['name']}/{g['name']}"
         return merged
+
+    def area_profile(self, area: str, profile: str) -> dict:
+        """Copia del profilo usato da un'area senza agenti (Talamo, Rete di default, Intermediario), con il modello
+        scelto dal Moderatore per quell'area se c'e'."""
+        p = dict(self.profiles[profile])
+        if self.area_models.get(area):
+            p["model"] = self.area_models[area]
+        return p
 
     def agents(self) -> list[dict]:
         return [self.agent_for(a) for a in self.areas.values() if a["kind"] == "llm"]

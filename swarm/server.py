@@ -28,8 +28,8 @@ from urllib.parse import urlsplit
 
 import httpx
 import uvicorn
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse
 
 import monitor
 from core import amigdala, homeostasis
@@ -48,6 +48,7 @@ import sik_api
 from core import persist, proactive, stages
 from core import intermediary
 from core import approval
+from core import providers
 from core import shell
 from core import genome
 from core import events as eventlog
@@ -117,9 +118,16 @@ def genome_store() -> Path:
     return STATE_PATH.parent / "genoma"
 
 
-def apply_settings(cfg: dict, new) -> None:
-    """Applica a cfg le sole chiavi che il Moderatore puo' cambiare da "Impostazioni"."""
+def apply_settings(cfg: dict, new, areas: tuple = ()) -> None:
+    """Applica a cfg le sole chiavi che il Moderatore puo' cambiare da "Impostazioni". areas = le aree che usano
+    un modello: solo per quelle vale area_models (I-66); un valore vuoto riporta l'area al modello predefinito."""
     new = new if isinstance(new, dict) else {}
+    if isinstance(new.get("area_models"), dict):
+        am = {k: v.strip() for k, v in new["area_models"].items() if k in areas and isinstance(v, str) and v.strip()}
+        if am:
+            cfg["area_models"] = am
+        else:
+            cfg.pop("area_models", None)
     for k in EDITABLE & new.keys():
         cfg[k] = new[k]
     cfg["auto_approve_commands"] = cfg.get("auto_approve_commands") is True
@@ -371,7 +379,7 @@ class Swarm:
         return proactive.settings(((self.pro_area() or {}).get("params")))
 
     def pro_profile(self, ps: dict) -> dict:
-        return dict(self.brain.profiles[ps["profile"]])
+        return self.brain.area_profile(self.pro_area()["name"], ps["profile"])
 
     def cycle_digest(self, ps: dict) -> tuple[str, dict]:
         ws = Path(self.cfg["workspace"])
@@ -382,6 +390,10 @@ class Swarm:
 
     async def cycle_call(self, prof: dict, messages: list[dict], ps: dict) -> tuple[str, dict]:
         """La sola chiamata al modello del ciclo: senza strumenti, risposta in JSON."""
+        if providers.is_cloud(prof["model"]):
+            r = await self.cloud_call(prof["model"], messages, None, ps["num_predict"], ps["temperature"], True)
+            return r["content"], {"tokens": r["stats"]["gen_tokens"], "prompt_tokens": r["stats"]["prompt_tokens"],
+                                  "load_s": 0}
         await self.ensure_model(prof["model"])
         body = {"model": prof["model"], "messages": messages, "stream": False, "keep_alive": "15m", "format": "json",
                 "options": {"num_ctx": prof["num_ctx"], "num_predict": ps["num_predict"],
@@ -486,7 +498,7 @@ class Swarm:
         return {"type": "proposals", "items": list(reversed(self.proposals.items()[-80:])),
                 "stats": self.proposals.stats(), "cycles": list(reversed(self.proposals.data["cycles"][-5:])),
                 "busy": self.run_kind == "ciclo", "available": area is not None and self.bus_engine,
-                "model": self.brain.profiles[ps["profile"]]["model"] if area else None,
+                "model": self.brain.area_profile(area["name"], ps["profile"])["model"] if area else None,
                 "settings": {k: ps[k] for k in ("max_proposte", "budget_s", "budget_j", "intervallo_h", "max_in_attesa")}}
 
     async def broadcast_proposals(self):
@@ -550,6 +562,7 @@ class Swarm:
         else:
             self.genome_text = brain_text
         self.brain = Brain(brain_cfg, self.cfg["agents"], self.events, self.run_agent_bus, self.notice, services)
+        self.brain.area_models = dict(self.cfg.get("area_models") or {})    # I-66: scelte del Moderatore per area
         self.view = brainview.BrainView(list(self.brain.areas))
         if errs:
             self.events.emit("genome", None, valido=False, errore=self.genome_error[:400],
@@ -589,7 +602,43 @@ class Swarm:
                 pass
 
     def brain_structure(self) -> dict:
-        return brainview.structure(self.brain.cfg, self.brain.agents(), self.brain.profiles)
+        return brainview.structure(self.brain.cfg, self.brain.agents(), self.brain.profiles, self.brain.area_models)
+
+    # ------------------------------------------------- I-66: modello per area e modelli in cloud
+    def model_areas(self) -> list[dict]:
+        """Le aree che usano un modello, con quello in vigore e quello predefinito (brain.json e profili)."""
+        out = []
+        for a in self.brain.areas.values():
+            prof = (a.get("params") or {}).get("profile")
+            if a["kind"] == "llm":
+                g = a["swarms"][0]["agents"][0]
+                out.append({"area": a["name"], "agente": g["name"],
+                            "predefinito": g.get("model") or self.brain.profiles[g["profile"]]["model"]})
+            elif prof in self.brain.profiles:
+                out.append({"area": a["name"], "agente": a["name"], "predefinito": self.brain.profiles[prof]["model"]})
+        for o in out:
+            o["scelto"] = self.brain.area_models.get(o["area"], "")
+            o["modello"] = o["scelto"] or o["predefinito"]
+        return out
+
+    async def models_payload(self) -> dict:
+        try:
+            tags = (await self.http.get(self.cfg["ollama_host"] + "/api/tags", timeout=8)).json()["models"]
+            local = sorted(m["name"] for m in tags)
+        except Exception:  # noqa: BLE001
+            local = []
+        cloud = await asyncio.to_thread(providers.all_models)
+        return {"type": "models", "models": local + cloud, "providers": providers.status(),
+                "areas": self.model_areas()}
+
+    async def cloud_call(self, model: str, messages: list[dict], tools: list[dict] | None, num_predict: int,
+                         temperature: float | None, json_mode: bool = False) -> dict:
+        """Una chiamata a un modello in cloud, in un thread. Gli errori del provider diventano RuntimeError, come
+        quelli di Ollama: chi chiama li tratta allo stesso modo."""
+        try:
+            return await asyncio.to_thread(providers.chat, model, messages, tools, num_predict, temperature, json_mode)
+        except providers.ProviderError as e:
+            raise RuntimeError(str(e)) from None
 
     @property
     def bus_engine(self) -> bool:
@@ -725,7 +774,8 @@ class Swarm:
         """Impostazioni salvate dal Moderatore (tasto ⚙). F2-13: le modifiche si provano su una copia; se il genoma
         non resta valido non si salva niente e il modulo torna ai valori veri. True se sono state salvate."""
         cand = json.loads(json.dumps(public_cfg(self.cfg)))
-        apply_settings(cand, new)
+        areas = tuple(o["area"] for o in self.model_areas())
+        apply_settings(cand, new, areas)
         errs = genome.validate(cand, self.brain.cfg)
         if errs:
             self.events.emit("genome", None, valido=False, respinta="Impostazioni", errore="; ".join(errs)[:400])
@@ -733,16 +783,45 @@ class Swarm:
             await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg)})
             return False
         auto_before = bool(self.cfg.get("auto_approve_commands"))
-        apply_settings(self.cfg, new)
+        models_before = dict(self.brain.area_models)
+        apply_settings(self.cfg, new, areas)
+        self.brain.area_models = dict(self.cfg.get("area_models") or {})
         CFG_PATH.write_text(json.dumps(public_cfg(self.cfg), indent=2, ensure_ascii=False), encoding="utf-8")
         self.genome_sync("moderatore", "Impostazioni")
         await self.broadcast({"type": "config", "cfg": public_cfg(self.cfg), "brain": self.brain_structure(),
                               "genome": self.genome_rec})
         await self.notice("Impostazioni salvate.", "ok")
+        if self.brain.area_models != models_before:
+            await self.models_changed(models_before)
         if self.cfg["auto_approve_commands"] != auto_before:
             await self.auto_approve_changed("Impostazioni")
         await self.broadcast_projects()   # il workspace (cartella condivisa) puo' essere cambiato
         return True
+
+    async def models_changed(self, before: dict):
+        """I-66: dopo un cambio di modello per area. Lo registra, avvisa di cio' che esce dal PC e delle coppie che
+        il Moderatore aveva escluso, e aggiorna i menu della pagina."""
+        now = self.brain.area_models
+        excluded = {(e.get("area"), e.get("model")): e.get("reason") or "" for e in
+                    (self.cfg.get("explore") or {}).get("exclude") or []}
+        for area in sorted(set(before) | set(now)):
+            if before.get(area) == now.get(area):
+                continue
+            m = now.get(area)
+            self.events.emit("area_model", None, area=area, before=before.get(area), after=m)
+            sp = providers.split(m)
+            if sp:
+                await self.notice(f"{area} usa ora un modello in cloud ({m}): i messaggi dell'area e i file che "
+                                  f"legge vengono inviati a {providers.PROVIDERS[sp[0]]['nome']}, a pagamento secondo "
+                                  "il tuo contratto con il provider.", "warn")
+            if m and (area, m) in excluded:
+                await self.notice(f"{area}: {m} era tra le coppie escluse ({excluded[(area, m)]}). Vale la tua "
+                                  "scelta di adesso; l'esclusione continua a valere per le promozioni automatiche.",
+                                  "warn")
+        self.advisor = None                 # CPM01 si ricrea al prossimo compito con i modelli di adesso
+        await self.broadcast(await self.models_payload())
+        await self.broadcast_inter()
+        await self.broadcast_proposals()
 
     async def request_approval(self, agent: str, command: str, cwd: str):
         t0 = time.time()
@@ -835,6 +914,7 @@ class Swarm:
         try:
             tags = (await self.http.get(self.cfg["ollama_host"] + "/api/tags")).json().get("models", [])
             sizes = {m["name"]: m["size"] / 2**20 for m in tags}
+            sizes.update({m: 0 for m in cands if providers.is_cloud(m)})    # in cloud: non occupa memoria qui
             self.advisor = Advisor(CPM_PATH, cands, sizes, swap_s=c.get("swap_s", 20), prior=c.get("prior"),
                                    scale=c.get("scale", "area"))
         except (AdvisorError, OSError, httpx.HTTPError, ValueError) as e:
@@ -863,6 +943,8 @@ class Swarm:
 
     async def ensure_model(self, model: str):
         """Un solo modello alla volta: ~20 GB + ~26 GB non stanno in 32 GB RAM + 12 GB VRAM."""
+        if providers.is_cloud(model):       # I-66: niente da caricare; il modello locale in memoria resta dov'e'
+            return
         loaded = [m["name"] for m in await self.ollama_ps()]
         if loaded == [model]:
             self.loaded_model = model
@@ -888,6 +970,9 @@ class Swarm:
     async def llm_call(self, prof: dict, messages: list[dict], opts: dict | None = None) -> str:
         """Chiamata breve senza streaming (Talamo, Amigdala) con lo stesso modello e contesto di un profilo."""
         opts = opts or {}
+        if providers.is_cloud(prof["model"]):
+            return (await self.cloud_call(prof["model"], messages, None, opts.get("num_predict", 256),
+                                          opts.get("temperature", 0)))["content"]
         await self.ensure_model(prof["model"])
         body = {"model": prof["model"], "messages": messages, "stream": False, "keep_alive": "15m",
                 "options": {"num_ctx": prof["num_ctx"], "num_predict": opts.get("num_predict", 256),
@@ -1081,7 +1166,7 @@ File nel workspace (indice della Memoria):
         if area is None:
             return None
         ps = self.inter_settings()
-        a = dict(self.brain.profiles[ps["profile"]])
+        a = self.brain.area_profile(area["name"], ps["profile"])
         ops = self.brain.contracts.operations(area["name"])      # FH-01: solo le operazioni del suo contratto
         tools = [t for t in list(READ_TOOLS) + [intermediary.TOOL] if t in ops]
         a.update(name=area["name"], area=area["name"], color=ps["color"], num_predict=ps["num_predict"],
@@ -1099,7 +1184,7 @@ File nel workspace (indice della Memoria):
         if not self.inter_todo or self.inter_busy:
             return ""
         a = self.inter_agent()
-        if self.run_task and a and self.loaded_model not in (None, a["model"]):
+        if self.run_task and a and self.loaded_model not in (None, a["model"]) and not providers.is_cloud(a["model"]):
             return (f"risponde appena torna in memoria {a['model']}: ora lavora {self.current_agent or 'un altro agente'} "
                     f"con {self.loaded_model}, e cambiare modello adesso costerebbe due caricamenti")
         if self.run_task:
@@ -1249,7 +1334,7 @@ File nel workspace (indice della Memoria):
         if not self.inter_todo:
             return
         a = self.inter_agent()
-        if a is None or self.loaded_model not in (None, a["model"]):
+        if a is None or (self.loaded_model not in (None, a["model"]) and not providers.is_cloud(a["model"])):
             return
         if self.inter_task is not None and not self.inter_task.done():
             return
@@ -2097,6 +2182,19 @@ File nel workspace (indice della Memoria):
             body["think"] = think
         content, thinking, calls = [], [], []
         t0 = time.time()
+        if providers.is_cloud(a["model"]):      # I-66: risposta intera, non a pezzi
+            r = await self.cloud_call(a["model"], msgs, body.get("tools"), a["num_predict"], a["temperature"])
+            if r["content"]:
+                await self.broadcast({"type": "delta", "id": eid, "field": "content", "text": r["content"]})
+            st, wall = r["stats"], max(time.time() - t0, 1e-9)
+            self.turn_tokens = getattr(self, "turn_tokens", 0) + st["gen_tokens"]
+            self.last_stats = {"model": a["model"], "load_s": 0, "prompt_tokens": st["prompt_tokens"],
+                               "gen_tokens": st["gen_tokens"], "gen_tps": round(st["gen_tokens"] / wall, 1),
+                               "wall_s": round(wall, 1),
+                               "ctx_pct": round(100 * (st["prompt_tokens"] + st["gen_tokens"]) / a["num_ctx"]),
+                               "done_reason": st["done_reason"]}
+            await self.broadcast({"type": "llm_stats", "stats": self.last_stats})
+            return r["content"], "", r["calls"]
         async with self.http.stream("POST", self.cfg["ollama_host"] + "/api/chat", json=body) as r:
             if r.status_code != 200:
                 raise RuntimeError(f"Ollama {r.status_code}: {(await r.aread()).decode()[:300]}")
@@ -2296,6 +2394,32 @@ async def index():
     return FileResponse(BASE / "static" / "index.html")
 
 
+@app.get("/provider/stato")
+async def provider_stato(req: Request):
+    """I-66: provider in cloud e modelli disponibili. Dice se una chiave c'e', mai quale."""
+    if not local_origin(req.headers.get("origin"), req.headers.get("host")):
+        return JSONResponse({"errore": "origine non ammessa"}, status_code=403)
+    return await swarm.models_payload()
+
+
+@app.post("/provider/chiave")
+async def provider_chiave(req: Request):
+    """Salva (o toglie, con testo vuoto) la chiave API di un provider in swarm/.env. La chiave non torna indietro,
+    non va nei registri e non viene trasmessa alle altre pagine: si dice solo che c'e'."""
+    if not local_origin(req.headers.get("origin"), req.headers.get("host")):
+        return JSONResponse({"errore": "origine non ammessa"}, status_code=403)
+    try:
+        d = await req.json()
+        pid, value = str(d.get("provider", "")), d.get("chiave")
+        await asyncio.to_thread(providers.set_key, pid, value if isinstance(value, str) else None)
+    except (providers.ProviderError, ValueError, AttributeError, OSError) as e:
+        return JSONResponse({"errore": str(e)[:300]}, status_code=400)
+    swarm.events.emit("provider_key", None, provider=pid, presente=bool(providers.key(pid)[0]))
+    mp = await swarm.models_payload()
+    await swarm.broadcast(mp)
+    return mp
+
+
 EDITABLE = {"workspace", "read_roots", "write_roots", "auto_approve_commands", "max_auto_turns",
             "max_tool_steps", "command_timeout_s", "first_speaker", "engine", "amigdala_llm"}
 AGENT_EDITABLE = {"model", "num_ctx", "num_predict", "temperature", "think", "role", "can_finish"}
@@ -2332,12 +2456,10 @@ async def ws_endpoint(ws: WebSocket):
     await ws.accept()
     s = swarm
     s.clients.add(ws)
-    try:
-        models = [m["name"] for m in (await s.http.get(s.cfg["ollama_host"] + "/api/tags")).json()["models"]]
-    except Exception:  # noqa: BLE001
-        models = []
+    mp = await s.models_payload()
     await ws.send_text(json.dumps({
-        "type": "init", "cfg": public_cfg(s.cfg), "transcript": s.transcript, "models": models,
+        "type": "init", "cfg": public_cfg(s.cfg), "transcript": s.transcript, "models": mp["models"],
+        "providers": mp["providers"], "areas": mp["areas"],
         "state": s.state, "detail": s.detail, "agent": s.current_agent, "loaded_model": s.loaded_model,
         "channel": s.run_channel, "project": s.run_project,
         "bus_agents": [{"name": a["name"], "color": a.get("color"), "area": a["area"], "model": a["model"]}

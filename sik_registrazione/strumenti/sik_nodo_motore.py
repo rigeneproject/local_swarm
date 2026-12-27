@@ -34,6 +34,23 @@ from pathlib import Path
 
 import sik_feed_core as c
 
+
+def _carica_provider():
+    """I modelli in cloud dello swarm (swarm/core/providers.py): stesse chiavi e stessi nomi "@provider/modello" usati
+    dalle aree. Il modulo usa solo la libreria standard, quindi si carica dal suo file senza importare lo swarm."""
+    import importlib.util
+    f = c.RADICE / "swarm" / "core" / "providers.py"
+    try:
+        spec = importlib.util.spec_from_file_location("swarm_providers", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:  # noqa: BLE001  senza il modulo restano i soli modelli locali
+        return None
+
+
+provider = _carica_provider()
+
 NODO = c.STATO_DIR / "nodo.json"
 ATTIVITA = c.STATO_DIR / "attivita.jsonl"
 PROPOSTE = c.STATO_DIR / "proposte.jsonl"
@@ -204,6 +221,19 @@ def modelli_locali() -> list[str]:
         return []
 
 
+def in_cloud(modello: str) -> bool:
+    return provider is not None and provider.is_cloud(modello)
+
+
+def modelli_disponibili() -> list[str]:
+    """Modelli locali di Ollama piu' quelli in cloud dei provider per cui c'e' una chiave API."""
+    try:
+        cloud = provider.all_models() if provider else []
+    except Exception:  # noqa: BLE001
+        cloud = []
+    return modelli_locali() + cloud
+
+
 def modello_per(ruolo: str) -> str:
     d = leggi_nodo()
     scelto = d.get({"proposte": "modello_proposte", "revisore": "modello_revisore", "chat": "modello_chat"}[ruolo], "")
@@ -218,7 +248,21 @@ def modello_per(ruolo: str) -> str:
 
 
 def ollama_chat(modello: str, messaggi: list[dict], *, formato=None, strumenti=None, timeout: int = 300) -> dict:
-    """Una chiamata a Ollama /api/chat. Ritorna il messaggio dell'assistente (dict con content ed eventuali tool_calls)."""
+    """Una chiamata a Ollama /api/chat, o al provider se il modello e' in cloud ("@provider/modello"). Ritorna il
+    messaggio dell'assistente (dict con content ed eventuali tool_calls)."""
+    if in_cloud(modello):
+        msg = list(messaggi)
+        if isinstance(formato, dict):
+            msg.insert(1, {"role": "system", "content": "Schema JSON della risposta: " + json.dumps(formato, ensure_ascii=False)})
+        try:
+            r = provider.chat(modello, msg, strumenti, 4096, 0.2 if formato is None else 0.1, formato is not None, timeout)
+        except provider.ProviderError as e:
+            raise RuntimeError(str(e)) from None
+        testo = r["content"]
+        if formato is not None:                      # un modello in cloud puo' mettere il JSON dentro un recinto
+            m = re.search(r"(?s)\{.*\}", testo)
+            testo = m.group(0) if m else testo
+        return {"role": "assistant", "content": testo, "tool_calls": r["calls"]}
     corpo = {"model": modello, "messages": messaggi, "stream": False, "keep_alive": "3m",
              "options": {"temperature": 0.2 if formato is None else 0.1, "num_ctx": 12288}}
     if formato is not None:
@@ -357,7 +401,17 @@ def controlla_bozza(b, materiale: str, proprie: list[str]) -> list[str]:
     return err
 
 
-def componi_nota(b: dict, materiale: dict) -> dict:
+def limiti_nota(modelli=()) -> str:
+    """I limiti dichiarati nella nota. Li scrive il codice e dicono con che modelli e' stata scritta: locali, oppure
+    in cloud con i nomi (una nota scritta da un modello in cloud non deve dirsi fatta con modelli locali)."""
+    cloud = sorted({m.lstrip("@") for m in modelli if in_cloud(m)})
+    if not cloud:
+        return LIMITI_NOTA
+    return LIMITI_NOTA.replace("con modelli locali da 30B", "che per questa nota ha usato modelli in cloud ("
+                               + ", ".join(cloud)[:160] + ")")[:1000]
+
+
+def componi_nota(b: dict, materiale: dict, modelli=()) -> dict:
     v = {k: _norm(x) for k, x in b.items()}
     testo = (f"Spunto sperimentale di {c.NODE_ID} (peso epistemico basso: da corroborare in modo indipendente; stato: proposta).\n\n"
              f"Titolo: {v['titolo']}\n\n"
@@ -367,7 +421,7 @@ def componi_nota(b: dict, materiale: dict) -> dict:
              f"Criterio di verifica: {v['criterio_di_verifica']}\n\n"
              f"Da verificare: {v['da_verificare']}\n\n"
              f"Richiesta di corroborazione agli altri nodi: {v['richiesta_di_corroborazione']}")
-    return {"tipo": "idea", "testo": testo[:4000], "fonti": materiale["fonti"][:20], "limiti": LIMITI_NOTA,
+    return {"tipo": "idea", "testo": testo[:4000], "fonti": materiale["fonti"][:20], "limiti": limiti_nota(modelli),
             "risponde_a": materiale["genitore"]}
 
 
@@ -451,7 +505,7 @@ def ciclo_proposta(prova: bool = False) -> dict:
     reg["parere_revisore"] = parere
     if bozza is None:
         return chiudi("scartata_dai_controlli", "; ".join(errori))
-    nota = componi_nota(bozza, mat)
+    nota = componi_nota(bozza, mat, (prop, rev))
     reg.update(titolo=_norm(bozza["titolo"]), nota=nota)
     err = c.controlla_nota(nota, None)
     if err:

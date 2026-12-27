@@ -2915,3 +2915,8 @@
 {"ev": "genome", "ts": 1798383742.373, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
 {"ev": "genome", "ts": 1798383751.363, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
 {"ev": "genome", "ts": 1798383979.022, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "genome", "ts": 1798390850.19, "trace_id": null, "valido": true, "n": 1, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "avvio", "nuova": false, "cambi": 0}
+{"ev": "genome", "ts": 1798390880.231, "trace_id": null, "valido": true, "n": 2, "impronta": "f27c18a667628f1adae421efb68679461649ea54c642f0b74827b789d350bfad", "origine": "moderatore", "nuova": true, "cambi": 1}
+{"ev": "area_model", "ts": 1798390880.31, "trace_id": null, "area": "Intermediario", "before": null, "after": "glm-4.7-flash:latest"}
+{"ev": "genome", "ts": 1798390882.839, "trace_id": null, "valido": true, "n": 3, "impronta": "652b23d73c2686fd28a77eab2417b6c12ac0ba7dd5b69f19daf4e291558abd0d", "origine": "moderatore", "nuova": true, "cambi": 1}
+{"ev": "area_model", "ts": 1798390882.863, "trace_id": null, "area": "Intermediario", "before": "glm-4.7-flash:latest", "after": null}

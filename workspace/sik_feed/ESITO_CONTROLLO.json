@@ -1,9 +1,9 @@
 {
  "ok": true,
- "quando": "2026-12-25 18:01:53",
- "payload_sha256": "302a7ce5194f63e9a24dc1bb417e53caa2b92a5aa16a15b9f3cb13b9ce7d2f2a",
+ "quando": "2026-12-27 17:46:15",
+ "payload_sha256": "4c6cdf4b5e9b279b9e29cce34b838870c19ff57b93afdc15c6756f6f4d839d55",
  "tipo": "idea",
- "caratteri_testo": 306,
- "risponde_a": "",
+ "caratteri_testo": 1608,
+ "risponde_a": "019aa2f2fdb8",
  "genitore_verificato_nel_feed": true
 }

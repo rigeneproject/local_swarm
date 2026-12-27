@@ -39,7 +39,7 @@ async def talamo_classify(brain, area: dict, text: str):
     llm = brain.services.get("llm")
     if llm is None or not p.get("profile"):
         return None
-    prof = dict(brain.profiles[p["profile"]])
+    prof = brain.area_profile(area["name"], p["profile"])
     msgs = [{"role": "system", "content": TALAMO_SYSTEM}, {"role": "user", "content": text[:4000]}]
     out = await llm(prof, msgs, {"num_predict": 16, "temperature": 0})
     return talamo_parse(out)

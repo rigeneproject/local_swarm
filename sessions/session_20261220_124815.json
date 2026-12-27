@@ -12587,5 +12587,19 @@
   "level": "warn",
   "id": "96029cbe0d",
   "ts": 1798311713.4211063
+ },
+ {
+  "kind": "system",
+  "text": "Impostazioni salvate.",
+  "level": "ok",
+  "id": "4ed4f4b3d3",
+  "ts": 1798390880.2354622
+ },
+ {
+  "kind": "system",
+  "text": "Impostazioni salvate.",
+  "level": "ok",
+  "id": "fca4267976",
+  "ts": 1798390882.8406048
  }
 ]

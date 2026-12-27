@@ -26,7 +26,7 @@ def _expand(side, areas: list[str]) -> list[str]:
     return out
 
 
-def structure(cfg: dict, agents: list[dict], profiles: dict | None = None) -> dict:
+def structure(cfg: dict, agents: list[dict], profiles: dict | None = None, area_models: dict | None = None) -> dict:
     """Nodi (Moderatore + aree) e connessioni. Una connessione nata solo da "*" e' marcata wild: l'interfaccia
     la disegna solo quando serve, altrimenti il grafo diventa illeggibile."""
     by_area = {a["area"]: a for a in agents}
@@ -45,7 +45,8 @@ def structure(cfg: dict, agents: list[dict], profiles: dict | None = None) -> di
             n["handler"] = a.get("handler")
             prof = (a.get("params") or {}).get("profile")
             if prof and profiles and prof in profiles:
-                n["model"] = profiles[prof]["model"]   # area a regole che usa un modello per una chiamata breve
+                # area a regole che usa un modello per una chiamata breve
+                n["model"] = (area_models or {}).get(a["name"]) or profiles[prof]["model"]
             if a["kind"] in ("background", "interface"):
                 n["params"] = {k: v for k, v in (a.get("params") or {}).items() if k != "profile"}
             if a["kind"] == "interface":

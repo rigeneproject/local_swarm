@@ -204,5 +204,40 @@ class TestChat(Base):
         self.assertIsNone(chiamate[-1])
 
 
+
+@unittest.skipIf(m is None or getattr(m, "provider", None) is None, "strumenti del nodo SIK o provider non presenti")
+class ModelliInCloud(Base):
+    """I-66: la chat e le proposte del nodo possono usare un modello in cloud; la nota dice con che cosa e' scritta."""
+
+    def test_la_chiamata_va_al_provider_e_torna_nel_formato_di_ollama(self):
+        viste = []
+
+        def finta(modello, messaggi, strumenti, num_predict, temperatura, json_mode, timeout):
+            viste.append((modello, strumenti, json_mode, [x["role"] for x in messaggi]))
+            return {"content": 'Ecco: ```json\n{"approva": true, "motivo": "ok"}\n```', "calls": [], "stats": {}}
+        with mock.patch.object(m.provider, "chat", finta):
+            r = m.ollama_chat("@anthropic/claude-opus-5-6", [{"role": "system", "content": "s"}, {"role": "user", "content": "u"}],
+                              formato=m.SCHEMA_PARERE)
+        self.assertEqual(json.loads(r["content"]), {"approva": True, "motivo": "ok"})
+        self.assertEqual(viste[0], ("@anthropic/claude-opus-5-6", None, True, ["system", "system", "user"]))
+
+    def test_errore_del_provider_come_errore_di_ollama(self):
+        def rotta(*a, **k):
+            raise m.provider.ProviderError("manca la chiave API di Anthropic")
+        with mock.patch.object(m.provider, "chat", rotta):
+            r = m.chat("come va il nodo?", "@anthropic/claude-opus-5-6")
+        self.assertEqual(r["risposta"], "")
+        self.assertIn("manca la chiave", r["errore"])
+
+    def test_i_limiti_della_nota_dicono_il_modello_usato(self):
+        fonti = {"fonti": ["https://github.com/rigeneproject/feed_rss_sik/blob/main/notes/aaaaaaaaaaaa.json"], "genitore": ""}
+        locale = m.componi_nota(BOZZA, fonti, ("qwen3-coder:30b", "glm-4.7-flash:latest"))
+        self.assertEqual(locale["limiti"], m.LIMITI_NOTA)
+        cloud = m.componi_nota(BOZZA, fonti, ("@anthropic/claude-opus-5-6", "glm-4.7-flash:latest"))
+        self.assertIn("modelli in cloud (anthropic/claude-opus-5-6)", cloud["limiti"])
+        self.assertNotIn("modelli locali", cloud["limiti"])
+        self.assertIn("peso epistemico basso", cloud["limiti"])
+        self.assertLessEqual(len(cloud["limiti"]), 1000)
+
 if __name__ == "__main__":
     unittest.main()

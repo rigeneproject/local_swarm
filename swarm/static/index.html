@@ -146,7 +146,7 @@ details pre{white-space:pre-wrap;word-wrap:break-word;font:12px/1.45 Consolas,mo
 #composer{border-top:1px solid var(--line);padding:9px 14px;background:var(--panel);display:flex;gap:8px;align-items:flex-end}
 #composer textarea{flex:1;resize:vertical;min-height:48px;max-height:220px;border-radius:8px;padding:8px}
 
-#drawer{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:100vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 30px #0008;transform:translateX(105%);transition:transform .2s;z-index:10;overflow-y:auto;padding:12px 14px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:100vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 30px #0008;transform:translateX(105%);transition:transform .2s;z-index:70;overflow-y:auto;padding:12px 14px}
 #drawer.on{transform:none}
 #drawer h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 6px}
 .snap{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin:3px 0}
@@ -156,6 +156,10 @@ label input[type=text],label input[type=number],label select,label textarea{widt
 label textarea{min-height:80px;font-size:12px}
 .agentcfg{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.provrow{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
+.provrow .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.provrow .k{display:flex;gap:6px;margin-top:6px} .provrow .k input{flex:1;min-width:0}
+.provrow small{display:block;margin-top:4px;overflow-wrap:anywhere}
 
 /* ---- cervello (SVG) */
 #brain text{font-family:system-ui,Segoe UI,sans-serif;pointer-events:none;user-select:none}
@@ -347,7 +351,7 @@ label textarea{min-height:80px;font-size:12px}
       <div id="siklist"></div>
     </div>
     <div>
-      <div id="sikchathead"><b>Chat</b><select id="sikmodel" title="Modello locale di Ollama"></select></div>
+      <div id="sikchathead"><b>Chat</b><select id="sikmodel" title="Modello della chat: locale (Ollama) o in cloud (@provider/modello)"></select><button class="small" id="sikkeys" title="Chiavi API dei modelli in cloud (Impostazioni)">🔑 Chiavi API</button></div>
       <div id="sikmsgs"></div>
       <div id="sikcomp"><textarea id="sikin" placeholder="Chiedi al modello che cosa ha fatto il nodo, o fagli proporre un'idea allo swarm…"></textarea><button class="primary" id="siksend">Invia</button></div>
     </div>
@@ -359,6 +363,12 @@ label textarea{min-height:80px;font-size:12px}
   <div id="snaplist"><small class="dim">nessuna</small></div>
   <h2>Ultima chiamata al modello</h2>
   <div id="llm" class="stats">–</div>
+  <h2>Modello per area</h2>
+  <small class="dim">Il modello che ogni area usa davvero. La scelta vale subito, dal turno successivo, e resta in config.json. «Predefinito» è quello di brain.json e dei profili. Il Moderatore sei tu: non ha un modello.</small>
+  <div id="areamodels"></div>
+  <h2 id="provh">Modelli in cloud (chiavi API)</h2>
+  <small class="dim">Con una chiave, i modelli del provider compaiono nei menu qui sopra e nella chat del Nodo SIK. La chiave resta in swarm/.env su questo PC: la pagina non la rilegge e non la mostra. Un'area con un modello in cloud invia al provider i suoi messaggi e i file che legge, a pagamento.</small>
+  <div id="provkeys"></div>
   <h2>Configurazione</h2>
   <small class="dim">Profili di base (config.json). Aree, ruoli e connessioni del cervello stanno in brain.json.</small>
   <div id="settings"></div>
@@ -368,7 +378,7 @@ label textarea{min-height:80px;font-size:12px}
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 const GROUP = 'gruppo';
-let ws, cfg = {}, models = [], colors = {}, agents = [], agentArea = {};
+let ws, cfg = {}, models = [], colors = {}, agents = [], agentArea = {}, modelAreas = [], provs = [];
 let brain = {nodes:[], edges:[]}, counters = {areas:{}, edges:{}}, feed = [];
 let st = {state:'idle'}, channel = GROUP, sel = null, proj = {items:[], queue:[]};
 let auto = {on:false, why:'', hold:false, queue:0}, props = {items:[], stats:{}, cycles:[], busy:false, available:false};
@@ -998,7 +1008,7 @@ function renderSnaps(items){
   });
 }
 function renderSettings(){
-  const optsModels = s => models.map(m=>`<option ${m===s?'selected':''}>${esc(m)}</option>`).join('');
+  const optsModels = s => (models.includes(s) ? models : [s].concat(models)).map(m=>`<option ${m===s?'selected':''}>${esc(m)}</option>`).join('');
   $('#settings').innerHTML = `
     <label>Workspace (cartella condivisa)<input type="text" id="s-ws" value="${esc(cfg.workspace)}"></label>
     <label>Cartelle scrivibili (una per riga)<textarea id="s-wr" style="min-height:50px">${esc((cfg.write_roots||[]).join('\n'))}</textarea></label>
@@ -1011,7 +1021,7 @@ function renderSettings(){
     <label><input type="checkbox" id="s-auto" ${cfg.auto_approve_commands?'checked':''}> Approvazione automatica dei comandi: solo test del server e comandi python semplici nel workspace, gli altri rifiutati (è lo stesso interruttore del tasto in alto)</label>
     ${cfg.agents.map((a,i)=>`<div class="agentcfg" style="border-color:${esc(a.color)}">
       <b style="color:${esc(a.color)}">${esc(a.name)}</b>
-      <label>Modello<select id="a${i}-model">${optsModels(a.model)}</select></label>
+      <label>Modello del profilo (predefinito delle aree che lo usano)<select id="a${i}-model">${optsModels(a.model)}</select></label>
       <div class="row2">
         <label>Contesto (num_ctx)<input type="number" id="a${i}-ctx" value="${a.num_ctx}" step="4096" min="4096" max="65536"></label>
         <label>Temperatura<input type="number" id="a${i}-temp" value="${a.temperature}" step="0.1" min="0" max="1.5"></label>
@@ -1023,6 +1033,57 @@ function renderSettings(){
         <option value="false" ${a.think===false?'selected':''}>disattivo</option></select></label>
       <label>Ruolo (prompt)<textarea id="a${i}-role">${esc(a.role)}</textarea></label>
     </div>`).join('')}`;
+}
+// I-66: modello per area e chiavi dei provider in cloud
+const isCloud = m => /^@[a-z]+\//.test(m||'');
+function modelOptions(sel, first){
+  const loc = models.filter(m=>!isCloud(m)), by = {};
+  models.filter(isCloud).forEach(m=>{ const p = m.slice(1).split('/')[0]; (by[p] = by[p] || []).push(m); });
+  const o = m => `<option value="${esc(m)}" ${m===sel?'selected':''}>${esc(shortModel(m))}</option>`;
+  const miss = sel && !models.includes(sel) ? o(sel) : '';
+  return (first||'') + miss + (loc.length ? `<optgroup label="Locali (Ollama)">${loc.map(o).join('')}</optgroup>` : '')
+    + Object.keys(by).map(p=>`<optgroup label="Cloud · ${esc((provs.find(x=>x.id===p)||{}).nome||p)}">${by[p].map(o).join('')}</optgroup>`).join('');
+}
+function renderAreaModels(){
+  const box = $('#areamodels');
+  if(box.contains(document.activeElement)) return;
+  box.innerHTML = modelAreas.map((a,i)=>`<label>${esc(a.agente)}${a.agente!==a.area?' · '+esc(a.area):''}${isCloud(a.modello)?' <span class="siktag warn">cloud</span>':''}
+    <select data-area="${esc(a.area)}">${modelOptions(a.scelto, `<option value="">predefinito: ${esc(shortModel(a.predefinito))}</option>`)}</select></label>`).join('')
+    || '<small class="dim">Nessuna area con un modello.</small>';
+  box.querySelectorAll('select').forEach(sel=>sel.onchange = ()=>{
+    const a = modelAreas.find(x=>x.area===sel.dataset.area);
+    if(isCloud(sel.value) && !confirm(`Usare ${sel.value} per ${a.agente}?\nI messaggi dell'area e i file che legge verranno inviati al provider, a pagamento secondo il tuo contratto.`)){ sel.value = a.scelto; return; }
+    const am = {}; modelAreas.forEach(x=>{ const v = x.area===a.area ? sel.value : x.scelto; if(v) am[x.area] = v; });
+    sel.blur(); sendWS({type:'update_config', cfg:{area_models:am}});
+  });
+}
+function renderProviders(){
+  const box = $('#provkeys');
+  if(box.contains(document.activeElement)) return;
+  box.innerHTML = provs.map(p=>`<div class="provrow"><div class="h"><b>${esc(p.nome)}</b>
+      <span class="siktag ${p.chiave ? (p.errore?'warn':'ok') : ''}">${p.chiave ? `chiave presente · ${p.modelli} modelli` : 'nessuna chiave'}</span></div>
+    <div class="k"><input type="password" autocomplete="off" spellcheck="false" placeholder="${p.chiave?'sostituisci la chiave':'incolla la chiave API'}" data-p="${esc(p.id)}">
+      <button class="small" data-save="${esc(p.id)}">Salva</button>${p.chiave && p.origine==='file' ? `<button class="small" data-del="${esc(p.id)}">Togli</button>` : ''}</div>
+    ${p.errore ? `<small style="color:var(--warn)">${esc(p.errore)}</small>` : ''}${p.origine==='ambiente' ? `<small class="dim">Chiave letta dalla variabile d'ambiente ${esc(p.variabile)}: ha la precedenza su quella salvata qui.</small>` : ''}</div>`).join('');
+  const send = async (id, chiave)=>{
+    try{
+      const r = await fetch('/provider/chiave', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({provider:id, chiave})});
+      const d = await r.json();
+      if(!r.ok){ toast('Chiave non salvata: '+(d.errore||r.status)); return; }
+      document.activeElement && document.activeElement.blur(); applyModels(d);
+      const p = provs.find(x=>x.id===id) || {};
+      toast(chiave ? (p.errore ? `Chiave di ${p.nome} salvata, ma il provider risponde: ${p.errore}` : `Chiave di ${p.nome} salvata: ${p.modelli} modelli disponibili.`) : `Chiave di ${p.nome} tolta.`);
+    }catch(e){ toast('Chiave non salvata: server non raggiungibile.'); }
+  };
+  box.querySelectorAll('[data-save]').forEach(b=>b.onclick = ()=>{ const i = box.querySelector(`input[data-p="${b.dataset.save}"]`), v = i.value.trim(); if(!v){ toast('Incolla prima la chiave.'); return; } i.value = ''; send(b.dataset.save, v); });
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick = ()=>{ if(confirm('Togliere la chiave? Le aree che usano un modello di questo provider smetteranno di rispondere finché non scegli un altro modello.')) send(b.dataset.del, ''); });
+}
+function applyModels(m){
+  if(m.models) models = m.models;
+  if(m.providers) provs = m.providers;
+  if(m.areas) modelAreas = m.areas;
+  renderAreaModels(); renderProviders();
+  if(typeof sikModels !== 'undefined'){ sikModels = models; if($('#sikpanel').classList.contains('on') && sik) sikRender(); }
 }
 function saveSettings(){
   const lines = id => $(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -1056,7 +1117,7 @@ function connect(){
     const m = JSON.parse(ev.data);
     switch(m.type){
       case 'init':
-        models = m.models; colors = {}; applyCfg(m.cfg);
+        models = m.models; colors = {}; applyCfg(m.cfg); applyModels(m);
         counters = m.brain_state || counters; feed = (m.brain_state && m.brain_state.feed || []).slice().reverse();
         st = {state:m.state, detail:m.detail, agent:m.agent, loaded_model:m.loaded_model, channel:m.channel, project:m.project};
         applyInter(m.inter); applyGenome(m.genome || null);
@@ -1077,6 +1138,7 @@ function connect(){
       case 'llm_stats': { const s=m.stats; $('#llm').textContent = `${s.model} · ${s.gen_tps} tok/s · prompt ${s.prompt_tokens} tok · contesto ${s.ctx_pct}% · ${s.wall_s}s`; break; }
       case 'approval': renderApproval(m); if(document.body.className==='v-brain' && matchMedia('(max-width:1000px)').matches) toast('C\'è un comando da approvare nella chat.'); break;
       case 'approval_done': { const d=document.getElementById('ap-'+m.id); if(d) d.remove(); break; }
+      case 'models': applyModels(m); renderSettings(); break;
       case 'config': applyCfg(m.cfg); if(m.brain) applyBrain(m.brain); applyGenome(m.genome); break;
       case 'snapshots': renderSnaps(m.items); break;
       case 'projects': { const r = proj.running; proj = m; renderProjects(); if(r!==proj.running) renderProposals(); break; }
@@ -1115,6 +1177,7 @@ $('#unload').onclick = ()=>sendWS({type:'unload'});
 $('#newsess').onclick = ()=>{ if(confirm('Iniziare una nuova sessione? La chat attuale resta salvata in sessions/.')) sendWS({type:'new_session'}); };
 $('#gear').onclick = ()=>$('#drawer').classList.toggle('on');
 $('#dclose').onclick = ()=>$('#drawer').classList.remove('on');
+$('#sikkeys').onclick = ()=>{ $('#drawer').classList.add('on'); $('#provh').scrollIntoView({block:'start'}); };
 $('#save').onclick = saveSettings;
 pane(GROUP); setChannel(GROUP); renderArea(); renderFeed();
 connect();

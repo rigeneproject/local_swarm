@@ -115,7 +115,7 @@ CONFIG = {
     "command_timeout_s": t_num(5, 3600), "first_speaker": t_str, "agents": t_any,
     "engine": t_enum("bus", "classic"), "explore": t_any, "cpm01": t_any, "amigdala_llm": t_any,
     "test_gate": t_bool, "energy_baseline_s": t_num(0, 60), "verify_reserve_turns": t_int(0, 5),
-    "replay_records": t_bool,
+    "replay_records": t_bool, "area_models": t_any,
 }
 CONFIG_REQUIRED = ("ollama_host", "workspace", "read_roots", "write_roots", "max_auto_turns", "max_tool_steps",
                    "first_speaker", "guard", "agents")
@@ -187,6 +187,10 @@ def config_errors(cfg) -> list[str]:
         sc = cfg["cpm01"].get("scale", "area")
         if not (sc in ("area", "fisso") or isinstance(sc, dict)):
             errs.append("config.cpm01.scale: serve 'area', 'fisso' o un oggetto {area: {seconds, joules}}")
+    if "area_models" in cfg:
+        am = cfg["area_models"]
+        if not isinstance(am, dict) or not all(isinstance(k, str) and t_str(v) is None for k, v in am.items()):
+            errs.append("config.area_models: serve un oggetto {area: nome del modello}")
     if "amigdala_llm" in cfg and not (cfg["amigdala_llm"] is None or t_str(cfg["amigdala_llm"]) is None):
         errs.append("config.amigdala_llm: serve 'loaded', il nome di un modello o null")
     return errs

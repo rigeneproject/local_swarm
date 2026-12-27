@@ -70,7 +70,7 @@ async def sik_stato(req: Request):
 
 @router.get("/modelli")
 async def sik_modelli():
-    return {"modelli": await asyncio.to_thread(motore.modelli_locali) if motore else []}
+    return {"modelli": await asyncio.to_thread(motore.modelli_disponibili) if motore else []}
 
 
 @router.get("/chat")
