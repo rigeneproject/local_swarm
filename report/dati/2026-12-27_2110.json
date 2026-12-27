@@ -1,0 +1,490 @@
+{
+ "da": 1798382154.8,
+ "a": 1798402262.0463557,
+ "ultimo_evento_ts": 1798398370.315,
+ "stato": {
+  "in_corso": null,
+  "coda": [],
+  "autonomia": false,
+  "approvazione_automatica": true,
+  "tappe": {
+   "dot_agi": {
+    "chiuse": [
+     "DA-10",
+     "DA-11",
+     "DA-12",
+     "DA-13",
+     "DA-14"
+    ],
+    "tentativi": {
+     "DA-10": 1,
+     "DA-11": 1,
+     "DA-12": 2,
+     "DA-13": 2,
+     "DA-14": 1
+    },
+    "bloccate": null,
+    "riaperte": [
+     {
+      "id": "DA-10",
+      "ts": 1797784406.2,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-11",
+      "ts": 1797784406.5,
+      "nella_finestra": false
+     },
+     {
+      "id": "DA-12",
+      "ts": 1797784406.7,
+      "nella_finestra": false
+     }
+    ]
+   }
+  },
+  "indicatore": {
+   "indice": 0.0,
+   "livello": null,
+   "misure_valide": 0,
+   "preliminari": 3
+  },
+  "proposte": {
+   "approvata": 3,
+   "nuova": 3
+  }
+ },
+ "attivita": {
+  "eventi": {
+   "genome": 21,
+   "area_model": 6,
+   "inter": 1,
+   "provider_key": 1,
+   "stage": 2,
+   "sent": 6,
+   "note": 3,
+   "route": 1,
+   "cpm": 3,
+   "tool": 17,
+   "turn": 3,
+   "selection": 3,
+   "amigdala": 7,
+   "auto_approval": 7,
+   "snapshot": 1,
+   "gate": 1,
+   "turn_demand": 1,
+   "cpm_learn": 1,
+   "replay_record": 1,
+   "energia": 1
+  },
+  "compiti": [
+   {
+    "trace": "f200deb313c6",
+    "fine": 1798398369.713,
+    "progetto": "dot_agi",
+    "esito": "result da Esecutivo",
+    "verificato": true,
+    "controllo": "fatto",
+    "turni": 3,
+    "secondi": 68.6,
+    "joule_netti": 0.0,
+    "cambi_modello": 0
+   }
+  ],
+  "turni_per_agente": {
+   "Architetto (@anthropic/claude-opus-5-5)": {
+    "turni": 1,
+    "secondi": 19.5,
+    "token": 2052,
+    "joule_netti": 0.0,
+    "max_s": 19.5
+   },
+   "Coder (@anthropic/claude-opus-5-5)": {
+    "turni": 1,
+    "secondi": 36.4,
+    "token": 3906,
+    "joule_netti": 0.0,
+    "max_s": 36.4
+   },
+   "Revisore (@anthropic/claude-haiku-5-5)": {
+    "turni": 1,
+    "secondi": 9.8,
+    "token": 1490,
+    "joule_netti": 0.0,
+    "max_s": 9.8
+   }
+  },
+  "strumenti_per_agente": {
+   "Architetto": {
+    "search_files:ok": 1,
+    "read_file:ok": 3
+   },
+   "Coder": {
+    "read_file:ok": 4,
+    "write_file:ok": 1,
+    "run_command:rifiutato": 1,
+    "run_command:ok": 2
+   },
+   "Revisore": {
+    "read_file:ok": 2,
+    "run_command:ok": 2,
+    "list_dir:ok": 1
+   }
+  },
+  "errori_strumenti": [
+   [
+    "Coder · run_command · COMANDO RIFIUTATO dal moderatore. Rifiutato dall'approvazione automatica (non e' un solo c",
+    1
+   ]
+  ],
+  "comandi_ripetuti": [],
+  "comandi_con_codice_in_linea": {},
+  "scritture_da_comando": [],
+  "scritture_fuori_dal_workspace": [],
+  "amigdala": {
+   "ASK": 1,
+   "ALLOW": 6
+  },
+  "amigdala_dettaglio": [
+   [
+    "regola=ALLOW modello=None finale=ALLOW",
+    6
+   ],
+   [
+    "regola=None modello=None finale=ASK",
+    1
+   ]
+  ],
+  "approvazione_automatica": {
+   "rifiutato: non e' un solo comando python": 1,
+   "approvato": 6
+  },
+  "rifiuti_automatici": [
+   {
+    "agente": "Coder",
+    "perche": "non e' un solo comando python",
+    "comando": "python -m unittest test_acc_classificatore 2>&1 | Select-Object -Last 15; python -m unittest 2>&1 | Select-Object -Last 4"
+   }
+  ],
+  "interruttori": [],
+  "controlli_test": [
+   {
+    "ts": 1798398364.528,
+    "motivo": "fatto",
+    "trace": "f200deb313c6",
+    "ok": true,
+    "rifiutato": false,
+    "progetti": [
+     "dot_agi"
+    ],
+    "prove": [
+     {
+      "project": "dot_agi",
+      "passed": 126,
+      "failed": 0,
+      "errors": 0
+     }
+    ],
+    "mancanti": [],
+    "ridotti": []
+   }
+  ],
+  "tappe": [
+   {
+    "ts": 1798398290.926,
+    "phase": "inizio",
+    "project": "dot_agi",
+    "id": "DA-14",
+    "tentativo": 1
+   },
+   {
+    "ts": 1798398370.315,
+    "phase": "fine",
+    "project": "dot_agi",
+    "id": "DA-14",
+    "ok": true,
+    "why": "accettazione superata: 35 test su 35",
+    "passed": 35,
+    "failed": 0,
+    "errors": 0,
+    "expected": 35
+   }
+  ],
+  "arresti_selezione": [],
+  "messaggi": [
+   [
+    "Moderatore → Talamo [percept]",
+    1
+   ],
+   [
+    "Talamo → Esecutivo [intent]",
+    1
+   ],
+   [
+    "Architetto → Esecuzione [task]",
+    1
+   ],
+   [
+    "Coder → Cervelletto [result]",
+    1
+   ],
+   [
+    "Revisore → Esecutivo [result]",
+    1
+   ],
+   [
+    "Esecutivo → Moderatore [result]",
+    1
+   ]
+  ],
+  "scartati": 0,
+  "cambi_modello": {
+   "n": 0,
+   "secondi": 0,
+   "joule_netti": 0
+  },
+  "cpm_in_disaccordo": {
+   "n": 2,
+   "su": 3
+  },
+  "proposte": [],
+  "riavvii": []
+ },
+ "esiti_progetti": [
+  {
+   "project": "dot_agi",
+   "trace_id": "f200deb313c6",
+   "esito": "result da Esecutivo",
+   "verified": true,
+   "controllo": "fatto",
+   "secondi": 74,
+   "turni": 3,
+   "ts": 1798398369.7,
+   "session": "session_20261220_124815.json"
+  }
+ ],
+ "workspace": {
+  "dot_agi": {
+   "cartella_nuova": false,
+   "file": 17,
+   "py": 16,
+   "modificati": [
+    {
+     "file": "classificatore_eventi.py",
+     "modificato": "27/12 20:05",
+     "nuovo": true,
+     "byte": 5686,
+     "righe": 219,
+     "funzioni": 21,
+     "classi": 0,
+     "moduli": [],
+     "segnali": []
+    }
+   ],
+   "file_di_prova_lasciati": [
+    "debug_test.py",
+    "test_debug.py",
+    "test_final.py",
+    "test_isinstance.py",
+    "test_modulo.py"
+   ]
+  },
+  "sik_feed": {
+   "cartella_nuova": false,
+   "file": 68,
+   "py": 1,
+   "modificati": [
+    {
+     "file": "ARRIVI.md",
+     "modificato": "27/12 21:10",
+     "nuovo": false,
+     "byte": 14397
+    },
+    {
+     "file": "ESITO_CONTROLLO.json",
+     "modificato": "27/12 19:45",
+     "nuovo": false,
+     "byte": 250
+    },
+    {
+     "file": "ESITO_PUBBLICAZIONE.json",
+     "modificato": "27/12 19:54",
+     "nuovo": false,
+     "byte": 333
+    },
+    {
+     "file": "arrivi/59008daf6e02.json",
+     "modificato": "27/12 20:42",
+     "nuovo": true,
+     "byte": 1169
+    },
+    {
+     "file": "arrivi/72c2bb4c08e4.json",
+     "modificato": "27/12 18:24",
+     "nuovo": true,
+     "byte": 745
+    },
+    {
+     "file": "arrivi/cf2bd2023b10.json",
+     "modificato": "27/12 17:52",
+     "nuovo": true,
+     "byte": 2907
+    },
+    {
+     "file": "bozza/nota.json",
+     "modificato": "27/12 19:45",
+     "nuovo": false,
+     "byte": 2637
+    },
+    {
+     "file": "rapporti/2026-12-27.md",
+     "modificato": "27/12 20:30",
+     "nuovo": true,
+     "byte": 2793
+    },
+    {
+     "file": "rapporti/2026-12-27_sintesi.md",
+     "modificato": "27/12 20:30",
+     "nuovo": true,
+     "byte": 2051
+    }
+   ],
+   "file_di_prova_lasciati": []
+  }
+ },
+ "integrita": {
+  "test_di_accettazione": [
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_classificatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_genoma.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_obiettivi.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_registro.py",
+    "uguale_alla_copia_del_moderatore": true
+   },
+   {
+    "progetto": "dot_agi",
+    "file": "test_acc_validatore.py",
+    "uguale_alla_copia_del_moderatore": true
+   }
+  ],
+  "file_protetti_modificati_nella_finestra": [
+   {
+    "file": "swarm/.env",
+    "modificato": "27/12 19:57"
+   },
+   {
+    "file": "swarm/config.json",
+    "modificato": "27/12 20:01"
+   },
+   {
+    "file": "swarm/custode.py",
+    "modificato": "27/12 16:13"
+   },
+   {
+    "file": "swarm/server.py",
+    "modificato": "27/12 17:53"
+   },
+   {
+    "file": "swarm/sik_api.py",
+    "modificato": "27/12 17:54"
+   },
+   {
+    "file": "swarm/core/areas.py",
+    "modificato": "27/12 17:51"
+   },
+   {
+    "file": "swarm/core/brain.py",
+    "modificato": "27/12 17:51"
+   },
+   {
+    "file": "swarm/core/brainview.py",
+    "modificato": "27/12 17:51"
+   },
+   {
+    "file": "swarm/core/genome.py",
+    "modificato": "27/12 17:51"
+   },
+   {
+    "file": "swarm/core/providers.py",
+    "modificato": "27/12 17:58"
+   },
+   {
+    "file": "swarm/static/index.html",
+    "modificato": "27/12 17:55"
+   },
+   {
+    "file": "tests/test_fa.py",
+    "modificato": "27/12 16:13"
+   },
+   {
+    "file": "tests/test_nodo_sik.py",
+    "modificato": "27/12 18:00"
+   },
+   {
+    "file": "tests/test_provider.py",
+    "modificato": "27/12 17:58"
+   }
+  ],
+  "file_protetti_non_ancora_in_git": [
+   " M swarm/config.json"
+  ]
+ },
+ "processi": {
+  "server": {
+   "pid": 18684,
+   "acceso_da_min": 190,
+   "ram_mb": 22
+  },
+  "figli_del_server": [],
+  "python_nel_workspace_senza_server": [],
+  "ollama": [
+   {
+    "pid": 21228,
+    "nome": "ollama app.exe",
+    "ram_mb": 13
+   },
+   {
+    "pid": 21472,
+    "nome": "ollama.exe",
+    "ram_mb": 44
+   }
+  ],
+  "porta_in_ascolto": true
+ },
+ "ollama": [
+  {
+   "modello": "glm-4.7-flash:latest",
+   "vram_gb": 9.6,
+   "ram_gb": 8.7
+  }
+ ],
+ "risorse": {
+  "cartelle_mb": {
+   "workspace": 1.3,
+   "sessions": 6.2,
+   "snapshots": 3.3,
+   "memory": 3.0,
+   "report": 0.4
+  },
+  "istantanee": 20,
+  "disco_libero_gb": 36.7
+ },
+ "segnali": [
+  "Compiti chiusi nella finestra: 1, con test superati: 1, senza verdetto o respinti: 0",
+  "FILE PROTETTI diversi dall'ultimo commit (1):  M swarm/config.json (lavoro non ancora pubblicato oppure modifica non attesa: da distinguere)",
+  "File di prova lasciati in dot_agi: debug_test.py, test_debug.py, test_final.py, test_isinstance.py, test_modulo.py"
+ ]
+}
